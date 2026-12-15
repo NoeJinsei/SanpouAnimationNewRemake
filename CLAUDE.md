@@ -767,6 +767,14 @@ frontend-design, oil-ui (update check off), unslop, ui-ux-pro-max, lemo-opuscar 
 webapp-testing, `watch` (claude-video: Gemini engine has a key; Google returned 503 "high demand" on
 2026-11-13 — retry, or use `--engine local`).
 
+For Japanese wording (installed 2026-12-15 for the owner, user-level in `~/.claude/skills/`, after a
+skill-inspector scan he saw): **natural-japanese** (coji, CAUTION: `scripts/semantic.py` was removed and must not
+come back; its other scripts install `sudachipy` from PyPI on first run, so ask him before running them; use
+its rules and checklists freely) and **stop-ai-slop-jp** (iKora128, APPROVE, text only; use it to spot AI tells,
+not for its casual blog tone). Each folder has an `INSTALLED.txt`. They check and edit; the facts come first:
+the company's 84 corrections are in `sanpou-site-v2/docs/feedback/` (read only) and its style guide is
+`sanpou-site-v2/docs/COPY-STYLE-ja.md`.
+
 ## Working with the owner
 
 Plain words, short answers, no jargon. Show sample frames, don't describe them. With every frame, say in
