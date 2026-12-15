@@ -682,6 +682,8 @@ already reads across, and the map's depots carry name cards). Part `r14-depot-na
 - The depot's right end is 18 px lower than the core was, so a phone sees the plane in open sky a little
   longer: half or more for 2.5 s (2.4), 80 % for 1.7 s (1.6). Loop, scenes 01 to 04, clouds unchanged.
 - Nodes: the finale has 3 fewer (941, was 944).
+- `films/remake-5.mp4` is the film after this round (remake-1 to 4 untouched); the remake's two recordings on
+  the film page were made again.
 
 ## WHERE IT STANDS WHEN YOU PICK THIS UP (2026-11-17, the owner logged off)
 
