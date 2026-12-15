@@ -666,7 +666,7 @@ The clouds were not touched. The loop is intact (`what-moves round2 32000 84000`
 - `films/remake-4.mp4` is the film after this round; remake-1, remake-2 and remake-3 are untouched. The
   remake's two recordings on the film page were made again.
 
-## Round 14 (2026-12-15): the depot's name reads across. Waiting for the owner's verdict
+## Round 14 (2026-12-15): the depot's name reads across, then centred (round 15). Waiting for the owner's verdict
 
 His words: "Having it top to bottom (vertical) looks odd so I wanted to make it horizontal." The building
 is the Sanpou depot of scene 05, the only one with the name written downward (scene 02's warehouse sign
@@ -684,6 +684,15 @@ already reads across, and the map's depots carry name cards). Part `r14-depot-na
 - Nodes: the finale has 3 fewer (941, was 944).
 - `films/remake-5.mp4` is the film after this round (remake-1 to 4 untouched); the remake's two recordings on
   the film page were made again.
+- **Round 15, the same day: the name CENTRED** (part `r15-depot-centre`, `evidence/2026-12-15-r15-depot-centre/`).
+  He found the band "skewed a bit to the right" and asked for it centred or balanced. The office now runs
+  x 986 to 1176 (centre 1081; the dock hall is 30 px longer), the band (x 993 to 1169), the six-pane
+  glazing and the roof plant (x 1057 to 1105) are all centred on it with equal margins, and the text runs
+  x 1000 to 1162, still inside every phone frame. **A name on a company building is centred on the face it
+  is on; where a phone's crop decides where the name must be, move the face, not the name.** Phone: plane
+  in open sky 2.5 s / 1.6 s. `films/remake-6.mp4` is the film after it. Waiting for his verdict. The scene
+  02 warehouse's sign (left over bays 01 and 02, balanced by the window strip on the right; approved in
+  round 3) was left as it is and offered to him as a question.
 
 ## WHERE IT STANDS WHEN YOU PICK THIS UP (2026-11-17, the owner logged off)
 

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三豊運輸 hero remake: the depot's name, centred</title>
+<style>
+  :root { --ink: #13263f; --soft: #51627c; --line: #d5dde8; --bg: #f4f7fb; --card: #ffffff; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 "Noto Sans JP", "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 1280px; margin: 0 auto; padding: 32px 16px 80px; }
+  h1 { font-size: 28px; line-height: 1.25; margin: 0 0 8px; }
+  h2 { font-size: 21px; margin: 44px 0 6px; padding-top: 18px; border-top: 3px solid var(--ink); }
+  p, ul { max-width: 76ch; }
+  figure { margin: 8px 0 18px; background: var(--card); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  figure img { display: block; width: 100%; height: auto; }
+  figcaption { padding: 10px 14px; font-size: 14px; color: var(--soft); border-top: 1px solid var(--line); }
+  figcaption b { color: var(--ink); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+  .two.phone { grid-template-columns: repeat(2, minmax(0, 320px)); }
+  @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+<h1>三豊運輸 hero remake: the depot's name, centred</h1>
+<p>"I think the horizontal name logo is skewed a bit to the right, might as well be center or at least be balanced." The name band now sits in the middle of the office block, with the same margin on both sides, lined up with the windows under it. The small box on the roof is centred over it too.</p>
+<p>To keep all four characters inside a phone's picture, the office block itself now starts a little further right, and the low dock building beside it is 30 px longer. "Before" here is the version from earlier today.</p>
+
+<h2>The depot, close up</h2>
+<div class="two">
+  <figure><img src="depot-before.jpg" alt="Before: the name band sits towards the right of the office"><figcaption><b>Before (earlier today).</b> The band sat to the right.</figcaption></figure>
+  <figure><img src="depot-after.jpg" alt="Now: the name band is centred on the office"><figcaption><b>Now.</b> New: the band, windows and roof box centred on the office, which is a little narrower. Everything else is as it was.</figcaption></figure>
+</div>
+
+<h2>On a phone</h2>
+<div class="two phone">
+  <figure><img src="phone-before.jpg" alt="Phone, before"><figcaption><b>Before, phone.</b></figcaption></figure>
+  <figure><img src="phone-after.jpg" alt="Phone, now"><figcaption><b>Now, phone.</b> All four characters in the picture. New: the depot only.</figcaption></figure>
+</div>
+
+<h2>Checks</h2>
+<ul id="checks">
+  <li>The last scene still loops exactly: every part of the picture is the same 52 s later, at every 60th of a second for two loops.</li>
+  <li>Scenes 01 to 04 look exactly as before.</li>
+  <li>The plane clears the depot; a phone sees it in open sky for 2.5 s (half or more of it) and 1.6 s (nearly all of it), as before this morning's change.</li>
+  <li>Every cloud clears the roofs; no part was added; no errors; no jumps in the motion.</li>
+  <li>The whole film was recorded again (no frame missing or repeated); the originals are intact and the website was not touched.</li>
+</ul>
+</main>
+</body>
+</html>

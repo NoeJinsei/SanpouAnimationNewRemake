@@ -2150,3 +2150,20 @@ owner's verdict.**
   `plane-visible` half or more 2.5 s (2.4), 80 % 1.7 s (1.6), a quarter 3.1 s (3.1); `node-count` finale
   941 (944); `check-viewer` 0 console errors; `check-seams`; the loop and buttons in the real player on a
   phone; `motion-check` 27000 to 84000 0 frozen steps, 0 pops; `sha256sum -c` 7 of 7.
+
+## Round 15 (2026-12-15): the depot's name centred
+
+The owner on round 14: "the horizontal name logo is skewed a bit to the right, might as well be center or
+at least be balanced". Part `r15-depot-centre`; pictures on `evidence/2026-12-15-r15-depot-centre/index.html`.
+**Waiting for the owner's verdict.**
+
+- The office starts at x 986 (it was 956; the dock hall runs on to meet it) and ends at 1176: centre 1081,
+  so text centred on it (x 1000 to 1162) is inside every phone frame (left edge 942 to 994).
+- Centred on the office with equal margins: the name band (x 993 to 1169, 8 px each side), three ribbons
+  of six panes (they were seven), the roof plant (x 1057 to 1105, it stood at the right end).
+- Checks: `loop-check` 6,240 moments the same 52 s later; `what-moves 32000 84000` 0.00 %; `same-check`
+  scenes 01 to 04 the same picture (only the hidden depot's paths differ under the map); `cloud-check` 0;
+  `plane-visible` 2.5 s / 1.6 s / 3.1 s; `node-count` finale 941 (unchanged); `check-viewer` 0 console
+  errors; `motion-check` 27000 to 84000 0 frozen, 0 pops; recordings whole; `sha256sum -c` 7 of 7.
+- The scene 02 warehouse sign was looked at and left: it is approved (round 3) and balanced by the window
+  strip opposite it. Offered to the owner as a question.
