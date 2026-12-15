@@ -1,0 +1,2054 @@
+{
+ "nRead": 55,
+ "refs": [
+  {
+   "sites_read": [
+    "kankyu.co.jp",
+    "kanouya.co.jp",
+    "kitabutsu.com",
+    "kk-gion.co.jp",
+    "minorilg.com",
+    "ooishi-express.com",
+    "sairiku.co.jp",
+    "shintoyusou.jp",
+    "shutoken.net",
+    "daishin.bz",
+    "anzen-yuso.co.jp",
+    "abc-butsuryu.com",
+    "kanasen.com",
+    "momotaro.co.jp",
+    "niigatayusou.com"
+   ],
+   "sites_failed": [
+    "world-express.jp (connection refused, not retried)"
+   ],
+   "sections": [
+    {
+     "section": "service_lead",
+     "sites_with_it": 9,
+     "typical_form": "Usually 1 to 3 sentences, 40-130 characters, ending in します/しています/いたします. Longer leads (kitabutsu, shintoyusou, abc) run 150-300 characters. Subject is mostly omitted; 当社/弊社 appear rarely, and 私たち once (kitabutsu). Headings are claims or problem statements, not bare nouns (e.g. 物流に関する様々なお悩みに対応, 運ぶだけで満足ですか？). Sentences use 、 and 。 normally; headings carry no 。. Smaller sites (sairiku, kanouya, ooishi) state what they carry and for whom in one or two plain sentences.",
+     "common_verbs": [
+      "対応する",
+      "提供する",
+      "展開する",
+      "請け負う",
+      "承る",
+      "サポートする",
+      "提案する",
+      "お任せください",
+      "お届けする",
+      "行う"
+     ],
+     "examples": [
+      {
+       "site": "kanouya.co.jp",
+       "text": "花や植物に精通したドライバーが花店に変わり配送業務を承ります"
+      },
+      {
+       "site": "ooishi-express.com",
+       "text": "建設機械の輸送は、大石運輸にお任せ下さい。"
+      },
+      {
+       "site": "sairiku.co.jp",
+       "text": "新車・中古車・修理車の陸送事業を中心に…行なっております。"
+      },
+      {
+       "site": "shintoyusou.jp",
+       "text": "首都圏を中心に各種トラックを使用した輸送業務を行うほか、自社倉庫を活用したサービスにも対応いたします"
+      },
+      {
+       "site": "kankyu.co.jp",
+       "text": "運ぶだけで満足ですか？"
+      },
+      {
+       "site": "abc-butsuryu.com",
+       "text": "在庫管理から配送まで、物流の全てをプロが解決。"
+      }
+     ],
+     "sounds_human": "Naming the exact cargo and the customer (花店に代わり, 建設機械, 新車・中古車・修理車). Short commitment sentences such as 「お任せ下さい」. A question that challenges the reader (運ぶだけで満足ですか？). Saying what the company does in plain verbs (承ります, 行なっております) without piling up abstract nouns.",
+     "sounds_template": "「物流に関する様々なお悩みに対応」, 「ワンストップ」, 「トータルソリューション」, 「最適な物流を提案」, 「高品質で効率的」 and 「多様なニーズに」 used with no named cargo. Strings of 〜を通して…をサポートいたします. Stacked 「お客様の」. These appear mostly at shintoyusou, kitabutsu, abc and minori."
+    },
+    {
+     "section": "service_cards",
+     "sites_with_it": 9,
+     "typical_form": "Card = noun heading (輸送事業, 倉庫事業, 流通加工事業, 3PL, 食品物流) plus a 1-2 line blurb of 20-80 characters. Endings: いたします, 〜に対応, 〜を完備, 〜を実現, or noun-ending (体言止め), the last mostly at minorilg and kk-gion. Subject omitted. Cards at kankyu run longer, about 60-130 characters. Some sites give only a bare noun list (momotaro, niigata, kanouya vehicle list). Headings are nouns with no 。. Blurbs may end with 。 or not (kk-gion has none, kankyu has).",
+     "common_verbs": [
+      "対応する",
+      "提供する",
+      "行う",
+      "実現する",
+      "サポートする",
+      "保管する",
+      "お届けする",
+      "お応えする",
+      "展開する",
+      "提案する"
+     ],
+     "examples": [
+      {
+       "site": "minorilg.com",
+       "text": "単なる「荷運び」ではなく、セールスや管理まで含めたサービスを実現。"
+      },
+      {
+       "site": "minorilg.com",
+       "text": "冷凍・冷蔵・定温など、幅広い用途やご要望にお応えできる倉庫を完備。"
+      },
+      {
+       "site": "kk-gion.co.jp",
+       "text": "物流の視点からお客様の工場内を最適化いたします"
+      },
+      {
+       "site": "anzen-yuso.co.jp",
+       "text": "生鮮品宅配や代金回収、引越し荷物の梱包、一時預かりなど"
+      },
+      {
+       "site": "kankyu.co.jp",
+       "text": "通販商品の保管・流通加工・梱包・発送など…ワンストップでご提供"
+      },
+      {
+       "site": "abc-butsuryu.com",
+       "text": "倉庫が狭い / 在庫管理が複雑（悩みから探す入口）"
+      }
+     ],
+     "sounds_human": "Lists of concrete jobs (生鮮品宅配, 代金回収, 引越し荷物の梱包, 一時預かり at anzen-yuso). Contrast phrasing (単なる「荷運び」ではなく). Entry points named by the customer's own problem (倉庫が狭い, トラックが足りない at abc). Terse noun-ending lines that fit a card.",
+     "sounds_template": "「多様なニーズに応える物流をご提案いたします」, 「きめ細かく対応」, 「高品質宅配サービス」, 「付加価値サービスの提供を実現」. Every card ending in いたします. Four cards with the same verb in the same slot."
+    },
+    {
+     "section": "strengths",
+     "sites_with_it": 6,
+     "typical_form": "Usually 3 numbered items (選ばれる3つの理由, 3つの力, 強み 3 points; shutoken has 5 cards and a 6-reason page). Each item is a claim heading of 10-35 characters plus 1-3 sentences, 40-120 characters. Endings: 体言止め or しています/できます/ご提案. Subject mostly omitted, 私たち appears in niigata's 「3つの力」 block only implicitly. Headings are claims, sometimes with a number or noun-phrase label (提案力, 対応力, 輸配送力). Headings carry no 。, and they break lines at phrase boundaries.",
+     "common_verbs": [
+      "提供する",
+      "対応する",
+      "お届けする",
+      "サポートする",
+      "管理する",
+      "駆使する",
+      "目指す",
+      "提案する"
+     ],
+     "examples": [
+      {
+       "site": "kankyu.co.jp",
+       "text": "大手では対応が難しいきめ細かいサービスのご提供が可能"
+      },
+      {
+       "site": "kankyu.co.jp",
+       "text": "1941年創業以来、築き上げた信用と信頼の上に成立つ老舗企業"
+      },
+      {
+       "site": "kanouya.co.jp",
+       "text": "1ヶ月1600台、毎日50台 お花の配送でフル稼働しています。"
+      },
+      {
+       "site": "kanouya.co.jp",
+       "text": "パワーゲート車・保冷車・ハイエース・軽バン・幌車など50台から用途に合わせて配車。"
+      },
+      {
+       "site": "niigatayusou.com",
+       "text": "輸配送力 自社物流ネットワークを駆使し、全国へ商品をお届けします"
+      },
+      {
+       "site": "abc-butsuryu.com",
+       "text": "3温度帯の保管に対応しており…賞味期限管理・ロット管理など細かい管理が可能です！"
+      }
+     ],
+     "sounds_human": "Hard numbers and concrete operating facts: 1ヶ月1600台, 毎日50台, 創業1941年, 3温度帯, 賞味期限管理. Naming the competitor class (大手では対応が難しい). Short noun headings like 高い稼働率 / 信頼と実績 / 豊富な車両 backed by one factual line.",
+     "sounds_template": "Abstract labels with no figure: 提案力, 対応力, 物流ノウハウ, ワンストップサービス, 高品質, きめ細かい. 「〜を通して地域・社会に貢献」. 「安心・安全を第一に考えた会社づくり」. Three claims that could belong to any carrier."
+    },
+    {
+     "section": "safety",
+     "sites_with_it": 6,
+     "typical_form": "Mostly a 1-2 sentence teaser or a slogan, 20-90 characters, linking to a separate safety page. Endings: いたします, しています, 常に心掛け, or noun-ending slogan. Subject is 私たち in kitabutsu only, otherwise omitted. Heading is a noun phrase or a long noun-ending claim (安全品質向上・環境保全への取り組み). Three-term slogans appear (安全・安心・信頼; 安全・安心). Heading carries no 。 and uses 、 or ・ inside. G-mark (Gマーク) is shown on four sites.",
+     "common_verbs": [
+      "心掛ける",
+      "お届けする",
+      "行う",
+      "推進する",
+      "取り組む",
+      "展開する",
+      "遵守する",
+      "継続する"
+     ],
+     "examples": [
+      {
+       "site": "kitabutsu.com",
+       "text": "安全第一と環境に優しい物流を常に心掛け、大切な商品を皆さまの元へお届けいたします。"
+      },
+      {
+       "site": "shutoken.net",
+       "text": "ドライバーの運転リスクを最小限にするために、様々な施策を行っています。"
+      },
+      {
+       "site": "ooishi-express.com",
+       "text": "安全・安心・信頼 物流を通して社会インフラの発展に貢献します"
+      },
+      {
+       "site": "sairiku.co.jp",
+       "text": "安全で環境にやさしく確実な輸送を継続します"
+      },
+      {
+       "site": "minorilg.com",
+       "text": "安全、信頼、環境。さまざまな分野で独自の取り組みを展開しています。"
+      },
+      {
+       "site": "kanasen.com",
+       "text": "安全に対する取り組み（ナビ項目のみ）"
+      }
+     ],
+     "sounds_human": "A concrete aim tied to the driver (運転リスクを最小限にする). Direct short statements (安全で環境にやさしく確実な輸送を継続します). Awards cited as fact (石岡支店が6年間無災害で表彰 at minorilg).",
+     "sounds_template": "「安全・安心・信頼」 as a bare triad, 「安全第一」, 「様々な取り組みをぜひご覧ください」, 「独自の取り組みを展開しています」. Safety claims with no practice named (no 点呼, no ドラレコ, no figure)."
+    },
+    {
+     "section": "area_bases",
+     "sites_with_it": 9,
+     "typical_form": "Two forms. (1) A 1-2 sentence service-area line, 30-110 characters, ending します/しています/できます, naming prefectures or regions (kitabutsu, minorilg, shintoyusou, kankyu, kk-gion). (2) A base list with address, TEL, and sometimes floor area (abc: 1,500坪; shintoyusou: 5 offices with FAX). Subject is omitted. Heading is a noun (拠点一覧, 事業所, 営業所, 拠点紹介) with no 。. Some sites tie the area to a location advantage (airports, ports, ICs).",
+     "common_verbs": [
+      "展開する",
+      "構える",
+      "持つ",
+      "対象とする",
+      "網羅する",
+      "活かす",
+      "ご紹介する"
+     ],
+     "examples": [
+      {
+       "site": "minorilg.com",
+       "text": "関東一円を中心に、空港や港に近い立地を活かした幅広いサービスを実現。"
+      },
+      {
+       "site": "shintoyusou.jp",
+       "text": "武蔵村山市に拠点を構え、関東エリアを対象とした物流サービスを提供します。"
+      },
+      {
+       "site": "kitabutsu.com",
+       "text": "商圏を首都圏まで見据え、栃木・宮城・茨城・群馬・埼玉にある支店・営業所の特長や設備…を詳しくご紹介"
+      },
+      {
+       "site": "kk-gion.co.jp",
+       "text": "ギオングループは国内に90以上の拠点を持ち、7つの関連会社と共にビジネスを展開する総合物流企業です。"
+      },
+      {
+       "site": "abc-butsuryu.com",
+       "text": "秋田駅、秋田空港、高速IC近くの好立地で秋田市内はもちろん、市外への配送にも便利です！"
+      },
+      {
+       "site": "kankyu.co.jp",
+       "text": "近畿一円を網羅するネットワークで安全かつ確実に商品の輸送を行います。"
+      }
+     ],
+     "sounds_human": "Named towns, stations and ICs (秋田駅, 空港, 高速IC). Plain 〜に拠点を構え. Counts (90以上の拠点). Why the location helps the customer (港に近い).",
+     "sounds_template": "「関東エリアを対象とした物流サービス」 with no reason. 「幅広いサービスを実現」. 「ネットワークを駆使」. Bare region names only."
+    },
+    {
+     "section": "fleet",
+     "sites_with_it": 4,
+     "typical_form": "Either a short list of vehicle types with tonnage and counts (kanouya, shintoyusou company table) or a 1-sentence blurb of 40-90 characters ending しています/揃えております (kanasen, ooishi). Heading is a noun (車両紹介, 保有車両, 豊富な車両, 車両案内). Subject omitted. Counts are written as 台. News posts about 納車 are used as fleet proof at ooishi (「納車致しました」).",
+     "common_verbs": [
+      "揃える",
+      "導入する",
+      "配車する",
+      "保有する",
+      "備える"
+     ],
+     "examples": [
+      {
+       "site": "kanouya.co.jp",
+       "text": "パワーゲート車・保冷車・ハイエース・軽バン・幌車など50台から用途に合わせて配車。"
+      },
+      {
+       "site": "ooishi-express.com",
+       "text": "大型トレーラーをはじめ、大型セルフ、クレーン付セルフ…を揃えております。"
+      },
+      {
+       "site": "kanasen.com",
+       "text": "安全性の高い環境にやさしい新型車両を導入し、定期メンテナンスと日常点検の行き届いた車両を揃えています"
+      },
+      {
+       "site": "shintoyusou.jp",
+       "text": "約150台以上の車両 × 倉庫連携"
+      }
+     ],
+     "sounds_human": "Exact vehicle names, tonnage and counts (2t保冷パワーゲート 2台; 25t車 UD 2台 納車). Reason a vehicle was bought (荷主様からの要望が多かった). Lists with ・ separators.",
+     "sounds_template": "「多様な車両で幅広いお荷物を安全に輸送」, 「新型車両を導入」 with no model or count, 「定期メンテナンスと日常点検の行き届いた」."
+    },
+    {
+     "section": "recruit_blurb",
+     "sites_with_it": 10,
+     "typical_form": "1-2 sentences, 30-100 characters, often a question or invitation ending ませんか？/お待ちしています/募集しています. Subject is 私たち/当社 sometimes, often omitted. Heading is a noun (採用情報, RECRUIT) with no 。, or a long claim (日本一の物流会社を目指して、次の50年を一緒につくりませんか？). Many link to an external job site (engage, job-gear, tenriku). Tone is invitation rather than requirements. Some add a reassurance line (未経験の方もご安心ください).",
+     "common_verbs": [
+      "募集する",
+      "お待ちする",
+      "活躍する",
+      "一緒につくる",
+      "目指す",
+      "共に歩む",
+      "ご相談ください"
+     ],
+     "examples": [
+      {
+       "site": "sairiku.co.jp",
+       "text": "未経験者、異業種からの転職者が活躍しています。成果が評価される当社で活躍しませんか？"
+      },
+      {
+       "site": "daishin.bz",
+       "text": "古きを温めながらも変化や進化を楽しみ未来に向かって共に歩んでいける仲間を待っています。"
+      },
+      {
+       "site": "kitabutsu.com",
+       "text": "懇切丁寧に指導いたしますので、未経験の方もご安心ください。"
+      },
+      {
+       "site": "kitabutsu.com",
+       "text": "共に、物流のどまんなかに。"
+      },
+      {
+       "site": "niigatayusou.com",
+       "text": "お客様に笑顔をお届けするお手伝いをしてくれる仲間を募集しています。"
+      },
+      {
+       "site": "kk-gion.co.jp",
+       "text": "日本一の物流会社を目指して、次の50年を一緒につくりませんか？"
+      }
+     ],
+     "sounds_human": "A line with one concrete promise (未経験者が活躍している, 懇切丁寧に指導). Short punchy headline with 。 (共に、物流のどまんなかに。). Family or a real worker voice.",
+     "sounds_template": "「やりがいのある仕事」, 「成長を実感」, 「仲間を募集」 alone, 「目的・目標を明確にもち何事にも率先して」 (momotaro, a corporate-HR tone), 「ともに活躍してくださる新たな人材」 (shintoyusou, SEO tone)."
+    },
+    {
+     "section": "company_blurb",
+     "sites_with_it": 9,
+     "typical_form": "1-3 sentences, 50-200 characters. Endings: です/しています/てまいります/いたします. Subject is the company name in full or 私たち (kitabutsu, kankyu); one uses 弊社. Often opens with founding year or place (昭和44年に設立, 1941年創業, 東京都世田谷区の運送・配送会社です). Heading is 会社案内/会社概要/ご挨拶/〇〇について. Greeting blocks (ご挨拶, 社長挨拶) use 〜てまいります and 賜りますよう, which is formal keigo.",
+     "common_verbs": [
+      "創業する",
+      "設立する",
+      "担う",
+      "展開する",
+      "お付き合いする",
+      "築き上げる",
+      "目指す",
+      "努める"
+     ],
+     "examples": [
+      {
+       "site": "sairiku.co.jp",
+       "text": "埼玉陸送有限会社は、トラックやバスを陸送する会社です。"
+      },
+      {
+       "site": "kanouya.co.jp",
+       "text": "東京都世田谷区の運送・配送会社です。生鮮花や植物に特化した運送サービスで40年。"
+      },
+      {
+       "site": "kitabutsu.com",
+       "text": "単なる受注型の物流会社ではありません。"
+      },
+      {
+       "site": "kankyu.co.jp",
+       "text": "地域の企業様や店舗様とのお付き合いを大切にし、パートナーシップを築き上げてきた"
+      },
+      {
+       "site": "kk-gion.co.jp",
+       "text": "運ぶちから、未来をつくる"
+      },
+      {
+       "site": "ooishi-express.com",
+       "text": "貨物運送事業の免許を取得し40年、土木建築で使用される建設機械の輸送を中心に事業を展開してまいりました。"
+      }
+     ],
+     "sounds_human": "Opening with a plain 「〇〇は、〜する会社です。」. Place and year facts. A negation that defines the company (単なる〜ではありません). Short tagline with a verb (運ぶちから、未来をつくる).",
+     "sounds_template": "「戦略的なロジスティクスと効率的なテクノロジーを深く追求し」 (minorilg meta). 「総合物流企業」 with no detail. 「トータルソリューション」. 「地域オンリーワンの物流コミュニケーター」. Group-company boilerplate (kanasen)."
+    },
+    {
+     "section": "headings_general",
+     "sites_with_it": 15,
+     "typical_form": "Section headings on the page are nouns in kanji with English sub-labels (事業案内 BUSINESS, 採用情報 RECRUIT, 会社概要). Hero headlines and card/reason headings are claims or questions, 10-35 characters, broken across 2-3 lines at phrase boundaries. Headings almost never end with 。 except short taglines (共に、物流のどまんなかに。). Inside headings, 、 splits clauses, and ・ joins nouns. Question marks appear in two hero lines. Body copy is polite です/ます, with いたします/ご提供 in larger firms and 〜ております in small ones. Small sites (kanouya, sairiku, ooishi) write more plainly and with more specifics, and large or group sites (shutoken, momotaro, kk-gion) use abstract goal-language.",
+     "common_verbs": [
+      "お届けする",
+      "提供する",
+      "対応する",
+      "承る",
+      "お任せください",
+      "目指す"
+     ],
+     "examples": [
+      {
+       "site": "kankyu.co.jp",
+       "text": "運ぶだけで満足ですか？"
+      },
+      {
+       "site": "minorilg.com",
+       "text": "物流のニーズに、新たな答えを。"
+      },
+      {
+       "site": "kitabutsu.com",
+       "text": "共に、物流のどまんなかに。"
+      },
+      {
+       "site": "daishin.bz",
+       "text": "心を配り / 気を配り / 物を配る"
+      },
+      {
+       "site": "kanouya.co.jp",
+       "text": "真心もお届けするお花さん向けの運送会社"
+      },
+      {
+       "site": "anzen-yuso.co.jp",
+       "text": "「３つの主たる事業」で、お客様のニーズにお応えします"
+      }
+     ],
+     "sounds_human": "Short taglines with a pun or rhythm (心を配り・気を配り・物を配る). Headings that name a customer (お花さん向け). Placing the real figures in the heading (1ヶ月1600台、毎日50台). Plain verbs 運ぶ/届ける/配る.",
+     "sounds_template": "Headings like 「最適な物流を提供すること、それが私たちの使命です」, 「3PL〜その先へ〜」, 「物流に関する様々なお悩みに対応」, 「物流のプロが解決」 repeated across firms. Ending every heading with ご提供. Mixing 「トータル」「ワンストップ」「最適」 into every heading."
+    }
+   ],
+   "paper_or_print_mentions": "None of the 15 top pages mention 巻取紙, 原紙 or roll clamps. 印刷物 does not appear as a service. Paper wording is thin. abc-butsuryu.com lists 紙 only as one photo label in its 取り扱い商品 row (野菜, 果物, 魚, 肉, 飲料, 紙, 洗剤, 衣料) and has a 製紙メーカー (O社) customer quote in its 活用事例. kanouya.co.jp uses 印刷 only in its privacy-policy purposes (ダイレクトメール印刷). Sites that name their cargo do so with a plain noun list (建設機械, 生花, 新車・中古車, 菓子). The pattern worth borrowing is naming the cargo directly. Pages beyond the top page were not fetched, so deeper pages may carry paper wording that I did not see. world-express.jp (the one site that failed) was not read.",
+   "webFetchSavedFiles": {
+    "dirs": [
+     "C:\\Users\\RTX4070TI\\.claude\\projects\\C--Users-RTX4070TI-Desktop-sanpou-hero-remake\\7adc67a1-5e86-49a7-a35f-413c22b724d4\\tool-results"
+    ],
+    "paths": []
+   }
+  },
+  {
+   "sites_read": [
+    "chibacargo.com",
+    "daiichi-kamotsu.co.jp",
+    "daiwabutsuryu.co.jp",
+    "daiwayuso.co.jp",
+    "enshu-truck.co.jp",
+    "firstlogicom.jp",
+    "fujilogi.co.jp",
+    "hamashotransport.co.jp",
+    "juwa.com",
+    "kanagawa-unyu.jp",
+    "kantsu.com",
+    "karitsu.co.jp",
+    "kasaibutsuryu.co.jp",
+    "kenseiunyu1496.jp",
+    "kline1999.jp",
+    "kokyo-logi.co.jp"
+   ],
+   "sites_failed": [],
+   "sections": [
+    {
+     "section": "service_lead",
+     "sites_with_it": 13,
+     "typical_form": "Usually 1 to 3 sentences, 40 to 120 characters per sentence. Small and mid-size firms (daiwayuso, kasai, kline, juwa, kokyo, firstlogicom) write a plain description of what they do, ending in 行っています/行っております/ご提供します/お任せください. Large firms (daiwabutsuryu, enshu, kantsu, karitsu) write a promise or claim with 体言止め or ます. Subject is usually the company name itself (葛西物流株式会社は…, 公共ロジスティックスでは…). 弊社 appears only at kokyo and daiwayuso. 私たち appears at firstlogicom and kenseiunyu. Most leads are written in a slightly formal ですます register. Headings are a noun or a short claim, often with 、 or ― as a dash, and rarely 。 (kline's 選ばれる理由 and juwa's tagline are the exceptions).",
+     "common_verbs": [
+      "対応する",
+      "お任せください",
+      "ご提供する",
+      "行う",
+      "請け負う",
+      "展開する",
+      "お応えする",
+      "ご提案する",
+      "支える"
+     ],
+     "examples": [
+      {
+       "site": "kasaibutsuryu",
+       "text": "輸送、配送をはじめ荷役、仕分け、包装、流通加工などの構内物流を行う総合運送会社です"
+      },
+      {
+       "site": "daiwayuso",
+       "text": "輸送・流通加工・倉庫業務に関するご相談は、全てお任せください"
+      },
+      {
+       "site": "kline1999",
+       "text": "京浜エリアを中心とした関東の運送・輸送のことならなんでもお任せください"
+      },
+      {
+       "site": "hamashotransport",
+       "text": "長距離や緊急便、特殊な輸送案件も全力で対応します"
+      },
+      {
+       "site": "firstlogicom",
+       "text": "関東一円を中心とした一般貨物輸送から倉庫保管・流通加工まで対応"
+      },
+      {
+       "site": "daiwabutsuryu",
+       "text": "短期の倉庫対応から、BCP対応・特殊物流・大型3PLまで幅広く対応"
+      }
+     ],
+     "sounds_human": "A lead that names real work and places in one go, such as 長距離や緊急便、学校向け運送、特殊な輸送案件 (hamasho) or 輸送・保管・流通加工を全てお任せください (daiwayuso). The 〜から〜まで range gives a sense of how far the work goes. 全力で対応します and 手間を惜しまず (juwa) show a person talking. Hamasho adds a concrete request: 搬入・搬出方法や輸送中の固定方法ご相談ください.",
+     "sounds_template": "Stock lines are 幅広いニーズにお応えします, お客様のニーズに合わせたサービスをご提供します, 総合物流企業として, 次世代の輸送流通機構, and 新たな価値観の創造へ挑戦 (chibacargo). Abstract nouns piled together with no concrete cargo or place are the clearest template signal. 地域社会の発展に貢献します is stock filler (daiwayuso, enshu)."
+    },
+    {
+     "section": "service_cards",
+     "sites_with_it": 11,
+     "typical_form": "A card has a noun-phrase title (輸配送業務, 倉庫保管, 流通加工, チャーター便, 共同配送) and a body of 1 sentence, about 20 to 60 characters. Bodies end in します/しています/いたします or 体言止め (juwa: 中ロット～大ロットのお荷物の輸送に最適なサービス。). Enshu's cards run to 2 or 3 sentences, 60 to 120 characters. Fujilogi, karitsu and kokyo use 2-line short bodies. Subject is omitted in nearly all cards. Titles are nouns with no 。 or 、. Several sites add an English label (juwa: CHARTER, WAREHOUSE; enshu: Service).",
+     "common_verbs": [
+      "対応する",
+      "保管する",
+      "ご提案する",
+      "実現する",
+      "支援する",
+      "つなぐ",
+      "提供する",
+      "請け負う",
+      "お任せください"
+     ],
+     "examples": [
+      {
+       "site": "juwa",
+       "text": "お荷物を積合わせして配送コスト削減。"
+      },
+      {
+       "site": "juwa",
+       "text": "好立地な茨城県県南部を中心に物流拠点を配備。"
+      },
+      {
+       "site": "enshu-truck",
+       "text": "同一カテゴリの商品を納品先様ごとに積み合わせて配送することにより、配送効率化とローコスト化を実現"
+      },
+      {
+       "site": "karitsu",
+       "text": "お客様のお荷物を日本から世界へ、世界から日本へつなぎます。"
+      },
+      {
+       "site": "firstlogicom",
+       "text": "シュリンク包装、値札・ラベル付け、商品のセット詰めまで、すべて当社にて対応いたします"
+      },
+      {
+       "site": "daiwayuso",
+       "text": "入庫・出庫・在庫の徹底管理から、流通加工まで全てお任せください。"
+      }
+     ],
+     "sounds_human": "Cards that list actual tasks (シュリンク包装、値札・ラベル付け、セット詰め; 入庫・出庫・在庫) and use 〜まで全て対応/お任せください. Karitsu's 日本から世界へ、世界から日本へつなぎます and juwa's 荷物を積合わせして配送コスト削減 say what the card does in plain verbs.",
+     "sounds_template": "Enshu's 物流のことはプロにお任せください is stock filler. So are 最適な〜を提案します and 多彩なメニューで〜に貢献します (karitsu). 付加価値を高める with no thing named (juwa 流通加工, fujilogi 商品の価値を高めるサービス) is generic. A body that could sit under any service title is template."
+    },
+    {
+     "section": "strengths",
+     "sites_with_it": 6,
+     "typical_form": "Typically 3 to 5 blocks, each with a noun title and 1 to 2 lines, 15 to 50 characters. Kokyo uses single-noun headings (多様性, 応用力, 利便性, 提案力) with 体言止め bodies. Kline uses a claim heading (迅速・柔軟・丁寧な対応) plus 1 to 2 sentences ending ご提供します/保有しております/承ります. Kantsu lists strengths as nouns (現場力、成長対応力、IT対応力). Juwa uses one block with a human line: 荷を運び、管理するのは“人”. Subject is omitted or 弊社/私たち. Headings have no 。 and rarely 、.",
+     "common_verbs": [
+      "保有する",
+      "導入する",
+      "ご提供する",
+      "承る",
+      "お任せください",
+      "培う",
+      "活かす",
+      "選ばれる"
+     ],
+     "examples": [
+      {
+       "site": "kline1999",
+       "text": "4拠点で運営しておりますので、関東一円の配送はお任せください。"
+      },
+      {
+       "site": "kline1999",
+       "text": "小型車から大型車、ゲート車、空調車など豊富な車種を保有しております。"
+      },
+      {
+       "site": "kokyo-logi",
+       "text": "常温・冷蔵・冷凍が可能な倉庫を所有。物流品質を徹底管理。"
+      },
+      {
+       "site": "juwa",
+       "text": "荷を運び、管理するのは“人”。お客さまの細かいご要望に応えるのも“人”。"
+      },
+      {
+       "site": "kantsu",
+       "text": "企業成長への貢献力、受注～物流までのワンストップ対応"
+      },
+      {
+       "site": "kline1999",
+       "text": "全日本トラック協会が認定する「安全性優良事業所」のGマーク認定を受けております。"
+      }
+     ],
+     "sounds_human": "A strength tied to a fact: a number of bases, vehicle types, a certificate, or an area (kline). Juwa's 荷を運び、管理するのは“人” reads like someone speaking. 4拠点で運営しておりますので〜はお任せください gives the reason and then the promise.",
+     "sounds_template": "Abstract strength nouns on their own (多様性, 応用力, 提案力, 現場力, 唯一無二の存在になりたい at kantsu) with no figure or example. Phrases like 迅速・柔軟・丁寧 and 安心と信頼 stack adjectives and prove nothing."
+    },
+    {
+     "section": "safety",
+     "sites_with_it": 8,
+     "typical_form": "On the top page, safety is mostly a nav link or badge (daiichi, enshu, daiwabutsuryu: 安全・品質への取り組み; hamasho and daiwayuso: Gマーク badge). Real sentences appear at daiwayuso (G-mark explanation, about 50 characters, ends 証です) and kline (1 sentence, 40 to 60 characters, 受けております). Karitsu shows safety through news headlines (より高い安全品質の実現のため。トラック・フォークリフト合同競技大会を開催). Juwa has a tagline: 安全・迅速・丁寧に、そして、地球にも優しく。 Subject is omitted. Safety is almost never a top-page paragraph. It is proof by certificate or event.",
+     "common_verbs": [
+      "認定を受ける",
+      "取得する",
+      "開催する",
+      "取り組む",
+      "示す",
+      "徹底する"
+     ],
+     "examples": [
+      {
+       "site": "daiwayuso",
+       "text": "「安全性優良事業所」認定のGマークは、厳正な審査により高評価を得た事業所のみに与えられる“安全性”の証です。"
+      },
+      {
+       "site": "kline1999",
+       "text": "「安全性優良事業所」のGマーク認定を受けております。"
+      },
+      {
+       "site": "juwa",
+       "text": "安全・迅速・丁寧に、そして、地球にも優しく。"
+      },
+      {
+       "site": "karitsu",
+       "text": "より高い安全品質の実現のため。トラック・フォークリフト合同競技大会を開催"
+      },
+      {
+       "site": "daiichi-kamotsu",
+       "text": "安全最優先 再徹底し 運転技能競技会を開催"
+      }
+     ],
+     "sounds_human": "Concrete proof: a Gマーク with a named office (daiwayuso 本社営業所), a driving contest, a traffic-safety class at a nursery (enshu news), or a driver award. A fact plus a date or place reads human.",
+     "sounds_template": "安全第一, 安全・安心・豊かさを提供, 安全・品質を第一に with no action or number. The 安全への取り組み nav label alone is filler."
+    },
+    {
+     "section": "area_bases",
+     "sites_with_it": 12,
+     "typical_form": "Two forms. Text form: 1 sentence of 50 to 100 characters naming prefectures and city names, ending 展開しています/構えています/配備 (kasai, juwa, kline). List form: location names or an address block (kline 4 offices with address; karitsu map with 約35 places; fujilogi region table with 関東/東海/近畿/九州/海外). Daiichi says 約130事業所を展開し、お客様のニーズにお応え致します. Subject is the company name (葛西物流株式会社は東京都江戸川区に本社を構え) or omitted. Specific place names are the norm and big-picture slogans are rare.",
+     "common_verbs": [
+      "展開する",
+      "構える",
+      "配備する",
+      "設ける",
+      "拠点とする",
+      "お任せください"
+     ],
+     "examples": [
+      {
+       "site": "kasaibutsuryu",
+       "text": "東京都江戸川区に本社を構え、千葉県野田市、神奈川県愛川町に営業所を展開し"
+      },
+      {
+       "site": "juwa",
+       "text": "茨城県を中心に千葉県・埼玉県・群馬県・静岡県などで、物流サービスを提供している会社です"
+      },
+      {
+       "site": "kline1999",
+       "text": "川崎市（東扇島）・厚木市・青梅市・白井市を拠点に京浜エリアを中心とした関東の運送"
+      },
+      {
+       "site": "enshu-truck",
+       "text": "三大都市へのアクセスが良い本社近郊を中心に、最大5000坪の大型倉庫から"
+      },
+      {
+       "site": "firstlogicom",
+       "text": "茨城・埼玉を拠点に物流倉庫を設けております。"
+      },
+      {
+       "site": "kokyo-logi",
+       "text": "都心部には少ない3温度帯倉庫、1500坪の広さを誇る倉庫があります。"
+      }
+     ],
+     "sounds_human": "Listing real towns (東扇島, 青梅市, 野田市鶴奉, 愛川町中津) and an angle that matters to the shipper, such as 都心部には少ない3温度帯倉庫 or 三大都市へのアクセスが良い. A short sentence tied to size or access reads human.",
+     "sounds_template": "全国に展開しています or 全国ネットワークで with no places. Phrases like 利便性に優れた立地 with no reason."
+    },
+    {
+     "section": "fleet",
+     "sites_with_it": 6,
+     "typical_form": "Most sites only link to a 車両紹介 page (chibacargo 大型車両ギャラリー, hamasho, juwa, kline, firstlogicom). Text appears at firstlogicom (heading 総計約50台のトラックで―。 plus 2 sentences, ends 運びます/お応えします), kline (車両案内: 当社が保有する〜ご案内いたします。お客様のご要望にあった車両をご用意いたします。), kasai (保有車両台数35台 inside the overview sentence), and enshu (ニーズに合わせた種類豊富な車両). Headings are a number-led noun or phrase. Truck types are given as 10t以上の大型ウィング車、4tのウィング車、4tの冷凍冷蔵車. 日本全国にお荷物を運びます is the only plain 運ぶ verb found.",
+     "common_verbs": [
+      "保有する",
+      "運ぶ",
+      "ご用意する",
+      "導入する",
+      "ご案内する",
+      "増車する"
+     ],
+     "examples": [
+      {
+       "site": "firstlogicom",
+       "text": "総計約50台のトラックで、日本全国にお荷物を運びます。"
+      },
+      {
+       "site": "firstlogicom",
+       "text": "10t以上の大型ウィング車、4tのウィング車、4tの冷凍冷蔵車"
+      },
+      {
+       "site": "kline1999",
+       "text": "お客様のご要望にあった車両をご用意いたします。"
+      },
+      {
+       "site": "kline1999",
+       "text": "環境に配慮して、ハイブリッド車も導入しております。"
+      },
+      {
+       "site": "kasaibutsuryu",
+       "text": "従業員数60名、保有車両台数35台"
+      }
+     ],
+     "sounds_human": "Counts and truck classes spelled out (台数, 4t, ウィング, 冷凍冷蔵), plus お客様のご要望にあった車両をご用意 for matching a truck to a request. 総計約50台のトラックで is a plain brag with a number.",
+     "sounds_template": "多様な車種を保有 or 豊富な車種を取り揃え with no list. 最新鋭の車両 or 高品質な輸送 with no truck named."
+    },
+    {
+     "section": "recruit_blurb",
+     "sites_with_it": 9,
+     "typical_form": "Usually 1 sentence, 15 to 50 characters, sometimes 2 short lines plus a button (詳しく見る / 採用情報を見る). Common endings are しています/おります/ください: 仲間を募集しています, 募集しております, ご応募ください, 働きませんか？. Subject is the company name (第一貨物は, 大和物流では) or omitted. Hamasho is the exception with 2 sentences of benefit copy: 大企業が取引先だから仕事量安定で、頑張り次第で高収入が可能です！. Headings are nouns (採用情報, RECRUIT) or a call to action (未経験OK!大型免許・フォークリフト免許所有者歓迎 at kline). Karitsu uses ともに、未来へ。 Exclamation marks appear at hamasho, kline and juwa.",
+     "common_verbs": [
+      "募集する",
+      "働く",
+      "応募する",
+      "歓迎する",
+      "お待ちする",
+      "一緒に〜する"
+     ],
+     "examples": [
+      {
+       "site": "daiichi-kamotsu",
+       "text": "第一貨物は共に働く仲間を募集しています。お気軽にご応募ください。"
+      },
+      {
+       "site": "daiwabutsuryu",
+       "text": "大和物流では一緒に働く仲間を募集しています。"
+      },
+      {
+       "site": "kenseiunyu1496",
+       "text": "私たちと一緒に働きませんか？ 社員を募集しています。"
+      },
+      {
+       "site": "hamashotransport",
+       "text": "業務拡大･増車につき｢2ｔ・4ｔ･10ｔドライバー｣大募集！"
+      },
+      {
+       "site": "kline1999",
+       "text": "未経験OK!大型免許・フォークリフト免許所有者歓迎"
+      },
+      {
+       "site": "kasaibutsuryu",
+       "text": "より機動力の高い物流企業をめざしてスタッフを募集しています。"
+      }
+     ],
+     "sounds_human": "A concrete reason for hiring and named trucks (増車につき 2t・4t・10tドライバー), and 未経験OK with the licence that is wanted. 私たちと一緒に働きませんか？ speaks to the reader.",
+     "sounds_template": "共に働く仲間を募集しています or 一緒に働く仲間を募集 alone, repeated almost word for word at daiichi and daiwabutsuryu. Slogans like あなたの想いが、誰かの夢を運ぶ力になる (daiwabutsuryu) are brand copy."
+    },
+    {
+     "section": "company_blurb",
+     "sites_with_it": 8,
+     "typical_form": "1 to 3 sentences, 40 to 150 characters, in two registers. Mission style (daiwabutsuryu 私たち大和物流は、…目指します; daiwayuso 地域社会の発展に貢献します; kenseiunyu それが県西運輸のミッションです) ends ます or です. Fact style (kasai 1987年に設立し、従業員数60名、保有車両台数35台; juwa 茨城県を中心に…提供している会社です; kline 運送・輸送・物流を行っています) ends です/しています. Subject is the company name in full, or 私たち at daiwabutsuryu, kenseiunyu and firstlogicom. Firstlogicom's motto is a quoted line: 「モノを運ぶこと、それは、信頼を運ぶこと」. Headings are nouns (企業概要, 会社概要, 会社案内) or a tagline (ヒトが中心の物流会社として―。).",
+     "common_verbs": [
+      "目指す",
+      "貢献する",
+      "設立する",
+      "展開する",
+      "提供する",
+      "大切にする",
+      "努める"
+     ],
+     "examples": [
+      {
+       "site": "kasaibutsuryu",
+       "text": "1987年に設立し、従業員数60名、保有車両台数35台により、一般貨物自動車運送事業"
+      },
+      {
+       "site": "juwa",
+       "text": "茨城県を中心に千葉県・埼玉県・群馬県・静岡県などで、物流サービスを提供している会社です。"
+      },
+      {
+       "site": "firstlogicom",
+       "text": "「モノを運ぶこと、それは、信頼を運ぶこと」をモットーに"
+      },
+      {
+       "site": "kenseiunyu1496",
+       "text": "お客様が抱える物流のさまざまな問題に最適な答えを見つけること"
+      },
+      {
+       "site": "daiwabutsuryu",
+       "text": "全てのステークホルダーと生きる歓びを分かち合い、ともに成長する真のパートナー企業"
+      }
+     ],
+     "sounds_human": "A year, headcount and truck count, or a motto in the owner's own words (firstlogicom: 「モノを運ぶこと、それは、信頼を運ぶこと」). Juwa's company line names prefectures and says 会社です.",
+     "sounds_template": "次世代の輸送流通機構, 真のパートナー企業, お客様の満足と信頼を得られる安全輸送, 総合物流企業. These phrases fit any carrier. 信頼と夢を未来へ繋ぐ (chibacargo) is brand copy."
+    },
+    {
+     "section": "headings_general",
+     "sites_with_it": 16,
+     "typical_form": "Section headings are almost always short nouns: 事業案内, 会社概要, 採用情報, 物流サービス, 車両案内, 倉庫保管, 流通加工. They carry no 。 and no 、 and rarely a verb. Many add an English label (SERVICE, RECRUIT, COMPANY, STRENGTH, CHARTER) in uppercase, either beside or above the Japanese. Claim headings are rarer and appear in hero or mid-page positions (daiwayuso 「より速く、より多く、より確実に。」; kantsu お客様が販売に集中できる体制を; hamasho ハマショウができること). Claim headings often end in 。 or ―。 (firstlogicom 総計約50台のトラックで―。 / ヒトが中心の物流会社として―。), or with を / に / で left open. Buttons say 詳しく見る / 詳しくはこちら / VIEW MORE. Body text is ですます, with ご〜いたします and お〜ください common at older or smaller sites. Calls to contact are お気軽にご相談ください (hamasho, kasai, kokyo, juwa, firstlogicom).",
+     "common_verbs": [
+      "お任せください",
+      "ご相談ください",
+      "お問い合わせください",
+      "見る"
+     ],
+     "examples": [
+      {
+       "site": "hamashotransport",
+       "text": "ハマショウができること"
+      },
+      {
+       "site": "firstlogicom",
+       "text": "総計約50台のトラックで―。"
+      },
+      {
+       "site": "kantsu",
+       "text": "お客様が販売に集中できる体制を"
+      },
+      {
+       "site": "daiwayuso",
+       "text": "物流業務のことは、お気軽にご用命ください。"
+      },
+      {
+       "site": "kokyo-logi",
+       "text": "まずはお気軽にお問い合わせください。"
+      }
+     ],
+     "sounds_human": "Hamasho's ハマショウができること (the company's own name in the heading) and firstlogicom's 総計約50台のトラックで―。 (a number inside the heading). A heading that is a plain noun does no harm, since this is the usual form.",
+     "sounds_template": "Heading slogans of the 信頼と夢を未来へ繋ぐ, 物流新時代, 新たな価値観の創造 type. English-only tags such as Innovation! or Beyond Time To The Future. A claim heading that says nothing about this company's work."
+    }
+   ],
+   "paper_or_print_mentions": "None of the 16 top pages mention 巻取紙, 原紙, 印刷物 or roll clamps. The nearest wording: fujilogi lists 販促物・什器・パンフレット as a handled item; kantsu mentions チラシや販促物の同梱 in its 定期通販 card; daiwabutsuryu has 文書保管 under 関連サービス and fujilogi has 文書・書類保管; kenseiunyu names パレット製作事業 as one of its business lines; hamasho says 搬入・搬出方法や輸送中の固定方法ご相談ください (about fixing loads in transit, with no paper named). No site names a paper or print cargo with its handling equipment on the top page. A company that does so would stand out. I did not open any second-level pages, though several top pages (chibacargo, kanagawa-unyu, kenseiunyu, hamasho) are thin, so the 運送事業 or 事業内容 pages may carry cargo wording not seen here.",
+   "webFetchSavedFiles": {
+    "dirs": [
+     "C:\\Users\\RTX4070TI\\.claude\\projects\\C--Users-RTX4070TI-Desktop-sanpou-hero-remake\\7adc67a1-5e86-49a7-a35f-413c22b724d4\\tool-results"
+    ],
+    "paths": []
+   }
+  },
+  {
+   "sites_read": [
+    "https://www.makoto-service.jp/",
+    "https://www.marushou-unyu.co.jp/",
+    "https://www.maruzenshowa.co.jp/",
+    "https://www.meisho-unyu.co.jp/",
+    "https://www.mitsuwa-ex.jp/ (recruit-oriented top page)",
+    "https://www.nanso.co.jp/",
+    "http://toubu-group.com/",
+    "https://logiquest.co.jp/",
+    "https://hoko-exp.co.jp/",
+    "https://www.krs.co.jp/ (fetched but only menu/topics came through; no usable body copy)",
+    "https://www.korenori.co.jp/ (fetched but Shift-JIS garbled; structure only)",
+    "https://www.mwk.co.jp/ (fetched, but it is MBK Wellness, an HR/wellness firm, not logistics; ignore)"
+   ],
+   "sites_failed": [
+    "https://www.kurume-unso.co.jp/ (ENOTFOUND)",
+    "http://niimei.jp/ (certificate expired)",
+    "http://www.chiba-tsuun.co.jp/ (certificate expired)",
+    "http://www.nakamura-sangyo.com/ (certificate hostname mismatch)"
+   ],
+   "paper_or_print_mentions": "No site uses 印刷物, 原紙, 巻取紙 or roll clamp wording. Paper-adjacent only: marushou-unyu names a client 野﨑紙業様 in a case card (保管・流通加工・配送を丁寧・迅速に対応いただいています). toubu-group lists 筆記具各種商品セット and シュリンク包装 under packing. hoko-exp names 長尺物 (絨毯, カーテンレール) and 重量物 (1パレット500kgを超える). The pattern worth copying is naming the concrete cargo and why it is hard to handle, not the category word. There is no reference here for 巻取紙/ロールクランプ wording, so write it plainly (what is carried, with what equipment) and do not borrow from these sites. Evidence is thin: only 9 sites gave usable body copy.",
+   "sections": [
+    {
+     "section": "service_lead",
+     "sites_with_it": 8,
+     "typical_form": "1 to 3 sentences, about 40 to 110 characters each, ending in します/しています/いたします or an invitation (お任せください). Subject usually omitted; 当社/弊社 appears only at marushou (当社が保有) and meisho (弊社では). Often a short catch line plus 1 to 2 supporting sentences. Headings are claims or nouns; claim headings can carry 、 and a final 。 (meisho, mitsuwa).",
+     "common_verbs": [
+      "提供する",
+      "対応する",
+      "お任せください",
+      "ご提案する",
+      "支える",
+      "実現する"
+     ],
+     "examples": [
+      {
+       "site": "marushou-unyu",
+       "text": "全国輸送・梱包・倉庫保管・流通加工をノンストップで提供します"
+      },
+      {
+       "site": "hoko-exp",
+       "text": "物流のことは豊興ロジスティクスにお任せください"
+      },
+      {
+       "site": "hoko-exp",
+       "text": "取り扱いの難しい荷物、他社で断られた荷物、易損品でリスクの高い荷物"
+      },
+      {
+       "site": "meisho-unyu",
+       "text": "必要な物を、必要な時に、必要な場所へ。"
+      },
+      {
+       "site": "nanso",
+       "text": "「運ぶ」ことも、「運ぶ」以外のこともご相談ください。"
+      },
+      {
+       "site": "makoto-service",
+       "text": "物流の『困った』、まことサービスが即解決します！"
+      }
+     ],
+     "sounds_human": "Naming the exact cargo and the refusal case (他社で断られた荷物); short repeated rhythm (必要な物を、必要な時に); a plain request to consult (ご相談ください); where the HQ is, in one concrete clause.",
+     "sounds_template": "最適な物流をご提案します, お客様視点に立ったコンサルティング, 一気通貫, ワンストップ, 総合物流企業 with no cargo named; 日々努力しております."
+    },
+    {
+     "section": "service_cards",
+     "sites_with_it": 8,
+     "typical_form": "Card = noun title plus 1 sentence of 30 to 70 characters, ending 対応します/お任せください/しています/提供します. Subject omitted. Titles are bare nouns (チャーター便, 倉庫保管・流通加工, 重量物輸送, 輸送事業), no 。 and no 、 except the 中黒. maruzenshowa uses titles only, with no text. nanso uses 事業 suffix.",
+     "common_verbs": [
+      "対応する",
+      "保有する",
+      "サポートする",
+      "お任せください",
+      "行う",
+      "お預かりする",
+      "整える"
+     ],
+     "examples": [
+      {
+       "site": "marushou-unyu",
+       "text": "深夜・早朝・時間指定にも柔軟に対応します。"
+      },
+      {
+       "site": "marushou-unyu",
+       "text": "保管/流通加工/配送まで、一気通貫でご依頼可能です。"
+      },
+      {
+       "site": "hoko-exp",
+       "text": "1パレット500kgを超えるような重量物も、お任せください。"
+      },
+      {
+       "site": "hoko-exp",
+       "text": "当日にお預かりをして当日に配送するサービス"
+      },
+      {
+       "site": "nanso",
+       "text": "60棟を超える物流倉庫を保有し、管理を行っています。"
+      },
+      {
+       "site": "makoto-service",
+       "text": "24時間365日対応。緊急時も迅速かつ柔軟に対応できる体制"
+      }
+     ],
+     "sounds_human": "A number or a concrete condition (500kg, 3m, 2,000坪, 当日); a named scene (深夜・早朝・休日の搬入搬出); お任せください placed after a hard case.",
+     "sounds_template": "安心・安全な配送を実現します; 迅速かつ柔軟に; 最適な温度で; 高品質; titles that are only a category name in the maruzenshowa grid with no explanation."
+    },
+    {
+     "section": "strengths",
+     "sites_with_it": 4,
+     "typical_form": "Block of 3 to 4 items. Heading is a one-word noun (利便性, 価格, 安全, 実績) or a claim with 。 or 、 (mitsuwa promises: あなたのペースを、邪魔しません。). Body is 1 short sentence of 15 to 40 characters, often 体言止め or ends in 可能/します/運んでいます. 当社 is mostly absent. meisho/makoto only link to a separate 強み page, with no top page copy.",
+     "common_verbs": [
+      "対応する",
+      "運ぶ",
+      "抑える",
+      "届ける",
+      "任せる"
+     ],
+     "examples": [
+      {
+       "site": "marushou-unyu",
+       "text": "深夜・早朝のスポット運行も柔軟に対応します！"
+      },
+      {
+       "site": "marushou-unyu",
+       "text": "創業1936年以来、様々な商材を運んでいます。"
+      },
+      {
+       "site": "marushou-unyu",
+       "text": "首都圏エリア発着ならコストを抑えて運行可能"
+      },
+      {
+       "site": "mitsuwa-ex",
+       "text": "預かった荷物は、必ず届けます。"
+      },
+      {
+       "site": "mitsuwa-ex",
+       "text": "入社10年を超える社員が多いのは、「辞める理由がない」から。"
+      }
+     ],
+     "sounds_human": "Plain past-tense fact tied to a year (創業1936年以来); the area limit stated as a condition for the price (首都圏エリア発着なら); a promise of a single act (必ず届けます).",
+     "sounds_template": "車両設備と人材教育で大切な荷物を届ける; 選ばれ続ける理由 as a heading with nothing concrete under it; 柔軟に対応 repeated; ！ on every line."
+    },
+    {
+     "section": "safety",
+     "sites_with_it": 5,
+     "typical_form": "1 to 2 sentences, 40 to 130 characters, ending しています/行っています/図ります/取得. Subject usually omitted, 弊社 at toubu. Heading is a noun phrase: 安全への取り組み, 安全・品質の取り組み, 安全・環境・品質への取り組み. Often cites a certificate (安全性優良事業所, グリーン経営認証) or training plus investment in vehicles.",
+     "common_verbs": [
+      "取り組む",
+      "行う",
+      "取得する",
+      "図る",
+      "高める",
+      "点検する"
+     ],
+     "examples": [
+      {
+       "site": "makoto-service",
+       "text": "定期的な研修と徹底した点検体制で、安全への意識を高く持ち続けています"
+      },
+      {
+       "site": "marushou-unyu",
+       "text": "社内での安全研修や、車両設備への投資を行い"
+      },
+      {
+       "site": "toubu-group",
+       "text": "「安全」を運送業者の責務とし"
+      },
+      {
+       "site": "nanso",
+       "text": "安全に確実に。 (staff motto)"
+      },
+      {
+       "site": "mitsuwa-ex",
+       "text": "安全管理や品質の基準は徹底しています。"
+      }
+     ],
+     "sounds_human": "Safety written as a duty or a staff saying (責務, 安全に確実に); stating what is invested (車両設備への投資); the refusal-case promise at marushou (他社様でお断りされた荷物も).",
+     "sounds_template": "全社員が安全への意識を高く持ち続けています; 徹底した; サービス品質向上を図ります; 安心・安全 as a pair."
+    },
+    {
+     "section": "area_bases",
+     "sites_with_it": 6,
+     "typical_form": "Mostly a list of base names under region headings (中部エリア / 関東エリア) with no prose (meisho, maruzenshowa 物流拠点 map). Short prose is 1 sentence of 30 to 70 characters: 〜を拠点に〜. Heading is a noun (拠点ネットワーク, 所在地, 会社概要). Facts given as numbers: 2,000坪, 60棟, 5,272㎡, 3拠点.",
+     "common_verbs": [
+      "拠点とする",
+      "構える",
+      "展開する",
+      "保有する",
+      "フォローする"
+     ],
+     "examples": [
+      {
+       "site": "marushou-unyu",
+       "text": "中央区・江戸川区に合計2,000坪の自社倉庫を保有しており"
+      },
+      {
+       "site": "marushou-unyu",
+       "text": "東京都中央区晴海に本社を構える"
+      },
+      {
+       "site": "toubu-group",
+       "text": "群馬県の高崎市・藤岡市を拠点に運送業で物流を支える"
+      },
+      {
+       "site": "mitsuwa-ex",
+       "text": "札幌・函館・埼玉の3拠点で、物流の大動脈を担う。"
+      },
+      {
+       "site": "meisho-unyu",
+       "text": "関東・東海・関西を中心にしたネットワークで物流サービスをフォロー"
+      }
+     ],
+     "sounds_human": "Plain place names with ward and town, tsubo or ㎡ figures, and the full address with TEL in the footer; the home ward stated in the title tag (東京都中央区晴海).",
+     "sounds_template": "全国ネットワークの構築を目指しています; 効率的に展開できる利便性の高い立地; 首都圏エリアの物流最適な (garbled)."
+    },
+    {
+     "section": "fleet",
+     "sites_with_it": 5,
+     "typical_form": "Either a spec list (保有車両55台 ウイング車41台, ローリー7台) or 1 to 2 sentences of 40 to 100 characters. Heading is a noun (保有車両, 車両一覧, 車輌ラインナップ). Sentences: 〜を保有しています/掲載しています. Equipment features named: エアサス, パワーゲート, ドライブレコーダー.",
+     "common_verbs": [
+      "保有する",
+      "掲載する",
+      "搭載する",
+      "導入する",
+      "標準装備する"
+     ],
+     "examples": [
+      {
+       "site": "marushou-unyu",
+       "text": "エアサスやパワーゲート装備した特殊車両も保有しています。"
+      },
+      {
+       "site": "marushou-unyu",
+       "text": "最大積載量・長さ・横幅・高さを掲載しています。"
+      },
+      {
+       "site": "toubu-group",
+       "text": "保有車輌55台 ウイング車41台、ローリー7台、冷凍車2台"
+      },
+      {
+       "site": "mitsuwa-ex",
+       "text": "約100台。全車にドライブレコーダー・安全装置を標準装備"
+      },
+      {
+       "site": "makoto-service",
+       "text": "新車両を随時導入しています。"
+      }
+     ],
+     "sounds_human": "Counts by body type; stating what the page lists (最大積載量・長さ・横幅・高さ); naming the equipment that matters for the cargo.",
+     "sounds_template": "安全性・快適性・環境性能に優れた新車両; 最新の車両導入により、より高品質で効率的なサービス提供を実現."
+    },
+    {
+     "section": "recruit_blurb",
+     "sites_with_it": 6,
+     "typical_form": "Top page teaser is 1 to 3 short lines (20 to 80 characters), usually ending in ください/ましょう/待っています or a noun phrase. Heading is a catch line (物流の未来を、あなたの力で。 あつい人、集まれ。) plus 採用情報/Recruit. Direct address to あなた/皆さん is common; 私たち appears at mitsuwa.",
+     "common_verbs": [
+      "歓迎する",
+      "応援する",
+      "待つ",
+      "活かす",
+      "支援する",
+      "作る"
+     ],
+     "examples": [
+      {
+       "site": "meisho-unyu",
+       "text": "新卒・中途・パート・外国籍人材、すべての挑戦を歓迎します。"
+      },
+      {
+       "site": "meisho-unyu",
+       "text": "名正運輸には、あなたの個性を活かせる場所があります。"
+      },
+      {
+       "site": "mitsuwa-ex",
+       "text": "届けることに誇りを持てる人を、私たちはいつでも待っています。"
+      },
+      {
+       "site": "nanso",
+       "text": "あつい人、集まれ。"
+      },
+      {
+       "site": "hoko-exp",
+       "text": "共に作っていきましょう。"
+      }
+     ],
+     "sounds_human": "Short, spoken-style line addressed to one person; stating a real number (社員80名, トラック約100台) and an honest limit (大きな会社ではありません).",
+     "sounds_template": "一人ひとりのライフスタイルに合わせた多様な働き方を応援します; 社員全員が幸せに働け (same sentence pasted under 6 cards at hoko-exp)."
+    },
+    {
+     "section": "company_blurb",
+     "sites_with_it": 7,
+     "typical_form": "1 to 3 sentences, 50 to 200 characters; 体言止め at the end of the title line, です/してきました within. Subject is the company name at least once (丸正運輸株式会社は...), 弊社 at toubu, 私たち at nanso and mitsuwa. Heading is 会社概要/会社案内/会社について (noun). Year of founding and place are stated first.",
+     "common_verbs": [
+      "創設する",
+      "構える",
+      "設立する",
+      "手掛ける",
+      "積み重ねる",
+      "目指す"
+     ],
+     "examples": [
+      {
+       "site": "marushou-unyu",
+       "text": "創業1936年 東京都中央区晴海に本社を構える総合物流企業です。"
+      },
+      {
+       "site": "toubu-group",
+       "text": "昭和40年に藤岡市内において運送業を創設以来、「迅速・丁寧・親切」を"
+      },
+      {
+       "site": "nanso",
+       "text": "1942年、貨物の陸送にはじまった80余年の物語"
+      },
+      {
+       "site": "mitsuwa-ex",
+       "text": "北海道で生まれた運送会社です。社員80名。トラック約100台。"
+      },
+      {
+       "site": "meisho-unyu",
+       "text": "50年以上の歴史をもとに様々なご要望の物流を受託してきた"
+      }
+     ],
+     "sounds_human": "Founding year, place, headcount and truck count as short stand-alone sentences (mitsuwa); a motto in three words (迅速・丁寧・親切).",
+     "sounds_template": "総合物流企業 with no cargo; 日々努力しております; お客様のご要望にお答えしよう; 課題解決企業."
+    },
+    {
+     "section": "headings_general",
+     "sites_with_it": 9,
+     "typical_form": "Section labels are nouns, often with English sub-label (Service, Recruit). The 事業内容 area is noun-only; headline-level claims (メインコピー, card titles at mitsuwa and nanso) are phrases with 、 and often a closing 。 (届けるを、誇れ。 / 必要な物を、必要な時に、必要な場所へ。). Strength headings are noun-only at marushou. SEO title tags state area plus trade (東京で運送会社をお探しなら..., 群馬県の運送業・倉庫業・梱包業の専門会社). Exclamation marks and ！！ are used on makoto-service and marushou, rarely elsewhere.",
+     "common_verbs": [
+      "お探しの",
+      "届ける",
+      "支える",
+      "お任せください"
+     ],
+     "examples": [
+      {
+       "site": "hoko-exp",
+       "text": "1つ1つの荷物に込められた想いもお届けします。"
+      },
+      {
+       "site": "mitsuwa-ex",
+       "text": "届けるを、誇れ。"
+      },
+      {
+       "site": "marushou-unyu",
+       "text": "お客様から選ばれる理由 (noun heading)"
+      },
+      {
+       "site": "meisho-unyu",
+       "text": "倉庫をお探しの方へ / 輸配送をお探しの方へ"
+      },
+      {
+       "site": "nanso",
+       "text": "お客さまが叶えたいことがNANSOの事業"
+      }
+     ],
+     "sounds_human": "Short main copy tied to the actual work (届ける, 運ぶ); お探しの方へ-style routing headings that name the visitor's need.",
+     "sounds_template": "Large English labels (Reliable Solutions, High Quality Logistics Solution); 選ばれ続ける理由 with empty body; ！！ and 【】 in titles; 総合 and 最適 as a heading word."
+    }
+   ],
+   "webFetchSavedFiles": {
+    "dirs": [
+     "C:\\Users\\RTX4070TI\\.claude\\projects\\C--Users-RTX4070TI-Desktop-sanpou-hero-remake\\7adc67a1-5e86-49a7-a35f-413c22b724d4\\tool-results"
+    ],
+    "paths": []
+   }
+  },
+  {
+   "sites_read": [
+    "hamakyorex.co.jp top + /corporate/strong/",
+    "meitetsuunyu.co.jp (nav only, almost no copy)",
+    "mitsui-soko.com top + /service/",
+    "mitsubishi-logistics.co.jp",
+    "konoike.net",
+    "alps-logistics.com",
+    "akabou.jp",
+    "loginet-japan.com/ja/index.html (301 target, same host)",
+    "kamigumi.co.jp",
+    "kantsu.com/service/",
+    "service.ecohai.co.jp (title only, no copy)",
+    "corp.fukutsu.co.jp (Shift-JIS garbled; structure only, nothing quotable)"
+   ],
+   "sites_failed": [
+    "chuetsu-grp.co.jp (DNS ENOTFOUND)",
+    "alps-logistics.com/service/ (404)",
+    "hamakyorex.co.jp/business/ (404)"
+   ],
+   "paper_or_print_mentions": "No site on the top pages used 印刷物, 原紙, 巻取紙 or roll clamp. Only paper-adjacent items: Mitsui Soko lists 紙・パルプ as one industry chip (name only, no sentence) on /service/. Loginet Japan's ＤＤロジ says it loads goods on 環境配慮型紙パレット (paper pallets). No site has a paper-handling sentence to borrow, so paper wording must be written from the company's own facts.",
+   "sections": [
+    {
+     "section": "service_lead",
+     "sites_with_it": 8,
+     "typical_form": "1-2 sentences, about 40-110 chars. Large groups end in 体言止め or ご提供/ご提案 (Mitsui Soko: 提供). Mid-size use します/しています. Small ones (Akabou) use 承っております. Subject usually omitted, or the company name (アルプス物流は、赤帽は). Mitsubishi puts one long sentence ending 提案してまいります under the noun heading 物流. Headings are nouns (事業内容, SERVICE, サービス, 物流). Only slogans carry 。 and 、, in spoken rhythm.",
+     "common_verbs": [
+      "提供する",
+      "提案する",
+      "対応する",
+      "支援する",
+      "サポートする",
+      "承る",
+      "お任せください",
+      "実現する"
+     ],
+     "examples": [
+      {
+       "site": "アルプス物流",
+       "text": "1,000社のお客様には、1,000通りの解決策。"
+      },
+      {
+       "site": "アルプス物流",
+       "text": "お客様のベストにこだわる。それが、アルプス物流です。"
+      },
+      {
+       "site": "三井倉庫",
+       "text": "お客様のサプライチェーン全体を俯瞰した最適物流を実現する"
+      },
+      {
+       "site": "三菱倉庫",
+       "text": "より高度な、より新しいロジスティクスを提案してまいります。"
+      },
+      {
+       "site": "赤帽",
+       "text": "私ども赤帽は、…作業全般を承っております。"
+      },
+      {
+       "site": "上組",
+       "text": "通関・各種検査などの輸出入関連業務や、港湾荷役まで、一貫してお手伝いします。"
+      }
+     ],
+     "sounds_human": "Alps's counted slogan and spoken 〜です close. Akabou's 私ども赤帽は and plain list of who it serves (学生さん, ひとり暮らしの方). Kamigumi's お手伝いします. Concrete nouns the reader can picture.",
+     "sounds_template": "最適な物流サービスを一気通貫で提供, あらゆるニーズにお応え, 総合物流パートナー, 持続的な成長を支援. Abstract and could fit any company."
+    },
+    {
+     "section": "service_cards",
+     "sites_with_it": 8,
+     "typical_form": "Card = noun title plus 1-2 sentences, 30-100 chars (Alps, Mitsui Soko, Kantsu); or title only (Hamakyorex, Mitsubishi, Loginet, Konoike). Endings: ご提供します/いたします (Mitsui Soko uniformly いたします), 体言止め for fragments (Alps 荷役・流通加工: 小分け分割…「かんばん」対応。), 〜は、お任せください (Akabou). Subject omitted. Titles are bare nouns with no 。: 倉庫・保管, 港湾運送, 保管サービス, 運送サービス, 荷役・流通加工. Akabou titles are short job names (スポット便, 緊急輸送).",
+     "common_verbs": [
+      "提供する",
+      "提案する",
+      "対応する",
+      "お任せください",
+      "承る",
+      "支援する",
+      "お届けする",
+      "貢献する"
+     ],
+     "examples": [
+      {
+       "site": "アルプス物流",
+       "text": "防塵や帯電防止、温湿度管理など、…保管もご安心ください。"
+      },
+      {
+       "site": "アルプス物流",
+       "text": "ピース単位での小分け分割、生産ラインごとのキット納品"
+      },
+      {
+       "site": "三井倉庫",
+       "text": "日本全国を結ぶきめ細かな輸配送ネットワークにより…"
+      },
+      {
+       "site": "赤帽",
+       "text": "宅配便で送れない嵩物や複数の集荷先・配送先がある荷物は、赤帽にお任せください"
+      },
+      {
+       "site": "赤帽",
+       "text": "配送だけで無く検品や開梱などの付帯作業も承ります"
+      },
+      {
+       "site": "上組",
+       "text": "超重量貨物を…工場搬出から現地輸送・据付工事まで一貫して"
+      }
+     ],
+     "sounds_human": "Akabou: names the awkward cargo and the real situation (夜間や休日に、いますぐ). Alps: lists real operations (小分け, キット納品, かんばん). Cards that say what is done and for whom.",
+     "sounds_template": "Cards that say 最適なソリューションを提案いたします or 多彩なサービスを展開しています with nothing named. Mitsui Soko's repeated いたします on every card reads as house style, not speech."
+    },
+    {
+     "section": "strengths",
+     "sites_with_it": 5,
+     "typical_form": "Sits under 強み / ADVANTAGE 当社の強み (Hamakyorex), アルプス物流の強み (a link), 関通 (3本柱), Akabou (赤帽の特徴, 3 short claim headings). Hamakyorex heading is a noun phrase with 、of 〜(商流を熟知した厚みのある提案), 1 sentence below, 25-50 chars, ending 実現します/行ないます/取り組んでいます, subject 当社 or omitted. Akabou uses claim-style short lines (貸切便, 配送先まで直行, 付帯作業もOK) with one sentence each ending いたします. No 。 in headings.",
+     "common_verbs": [
+      "実現する",
+      "提案する",
+      "取り組む",
+      "熟知する",
+      "行う",
+      "培う",
+      "お届けする"
+     ],
+     "examples": [
+      {
+       "site": "ハマキョウレックス",
+       "text": "商流を熟知した厚みのある提案"
+      },
+      {
+       "site": "ハマキョウレックス",
+       "text": "当社の各物流センターでは「全員参加」をテーマに、率先した業務改善に取り組んでいます。"
+      },
+      {
+       "site": "赤帽",
+       "text": "混載なしの貸し切り便で、確実に配送いたします"
+      },
+      {
+       "site": "赤帽",
+       "text": "中継なしでお届け先まで直行いたします"
+      },
+      {
+       "site": "アルプス物流",
+       "text": "電子部品中心のため、混載輸送であっても高い輸送品質を提供することができます。"
+      }
+     ],
+     "sounds_human": "Akabou's strengths are facts a customer can check (no 混載, 直行, 検品や開梱もOK). Alps gives the reason behind the claim (電子部品中心のため). Hamakyorex ties 全員参加 to actual practice.",
+     "sounds_template": "お客様視点に立った…, 豊富な経験とノウハウ, 最適な物流を実現, 高品質なサービス. Claims with no reason or number."
+    },
+    {
+     "section": "safety",
+     "sites_with_it": 3,
+     "typical_form": "Almost never a blurb on the top page. Only as nav links or labels: 運輸安全マネジメント (Hamakyorex), 安全の取り組み (Meitetsu), 安全・輸送品質確保方針 (Loginet), 労働災害発生度数率0.26 as a figure (Mitsui Soko). Fukutsu's catch (garbled, read by structure only) pairs 安全 with 確実. Akabou mentions 全国交通安全運動 in news only. Where a sentence exists it is a passive-free policy statement in です・ます, not a promise.",
+     "common_verbs": [
+      "取り組む",
+      "確保する",
+      "徹底する"
+     ],
+     "examples": [
+      {
+       "site": "三井倉庫",
+       "text": "労働災害発生度数率0.26（前年度水準改善）"
+      },
+      {
+       "site": "ハマキョウレックス",
+       "text": "運輸安全マネジメント（nav link)"
+      },
+      {
+       "site": "名鉄運輸",
+       "text": "安全の取り組み（nav link）"
+      },
+      {
+       "site": "赤帽",
+       "text": "大きな荷物もロープフックでしっかり固定します。"
+      }
+     ],
+     "sounds_human": "Mitsui Soko's actual figure, and Akabou's ロープフックでしっかり固定 (a physical act, not a slogan).",
+     "sounds_template": "安全第一, 安心・安全, 事故ゼロを目指して, 安全品質の徹底 as stand-alone lines. They appear as headings on policy pages but say nothing."
+    },
+    {
+     "section": "area_bases",
+     "sites_with_it": 8,
+     "typical_form": "Mostly a nav link or a map (拠点, 国内拠点一覧, 営業所検索, 物流拠点 by region list: 東北/関東/中部/近畿/九州/海外). Alps has a 1-2 sentence blurb about overseas (世界12の国・地域で約70の拠点を設置。…提供します). Alps cards state area plainly (ものづくりの主要エリアに拠点を配置している). Akabou uses a prefecture-by-prefecture map plus 現在地最寄りの赤帽組合に繋がります. Headings are nouns (拠点一覧, グローバル拠点). Figures given as numbers, not adjectives.",
+     "common_verbs": [
+      "設置する",
+      "配置する",
+      "構える",
+      "展開する",
+      "繋がる"
+     ],
+     "examples": [
+      {
+       "site": "アルプス物流",
+       "text": "世界12の国・地域で約70の拠点を設置。"
+      },
+      {
+       "site": "アルプス物流",
+       "text": "中国全域に10の現地法人、約25カ所の拠点を構え"
+      },
+      {
+       "site": "赤帽",
+       "text": "お客様の現在地最寄りの赤帽組合に繋がります"
+      },
+      {
+       "site": "三菱倉庫",
+       "text": "東京、横浜、名古屋、大阪、神戸および福岡の6大都市で…行っています。"
+      },
+      {
+       "site": "ハマキョウレックス",
+       "text": "国内拠点一覧"
+      }
+     ],
+     "sounds_human": "Number plus place name (12の国・地域, 約25カ所). Akabou's 最寄りの組合に繋がります answers where the reader is.",
+     "sounds_template": "全国ネットワークで, きめ細かな, 地域に密着した with no place or number."
+    },
+    {
+     "section": "fleet",
+     "sites_with_it": 3,
+     "typical_form": "Rare on top pages. Alps shows 運行車両台数（連結）3,499台 as a figure tile. Akabou has one short descriptive passage on its trucks (最大積載350kgの貸し切り便; 荷台がフラットで安定力は抜群！). Kamigumi names equipment in a clause (世界最大級のユニットキャリア, 特殊車両や大型クレーン). Fukutsu lists fleet only through service names (not readable). No standalone fleet blurb with 車両紹介 heading seen on the top pages.",
+     "common_verbs": [
+      "駆使する",
+      "積む",
+      "載る",
+      "固定する",
+      "保有する"
+     ],
+     "examples": [
+      {
+       "site": "アルプス物流",
+       "text": "運行車両台数（連結）3,499台"
+      },
+      {
+       "site": "赤帽",
+       "text": "最大積載350kgの貸し切り便"
+      },
+      {
+       "site": "赤帽",
+       "text": "赤帽トラックは思った以上にお荷物が乗ります"
+      },
+      {
+       "site": "上組",
+       "text": "世界最大級のユニットキャリアをはじめ、様々な特殊車両や大型クレーンを駆使し"
+      }
+     ],
+     "sounds_human": "Akabou: a number (350kg) plus a plain claim (思った以上に載ります). Kamigumi names real machines.",
+     "sounds_template": "充実した車両ラインナップ, 最新鋭の車両, 豊富な保有車両 as unlinked claims."
+    },
+    {
+     "section": "recruit_blurb",
+     "sites_with_it": 8,
+     "typical_form": "Usually only a banner or nav item (採用情報, RECRUIT, グループ各社採用情報). Where there is copy it is one or two lines: Konoike (KONOIKEグループの本質価値は、これまでも、これからも、「現場」にある。), Mitsubishi (shared slogan いつもを支える。いつかに挑む。 under CAREERS), Akabou (recruits owner-drivers: 赤帽で独立開業しませんか？ then 2 sentences, 安価な開業資金で事業を開始できます). Heading is the noun 採用情報 or a question (〜しませんか？).",
+     "common_verbs": [
+      "挑む",
+      "支える",
+      "開業する",
+      "始める"
+     ],
+     "examples": [
+      {
+       "site": "鴻池運輸",
+       "text": "これまでも、これからも、「現場」にある。"
+      },
+      {
+       "site": "三菱倉庫",
+       "text": "いつもを支える。いつかに挑む。"
+      },
+      {
+       "site": "赤帽",
+       "text": "赤帽で独立開業しませんか？"
+      },
+      {
+       "site": "赤帽",
+       "text": "安価な開業資金で事業を開始できます。"
+      }
+     ],
+     "sounds_human": "Konoike's 現場 as a fixed point; Akabou's direct question and the cost fact.",
+     "sounds_template": "共に成長, 未来を創る仲間を募集, 一緒に働きませんか with no job detail."
+    },
+    {
+     "section": "company_blurb",
+     "sites_with_it": 6,
+     "typical_form": "1-3 short sentences, 30-100 chars, under a noun heading (企業情報 COMPANY, ロジネットジャパンとは, すぐわかる上組, 会社案内). Endings 〜企業です / 〜に挑戦し続ける〜集団です (Konoike), 実現します, or 体言止め. Subject is the company name or 当社 (Hamakyorex: 当社は〜3PL企業です). Hamakyorex's catch (新しい物流に挑戦) is a quoted noun phrase. Konoike's blurb stacks short lines in a list rhythm.",
+     "common_verbs": [
+      "挑戦する",
+      "実現する",
+      "展開する",
+      "つなぐ",
+      "請け負う"
+     ],
+     "examples": [
+      {
+       "site": "ハマキョウレックス",
+       "text": "当社はお客様満足度の高い物流改善を実現する3PL企業です。"
+      },
+      {
+       "site": "鴻池運輸",
+       "text": "物流の枠を超え、…プロフェッショナルサービス集団です。"
+      },
+      {
+       "site": "上組",
+       "text": "港湾を起点に日本と世界をつなぐ物流サービス"
+      },
+      {
+       "site": "三井倉庫",
+       "text": "社会を止めない。進化をつなぐ。"
+      }
+     ],
+     "sounds_human": "Kamigumi's 港湾を起点に (a real starting point). Konoike's list of fields (製造、医療、空港業務).",
+     "sounds_template": "お客様のあらゆるニーズにお応え致します (Hamakyorex tagline), 総合物流パートナー, 価値創造. Could be pasted onto any site."
+    },
+    {
+     "section": "headings_general",
+     "sites_with_it": 11,
+     "typical_form": "Section headings are nouns, often English plus Japanese (SERVICE 事業内容, ADVANTAGE 当社の強み, NEWS 最新情報). Card titles are bare nouns, no 。. Claims appear only as page-top slogans, and those carry 。 and 、 (社会を止めない。進化をつなぐ。 / いつもを支える。いつかに挑む。 / 期待を超えなければ、仕事ではない。). Akabou uses plain-spoken questions and statements (24時間365日配車受付致します, 〜しませんか？, 〜もお任せください). Honorific level: ご〜いたします/致します on corporate sites, 〜します plain on mid-size and small ones.",
+     "common_verbs": [
+      "お任せください",
+      "提供する",
+      "対応する",
+      "承る",
+      "実現する",
+      "挑む"
+     ],
+     "examples": [
+      {
+       "site": "ハマキョウレックス",
+       "text": "SERVICE 事業内容"
+      },
+      {
+       "site": "三井倉庫",
+       "text": "価値創造を実現する三井倉庫グループのビジネスモデル"
+      },
+      {
+       "site": "アルプス物流",
+       "text": "目的から探す"
+      },
+      {
+       "site": "赤帽",
+       "text": "定期配送もお任せください"
+      },
+      {
+       "site": "赤帽",
+       "text": "24時間365日配車受付致します"
+      },
+      {
+       "site": "鴻池運輸",
+       "text": "物流の枠を超え、新たな価値を創造する。"
+      }
+     ],
+     "sounds_human": "Akabou's request-shaped headings (お任せください) and Alps's 目的から探す (what the visitor does). Short noun cards.",
+     "sounds_template": "Abstract noun plus 創造 (価値創造, 最適化, ソリューション). English labels with no Japanese gloss."
+    }
+   ],
+   "webFetchSavedFiles": {
+    "dirs": [
+     "C:\\Users\\RTX4070TI\\.claude\\projects\\C--Users-RTX4070TI-Desktop-sanpou-hero-remake\\7adc67a1-5e86-49a7-a35f-413c22b724d4\\tool-results"
+    ],
+    "paths": []
+   }
+  }
+ ],
+ "checks": [
+  {
+   "lens": "natural",
+   "result": {
+    "rows": [
+     {
+      "row": 1,
+      "verdict": "revise",
+      "text": "輸送・倉庫保管・流通加工は、ひとつだけでも、組み合わせてもご依頼いただけます。",
+      "problems": [
+       "NOW: 「物流に関わる業務」 is vague. The references flag this kind of line as template (「物流に関する様々なお悩みに対応」). 「ひとつ」 also appears twice in two sentences (ひとつの窓口 / いずれかひとつだけ), and 「ひとつの窓口」 repeats row 9's heading. The earlier study counted 窓口 9 times across the site.",
+       "DRAFT 1: 「どれかひとつだけ」 is a little too spoken for a lead. 「まとめてのご依頼」 is a clumsy 〜ての+noun, and 「まとめて」 comes back in the 3PL card (row 5: まとめてお任せいただける), so the wording repeats two rows apart.",
+       "Fix: pair ひとつだけでも with 組み合わせても, which is natural and spoken without being casual, and give the reader the verb as their own act (ご依頼いただけます, the form the style guide uses for the customer). The fact stays the same: one service alone or several together. The 窓口 idea now lives only in row 9."
+      ],
+      "reference_evidence": "Small and mid-size sites say what can be asked for in one plain sentence: daiwayuso 「輸送・流通加工・倉庫業務に関するご相談は、全てお任せください」, kline1999 「…なんでもお任せください」, nanso 「『運ぶ』ことも、『運ぶ』以外のこともご相談ください」. Vague 「物流に関する様々なお悩みに対応」 (shintoyusou, kitabutsu) is listed as template. The references do not cover the exact 「ひとつだけでも、組み合わせても」 pattern, so this is a native writer's judgment.",
+      "confidence": "medium"
+     },
+     {
+      "row": 2,
+      "verdict": "take_draft",
+      "text": "関東1都6県への定期便・ルート配送と、新潟県新潟市方面への幹線輸送を、自社の車両で行っています。",
+      "problems": [
+       "NOW is natural (a kline1999-style fact line). Its only fault is on the page: 「軽1BOXから13t車まで…32台」 is said three times on the home page (rows 2, 7, 11). The draft moves the count out of the card and gives the card the area instead, so each fact keeps one home.",
+       "The draft pairs 定期便・ルート配送 with 関東 and 幹線輸送 with 新潟. This matches the style guide's own example 「関東1都6県への配送から新潟県新潟市方面への幹線輸送まで」, but the owner should confirm that 幹線輸送 is not also run inside 関東, or the card narrows a fact.",
+       "Page level: with this card, cards 2, 3 and 4 would end 行っています / 行います / 行います. Keep row 3's NOW verb to break the run (see row 3)."
+      ],
+      "reference_evidence": "Cards that name the area and the kind of run read as human: firstlogicom 「関東一円を中心とした一般貨物輸送から倉庫保管・流通加工まで対応」, kline1999 「京浜エリアを中心とした関東の運送」, juwa 「茨城県を中心に千葉県・埼玉県…で、物流サービスを提供」. Plain 行っています is the usual small-carrier ending (kasaibutsuryu, sairiku 「行なっております」).",
+      "confidence": "medium"
+     },
+     {
+      "row": 3,
+      "verdict": "keep_now",
+      "text": "本社（板橋）と志木営業所の2拠点で、入庫から保管・ピッキング・出荷までお引き受けします。",
+      "problems": [
+       "NOW reads naturally. It is a service offer, which is exactly where the style guide keeps 「お引き受けします」. With rows 1 and 9 revised as proposed, it becomes the one お引き受け on the home page, the target set by the study (21 uses site-wide).",
+       "DRAFT 1's second sentence is fine Japanese (better as 「どちらの倉庫にも」 than 「両方の倉庫に」), but the same roll-clamp sentence is also in row 6's draft. Saying it twice on one page is the copy-paste the study warned about. Say it once, in row 6, where the reasons are and the buyer decides, and carry 'both warehouses' there.",
+       "DRAFT 1's verb 行います would make three cards in a row end on 行う (rows 2, 3, 4), which the references list as a template sign.",
+       "If the owner prefers the clamp in this card instead: 「本社（板橋）と志木営業所の倉庫で、入庫から保管・ピッキング・出荷までお引き受けします。どちらの倉庫にも、巻取紙の荷役に使うロールクランプを備えています。」 Then drop it from row 6."
+      ],
+      "reference_evidence": "Card bodies list real tasks with 〜まで: daiwayuso 「入庫・出庫・在庫の徹底管理から、流通加工まで全てお任せください」, marushou 「保管/流通加工/配送まで…ご依頼可能です」. On 'four cards with the same verb in the same slot' as template: survey set 1 (minorilg, kk-gion, abc).",
+      "confidence": "medium"
+     },
+     {
+      "row": 4,
+      "verdict": "keep_now",
+      "text": "検品・梱包・ラベル貼付・セット組みなど、出荷前の作業を倉庫内で行います。",
+      "problems": [
+       "None. It is a concrete task list with a plain verb, exactly the pattern the references call human.",
+       "Only a page-level point: it should not sit next to two other cards ending in 行う (see rows 2 and 3)."
+      ],
+      "reference_evidence": "firstlogicom 「シュリンク包装、値札・ラベル付け、商品のセット詰めまで、すべて当社にて対応いたします」, toubu-group (シュリンク包装, セット), anzen-yuso's list of concrete jobs.",
+      "confidence": "high"
+     },
+     {
+      "row": 5,
+      "verdict": "keep_now",
+      "text": "輸送・保管・流通加工をまとめてお任せいただける、物流業務の一括受託です。",
+      "problems": [
+       "A slightly stiff definition (an honorific clause modifying the Sino-Japanese noun 一括受託), but it is a normal card form and it uses the style guide's fixed term 3PL（物流業務の一括受託）. No change is needed for naturalness.",
+       "Keep 「まとめて」 out of the row 1 lead so the two are not echoes (handled in row 1)."
+      ],
+      "reference_evidence": "Noun-ending card definitions are normal: juwa 「中ロット～大ロットのお荷物の輸送に最適なサービス。」, hamakyorex 「…3PL企業です」. The references do not cover this exact phrasing; native judgment.",
+      "confidence": "medium"
+     },
+     {
+      "row": 6,
+      "verdict": "revise",
+      "text": "紙・印刷物の輸送と保管 / 印刷物や原紙（平判・巻取紙）を運び、倉庫でお預かりしています。巻取紙は、本社（板橋）と志木営業所のどちらの倉庫でも、ロールクランプを使って荷役します。",
+      "problems": [
+       "NOW heading 「創業から半世紀の輸送実績」 leans on years, which the owner asked not to do, and 「〜の実績」 is a stock heading. The NOW body ends on a value line (「…ことが、当社の誇りです」), the pattern the study flagged.",
+       "DRAFT 1 heading 「印刷物と紙の輸送・保管」: 印刷物 is itself paper, so 'printed matter AND paper' reads oddly. 「紙・印刷物」 puts the broader word first. 「の輸送と保管」 avoids a second ・ in a short heading.",
+       "DRAFT 1's 「荷役用のロールクランプで扱います」 is redundant (荷役用 plus 扱う). 「ロールクランプを使って荷役します」 says it once. This version also carries 'both warehouses' from row 3, so the clamp is said once on the page.",
+       "FACT FLAG (not wording): replacing reason 01 removes 「関東を中心に…運び続けてきました」 and 「長くお取引いただいているお客様が多い」 from the home page. The founding year survives in row 13. The long-standing-customers claim does not, so the owner or company must agree. The POINT headings are shared with the 選ばれる理由 page, and the style guide's link-card text 「創業からの実績や自社車両…」 would need to change with it."
+      ],
+      "reference_evidence": "Naming the cargo plainly is the strongest human signal in all four reference sets: kanouya (生花), ooishi-express (建設機械), sairiku (新車・中古車・修理車), hoko-exp (長尺物, 1パレット500kg超). None of the 55 sites names paper or roll clamps on its top page, so there is no phrase to borrow. This is written plainly from the facts, and on that point confidence is medium. 「お預かり」 for storage is normal (hoko-exp 「当日にお預かりをして」).",
+      "confidence": "medium"
+     },
+     {
+      "row": 7,
+      "verdict": "keep_now",
+      "text": "32台すべてが自社車両 / 軽1BOXから13t車まで32台を自社で保有しています。繁忙期や急な増便にも、自社の車両とドライバーで対応します。",
+      "problems": [
+       "Natural, factual and close to the company's own wording. A count plus a promise is the human pattern.",
+       "Minor: 自社 appears three times in about 60 characters (heading, 自社で保有, 自社の車両). If the pending question about subcontracted trucks is answered and the text is touched anyway, the second sentence could read 「当社の車両とドライバーで対応します」. Not required."
+      ],
+      "reference_evidence": "kline1999 「4拠点で運営しておりますので、関東一円の配送はお任せください」 / 「…豊富な車種を保有しております」, firstlogicom 「総計約50台のトラックで、日本全国にお荷物を運びます」, toubu-group 「保有車輌55台」.",
+      "confidence": "high"
+     },
+     {
+      "row": 8,
+      "verdict": "revise",
+      "text": "乗務前後の点呼と車両の点検 / 乗務の前後に対面で点呼を行い、乗務員の体調を確認しています。車両は始業前の日常点検に加え、3か月ごとに定期点検を受けています。",
+      "problems": [
+       "NOW: 「安全は、すべての業務の基本です」 is a value line copied word for word into the greeting, and 「無事故を目指す」 is the 〜を目指す pattern the brief lists as filler. The NOW practice sentence itself is fine.",
+       "DRAFT 1 heading has a 、 inside a short noun heading (「乗務前後の点呼と、車両の点検」). The references' noun headings carry none, so it is removed here.",
+       "DRAFT 1 says 「ドライバーの体調」, but the style guide reserves 乗務員 for the 点呼/法令 context (its own example: 乗務員一人ひとりの体調と酒気帯びの有無を、点呼で確認しています). 「確かめています」 is softer than the 確認 that safety text normally uses. 「乗務の前と後に」 is wordier than 「乗務の前後に」, which also echoes the heading.",
+       "FACT/STRUCTURE FLAG: the draft adds 日常点検 (始業前) and 3か月ごと, which are on the safety page but not in NOW. The style guide fixes the home POINT 03 heading as 「無事故を目指す、日々の安全管理」 (F-4 pending), so a new heading needs the owner's decision and the 選ばれる理由 page changed with it."
+      ],
+      "reference_evidence": "Safety that names a practice reads human: akabou 「ロープフックでしっかり固定します」, shutoken 「ドライバーの運転リスクを最小限にするために…」, kline1999 Gマーク stated as fact. Template: 安全第一, 安全・安心 as bare slogans (ooishi, minorilg, makoto 「安全への意識を高く持ち続けています」). Safety headings on references are nouns without 、 (安全への取り組み).",
+      "confidence": "medium"
+     },
+     {
+      "row": 9,
+      "verdict": "take_draft",
+      "text": "保管から配送まで、窓口はひとつ / 板橋と志木の倉庫で保管・流通加工した荷物を、そのまま当社の車両で運びます。在庫のことも配送のことも、同じ窓口でご相談いただけます。",
+      "problems": [
+       "NOW is the most template-like row: 「一貫してお引き受けします」, 「工程間の受け渡しが社内で完結するため」, 「スムーズに対応できます」 (一貫して and スムーズ are on the filler list).",
+       "DRAFT 1 says the same thing as a picture: the stored goods go straight onto the company's own trucks. 「そのまま」 does the work that 「工程間の受け渡しが社内で完結」 did. 「在庫のことも配送のことも」 is plain spoken B2B, fine for a small company.",
+       "Minor: the heading says 配送 while the service also covers 新潟 trunk runs (the style guide uses 輸送 for that). It can stay, since this reason is about one window, not the area."
+      ],
+      "reference_evidence": "Concrete strength claims a customer can check: akabou 「混載なしの貸し切り便で…」 / 「中継なしでお届け先まで直行」, marushou 「保管/流通加工/配送まで…ご依頼可能です」. Template: 「ワンストップ」, 「一気通貫」 (marushou, kantsu), 「スムーズ」.",
+      "confidence": "high"
+     },
+     {
+      "row": 10,
+      "verdict": "keep_now",
+      "text": "板橋・志木・入間の3拠点から、関東1都6県と新潟県新潟市方面への輸送を行っています。",
+      "problems": [
+       "None. It is the style guide's fixed area sentence, and it names real towns with a plain verb, which is the reference norm."
+      ],
+      "reference_evidence": "kasaibutsuryu 「東京都江戸川区に本社を構え、千葉県野田市、神奈川県愛川町に営業所を展開し」, toubu-group 「群馬県の高崎市・藤岡市を拠点に運送業で物流を支える」, juwa.",
+      "confidence": "high"
+     },
+     {
+      "row": 11,
+      "verdict": "keep_now",
+      "text": "保有車両は、軽1BOXから13tの大型ウイング車までの32台です。パワーゲート付きの車両も備え、荷物の量や納品先の条件に合わせて車両を手配します。",
+      "problems": [
+       "Natural. 車両 appears three times, but the style guide forbids an object-less 「手配します」, and dropping either of the others loses meaning, so leave it.",
+       "Page level: once row 2 takes the draft, this and row 7 are the two places the fleet figures appear. That is acceptable (the fleet section and a reason)."
+      ],
+      "reference_evidence": "kasaibutsuryu 「保有車両台数35台」, kline1999 「お客様のご要望にあった車両をご用意いたします」, marushou 「エアサスやパワーゲート装備した特殊車両も保有しています」.",
+      "confidence": "high"
+     },
+     {
+      "row": 12,
+      "verdict": "revise",
+      "text": "未経験の方、中途入社の方も歓迎します。ドライバー職は日帰りの運行が基本で、入社後は先輩ドライバーとの同乗研修から始められます。倉庫スタッフ（入出庫・ピッキング・流通加工）は、資格・経験を問いません。業務に必要な資格の取得には、資格取得支援制度を利用できます。",
+      "problems": [
+       "NOW is already close to natural and in the right order: Japanese recruiting blurbs open with the welcome, then the detail. DRAFT 1's move of the welcome to the end gains nothing.",
+       "DRAFT 1's 「先輩ドライバーの車に同乗する研修から始めます」 replaces the standard term 同乗研修 with a gloss and loses NOW's reassuring 「始められます」. 「取ることができます」 is looser than 取得. 「免許や資格」 adds 免許, which is not in NOW's sentence (it is on the recruiting page as 中型・大型免許歓迎（取得支援あり）), so keep it out of the home page unless the owner wants it.",
+       "The one real flaw in NOW is the last sentence: 資格…資格取得支援制度…取得 piles the same words three times. It is rephrased so the system's name carries them once."
+      ],
+      "reference_evidence": "Reassurance first is the common shape: kitabutsu 「懇切丁寧に指導いたしますので、未経験の方もご安心ください」, sairiku 「未経験者、異業種からの転職者が活躍しています」, kline1999 「未経験OK!大型免許・フォークリフト免許所有者歓迎」, meisho 「新卒・中途・パート・外国籍人材、すべての挑戦を歓迎します」.",
+      "confidence": "medium"
+     },
+     {
+      "row": 13,
+      "verdict": "revise",
+      "text": "昭和50年（1975年）に東京・板橋で創業しました。現在は板橋・志木・入間の3拠点で、約35名が働いています。",
+      "problems": [
+       "NOW: 「地域の物流を担っています」 is the abstract claim the study flagged (no place, no cargo), and 「3つの拠点と約35名の従業員で」 is stiff.",
+       "DRAFT 1 is right to name the three bases and say 「約35名が働いています」, which reads like people, not headcount. But 「いまは」 in hiragana is too casual for a company block. 「現在は」 is the usual written form.",
+       "This block is the right single home for the founding year on the home page, as the study recommends."
+      ],
+      "reference_evidence": "Short fact sentences about year, place and people: mitsuwa-ex 「北海道で生まれた運送会社です。社員80名。トラック約100台。」, kanouya 「東京都世田谷区の運送・配送会社です」, kasaibutsuryu 「1987年に設立し、従業員数60名、保有車両台数35台」. Template: 「総合物流企業」, 「地域社会の発展に貢献」 (daiwayuso, enshu).",
+      "confidence": "high"
+     }
+    ],
+    "page_level": [
+     "Repeated facts: in NOW, 「軽1BOXから13t車まで／32台」 appears in rows 2, 7 and 11. Taking row 2's draft cuts it to two (the reason and the fleet section), which is what the references do.",
+     "The roll clamp: DRAFT 1 says it in both row 3 and row 6, nearly word for word. Say it once. Proposed: row 6, with 'both warehouses' moved there; or row 3 if the owner wants it in the warehouse card. Either way, the study's copy-paste fault should not come back in a new place.",
+     "Same verb in the same slot: with DRAFT 1 the cards for rows 2, 3 and 4 end 行っています / 行います / 行います. The references list this as a template sign. Keeping row 3's NOW 「お引き受けします」 breaks the run. With rows 1 and 9 revised, it is also the only お引き受け on the home page, the target the study set (21 uses site-wide).",
+     "「窓口」 and 「まとめて」: NOW has 窓口 in row 1 and row 9. DRAFT 1 has まとめて in row 1 and row 5. The proposed row 1 drops both, so each idea has one home.",
+     "The founding year: after rows 6 and 13 as proposed, it is said once on the home page (the company block), which matches the owner's 'do not lean on the years' and the reference norm. The hero tag/sub, outside these rows, still carries it and should be counted when the page is checked.",
+     "Value-line endings (「…が当社の誇りです」, 「安全は、すべての業務の基本です」) are gone in the proposed text. Every paragraph now ends on a fact or an offer, which breaks the 'every paragraph lands the same way' rhythm the study found.",
+     "Shared headings: POINT 01 and 03 headings are shared with the 選ばれる理由 page, and the style guide fixes POINT 03's home heading (F-4 pending). Changing them on the home page changes that page and the link-card text 「創業からの実績や自社車両、安全の仕組みなど…」 too. This is a structural decision for the owner, not a wording fix.",
+     "Facts to confirm, not wording: row 6 drops the long-standing-customers claim from the home page; row 2's draft ties 幹線輸送 to 新潟 only; row 8 brings 日常点検 / 3か月ごと onto the home page from the safety page. None is invented, but each changes what the home page says.",
+     "Register is consistent and right for a small B2B carrier: plain です・ます, 当社, no ご提供 / ソリューション / お届け. The draft errs toward the spoken in only two places (row 1 どれか, row 13 いまは), corrected above.",
+     "Reference coverage: none of the 55 sites names paper, 原紙, 巻取紙 or roll clamps on its top page, so rows 3 and 6 are written from the company's facts and a native writer's judgment, not from a borrowed pattern. A native writer should read those two before they ship."
+    ]
+   }
+  },
+  {
+   "lens": "format",
+   "result": {
+    "rows": [
+     {
+      "row": 1,
+      "verdict": "revise",
+      "text": "輸送・配送から倉庫保管・流通加工まで、当社で行っています。いずれかひとつだけのご依頼も承ります。",
+      "problems": [
+       "The draft's 「どれか」 is more casual than B2B text. The NOW wording 「いずれか」 is the usual register.",
+       "The draft's 「まとめてのご依頼」 comes right before the 3PL card's 「まとめてお任せいただける」. The same word is then used twice in a row.",
+       "The NOW opening 「物流に関わる業務を」 is the abstract-noun opening that the references list as a template sign.",
+       "「ひとつの窓口」 is dropped here on purpose. Row 9 is its home, and the study counted 窓口 9 times across the site.",
+       "The draft is 42 characters in one sentence, with no statement of what the company does. A lead usually says that first and then adds the condition."
+      ],
+      "reference_evidence": "A 〜から〜まで range lead is a common form, e.g. firstlogicom 「一般貨物輸送から倉庫保管・流通加工まで対応」, daiwabutsuryu 「短期の倉庫対応から…まで幅広く対応」 and kasaibutsuryu's list of tasks. Service leads run 1-3 sentences and 40-130 characters, ending しています/承ります (sairiku 行なっております, akabou 承っております).",
+      "confidence": "medium"
+     },
+     {
+      "row": 2,
+      "verdict": "revise",
+      "text": "定期便・ルート配送から幹線輸送まで、自社の車両で対応しています。",
+      "problems": [
+       "The draft repeats the area pair 関東1都6県 / 新潟県新潟市方面 almost word for word from row 10, which COPY-STYLE §5 makes the fixed area sentence. The hero tag and sub-copy also carry it, so the pair would appear on the page several times.",
+       "The draft ends 「行っています」. With row 3 (行います) and row 4 (行います) that gives three 行 endings in a row. COPY-STYLE §1 says not to repeat an ending three times, and the references flag four cards that use the same verb in the same slot as a template sign.",
+       "In NOW, 32台 and 軽1BOX〜13t are said here and again in rows 7 and 11. Taking them out of the card is right (they stay on the page), so the card can name the kinds of transport only.",
+       "The new card is 32 characters, within the 30-45 band that rows 3-5 sit in."
+      ],
+      "reference_evidence": "Cards are a noun title plus one sentence of 20-60 characters (juwa, karitsu, kokyo, marushou, hoko-exp). A 〜から〜まで range shows how far the work goes (hamasho, firstlogicom). 対応しています is the most common card verb across all four reference sets.",
+      "confidence": "medium"
+     },
+     {
+      "row": 3,
+      "verdict": "revise",
+      "text": "本社（板橋）と志木営業所の倉庫で、入庫から保管・ピッキング・出荷までお引き受けします。",
+      "problems": [
+       "The draft makes this card two sentences and about 75 characters, while rows 4 and 5 are about 35. The four cards then no longer read as a set.",
+       "The roll-clamp sentence repeats what the draft already says in reason 01 (row 6). It needs one home on the page, and reason 01 is the stronger one.",
+       "NOW's 「2拠点で」 sits on the same page as 「3拠点」 (rows 10 and 13) and can confuse readers. The draft's 「倉庫で」 is better.",
+       "With 「お引き受けします」 used here, it appears once on the page, which is what the wording study allows. It suits an offer (COPY-STYLE §1), and it keeps the card endings different from each other.",
+       "The 「両方の倉庫に」 roll-clamp fact moves to row 6 so it is not lost."
+      ],
+      "reference_evidence": "Card bodies are about one sentence of 20-60 characters at juwa, karitsu, fujilogi and kokyo, and 30-70 at marushou and hoko-exp. Enshu's 2-3 sentence cards are the exception. daiwayuso 「入庫・出庫・在庫の徹底管理から、流通加工まで全てお任せください」 is the same shape.",
+      "confidence": "medium"
+     },
+     {
+      "row": 4,
+      "verdict": "keep_now",
+      "text": "検品・梱包・ラベル貼付・セット組みなど、出荷前の作業を倉庫内で行います。",
+      "problems": [
+       "None. It lists real tasks with ・, is 37 characters and is the company's own wording."
+      ],
+      "reference_evidence": "This is the form the references praise: firstlogicom 「シュリンク包装、値札・ラベル付け、商品のセット詰めまで、すべて当社にて対応いたします」, and anzen-yuso and akabou also list concrete jobs.",
+      "confidence": "high"
+     },
+     {
+      "row": 5,
+      "verdict": "keep_now",
+      "text": "輸送・保管・流通加工をまとめてお任せいただける、物流業務の一括受託です。",
+      "problems": [
+       "「まとめて」 and 「一括」 say almost the same thing, but this is the company's own wording and the meaning is clear, so leave it.",
+       "The card defines 3PL, which buyers who do not know the word need. Row 1 should not also use まとめて (see row 1)."
+      ],
+      "reference_evidence": "COPY-STYLE §2 fixes 3PL as （物流業務の一括受託）. kankyu writes a similar definitional card (「保管・流通加工・梱包・発送など…ワンストップでご提供」) but with the buzzword this card avoids. A noun-ending card body is common at minorilg, kk-gion and juwa.",
+      "confidence": "high"
+     },
+     {
+      "row": 6,
+      "verdict": "revise",
+      "text": "印刷物と原紙の輸送・保管 / 印刷物や原紙（平判・巻取紙）を運び、倉庫でお預かりしています。巻取紙の荷役に使うロールクランプは、板橋と志木の両方の倉庫に備えています。",
+      "problems": [
+       "The move away from 創業 is right. The owner asked not to lean on the years, and the study found that no reference opens a reason with the founding year.",
+       "In the heading, 「印刷物と紙」 lists two things that overlap, since 印刷物 is also paper. 原紙 is the trade word and is already in the text.",
+       "「荷役用のロールクランプで扱います」 is stiff: 荷役用 is redundant once 荷役 is named. 「荷役に使う…を備えています」 is the plain form.",
+       "The 「両方の倉庫」 fact comes here from row 3, so the roll clamp is said once on the page.",
+       "Check before shipping: the facts confirm 原紙 hauling and storage. Confirm that 印刷物 is stored as well as carried, or write 「印刷物を運び、原紙（平判・巻取紙）を運んでお預かりしています」.",
+       "NOW's 「長くお取引いただいているお客様が多い」 leaves the page with this change. See page level."
+      ],
+      "reference_evidence": "The strength blocks that sound human tie a claim to a hard operating fact, e.g. kanouya 「1ヶ月1600台、毎日50台」, abc 「3温度帯の保管に対応」 and kokyo 「常温・冷蔵・冷凍が可能な倉庫を所有」. None of the 55 sites names paper or roll clamps, so the wording here rests on a native writer's judgment. All three reference sets say a carrier that names its paper cargo and equipment would stand out.",
+      "confidence": "medium"
+     },
+     {
+      "row": 7,
+      "verdict": "keep_now",
+      "text": "32台すべてが自社車両 / 軽1BOXから13t車まで32台を自社で保有しています。繁忙期や急な増便にも、自社の車両とドライバーで対応します。",
+      "problems": [
+       "None in form: a figure in the heading, then a fact and the reason it matters to the customer.",
+       "The company's answer on subcontracted trucks is still pending. Do not change this row before it arrives."
+      ],
+      "reference_evidence": "A number in the heading is common: firstlogicom 「総計約50台のトラックで―。」, kasai 「保有車両台数35台」, mitsuwa 「約100台」. kline gives the same fact-then-promise shape: 「4拠点で運営しておりますので、関東一円の配送はお任せください」.",
+      "confidence": "high"
+     },
+     {
+      "row": 8,
+      "verdict": "revise",
+      "text": "乗務前後の点呼と車両の点検 / 乗務前後の対面点呼で、乗務員の体調を確認しています。車両は始業前の日常点検に加え、3か月ごとの定期点検を受けています。",
+      "problems": [
+       "The heading change is right. 「無事故を目指す」 is 〜を目指す filler, and the references count safety claims with no practice named as a template sign. But the 、 after 「と」 in a short noun heading is not used in Japanese headings, so remove it.",
+       "COPY-STYLE uses 乗務員 in the 点呼 context and the fixed term 乗務前後の対面点呼. Its example sentence ends 確認しています, so 「乗務の前と後に」, 「ドライバー」 and 「確かめています」 drift from the site's own terms.",
+       "日常点検 and the 3-month 定期点検 are on the site's safety page (COPY-STYLE §2), so no fact is added.",
+       "Dropping 「安全は、すべての業務の基本です」 is right. It is a value line repeated word for word from the greeting.",
+       "The heading is shared with the 選ばれる理由 page and fixed in COPY-STYLE §3, and F-4 is pending with the company. See page level."
+      ],
+      "reference_evidence": "The safety wording that sounds human names a practice: shutoken 「ドライバーの運転リスクを最小限にするために…施策を行っています」, makoto 「定期的な研修と徹底した点検体制」, akabou 「ロープフックでしっかり固定」. Large sites put the safety record as a figure, e.g. Mitsui Soko 労働災害発生度数率0.26. Headings carry no 。 and rarely carry 、 (second batch: 「Headings have no 。 and rarely 、」).",
+      "confidence": "medium"
+     },
+     {
+      "row": 9,
+      "verdict": "take_draft",
+      "text": "保管から配送まで、窓口はひとつ / 板橋と志木の倉庫で保管・流通加工した荷物を、そのまま当社の車両で運びます。在庫のことも配送のことも、同じ窓口でご相談いただけます。",
+      "problems": [
+       "NOW uses 「一貫して」 and 「スムーズ」, both on the stock-filler list. The draft says the same thing in plain verbs: 運びます and ご相談いただけます.",
+       "「窓口」 appears in both the heading and the text. This is acceptable because the text proves the heading, and the page now carries the idea in this block only.",
+       "「〜のことも〜のことも」 is spoken in tone but well within business register."
+      ],
+      "reference_evidence": "kline 「関東の運送・輸送のことならなんでもお任せください」 uses the same 〜のこと. nanso 「「運ぶ」ことも、「運ぶ」以外のこともご相談ください」 is the same paired 〜ことも construction. Strength bodies run 1-2 sentences of 40-120 characters (first batch).",
+      "confidence": "medium"
+     },
+     {
+      "row": 10,
+      "verdict": "keep_now",
+      "text": "板橋・志木・入間の3拠点から、関東1都6県と新潟県新諟市方面への輸送を行っています。",
+      "problems": [
+       "None. COPY-STYLE §5 fixes this as the site-wide area sentence. It must stay the only full statement of the area on the page (see row 2)."
+      ],
+      "reference_evidence": "An area line of one sentence naming the base towns is the reference norm: kasaibutsuryu 「東京都江戸川区に本社を構え、千葉県野田市…に営業所を展開し」, juwa, kline 「川崎市・厚木市・青梅市・白井市を拠点に」, toubu 「高崎市・藤岡市を拠点に」.",
+      "confidence": "high"
+     },
+     {
+      "row": 11,
+      "verdict": "keep_now",
+      "text": "保有車両は、軽1BOXから13tの大型ウイング車までの32台です。パワーゲート付きの車両も備え、荷物の量や納品先の条件に合わせて車両を手配します。",
+      "problems": [
+       "None. It gives the range, the count, the equipment and why the truck is matched, which is the reference pattern."
+      ],
+      "reference_evidence": "kline 「お客様のご要望にあった車両をご用意いたします」 and marushou 「エアサスやパワーゲート装備した特殊車両も保有しています」 have the same content. Fleet blurbs run 40-100 characters and end しています/揃えております (ooishi, kanasen, marushou).",
+      "confidence": "high"
+     },
+     {
+      "row": 12,
+      "verdict": "revise",
+      "text": "未経験の方、中途入社の方も歓迎します。ドライバー職は日帰りの運行が基本で、入社後は先輩ドライバーとの同乗研修から始められます。倉庫スタッフ（入出庫・ピッキング・流通加工）は、資格も経験も問いません。業務に必要な資格は、資格取得支援制度で取得できます。",
+      "problems": [
+       "The draft splits the driver sentence in two and has five sentences of about 150 characters. That is longer and choppier than NOW, and longer than any top-page recruit teaser in the references (15-100 characters, 1-3 sentences). Keep NOW's joined sentence and the 4-sentence form.",
+       "The draft adds 「免許や」. 免許 support does appear on the recruiting page, but the NOW sentence says 資格 only, so do not widen it here.",
+       "「取ることができます」 is looser than the usual 「取得できます」.",
+       "Take two small things from the draft: 「資格も経験も」 for 「資格・経験を」, which reads like speech, and 「で取得できます」 for 「を利用して取得できます」.",
+       "Opening with the welcome follows the reference order (an invitation or reassurance first or last, not in the middle). NOW already does this.",
+       "The heading 「ドライバーと倉庫スタッフを募集しています」 is fine and carries no 。."
+      ],
+      "reference_evidence": "Recruit teasers: daiichi-kamotsu 「…仲間を募集しています。お気軽にご応募ください。」, sairiku 「未経験者、異業種からの転職者が活躍しています。…」, kline 「未経験OK!大型免許・フォークリフト免許所有者歓迎」, kitabutsu 「懇切丁寧に指導いたしますので、未経験の方もご安心ください。」. The concrete promise (日帰り, 同乗研修) is what sounds human. Length: 1-3 sentences and 15-100 characters in all four sets. hamasho's two benefit sentences are the longest.",
+      "confidence": "medium"
+     },
+     {
+      "row": 13,
+      "verdict": "revise",
+      "text": "昭和50年（1975年）に東京・板橋で創業しました。現在は板橋・志木・入間の3拠点で、約35名が働いています。",
+      "problems": [
+       "Dropping 「地域の物流を担っています」 is right. It is the abstract line the study flagged, and the references list 「総合物流企業」-type lines with no detail as template.",
+       "The draft's 「いまは」 in hiragana is softer than the rest of the page. Company blurbs use 「現在は」, as NOW does.",
+       "The founding year now appears once on the page, in this block, which matches the references and the owner's request."
+      ],
+      "reference_evidence": "Company blurbs that sound human give the place, year and headcount as short plain sentences: mitsuwa 「北海道で生まれた運送会社です。社員80名。トラック約100台。」, kanouya 「東京都世田谷区の運送・配送会社です。」, kasai 「1987年に設立し、従業員数60名、保有車両台数35台」. They are 1-3 sentences of 40-200 characters.",
+      "confidence": "medium"
+     }
+    ],
+    "page_level": [
+     "Card set (rows 2-5): the references use a noun title plus ONE sentence of about 20-60 characters per card (juwa, karitsu, kokyo, marushou, hoko-exp, minorilg). The draft's row 3 is two sentences and about 75 characters beside 33-37-character cards. Keep all four cards at one sentence, 30-45 characters. With the proposed text the cards are 32 / 43 / 37 / 33 characters.",
+     "Card endings: the draft gives 行っています / 行います / 行います / です, which breaks COPY-STYLE §1 (no ending three times in a row) and matches the 'same verb in the same slot' template sign the references describe. The proposal gives 対応しています / お引き受けします / 行います / です. 「お引き受け」 then appears once on the page, which is the limit the wording study set.",
+     "One fact, one home: in the draft the roll clamp is in rows 3 and 6, and the area pair 関東1都6県 / 新潟県新潟市方面 is in rows 2 and 10 (plus the hero tag and sub). 32台 / 軽1BOX〜13t were in rows 2, 7 and 11 in NOW. The proposal keeps the roll clamp in reason 01, the area in row 10, the fleet in rows 7 and 11, and 窓口 in row 9.",
+     "POINT headings are shared (COPY-STYLE §3). Changing POINT 01 and 03 on the home page means the 選ばれる理由 page has to change too. POINT 03's home heading 「無事故を目指す、日々の安全管理」 is fixed in the guide, and its reasons-page twin is in F-4, pending with the company. The link-card description for 選ばれる理由 (「創業からの実績や自社車両、安全の仕組みなど…」, COPY-STYLE §3) also stops matching once reason 01 is paper. Change all three together, after the company's answer on F-4.",
+     "A company claim leaves the page: NOW's reason 01 says 「長くお取引いただいているお客様が多いことが、当社の誇りです」. The draft removes it, and nothing else on the home page carries it. That is a removed fact under the rules. Either find it one home (the 選ばれる理由 page, or the 会社案内 block as a plain sentence without 誇り) or ask the company. Do not silently drop it.",
+     "Heading forms across the four POINTs: the references keep one form within a site (kline all claims; kokyo and marushou all nouns). The proposed set is all noun-ending: 印刷物と原紙の輸送・保管 / 32台すべてが自社車両 / 乗務前後の点呼と車両の点検 / 保管から配送まで、窓口はひとつ. That is consistent enough. Only 04 keeps a 、, which splits a clause the way reference headings do. None takes 。. Four reasons is within reference practice (kokyo 4, marushou 4); three is the most common.",
+     "Rhythm: most blocks are still two sentences of 40-60 characters, each ending 〜ます, which the wording study flagged. Rows 4, 5, 10 and 11 being one sentence helps. Do not add value-line closers (「…が当社の誇りです」「…基本です」) back in.",
+     "Paper wording has no reference among the 55 sites (no 巻取紙, 原紙 or roll clamp on any top page), so rows 3 and 6 rest on a native writer's judgment and the company's facts. Have the company confirm that 印刷物 is stored and not only carried, and that both warehouses hold a roll clamp, before this ships.",
+     "Register: keep 「いずれか」 and 「現在は」 over the draft's 「どれか」 and 「いまは」. Small carriers in the references write plainly, but in standard written forms (kline, kasai, daiwayuso, sairiku). The spoken-feeling turns they use are phrases (〜のこと, 〜ことも), not hiragana substitutes."
+    ]
+   }
+  },
+  {
+   "lens": "fidelity",
+   "result": {
+    "rows": [
+     {
+      "row": 1,
+      "verdict": "revise",
+      "text": "輸送・倉庫保管・流通加工は、いずれかひとつだけのご依頼も、まとめてのご依頼も承ります。",
+      "problems": [
+       "No fact is added or lost. 'まとめて' is already the 3PL card's fact (row 5), and the one-window claim is still in reason 04's heading (row 9).",
+       "「どれか」 is more casual than the company's own 「いずれか」, which is the normal word in business copy. Keep the company's word.",
+       "Dropping the first sentence also removes the doubled ひとつ (ひとつの窓口 followed by いずれかひとつ), which was the real awkwardness in NOW."
+      ],
+      "reference_evidence": "Service leads that name the jobs and say that any of them can be ordered: daiwayuso (「輸送・流通加工・倉庫業務に関するご相談は、全てお任せください」), marushou-unyu (「保管/流通加工/配送まで、一気通貫でご依頼可能です」), nanso (「運ぶ」ことも、「運ぶ」以外のことも). 承ります is common at small firms (kanouya, Akabou). Choosing いずれか over どれか is native judgement; the references do not test it.",
+      "confidence": "high"
+     },
+     {
+      "row": 2,
+      "verdict": "keep_now",
+      "text": "軽1BOXから13t車まで、32台の自社車両で定期便・ルート配送・幹線輸送に対応します。",
+      "problems": [
+       "The draft drops the fleet range and count, the one concrete detail on the card. Across the references, numbers are what make a card sound human (firstlogicom 「総計約50台のトラックで」, kanouya 「50台から用途に合わせて配車」).",
+       "The draft ties each service to an area (定期便・ルート配送 = 関東1都6県, 幹線輸送 = 新潟県新潟市方面). The style guide's terms table supports that, but business.html says only 「関東1都6県と新潟県新潟市方面への輸送に対応しています。定期便・ルート配送を中心に」. The draft is narrower than the site.",
+       "The draft repeats the area sentence of row 10 a few lines lower, and the hero headline already carries it, so the area would appear three times.",
+       "NOW is company-returned text (index t18, corrected 51→32台), and 対応します is ordinary here."
+      ],
+      "reference_evidence": "Card bodies of 20-80 characters that hold a count or a range: firstlogicom, kanouya, kline1999 (「小型車から大型車、ゲート車、空調車など豊富な車種を保有しております」). 対応します is the most common card verb at kasaibutsuryu, marushou-unyu and Mitsui Soko. If 32台 is felt to be repeated too often on the page, drop the count here and keep 「軽1BOXから13t車まで」, rather than taking the draft.",
+      "confidence": "medium"
+     },
+     {
+      "row": 3,
+      "verdict": "keep_now",
+      "text": "本社（板橋）と志木営業所の2拠点で、入庫から保管・ピッキング・出荷までお引き受けします。",
+      "problems": [
+       "The draft's roll-clamp sentence is accurate: fleet.html lists ロールクランプ at both warehouses (1 and 3 units) and uses the same phrase 「巻取紙の荷役に使うロールクランプ」. But reason 01 (row 6) also says roll clamps, so on the home page they would be said twice. Say it once, in the paper reason, where it is the proof.",
+       "Changing お引き受けします to 行います makes cards 3 and 4 end with the same 「…を行います。」 side by side. The reference study lists 'the same verb in the same slot' on every card as a template sign, and the style guide reserves お引き受けします for offers of service.",
+       "If the team would rather keep the clamp on this card, take the draft sentence about the clamp but keep お引き受けします, and then take the clamp out of row 6."
+      ],
+      "reference_evidence": "Warehouse cards at daiwayuso (「入庫・出庫・在庫の徹底管理から、流通加工まで全てお任せください」) and firstlogicom (「茨城・埼玉を拠点に物流倉庫を設けております」) name places and steps, as NOW does. Equipment named once as proof follows marushou-unyu (「エアサスやパワーゲート装備した特殊車両も保有しています」).",
+      "confidence": "medium"
+     },
+     {
+      "row": 4,
+      "verdict": "keep_now",
+      "text": "検品・梱包・ラベル貼付・セット組みなど、出荷前の作業を倉庫内で行います。",
+      "problems": [
+       "None. A plain list of the jobs, which the references treat as the human form."
+      ],
+      "reference_evidence": "firstlogicom 「シュリンク包装、値札・ラベル付け、商品のセット詰めまで、すべて当社にて対応いたします」; anzen-yuso lists its jobs the same way.",
+      "confidence": "high"
+     },
+     {
+      "row": 5,
+      "verdict": "keep_now",
+      "text": "輸送・保管・流通加工をまとめてお任せいただける、物流業務の一括受託です。",
+      "problems": [
+       "None. It uses the style guide's fixed term 3PL（物流業務の一括受託） and avoids ワンストップ and ソリューション."
+      ],
+      "reference_evidence": "お任せください / お任せいただける is the commonest offer verb in service cards (daiwayuso, hoko-exp, Akabou). The references list ワンストップ and トータルソリューション, which NOW avoids, as template.",
+      "confidence": "high"
+     },
+     {
+      "row": 6,
+      "verdict": "revise",
+      "text": "印刷物・原紙の輸送と保管 / 紙に特化した配送部門で、印刷物や原紙（平判・巻取紙）のパレット輸送を行っています。平判・巻取紙の保管も承り、両方の倉庫に巻取紙用のロールクランプを備えています。",
+      "problems": [
+       "The facts are on the site: business.html carries 紙に特化した配送部門, 印刷物 and 原紙（平判・巻取紙）のパレット輸送, and 主な保管品 平判・巻取紙; fleet.html carries roll clamps at both warehouses. The feedback README (2026-11-10) says the paper cargo stays and the slitter goes.",
+       "Over-claim in the draft: 「印刷物や原紙…を運び、倉庫でお預かりしています」 says printed matter is stored too. The site lists 印刷物 as transported only; the goods stored are 平判・巻取紙. The revision keeps storage to 平判・巻取紙.",
+       "The heading 「印刷物と紙」 is odd, because printed matter is paper. 「印刷物・原紙」 matches the site's own pair.",
+       "「荷役用のロールクランプで扱います」 is redundant. Use the site's own wording 巻取紙の荷役に使う / 巻取紙用.",
+       "Fidelity of the change itself: POINT headings are shared with reasons.html (style guide §3), so reasons.html POINT 01 has to change too. The swap also takes the company's own claim 「長くお取引いただいているお客様が多い」 and the 沿革 link off the home page. Under §0, a change of what the company says about itself goes to the company as a question in CLIENT-QUESTIONS; it is not ours to make silently. Leaving the years out is defensible (the owner asked for it), but say where the long-customer line will live.",
+       "The paper wording on business.html is still marked data-draft 案3 (our wording). The facts are confirmed; the phrasing is not. Write nothing about the slitter."
+      ],
+      "reference_evidence": "None of the 55 sites names 巻取紙, 原紙 or roll clamps on the top page. The researchers note that a carrier naming its paper cargo with its handling equipment would stand out. The nearest are abc-butsuryu (紙 as a cargo chip, a 製紙メーカー case), marushou-unyu (a 紙業 client case), and Mitsui Soko (紙・パルプ industry chip). The pattern taken from the references is naming the cargo and the equipment plainly, as kanouya and ooishi-express do (建設機械, 生花) and as Akabou does (ロープフックでしっかり固定). The wording itself is native judgement.",
+      "confidence": "medium"
+     },
+     {
+      "row": 7,
+      "verdict": "keep_now",
+      "text": "32台すべてが自社車両 / 軽1BOXから13t車まで32台を自社で保有しています。繁忙期や急な増便にも、自社の車両とドライバーで対応します。",
+      "problems": [
+       "Company-returned text (index t10: the company kept 「急な増便」 and only corrected the count).",
+       "It depends on CLIENT-QUESTIONS D-6 (whether 傭車 is ever used). If the answer is yes, the second sentence must change. Do not reword it before that answer comes."
+      ],
+      "reference_evidence": "Strengths tied to a count and an operating fact: kline1999 (「4拠点で運営しておりますので、関東一円の配送はお任せください」), mitsuwa-ex (「約100台。全車にドライブレコーダー…」), firstlogicom.",
+      "confidence": "high"
+     },
+     {
+      "row": 8,
+      "verdict": "revise",
+      "text": "無事故を目指す、日々の安全管理 / 乗務の前後に対面で点呼を行い、乗務員の体調を確かめています。車両は、始業前の日常点検と3か月ごとの定期点検を欠かさず行っています。安全は、すべての業務の基本です。",
+      "problems": [
+       "The heading change breaks the style guide: §3 fixes the home page POINT 03 heading as 「無事故を目指す、日々の安全管理」, shared with reasons.html. Keep it.",
+       "Accuracy risk in leading with 点呼. CLIENT-QUESTIONS A-1 ⑥ records an administrative penalty at 入間営業所 (令和7年6月24日, 輸送施設の使用停止 120日車, under 貨物自動車運送事業輸送安全規則第7条, the 点呼 article). The site has to publish it for three years. A 'reason to choose us' whose heading is 「乗務前後の点呼」 would sit beside that notice. Keep the heading as an aim, not a claim.",
+       "「定期点検を受けています」 suggests an outside garage does the inspection. Every page on the site says 実施しています or 行っています. Do not change who does it.",
+       "The draft drops the company line 「安全は、すべての業務の基本です。」 (also in the B-10 sentence proposed to the company). Keep it.",
+       "「ドライバーの体調」: the style guide uses 乗務員 in the 点呼 context.",
+       "Every safety sentence on the site is still waiting for the company to confirm it matches how they operate (A-1 ③). 日常点検 is on reasons.html and safety.html, so it is not a new fact, but it shares that wait."
+      ],
+      "reference_evidence": "Safety teasers that name the practice read as human: shutoken.net (「ドライバーの運転リスクを最小限にするために、様々な施策を行っています」), makoto-service (「定期的な研修と徹底した点検体制で」), Akabou (「ロープフックでしっかり固定します」), Mitsui Soko (a hard figure). The references flag bare slogans such as 安全第一 or 安心・安全 as template. Here the 基本 line follows named practice, so it is kept as the company's voice.",
+      "confidence": "medium"
+     },
+     {
+      "row": 9,
+      "verdict": "revise",
+      "text": "保管から配送まで、窓口はひとつ / 板橋・志木の倉庫で保管・流通加工した荷物を、そのまま当社の車両で運びます。在庫のことも配送のことも、同じ窓口でご相談いただけます。",
+      "problems": [
+       "The draft is sound and removes the stock words スムーズ and 一貫して. It adds no fact: reasons.html already says 「倉庫保管・流通加工から輸配送までを、当社一社で一貫してお引き受けします」.",
+       "Only change: 「板橋と志木」 becomes 「板橋・志木」, the style guide's short form for the bases (§5).",
+       "Lost but still implied: 「工程間の受け渡しが社内で完結する」. The first sentence carries the same point with a plain verb."
+      ],
+      "reference_evidence": "A reason followed by a promise in plain verbs: kline1999 (「4拠点で運営しておりますので、関東一円の配送はお任せください」). A reader-facing consult line: nanso (「ご相談ください」), Akabou (「お任せください」). スムーズ and 一気通貫 or 一貫 are listed as template at marushou-unyu and Mitsui Soko.",
+      "confidence": "high"
+     },
+     {
+      "row": 10,
+      "verdict": "keep_now",
+      "text": "板橋・志木・入間の3拠点から、関東1都6県と新潟県新潟市方面への輸送を行っています。",
+      "problems": [
+       "None. It is the style guide's fixed area sentence (§5), word for word."
+      ],
+      "reference_evidence": "Area lines that name places and end in 行っています or 展開しています: kasaibutsuryu, juwa, kline1999, shintoyusou.",
+      "confidence": "high"
+     },
+     {
+      "row": 11,
+      "verdict": "keep_now",
+      "text": "保有車両は、軽1BOXから13tの大型ウイング車までの32台です。パワーゲート付きの車両も備え、荷物の量や納品先の条件に合わせて車両を手配します。",
+      "problems": [
+       "None. It follows the style guide's fixed terms (軽1BOX, 大型ウイング車, パワーゲート付きの車両, 車両を手配します)."
+      ],
+      "reference_evidence": "Fleet blurbs with a count plus matching a vehicle to the request: kline1999 (「お客様のご要望にあった車両をご用意いたします」), marushou-unyu (「エアサスやパワーゲート装備した特殊車両も保有しています」), firstlogicom.",
+      "confidence": "high"
+     },
+     {
+      "row": 12,
+      "verdict": "revise",
+      "text": "ドライバー職は、日帰りの運行が基本です。入社後は、先輩ドライバーとの同乗研修から始めます。倉庫スタッフ（入出庫・ピッキング・流通加工）は、資格も経験も問いません。業務に必要な免許や資格は、資格取得支援制度を利用して取得できます。未経験の方、中途入社の方も歓迎します。",
+      "problems": [
+       "Factual slip in the draft: 「先輩ドライバーの車に同乗する」 says the truck belongs to the senior driver; it is the company's truck. 同乗研修 is the standard recruiting term, and recruit.html uses 「先輩ドライバーによる同乗研修」. Keep the term.",
+       "「免許や資格」 is supported: recruit.html says 中型・大型免許…業務に必要な資格は、資格取得支援制度を利用して取得できます.",
+       "「始めます」 rather than 「始められます」 matches recruit.html (「入社後は同乗研修から始め」).",
+       "「取ることができます」 is looser than the site's 「利用して取得できます」. Keep the site's wording.",
+       "Moving 歓迎 to the end is fine and adds or drops nothing."
+      ],
+      "reference_evidence": "Recruit teasers with one concrete promise and the welcome line: sairiku (「未経験者、異業種からの転職者が活躍しています」), kitabutsu (「懇切丁寧に指導いたしますので、未経験の方もご安心ください」), kline1999 (未経験OK). Native judgement: 同乗研修 is the usual word in Japanese driver job ads.",
+      "confidence": "high"
+     },
+     {
+      "row": 13,
+      "verdict": "revise",
+      "text": "昭和50年（1975年）に東京・板橋で創業しました。現在は3拠点で、約35名が働いています。",
+      "problems": [
+       "「いま」 is too casual for a company block. 「現在は」 is the company's own word and the norm in references.",
+       "Naming 板橋・志木・入間 again makes it the third time on the page (hero tag, row 10). 「3拠点」 is enough here.",
+       "Dropping 「地域の物流を担っています」 removes no fact: it is a vague claim, and the references list 地域社会に貢献 as filler.",
+       "The employee count is still waiting on the company's answer (D-2). Keep 約35名 as written."
+      ],
+      "reference_evidence": "Company blurbs that open with year and place and then give a headcount: mitsuwa-ex (「北海道で生まれた運送会社です。社員80名。トラック約100台。」), kasaibutsuryu (「1987年に設立し、従業員数60名、保有車両台数35台」), marushou-unyu (「創業1936年 東京都中央区晴海に本社を構える」).",
+      "confidence": "high"
+     }
+    ],
+    "page_level": [
+     "Most NOW text is what the company returned on 2026-10-02 (the sample text, with their fact corrections). Style guide §0 allows only typos, grammar, term consistency and legal fixes to 高橋様's text without asking. Rewrites (rows 1, 6, 8, 9, 12, 13) should go to the company as a proposal in CLIENT-QUESTIONS, not straight onto the site.",
+     "POINT headings are shared between the home page and reasons.html (§3). Changing reason 01's topic (row 6) means changing reasons.html POINT 01 too. It also removes the company's own claim 「長くお取引いただいているお客様が多い」 and the 沿革 link. Decide where that claim stays before swapping.",
+     "Safety (row 8): CLIENT-QUESTIONS A-1 ⑥ records a 120日車 suspension at 入間営業所 (令和7年6月24日) under 輸送安全規則第7条 (点呼), which must be published on the site for three years. A-1 ③ still asks the company to confirm that every 点呼 and 点検 sentence matches how they work. Do not make 点呼 the headline of a selling point, and do not add safety claims until A-1 is answered.",
+     "Duplication if all drafts are taken: roll clamps would appear in both card 倉庫保管 (row 3) and reason 01 (row 6). Say it once, in the paper reason.",
+     "Repetition already on the page: 32台 appears in the hero tag, card 輸送・配送, reason 02 (heading and body) and the fleet lead. 関東1都6県と新潟…方面 appears in the hero H1 and the network lead, and draft row 2 would add a third. 板橋・志木・入間 appears in the hero tag and the network lead, and draft row 13 would add a third.",
+     "Endings: draft row 3 would put 「…を行います。」 on two neighbouring cards (rows 3 and 4). The references list the same verb in the same slot on every card as a template sign. Keep お引き受けします on card 3.",
+     "Outside these rows, but on the same page: the hero H1 「…板橋からお届けします。」 breaks the style guide's no-お届け rule for B2B text. It is under F-2 and the wording thread, so leave it to that.",
+     "Paper (row 6): no site among the 55 (or the 90-hero survey) writes paper or roll-clamp copy on its top page, so there is no reference wording to borrow. The facts come only from business.html and fleet.html (the business.html paper text is still data-draft 案3) and the 2026-11-10 resolution. Write nothing about the slitter.",
+     "Open company answers that can change rows: D-6 (傭車) for row 7, D-2 (headcount) for row 13, A-1 ③ for row 8."
+    ]
+   }
+  }
+ ]
+}
