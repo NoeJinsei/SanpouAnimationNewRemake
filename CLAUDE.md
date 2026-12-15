@@ -694,7 +694,47 @@ already reads across, and the map's depots carry name cards). Part `r14-depot-na
   02 warehouse's sign (left over bays 01 and 02, balanced by the window strip on the right; approved in
   round 3) was left as it is and offered to him as a question.
 
-## WHERE IT STANDS WHEN YOU PICK THIS UP (2026-11-17, the owner logged off)
+## WHERE IT STANDS NOW (2026-12-16, the owner logged off; read this first)
+
+Everything is committed and pushed. This session runs on **Opus 5.5, not Fable** (the owner's choice, to save his
+Fable allowance). **His usage rule for that week: stop at 85 % of the weekly limit** (it was 78 % at log-off; check
+with `mcp__ccd_session_mgmt__get_usage`). Keep agents lean: Sonnet to read websites, Opus to judge.
+
+**The film:** finished to the brief. Round 13 (plane) accepted; rounds 14-15 (the depot's name across and centred,
+`films/remake-6.mp4`) wait for his verdict; the scene 02 warehouse sign stays where it is ("fine, for now"). His yes
+to the whole film is still to come before it goes into the website.
+
+**The website wording (started 2026-12-15, the live thread).** He finds the site's Japanese "not human / natural"
+and asked for it to be checked against real Japanese corporate sites, with several agents. The site
+(`sanpou-site-v2`) is still READ ONLY: all work is drafts and a mock copy.
+- Skills installed for him (`~/.claude/skills/`, after a skill-inspector scan he saw): natural-japanese (its
+  `semantic.py` removed; ask before running its scripts, they install sudachipy) and stop-ai-slop-jp.
+- `evidence/2026-12-15-wording-study/` why the site sounds unnatural (お引き受け 21 times, the founding year
+  everywhere, copy-pasted ideas, threes). The greeting is the company's own text, kept word for word.
+- `evidence/2026-12-15-wording-home/` home page draft 2; `evidence/2026-12-16-wording-reasons-business/`
+  選ばれる理由 and 事業内容 draft 2 (about 170 Japanese sites read for these, verdicts in `check-results.json`).
+- **`evidence/2026-12-16-sections-review/` is the current state: draft 3 of all three pages**, reviewed for wording,
+  structure and design (three reviewers, 18 live sites on screen), shown before/after in the real layout, with
+  **the exact markup in `build-notes.md`**. The owner said yes to moving the FAQ from 選ばれる理由 to 事業内容 (done
+  in the mock, every link updated). The long-customer line is 「多くのお客様に、長年にわたりお取引を続けていただいて
+  おります。」, opening the four reasons (wording from 31 real company pages).
+- The mock: `shots/site-mock/current` and `draft3` (gitignored), rebuilt by `python shots/copy/mock3.py` then
+  `python shots/copy/move_faq.py`; `node shots/copy/lines.mjs draft3` prints how every edited sentence wraps at 390 and
+  1440 px; `snap3.mjs` and `faqcheck.mjs` take the shots. **Lesson: every changed sentence needs the site's
+  `<span class="nw">` break guards again, or words split on a phone.**
+- Rules learned, keep them: facts never added or removed; most text is the company's own (高橋様's corrections), so
+  changes go to them as ONE proposal; keep their standard written forms (いずれか, 現在は, ため, 明確); no 「欠かさず」
+  on safety (an administrative penalty about 点呼 is on record); no claim the site does not make (owned
+  warehouses, paper stored at both depots); one fact, one home per page; vary sibling endings.
+- **Open for him** (listed on the review page): the home 車両・設備 band looks unfinished; a new roll-clamp
+  illustration for the paper reason; the paper reason's heading alternative 「紙に特化した配送部門」; English
+  eyebrow labels used unevenly. **Open for the company:** is 仕入れ still a service; is 流通加工 done at 志木 only;
+  are the paper texts confirmed (B-3); the amended F-4① safety sentence. A native Japanese writer should read the
+  paper reason before it ships.
+- **Next, when he is back:** ask whether to carry the same method to the remaining pages (company, fleet, network,
+  safety, recruit), or to settle the open decisions first. The hero headline question (below) is still open too.
+
+## EARLIER STATE NOTE (2026-11-17, the owner logged off)
 
 Everything is committed and pushed; the working tree is clean. Two threads are live.
 
