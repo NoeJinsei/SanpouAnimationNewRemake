@@ -2119,3 +2119,13 @@ before this round). All four are corrected.
 
 The remake's two whole-film recordings were made again and `films/remake-4.mp4` is the film after this
 round; remake-1, remake-2 and remake-3 are untouched.
+
+### The verdict (2026-12-15)
+
+Accepted. The owner: "I think it is", asking for the speed to be checked again so that it is neither too slow nor too fast for a website, and leaving the call to the session. Kept as it is.
+On screen, along its 42.6 degree climb: about 95 CSS px/s as it lifts off and 155 at the Tower on a
+1440 desktop (the stage at 0.75), about 85 to 140 on a 390 px phone; in the air for 8.4 s from lift-off
+to the top edge; in a phone's strip for about 4 s (half or more of it in open sky for 2.4 s, a quarter
+for 3.1). That is the pace of a calm crossing for a hero: well over the second or so the eye needs to
+read it as a plane, and nowhere near a dart; and it still clearly gathers speed. Slowing the climb for
+a phone would bring back the crawl he asked to lose, so the phone figure stays as it is.

@@ -630,12 +630,20 @@ read the plane's numbers there, not here). The 52 s loop is intact (`what-moves 
   the runway, `planeOldS` in the air), so the speed can change without moving the path.
 - `films/remake-3.mp4` is the film after this round; remake-1 and remake-2 are untouched.
 
-## Round 13 (2026-11-19): the plane accelerates a bit faster. Waiting for the owner's verdict
+## Round 13 (2026-11-19): the plane accelerates a bit faster. ACCEPTED (2026-12-15)
 
 His words on round 12: "I think the clouds are fine, but the plane could accelerate just a bit faster than
 what we have." Part `r13-plane-quicker` (numbers only, no code); shown with before/after clips on
-`evidence/2026-11-19-round13-plane/index.html`; numbers at the end of `CHANGES.md`. **Check his verdict
-before building on it.** The clouds were not touched. The loop is intact (`what-moves round2 32000 84000`
+`evidence/2026-11-19-round13-plane/index.html`; numbers at the end of `CHANGES.md`. **His verdict
+(2026-12-15): "I think it is", leaving the last word on the speed to the session; it was checked again
+and kept as it is. The plane's speed and the phone's 2.4 s are closed: do not reopen them.**
+On screen, along its 42.6 degree climb: about 95 CSS px/s as it lifts off and 155 at the Tower on a
+1440 desktop (the stage at 0.75), about 85 to 140 on a 390 px phone; in the air for 8.4 s from lift-off
+to the top edge; in a phone's strip for about 4 s (half or more of it in open sky for 2.4 s, a quarter
+for 3.1). That is the pace of a calm crossing for a hero: well over the second or so the eye needs to
+read it as a plane, and nowhere near a dart; and it still clearly gathers speed. Slowing the climb for
+a phone would bring back the crawl he asked to lose, so the phone figure stays as it is.
+The clouds were not touched. The loop is intact (`what-moves round2 32000 84000`
 0.00 %, `loop-check`); scenes 01 to 04 are the same node for node; no node added.
 
 - **`PLANE` now:** `EASE_AT` 1.5 (1.2 in round 12), `CLIMB_A` 8 (6), `SURGE_A` 50 (45), `SURGE_AT` 8.3
@@ -645,8 +653,8 @@ before building on it.** The clouds were not touched. The loop is intact (`what-
   (`PLANE.ACC`) is the same: the gain begins as the nose comes up. The path, the 26 s cycle and the moment
   it passes the Tower (21.75 s into the cycle) are unchanged; it stands lined up 1.1 s longer.
 - **A phone sees it for less again: half or more of the plane for 2.4 s (3.0 in round 12, which he had
-  accepted), 80 % for 1.6 s (1.9).** Both numbers were said to him with this round; **his word on 2.4 s is
-  still to come.** A faster climb and a longer look on a phone pull against each other, because a phone's
+  accepted), 80 % for 1.6 s (1.9).** Both numbers were said to him with this round, and he accepted them
+  with the round (2026-12-15). A faster climb and a longer look on a phone pull against each other, because a phone's
   open sky IS the climb. If he wants the time back: put `CLIMB_A` and `EASE_AT` back (6 and 1.2), keep
   `SURGE_A`, and set `HOLD`, `OUT` and `turn0` again (`shots/` is not in git; the method is in `CHANGES.md`:
   `HOLD` = 21.744 minus the time from the brakes coming off to the gear at x 1360, minus 8.1).
@@ -662,7 +670,7 @@ before building on it.** The clouds were not touched. The loop is intact (`what-
 
 Everything is committed and pushed; the working tree is clean. Two threads are live.
 
-**1. Fable 5.2 had the film: rounds 11 and 12 are accepted (round 12's clouds in so many words) and round 13 (above) waits for the owner's verdict.** What follows is the brief as it was handed over.
+**1. Fable 5.2 had the film: rounds 11, 12 and 13 are accepted (round 13 on 2026-12-15): the film is finished to the brief again and waits for his yes to the whole film.** What follows is the brief as it was handed over.
 `PROMPT-FOR-FABLE-LOOP.md` is its brief, handed over and approved by the
 owner ("Looks right"): make scene 05 a complete seamless loop (L = 52 s, two plane cycles and one bird
 cycle; position AND velocity continuous at the wrap; the five scene buttons must keep working), and chase
