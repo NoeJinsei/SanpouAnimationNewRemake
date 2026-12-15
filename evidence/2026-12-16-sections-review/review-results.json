@@ -1,0 +1,594 @@
+[
+ {
+  "lens": "wording",
+  "result": {
+   "verdict": "Draft 2 reads much more like a real Japanese carrier wrote it than the current text. The template phrases are gone (一貫して, スムーズ, 本業に専念, 当社の誇り), the blocks no longer close on value lines, and the register stays at a plain, correct です・ます. Most of what still holds it back is repetition and some loose ends. On the reasons page, POINT 03's body repeats its own list and the cards below it, and its last line echoes the heading. POINT 01 says 巻取紙 six times in one card. Neighbouring paragraphs on the business page share an ending. Two links and one lead are left pointing at the old \"years in business\" reason. In the mock, the new sentences also lost the site's no-break spans, so 板橋 splits as 板/橋 on a 390 px phone.",
+   "findings": [
+    {
+     "page": "reasons",
+     "section": "POINT 03 (無事故を目指し、会社の仕組みで安全を支える), body",
+     "kind": "wording",
+     "severity": "high",
+     "issue": "Draft 2 puts the inspection schedule back into the body. The same three items now appear three times in one scroll: the body, the checklist under it, and the 品質と安全を支える体制 cards right below. The format checker had warned against this, and draft 2 does it anyway. It breaks the drafts' own rule of one fact, one home per page.",
+     "evidence": "Draft body: 「乗務前後の対面点呼と健康チェック、車両の日常点検と3か月ごとの定期点検、定期的な安全研修を行っています。」 The list under it: 「乗務前後の対面点呼・健康チェック／始業前の日常点検と3か月ごとの定期点検／定期的な安全研修・添乗指導」. The next section's card: 「始業前の日常点検と、法令で定められた3か月ごとの定期点検を実施しています。」 The format lens in check-results.json says: 'That is why the R3 body should not carry the inspection schedule too.' This is visible on ours-reasons-draft-phone-02/03.",
+     "fix": "Keep the schedule in the list and the cards only. Body: 「乗務前後の対面点呼と健康チェック、車両の定期点検、定期的な安全研修を行っています。」 (this is the company's own list with only 「欠かしません」 changed), followed by the second sentence (see the next finding).",
+     "needs_company_ok": true,
+     "caused_by_draft": true
+    },
+    {
+     "page": "reasons",
+     "section": "POINT 03, heading against its last sentence (F-4①)",
+     "kind": "wording",
+     "severity": "high",
+     "issue": "The heading and the body's last line now say the same thing in the same words, and the H2 just below adds a third 支える. On one phone screen, 「仕組み」 and 「安全を支える」 appear in the heading, the closing sentence and the next section title. To a native reader this sounds like a slogan, not a description. The echo comes from the F-4① sentence that has already been sent to the company.",
+     "evidence": "Heading: 「無事故を目指し、会社の仕組みで安全を支える」. Body: 「安全をドライバー一人ひとりの注意力だけに頼らず、会社の仕組みとして支えています。」 Next H2: 「品質と安全を支える体制」. CLIENT-QUESTIONS F-4① proposes this exact body sentence. Visible on ours-reasons-draft-phone-02.jpg.",
+     "fix": "Before the company answers, amend F-4① so it does not repeat the heading: 「安全を、ドライバー一人ひとりの注意力だけに任せず、会社として守っています。」 Apply it everywhere F-4① lands (reasons, safety.html).",
+     "needs_company_ok": true,
+     "caused_by_draft": true
+    },
+    {
+     "page": "all three",
+     "section": "Every edited sentence in the draft mock (POINT 01/03/04, 事業概要, 流通加工, 採用, 会社案内)",
+     "kind": "layout",
+     "severity": "high",
+     "issue": "The current pages wrap place names, terms and each sentence's last word in <span class=\"nw\">. The draft mock dropped those wrappers in every rewritten sentence. On a 390 px phone this splits words a Japanese reader notices at once, and leaves 「ます。」 alone on a line.",
+     "evidence": "In ours-reasons-draft-phone-02.jpg: 「板／橋・志木」 splits 板橋 across lines, and you also see 「原紙／（平判・巻取紙）」, 「パ／レット輸送」, 「（板橋・／志木）」 and 「定期／的な」. In ours-index-draft-phone-03.jpg, POINT 03 ends with 「ます。」 alone on its line. In ours-business-draft-phone-03.jpg: 「合わせ／て仕上げます」 and 「減らせ／ます」. The diff of current vs draft shows every <span class=\"nw\"> removed from the edited <p> elements.",
+     "fix": "When the drafts are applied, wrap these again, as the current pages do: <span class=\"nw\">板橋・志木</span>, <span class=\"nw\">（平判・巻取紙）</span>, <span class=\"nw\">ロールクランプ</span>, <span class=\"nw\">パレット</span>, <span class=\"nw\">3か月ごとの</span><span class=\"nw\">定期点検</span>, and the final clause of each paragraph (for example <span class=\"nw\">行っています。</span>, <span class=\"nw\">減らせます。</span>, <span class=\"nw\">いただけます。</span>). Re-shoot at 390 px.",
+     "needs_company_ok": false,
+     "caused_by_draft": true
+    },
+    {
+     "page": "index",
+     "section": "選ばれる理由 POINT 01, the link under it",
+     "kind": "structure",
+     "severity": "high",
+     "issue": "The home page's paper reason still links to 「沿革を見る」 (company history). The draft page lists this link as a to-do for reasons.html only, but the home page has the same link. A buyer who reads about roll clamps and clicks lands on a founding timeline. That is exactly the years angle the owner asked not to lean on.",
+     "evidence": "draft/index.html: under 「印刷物・原紙の輸送と保管」 the link is 「沿革を見る」 (ours-index-draft-phone-02.jpg). POINT 02 already links 車両・設備を見る and POINT 04 links 事業内容を見る.",
+     "fix": "On both pages: 「倉庫設備・荷役機器を見る」 → fleet.html#equipment (text business.html already uses). Change the shared link-card text in COPY-STYLE §3 at the same time: 「印刷物・原紙の輸送と保管や自社車両、安全の仕組みなど、当社の強みをご紹介します。」",
+     "needs_company_ok": false,
+     "caused_by_draft": true
+    },
+    {
+     "page": "reasons",
+     "section": "New lead 「多くのお客様に、長年にわたりお取引を続けていただいております。」",
+     "kind": "structure",
+     "severity": "medium",
+     "issue": "The draft page says this lead goes under 「三豊運輸が選ばれる4つの理由」. The mock puts it under 「数字で見る三豊運輸」 instead. There it is a claim with no number, under a heading that promises numbers, and it sits right next to the 創業 1975年 figure, which leans on the years again. The company will approve one placement and the build will ship the other.",
+     "evidence": "draft/reasons.html line 139: <p class=\"mock-lead\"> inside #numbers .sec-head. ours-reasons-draft-phone-01.jpg shows it under 数字で見る三豊運輸, above 創業 1975年. The draft page's row says 'New lead, under 「三豊運輸が選ばれる4つの理由」', and the precedent it cites (三鷹倉庫, 「多くのお客様から長きにわたり選ばれ続ける理由」) frames the reasons, not the figures.",
+     "fix": "Move it into #reasons .sec-head, under <h2>三豊運輸が選ばれる4つの理由</h2>, so it introduces the four reasons. Keep the wording. 「お取引を続けていただいております」 is the right humble form, and it is the only おります on the page, which suits a thank-you line.",
+     "needs_company_ok": false,
+     "caused_by_draft": true
+    },
+    {
+     "page": "index",
+     "section": "選ばれる理由 POINT 01 body (same text on reasons POINT 01)",
+     "kind": "wording",
+     "severity": "medium",
+     "issue": "The opening has no subject: 「…配送部門で、…輸送しています」 sounds like 'in the department, (someone) carries', where a reason should state the strength. The second sentence chains two unrelated claims with 「承り、」 (storage, then equipment) and uses three 「、」. Adjacent POINT 02 also ends on a 'we also have equipment' line (「ご用意しています」), so two blocks in a row land the same way.",
+     "evidence": "「紙に特化した配送部門で、印刷物や原紙（平判・巻取紙）などをパレットで輸送しています。平判・巻取紙の保管も承り、板橋・志木の両方の倉庫に、巻取紙の荷役に使うロールクランプを備えています。」 POINT 02 on reasons ends 「パワーゲート付きの車両もご用意しています。」. In check-results (reasons), the format lens flags 備えています / ご用意しています as sibling endings.",
+     "fix": "Home (no list under it): 「紙に特化した配送部門があり、印刷物や原紙（平判・巻取紙）などをパレットで輸送しています。平判・巻取紙の保管も承ります。巻取紙の荷役に使うロールクランプは、板橋・志木のどちらの倉庫にもあります。」 No fact is added. Splitting the sentence keeps storage and the clamps as separate claims, which the checker required.",
+     "needs_company_ok": true,
+     "caused_by_draft": true
+    },
+    {
+     "page": "reasons",
+     "section": "POINT 01 body + its checklist",
+     "kind": "wording",
+     "severity": "medium",
+     "issue": "巻取紙 appears six times and 平判・巻取紙 four times in one card of about 150 characters, because the checklist repeats the body almost item for item. A native reader takes this for an assembled page, not a written one.",
+     "evidence": "Body: 「原紙（平判・巻取紙）」「平判・巻取紙の保管」「巻取紙の荷役」. List: 「印刷物・原紙（平判・巻取紙）のパレット輸送／平判・巻取紙の保管／巻取紙用のロールクランプ（板橋・志木）」. See ours-reasons-draft-phone-02.jpg.",
+     "fix": "Let the checklist carry the detail and keep the body short: 「紙に特化した配送部門があり、印刷物や原紙などをパレットで輸送しています。原紙の保管も承り、板橋・志木のどちらの倉庫にもロールクランプを備えています。」 The list stays as drafted and defines 原紙 as 平判・巻取紙 on the same card. The company must confirm that 原紙 here covers exactly 平判・巻取紙.",
+     "needs_company_ok": true,
+     "caused_by_draft": true
+    },
+    {
+     "page": "index",
+     "section": "選ばれる理由 POINT 01 heading (shared with reasons)",
+     "kind": "wording",
+     "severity": "medium",
+     "issue": "「印刷物・原紙の輸送と保管」 is a service name, not a reason. The other three headings state a strength (32台すべてが自社車両, 窓口はひとつ). Under 「三豊運輸が選ばれる理由」, this one reads like a line from the services menu and repeats 事業内容.",
+     "evidence": "The 59-site study (reasons check-results, 'reason headings'): reference headings carry a quality or a concrete condition (数日・数パレットから利用可能, 多種多様な荷姿に対応), not a service label. The site's own fact 「紙に特化した配送部門」 is a claim-shaped noun phrase.",
+     "fix": "Heading on both pages: 「紙に特化した配送部門」. It is the site's existing wording, so no new fact. The body (above) then opens on what the department carries.",
+     "needs_company_ok": true,
+     "caused_by_draft": true
+    },
+    {
+     "page": "business",
+     "section": "事業概要, first and second paragraphs",
+     "kind": "wording",
+     "severity": "medium",
+     "issue": "Draft 2 ends paragraph 1 on 「行っています」, and the fixed area sentence that closes paragraph 2 also ends 「行っています」, two lines apart. Paragraph 1 also repeats the page lead directly above it, and 「倉庫での」 says processing is done in the warehouse, which draft 2 itself corrected in 流通加工 (separate room at 志木). The fidelity checker had proposed 対応しています here.",
+     "evidence": "Lead: 「輸送・配送から倉庫保管、流通加工、3PLまで、物流業務をお引き受けしています。」 P1: 「当社は輸送に加え、倉庫での保管・流通加工・在庫管理も行っています。」 P2 ends: 「…新潟県新潟市方面への輸送を行っています。」 (ours-business-draft-phone-01.jpg). The check-results fidelity lens says: 'B2 対応しています'.",
+     "fix": "P1: 「当社は輸送に加え、保管・流通加工・在庫管理にも対応しています。」",
+     "needs_company_ok": true,
+     "caused_by_draft": true
+    },
+    {
+     "page": "business",
+     "section": "流通加工 body",
+     "kind": "wording",
+     "severity": "medium",
+     "issue": "Three の in a row (納品先ごとの梱包やラベルなどの指定), and 梱包・ラベル repeat the lead directly above. The added gloss 「荷物を運び直す」 explains 横持ち to a B2B buyer who already knows the term, and it describes it slightly wrongly (横持ち is moving goods between sites, not carrying them again). 拠点 also appears twice in one sentence.",
+     "evidence": "Lead: 「検品・梱包・ラベル貼付・セット組みなど、出荷前の付帯作業を倉庫内で承ります。」 Draft: 「納品先ごとの梱包やラベルなどの指定に合わせて仕上げます。保管と同じ拠点で作業するため、拠点の間で荷物を運び直す横持ち輸送を減らせます。」 A reference uses the bare trade term with no gloss: daiwabutsuryu, 「保管と加工の業者が別で、横持ち輸送のコストと時間がかかっている」 (reasons check-results).",
+     "fix": "「梱包やラベルなどは、納品先ごとの指定に合わせて仕上げます。保管と同じ拠点で作業するため、拠点間の横持ち輸送を減らせます。」",
+     "needs_company_ok": true,
+     "caused_by_draft": true
+    },
+    {
+     "page": "index",
+     "section": "採用 block, last sentence",
+     "kind": "wording",
+     "severity": "low",
+     "issue": "The draft page says the new sentence 'no longer says 資格 and 取得 twice'. It still does: 資格 appears in 必要な資格 and 資格取得支援制度, and 取得 in 資格取得支援制度 and 取得できます. The change only drops 「を利用して」, so the stated reason for proposing it to the company is not true.",
+     "evidence": "Draft: 「業務に必要な資格は、資格取得支援制度で取得できます。」 Current: 「…資格取得支援制度を利用して取得できます。」",
+     "fix": "Either keep the company's sentence unchanged (one less item to ask about), or use 「業務に必要な資格は、資格取得支援制度を使って取ることができます。」 and correct the rationale on the draft page.",
+     "needs_company_ok": true,
+     "caused_by_draft": true
+    },
+    {
+     "page": "index",
+     "section": "Hero sub-copy against the 会社案内 block (unchanged sentence)",
+     "kind": "wording",
+     "severity": "medium",
+     "issue": "The draft's 会社案内 line now reads almost as a copy of the hero sub: both go 昭和50年 → 創業 → 現在は → 3拠点. The hero line also keeps 「半世紀」, which the owner asked not to lean on. The draft page counts the 会社案内 block as 'the one place in the page body that gives the founding year', but the hero tag and sub give it twice more above it.",
+     "evidence": "Hero sub: 「昭和50年の創業から半世紀、現在は板橋・志木・入間の3拠点と32台の自社車両で、…お引き受けしています。」 Hero tag: 「昭和50年創業」. 会社案内 draft: 「昭和50年（1975年）に東京・板橋で創業しました。現在は3拠点で、約35名が働いています。」 The natural lens flagged it: 'The hero tag/sub … still carries it and should be counted.'",
+     "fix": "Hero sub (if it is in scope; the headline is not): 「板橋・志木・入間の3拠点と32台の自社車両で、輸送・配送から倉庫保管、流通加工、3PLまでお引き受けしています。」 The tag keeps 昭和50年創業, so no fact is lost.",
+     "needs_company_ok": true,
+     "caused_by_draft": false
+    },
+    {
+     "page": "index",
+     "section": "選ばれる理由 POINT 04 body (same phrase on reasons POINT 04)",
+     "kind": "wording",
+     "severity": "low",
+     "issue": "「倉庫で保管・流通加工した荷物」 says processing is done in the warehouse. Draft 2 corrected exactly that on business.html (at 志木 the processing room is separate; it is now 「同じ拠点」). The two pages now disagree. Where processing is done is also an open question to the company.",
+     "evidence": "index/reasons: 「倉庫で保管・流通加工した荷物を、そのまま当社の車両で運びます。」 business 流通加工 draft: 「保管と同じ拠点で作業するため」. Draft page: '「保管と同じ倉庫で」 was inaccurate'.",
+     "fix": "「保管・流通加工した荷物を、そのまま当社の車両で運びます。」 (drop 「倉庫で」 on both pages).",
+     "needs_company_ok": true,
+     "caused_by_draft": true
+    },
+    {
+     "page": "reasons",
+     "section": "POINT 04 body, second sentence",
+     "kind": "wording",
+     "severity": "low",
+     "issue": "The heading says 「保管から配送まで」 and the body answers 「保管から輸送まで」. It is the same phrase with a different noun, so it reads as an inconsistency rather than a choice. The first sentence has already said what is handed over.",
+     "evidence": "Heading: 「保管から配送まで、窓口はひとつ」. Draft: 「保管から輸送までの受け渡しを社内で行うため、責任の所在が明確です。」",
+     "fix": "「その間の受け渡しを社内で行うため、責任の所在が明確です。」",
+     "needs_company_ok": true,
+     "caused_by_draft": true
+    },
+    {
+     "page": "business",
+     "section": "3PL section lead (unchanged) against the figure label",
+     "kind": "wording",
+     "severity": "low",
+     "issue": "Draft 2 took 「ひとつの窓口」 out of the page lead, but 「ひとつの窓口で…お引き受けします」 still appears twice within one screen in the 3PL block: the section lead and the diagram label.",
+     "evidence": "Lead: 「輸送・保管・流通加工を、ひとつの窓口でまとめてお引き受けします。」 Figure: 「三豊運輸がひとつの窓口でお引き受けします」. The natural lens in reasons/business check-results proposes changing the lead.",
+     "fix": "Lead: 「輸送・保管・流通加工を、まとめて当社にお任せいただけます。」 This matches the home 3PL card's 「まとめてお任せいただける」.",
+     "needs_company_ok": true,
+     "caused_by_draft": false
+    },
+    {
+     "page": "reasons",
+     "section": "POINT 04 closing line, FAQ and CTA band (unchanged)",
+     "kind": "wording",
+     "severity": "low",
+     "issue": "「まずは」 appears three times on one scroll. Now that the plainer POINT bodies sit around it, the repeated invitation stands out as template.",
+     "evidence": "POINT 04: 「…という場合も、まずはお声がけください。」 FAQ answer: 「エリア外への輸送についても、まずはご相談ください。」 CTA: 「まずはお気軽にお問い合わせください。」 Raised by the format lens in check-results.",
+     "fix": "POINT 04: 「「物流のどこから相談すればよいか分からない」という場合も、お声がけください。」",
+     "needs_company_ok": true,
+     "caused_by_draft": false
+    }
+   ],
+   "keep": [
+    "Home POINT 04 「倉庫で保管・流通加工した荷物を、そのまま当社の車両で運びます。在庫のことも配送のことも、同じ窓口でご相談いただけます。」 says what physically happens, not 一貫して/スムーズ. Keep it, with 「倉庫で」 dropped.",
+    "No block ends on a value line any more (当社の誇りです, すべての業務の基本です, 本業に専念). Every paragraph now ends on a fact or an offer. Do not let them back in.",
+    "「欠かさず／欠かしません」 is removed from the safety text. This is right, given the 点呼 penalty the site has to publish.",
+    "会社案内 「約35名が働いています」 reads as people, not a headcount.",
+    "reasons POINT 04 keeps the company's 「ため」 and 「責任の所在が明確です」. The standard written forms (いずれか, 現在は, ため) were rightly kept over the spoken ones.",
+    "The business page lead matches the style guide's fixed 事業内容 description word for word.",
+    "The four home service cards are one sentence each and end differently (対応しています／お引き受けします／行います／です). That is the reference card form.",
+    "The new reasons lead uses the right humble form, 「お取引を続けていただいております」. Only its placement is wrong.",
+    "The 3PL text keeps the company's order and only drops the stock 本業に専念 line."
+   ]
+  }
+ },
+ {
+  "lens": "structure",
+  "result": {
+   "verdict": "The skeleton is what a professionally built Japanese corporate site looks like. Each page has one h1, a section order that matches the references (services, then reasons, area, fleet, recruit, company, news, contact), a contact link on every service block, and no 。 in any heading. What holds it back is that paper became reason 01 on two pages while the structure around it stayed as it was. The link still says 沿革を見る and the picture is the office. The new long-customer line sits on top of the 1975 figure instead of under the four reasons. business.html gives paper only half a sentence. The second weakness is repetition built into blocks: the inspection schedule appears three times in one scroll on 選ばれる理由, the 3PL section says its two points three times, and the home 車両・設備 band is one sentence in a full-width band.",
+   "findings": [
+    {
+     "page": "reasons",
+     "section": "数字で見る三豊運輸 / 三豊運輸が選ばれる4つの理由 (the new lead line)",
+     "kind": "structure",
+     "severity": "high",
+     "issue": "The new lead 「多くのお客様に、長年にわたりお取引を続けていただいております。」 is not where the draft page says it goes. In the mock it is a lead under h2 「数字で見る三豊運輸」, directly above the 創業 1975年 tile. There it reads as a caption to the founding year, which leans on years against the owner's rule. Meanwhile the 4つの理由 intro, where it was meant to go, has no lead at all.",
+     "evidence": "shots/site-mock/draft/reasons.html line 139: <p class=\"mock-lead\"> inside #numbers, before ul.figures (current/reasons.html has no such line). The draft page (evidence/2026-12-16-wording-reasons-business/index.html) says 'New lead, under 「三豊運輸が選ばれる4つの理由」'. ours-reasons-draft-desktop-01.jpg: the line sits right over 1975年. The .rs-intro sec-head is an h2 alone in the left half beside the 関越 photo, with about 260 px (at 960) of empty column. ours-reasons-draft-phone-01.jpg: on a phone too the line is the caption of 1975年. References put the lead under the strengths heading itself: shoun-s.co.jp/initiative/strengths (私たちの強み, then a lead paragraph, then the reasons), izumiunyu.co.jp Strength (「お客様と共に。」 lead, then 01), mitaka-soko.co.jp/strength (lead banner, then reasons).",
+     "fix": "Remove the line from #numbers. Put it in .rs-intro .sec-head under h2#reasons-title as <p class=\"sec-lead\">多くのお客様に、長年にわたりお取引を続けていただいております。その理由を、4つにまとめました。</p>. The second sentence is a bridge to POINT 01–04 and carries no fact. Drop it if the company wants the claim alone.",
+     "needs_company_ok": true,
+     "caused_by_draft": true
+    },
+    {
+     "page": "index",
+     "section": "三豊運輸が選ばれる理由 POINT 01 (more-link)",
+     "kind": "structure",
+     "severity": "high",
+     "issue": "Under the new heading 「印刷物・原紙の輸送と保管」 the home card still links 「沿革を見る」 (company.html#history). A buyer who clicks the paper reason lands on the founding history. Draft 2 settles this link for reasons.html only. The home draft says links were outside its pass, so after both drafts the two pages would point the same reason at different places.",
+     "evidence": "shots/site-mock/draft/index.html line 203: <a class=\"link-arrow\" href=\"company.html#history\">沿革を見る</a>. Draft 2 for reasons (format and fidelity checkers) picks 「倉庫設備・荷役機器を見る」 → fleet.html#equipment. That section is the one page that proves the reason: ロールクランプ 1台 (板橋) and 3台 (志木). COPY-STYLE §3 requires the POINT headings to match between home and reasons, so the links under them should match too.",
+     "fix": "index.html POINT 01: <a class=\"link-arrow\" href=\"fleet.html#equipment\">倉庫設備・荷役機器を見る</a>, the same as reasons.html POINT 01.",
+     "needs_company_ok": false,
+     "caused_by_draft": true
+    },
+    {
+     "page": "index",
+     "section": "車両・設備 (#fleet band)",
+     "kind": "layout",
+     "severity": "medium",
+     "issue": "A full-width band holds only the h2, one sentence and a button. It has no picture, no figures and nothing about 設備, though 設備 is half its title. Its sentence repeats reason 02 from two sections above, and both link to fleet.html. It reads as an unfinished section.",
+     "evidence": "ours-index-draft-desktop-02.jpg: the band is about 240 px tall at 960 (about 360 px at 1440), with the left column holding only the h2 and the right only three lines. index.html lines 268–281. The CLIENT-QUESTIONS B-5 memo (line 164) says the home 車両・設備 block was built to carry the per-type truck counts (figure.lineup-fig, 案5). That figure is no longer in public_html/index.html. The reference studies: kanouya lists its fleet by type and count, 'Spec lists with a count are easy to trust'. marushou-unyu and nagaokaunsou put 坪 figures in the warehouse blurb.",
+     "fix": "Fill the band from facts already on fleet.html. Row 車両: 軽1BOX車 11台／2t箱車 9台／3tウイング車 3台／4tウイング車 3台／7tウイング車 2台／13t大型ウイング車 4台 (publish only once B-5 is answered). Row 倉庫: 本社（板橋）990㎡／志木営業所 1,460㎡（加工所 270㎡）, ロールクランプは両倉庫に. If B-5 stays unanswered, remove the band and add 「車両・設備を見る」 as a second button beside 「拠点・配送エリアを見る」 in #network.",
+     "needs_company_ok": true,
+     "caused_by_draft": false
+    },
+    {
+     "page": "reasons",
+     "section": "よくあるご質問 (#faq)",
+     "kind": "structure",
+     "severity": "medium",
+     "issue": "The FAQ sits on the strengths page, but its three questions (少量, 対応エリア, 見積) are questions a buyer asks just before contacting. Those buyers are on business.html, and its ご依頼の流れ block sends them away to reasons.html#faq at the exact step where they should contact. The questions planned in E-2 (土日祝, 何日前, 見学) are the same kind.",
+     "evidence": "business.html line 292: the button 「よくあるご質問を見る」 → reasons.html#faq, next to the form button. The home reasons sec-head and the footer also point to reasons.html#faq. Reference study (check-results.json, 2026-12-16, FAQ pattern): 'No site has a FAQ inside the strengths page'. daiwabutsuryu puts about 25 Q&A on its warehouse service page and 5 on processing, and meisho-unyu has a service FAQ. CLIENT-QUESTIONS E-2 (line 345) adds purchase questions.",
+     "fix": "Move section#faq unchanged to business.html, directly after #flow, keeping id=\"faq\". Add 「よくあるご質問」 to business.html's page-index. Point the home link 「よくあるご質問」, the footer link and the CTA links at business.html#faq. On business.html the flow button becomes an in-page link or goes. On reasons.html, remove the page-index item and the section.",
+     "needs_company_ok": false,
+     "caused_by_draft": false
+    },
+    {
+     "page": "reasons",
+     "section": "POINT 03 text vs its bullets vs 品質と安全を支える体制",
+     "kind": "structure",
+     "severity": "medium",
+     "issue": "Draft 2 adds the inspection schedule to the POINT 03 body. The same schedule is the bullet just below it, and again the link card in the next section, so a reader sees it three times in one scroll. The draft's own format checker warned against exactly this.",
+     "evidence": "draft reasons.html line 197 (body: 車両の日常点検と3か月ごとの定期点検), line 200 (bullet: 始業前の日常点検と3か月ごとの定期点検), line 234 (card: 始業前の日常点検と、法令で定められた3か月ごとの定期点検を実施しています). ours-reasons-draft-desktop-02.jpg shows all three between y≈300 and y≈1030. check-results.json (2026-12-16), format lens page_level: 'the four link cards below repeat POINT 03's bullets nearly item for item. That is why the R3 body should not carry the inspection schedule too.'",
+     "fix": "Body back to the company's own list, without the schedule: 「乗務前後の対面点呼と健康チェック、車両の定期点検、定期的な安全研修を行っています。安全をドライバー一人ひとりの注意力だけに頼らず、会社の仕組みとして支えています。」 Only 「欠かしません」 is gone, and the F-4 second sentence is kept word for word. The schedule stays in the bullet and the card.",
+     "needs_company_ok": true,
+     "caused_by_draft": true
+    },
+    {
+     "page": "reasons",
+     "section": "POINT 04 (body and more-link)",
+     "kind": "structure",
+     "severity": "medium",
+     "issue": "The body ends by inviting contact, 「…という場合も、まずはお声がけください。」, but its only link is 「事業内容を見る」 to the top of business.html. The invitation has no action next to it. On home, POINT 04 also links to the top of business.html, although its subject, one window from storage to transport, is the 3PL section.",
+     "evidence": "draft reasons.html lines 213 and 218. index.html line 221 (href=\"business.html\"). The home service card already uses 「3PLの対応内容」 → business.html#threepl (line 183). COPY-STYLE §3: in-body contact links read 「お問い合わせフォームへ」.",
+     "fix": "reasons.html POINT 04: two links, <a class=\"link-arrow\" href=\"business.html#threepl\">3PLの対応内容</a> and <a class=\"link-arrow\" href=\"contact.html#form\">お問い合わせフォームへ</a>. index.html POINT 04: <a class=\"link-arrow\" href=\"business.html#threepl\">3PLの対応内容</a>.",
+     "needs_company_ok": false,
+     "caused_by_draft": false
+    },
+    {
+     "page": "business",
+     "section": "01 輸送・配送 (body paragraph)",
+     "kind": "structure",
+     "severity": "medium",
+     "issue": "Paper is now the first reason on home and 選ばれる理由, but business.html, where a buyer checks whether their cargo fits, has it only as the tail clause of the third sentence in the 輸送 paragraph, behind 「大手企業様の専属配送のほか」. It has no paragraph or anchor of its own, and nothing in the page index. A buyer who reads POINT 01 and opens 事業内容 cannot find it at a glance.",
+     "evidence": "draft business.html line 158: one paragraph of three sentences, with paper in the last. ours-business-draft-desktop-01.jpg (y≈760–800): the paper words are lines 3–4 of a 4-line grey paragraph. The tags 主な取扱品 「印刷物」「原紙（平判・巻取紙）」 sit lower in a list of four. The roll clamp appears on this page only as the bare tag 「ロールクランプ」 under 倉庫 設備 (line 183).",
+     "fix": "Split the sentence. Paragraph 1 ends: 「…ご提案します。大手企業様の専属配送も承っています。」 New paragraph <p id=\"paper\">: 「紙に特化した配送部門では、印刷物や原紙（平判・巻取紙）などのパレット輸送を承っています。」 In #warehouse 設備, change 「ロールクランプ」 to 「ロールクランプ（巻取紙用）」. Both rest on B-3, so they go to the company with it.",
+     "needs_company_ok": true,
+     "caused_by_draft": true
+    },
+    {
+     "page": "reasons",
+     "section": "POINT 01 and POINT 04 pictures",
+     "kind": "visual",
+     "severity": "medium",
+     "issue": "Draft 2 says POINT 01's picture must change but names no replacement. The office illustration (事務所の建物) under a paper-haulage reason is the most visible mismatch on the page. The same office art is also the 会社案内 picture on home, so one building stands for both 'paper' and 'the company'.",
+     "evidence": "draft reasons.html line 161: art-office-800.jpg, alt 「事務所の建物（イラスト）」. assets/img holds only six illustrations (art-transport, art-warehouse, art-processing, art-loading-bay, art-itabashi-exit, art-office), and none shows paper. art-loading-bay is not used on reasons.html.",
+     "fix": "Swap within the existing set. POINT 01 gets art-warehouse (alt 「倉庫の搬入口に着いたトラック（イラスト）」), which fits 輸送と保管. POINT 04 gets art-loading-bay (alt 「倉庫の荷捌き場に並ぶトラック（イラスト）」): trucks at the warehouse docks, which is 保管から配送まで. Add 「巻取紙・平判の保管と荷役（ロールクランプ）」 to the photo list in CLIENT-QUESTIONS (line 132) so a real photo can replace it.",
+     "needs_company_ok": false,
+     "caused_by_draft": true
+    },
+    {
+     "page": "business",
+     "section": "page head lead + 事業概要",
+     "kind": "structure",
+     "severity": "medium",
+     "issue": "After B1 and B2, the page opens with two consecutive statements that list the same services. The 事業概要 lead adds only 在庫管理, which is in #warehouse anyway. B3's area sentence is then repeated four lines later as the opening of 輸送. The overview section has almost nothing of its own.",
+     "evidence": "ours-business-draft-desktop-01.jpg: y≈184 「輸送・配送から倉庫保管、流通加工、3PLまで、物流業務をお引き受けしています。」, then y≈392 「当社は輸送に加え、倉庫での保管・流通加工・在庫管理も行っています。」, then y≈484 the area sentence, then y≈742 「関東1都6県と新潟県新潟市方面への輸送に対応しています。」. The format checker (check-results.json 2026-12-16) flagged the area repeat ('one fact, one home per page'), and draft 2 left it in place.",
+     "fix": "Drop the B2 sentence. The 事業概要 body becomes <p class=\"lead\">輸送・倉庫保管・流通加工は、いずれかひとつだけでも、組み合わせてもご依頼いただけます。</p><p>本社（板橋）・志木営業所・入間営業所の3拠点から、関東1都6県と新潟県新潟市方面への輸送を行っています。</p>. The 輸送 body opens 「定期便・ルート配送を中心に、荷量・納期・荷姿に合わせた輸送方法をご提案します。」",
+     "needs_company_ok": true,
+     "caused_by_draft": true
+    },
+    {
+     "page": "index",
+     "section": "三豊運輸が選ばれる理由 (phone order)",
+     "kind": "mobile",
+     "severity": "low",
+     "issue": "At 390 px the button 「選ばれる理由を見る」 and the link 「よくあるご質問」 come before POINT 01, so the reader is offered the exit before reading anything. After POINT 04 there is no onward link.",
+     "evidence": "ours-index-draft-phone-02.jpg: the button at y≈950 and the FAQ link at y≈1010, then POINT 01 starts at y≈1060. index.html lines 195–196 sit in .sec-head, before ol.points. The 事業内容 section already puts its more-link 「ご依頼の流れ」 after the cards.",
+     "fix": "Below 768 px, show .sec-head .more-row after ol.points (CSS order on the split container, or a second copy of the row after the list with the first hidden on phones). Desktop stays as it is.",
+     "needs_company_ok": false,
+     "caused_by_draft": false
+    },
+    {
+     "page": "index",
+     "section": "会社案内 (lead + 沿革 link card)",
+     "kind": "wording",
+     "severity": "low",
+     "issue": "The draft says this block is now the one place in the page body that gives the founding year. It gives it twice: in the lead, and in the 沿革 card beside it. With the hero tag and sub, 昭和50年 appears four times on the home page, against the owner's rule not to lean on years.",
+     "evidence": "draft index.html line 306 「昭和50年（1975年）に東京・板橋で創業しました。」 and line 313 「昭和50年の創業から現在までの歩みです。」. grep finds 昭和 6 times in draft index.html.",
+     "fix": "沿革 card text: 「創業から現在までの歩みです。」",
+     "needs_company_ok": false,
+     "caused_by_draft": false
+    },
+    {
+     "page": "index",
+     "section": "選ばれる理由 POINT 01 card (2×2 grid balance)",
+     "kind": "layout",
+     "severity": "low",
+     "issue": "In the 2×2 grid, POINT 01 is now twice as long as the others, so its card runs 5 lines beside a 3-line card. POINT 03 has 2 lines beside POINT 04's 4. The grid looks uneven on desktop.",
+     "evidence": "Measured from draft index.html: point-text lengths 92 / 57 / 43 / 59 characters. ours-index-draft-desktop-01.jpg: card 02 has about 60 px of empty space under its text. Reference reason bodies on top pages are 1–2 sentences of 40–120 characters (shutoken, kanouya; check-results.json 2026-12-16).",
+     "fix": "Home only (reasons.html keeps the full text): 「紙に特化した配送部門で、印刷物や原紙（平判・巻取紙）などのパレット輸送と、平判・巻取紙の保管を承っています。」 (54 characters). The roll clamp then lives on reasons.html and in the 車両・設備 band (see that finding). Do it only together with that band fix, so the clamp does not leave the home page.",
+     "needs_company_ok": true,
+     "caused_by_draft": true
+    },
+    {
+     "page": "business",
+     "section": "04 3PL・物流アウトソーシング",
+     "kind": "structure",
+     "severity": "low",
+     "issue": "One section says the same two things three times: the body sentence, two tags, and the diagram's footer. The diagram caption also restates the warehouse and fleet figures given in 01 and 02. (The repeated 「ひとつの窓口」 is already raised by the checkers.)",
+     "evidence": "draft business.html line 219 「担当者がコストや業務効率の改善をご提案し、運用の設計からお手伝いします。」, line 221 tags 「物流コストの改善提案」「担当者による運用設計」, line 262 「担当者による運用設計と、物流コストの改善提案」, line 270 「倉庫は本社（板橋）と志木営業所の2拠点、車両は自社で保有する32台です。」",
+     "fix": "主な対応内容 keeps 「物流業務の一括受託」「繁忙期の増車対応」 and drops the two tags that the diagram footer already carries.",
+     "needs_company_ok": true,
+     "caused_by_draft": false
+    },
+    {
+     "page": "reasons",
+     "section": "POINT 01 (body vs info-checks)",
+     "kind": "structure",
+     "severity": "low",
+     "issue": "The three new bullets repeat the two body sentences noun for noun (transport, storage, clamp), so the block says everything twice. The checkers flagged this pattern on POINT 03, and draft 2 builds it into the new POINT 01.",
+     "evidence": "draft reasons.html line 166 (body) and lines 168–170 (bullets). The reference study counts reason bullets on only 4 of 26 sites, and the human-sounding ones carry something the body does not.",
+     "fix": "Make the body one sentence and let the bullets carry the clamp: 「紙に特化した配送部門で、印刷物や原紙（平判・巻取紙）などをパレットで輸送し、平判・巻取紙の保管も承っています。」 Bullets unchanged.",
+     "needs_company_ok": true,
+     "caused_by_draft": true
+    },
+    {
+     "page": "reasons",
+     "section": "数字で見る三豊運輸 (figure order)",
+     "kind": "structure",
+     "severity": "low",
+     "issue": "The first figure on the 選ばれる理由 page is 創業 1975年, so the page's first big number is the year, which the owner asked not to emphasise.",
+     "evidence": "draft reasons.html lines 142–145: 創業, 保有車両, 拠点, 従業員. ours-reasons-draft-desktop-01.jpg.",
+     "fix": "Reorder the tiles: 保有車両 32台, 拠点 3拠点, 従業員 約35名, 創業 1975年. Same tiles, no wording change.",
+     "needs_company_ok": false,
+     "caused_by_draft": false
+    },
+    {
+     "page": "business",
+     "section": "03 流通加工 (links)",
+     "kind": "structure",
+     "severity": "low",
+     "issue": "流通加工 is the only service block with a single link (contact). 輸送 and 倉庫保管 each give three, including one to proof on another page. The processing room's facts are on fleet.html#equipment (志木 加工所 270㎡), but nothing leads there.",
+     "evidence": "draft business.html line 205 (one link) vs lines 164 and 186 (three each). fleet.html #equipment: 「加工所 270㎡（82坪）」.",
+     "fix": "Add <a class=\"link-arrow\" href=\"fleet.html#equipment\">倉庫設備・荷役機器を見る</a> before 「流通加工について相談する」.",
+     "needs_company_ok": false,
+     "caused_by_draft": false
+    },
+    {
+     "page": "all three",
+     "section": "English eyebrow labels (en-label)",
+     "kind": "visual",
+     "severity": "low",
+     "issue": "There is no rule for when a section gets an eyebrow. reasons.html labels its page head 「Reason」 and then its first section 「Reasons」. 数字で見る and 品質と安全を支える体制 have none, while FAQ has one. On business.html 事業概要 and 関連ページ have none, Flow has one, and the services use 「01 Transport」. Home labels every section.",
+     "evidence": "grep en-label: reasons.html lines 120 (Reason), 154 (Reasons), 244 (FAQ); business.html lines 120 (Service), 280 (Flow); index.html labels all eight sections.",
+     "fix": "One rule: on sub-pages an eyebrow only on the page head and the shared Contact band. Remove 「Reasons」, 「FAQ」 and 「Flow」 inside reasons.html and business.html. Home keeps its labels.",
+     "needs_company_ok": false,
+     "caused_by_draft": false
+    }
+   ],
+   "keep": [
+    "Home section order 事業内容 → 選ばれる理由 → 拠点・配送エリア → 車両・設備 → 採用 → 会社案内 → お知らせ → お問い合わせ帯. It matches the references (kline1999 puts its reasons right under the hero, daiwabutsuryu its services).",
+    "Heading hierarchy is clean on all three pages: one h1, an h2 per section, h3 per card or point or step, and no 。 in any heading.",
+    "Every business.html service block ends in its own 「〜について相談する」 link with the type pre-filled (contact.html?type=…). The flow block adds phone hours and the form button. This is the strongest contact path on the site.",
+    "Each reason has picture, heading, body and a link to the page that proves it (fleet.html, safety.html). The pattern is right, only POINT 01's target and picture need fixing.",
+    "Home service cards: a 2–8 character noun heading and a one-sentence blurb of 30–45 characters, with an anchor link into business.html. This is the form 20 of the reference sites use.",
+    "The home 拠点・配送エリア block (map with legend, the full prefecture list, three bases with address and role) is the most complete section on the page; keep it as built.",
+    "POINT headings are identical between home and 選ばれる理由 (POINT 03 apart, by the style guide's rule), and the service lead sentence matches between home and business.",
+    "The shared Contact band with phone, hours and form, the sticky phone/form bar on phones, and the header's always-visible お問い合わせ."
+   ]
+  }
+ },
+ {
+  "lens": "visual",
+  "result": {
+   "verdict": "Taken as a whole, the drafts don't hurt the design. Card heights, the grid, spacing and type scale all hold on desktop and phone, and the shorter texts on business.html read more cleanly than before. What lets them down is finish. The mock swaps replaced texts as plain strings and dropped the site's <span class=\"nw\"> phrase guards, so place names, numbers and katakana words now break in the middle (平/判, 板/橋, 約/35名, パ/レット, 拠/点) and two-character widows appear (ます。). POINT 01, now about paper, still carries the old history reason's office picture and 沿革を見る link. I measured the breaks with a character-by-character line walker on the mock pages at 1440 and 390 px; the numbers in the evidence column come from that run. One caution: mid-word breaks inside long body paragraphs are normal in Japanese typesetting and were already there before the drafts. The fixes below cover only the places a buyer would notice: short card and list text, proper nouns and numbers, widows, and lines that start with a particle.",
+   "findings": [
+    {
+     "page": "reasons",
+     "section": "選ばれる4つの理由 – POINT 01 (picture and link)",
+     "kind": "structure",
+     "severity": "high",
+     "issue": "The new paper reason still shows the old reason's picture and link. The picture is the office-building illustration (art-office, alt 「事務所の建物（イラスト）」, class is-office), which fitted 創業から半世紀. The link 「沿革を見る」 goes to company.html#history. Neither has anything to do with printed matter, base paper or roll clamps. This is the first block on the page, right under the intro photo, and a buyer reads the picture before the text. The draft page says both must change but gives no replacement.",
+     "evidence": "draft/reasons.html line 161 <figure class=\"rs-pic is-office\"><img src=\"assets/img/art-office-800.jpg\" … alt=\"事務所の建物（イラスト）\"> and line 172 <a class=\"link-arrow\" href=\"company.html#history\">沿革を見る</a>; screenshot ours-reasons-draft-desktop-01 and -phone-01. In the references, each reason has its own matching picture (kline1999.jp 「ケーラインが選ばれる理由」: four tiles, four different photos or icons).",
+     "fix": "Link: <a class=\"link-arrow\" href=\"fleet.html#equipment\">倉庫設備・<span class=\"nw\">荷役機器を見る</span></a>. That label already exists on business.html, and fleet.html#equipment is where the roll clamps are counted (ロールクランプ 1台 / 3台). Picture: the right answer is a new 3:2 illustration in the house style, a roll-clamp forklift holding a 巻取紙 roll beside palletised 平判, at 960/480/1200 widths, alt 「巻取紙をつかむロールクランプのフォークリフト（イラスト）」, with the is-office class removed. If nothing new can be drawn before launch, use the one unused picture, art-loading-bay (alt 「倉庫の荷捌き場に並ぶトラック（イラスト）」), rather than the office: it is at least a working dock and not a building front. A real photo of their roll clamp would be stronger still, since most reference sites use real photos; that needs the company.",
+     "needs_company_ok": true,
+     "caused_by_draft": true
+    },
+    {
+     "page": "index",
+     "section": "選ばれる理由 – POINT 01 card link",
+     "kind": "structure",
+     "severity": "high",
+     "issue": "The home page has the same mismatch. The paper card ends with 「沿革を見る」, a history link, on a card that no longer mentions history. The reasons-page note fixes this link there but does not mention the home card.",
+     "evidence": "draft/index.html line 203 <a class=\"link-arrow\" href=\"company.html#history\">沿革を見る</a> under h3 「印刷物・原紙の輸送と保管」; screenshot ours-index-draft-desktop-01 (link sits under the paper text).",
+     "fix": "<a class=\"link-arrow\" href=\"fleet.html#equipment\">倉庫設備・<span class=\"nw\">荷役機器を見る</span></a>. POINT 02 already links to fleet.html at the top of the page; this one lands on #equipment, so the two cards do not duplicate each other.",
+     "needs_company_ok": false,
+     "caused_by_draft": true
+    },
+    {
+     "page": "reasons",
+     "section": "数字で見る三豊運輸 – new lead line",
+     "kind": "layout",
+     "severity": "medium",
+     "issue": "The new lead 「多くのお客様に、長年にわたりお取引を続けていただいております。」 is marked up as <p class=\"mock-lead\">, a class site.css doesn't have. So in the mock it is set at 16px with margin 0, tight under the h2. If the build copies the markup, it ships unstyled and out of rhythm with every other section lead on the site.",
+     "evidence": "draft/reasons.html line 139 <p class=\"mock-lead\">; grep finds no 'mock-lead' in site.css. Measured: w=1200, fs=16px, word-break normal. Every other section lead uses .sec-head > .sec-lead { margin-top:16px; max-width:40em; font-size:var(--fs-lead) } with word-break:auto-phrase.",
+     "fix": "<p class=\"sec-lead\">多くのお客様に、<span class=\"nw\">長年にわたり</span>お取引を続けて<span class=\"nw\">いただいております。</span></p>. Visual note: this sentence sits above four figure tiles (1975 / 32 / 3 / 約35), and none of the tiles is about customers. It reads best as a short one-line lead (it fits on one line at desktop with sec-lead). Don't give it a tile of its own, because there is no number to put in it.",
+     "needs_company_ok": false,
+     "caused_by_draft": true
+    },
+    {
+     "page": "reasons",
+     "section": "POINT 01 body and checklist",
+     "kind": "layout",
+     "severity": "medium",
+     "issue": "The edited text and bullets break inside words and place names. On desktop the body breaks 「平/判」 and leaves a widow 「えています。」. On phone it breaks 「板/橋」. The phone bullets break 「パ/レット輸送」 and 「（板橋・/志木）」, leaving one- or two-word second lines in a checklist, which looks broken. The bullets these replace had nw spans and broke cleanly.",
+     "evidence": "Measured: @1440 body lines 「…などをパレットで輸送しています。平」 / 「判・巻取紙の保管も承り…ロールクランプを備」 / 「えています。」 (96px). @390: 「ています。平判・巻取紙の保管も承り、板」 / 「橋・志木の両方の倉庫に…」; li 「印刷物・原紙（平判・巻取紙）のパ」 / 「レット輸送」; li 「巻取紙用のロールクランプ（板橋・」 / 「志木）」. Current bullets: 「長年お取引いただいている」 / 「お客様が多数」 (clean, spanned). Screens: ours-reasons-draft-desktop-01, ours-reasons-draft-phone-02.",
+     "fix": "Body: 紙に特化した<span class=\"nw\">配送部門で、</span>印刷物や<span class=\"nw\">原紙（平判・巻取紙）</span>などを<span class=\"nw\">パレットで</span>輸送しています。<span class=\"nw\">平判・巻取紙の</span>保管も承り、<span class=\"nw\">板橋・志木の</span>両方の倉庫に、巻取紙の荷役に使う<span class=\"nw\">ロールクランプを</span><span class=\"nw\">備えています。</span> Bullets: <li>印刷物・原紙（平判・巻取紙）の<span class=\"nw\">パレット輸送</span></li> / <li>平判・巻取紙の保管</li> / <li>巻取紙用の<span class=\"nw\">ロールクランプ</span><span class=\"nw\">（板橋・志木）</span></li>",
+     "needs_company_ok": false,
+     "caused_by_draft": true
+    },
+    {
+     "page": "index",
+     "section": "選ばれる理由 – POINT 01 card text",
+     "kind": "layout",
+     "severity": "medium",
+     "issue": "The paper card breaks inside 平判 and inside ロールクランプ on desktop, and inside 平判 and before 「す。」 on phone. At 320px wide it runs to 5 lines against POINT 02's 3. Because .point is a flex column with the link at margin-top:auto, POINT 02 now has about two empty lines above its link; the old row was 4 lines against 3.",
+     "evidence": "Measured @1440 (w=320): 「紙に特化した配送部門で、印刷物や原紙（平」 / 「判・巻取紙）などをパレットで輸送していま」 / 「す。平判・巻取紙の保管も承り、板橋・志木の」 / 「両方の倉庫に、巻取紙の荷役に使うロールク」 / 「ランプを備えています。」. POINT 02 = 3 lines. CSS line 470 .point{display:flex;flex-direction:column} and .point .link-arrow{margin-top:auto}. Screens: ours-index-draft-desktop-01, ours-index-draft-phone-02.",
+     "fix": "Spans (same pattern as reasons): 紙に特化した<span class=\"nw\">配送部門で、</span>印刷物や<span class=\"nw\">原紙（平判・巻取紙）</span>などを<span class=\"nw\">パレットで</span>輸送しています。<span class=\"nw\">平判・巻取紙の</span>保管も承り、<span class=\"nw\">板橋・志木の</span>両方の倉庫に、巻取紙の荷役に使う<span class=\"nw\">ロールクランプを</span><span class=\"nw\">備えています。</span>. Optional, for the company: the home card is a summary, and 平判・巻取紙 appears twice in it. A 4-line version that keeps every fact would balance the row, e.g. 「紙に特化した配送部門で、印刷物や原紙（平判・巻取紙）をパレットで輸送しています。平判・巻取紙は板橋・志木の倉庫でお預かりし、荷役用のロールクランプも両方に備えています。」",
+     "needs_company_ok": true,
+     "caused_by_draft": true
+    },
+    {
+     "page": "index",
+     "section": "選ばれる理由 – POINT 03 card text",
+     "kind": "layout",
+     "severity": "medium",
+     "issue": "With the closing line removed, the card text ends on a two-character widow 「ます。」 at both widths. The break also splits 「行って/います」.",
+     "evidence": "Measured @1440 and @390: 「乗務前後の対面点呼と健康チェック、車両の」 / 「日常点検と3か月ごとの定期点検を行ってい」 / 「ます。」 (44px). Screens: ours-index-draft-desktop-01 (bottom) and ours-index-draft-phone-03 (top).",
+     "fix": "乗務前後の対面点呼と<span class=\"nw\">健康チェック、</span><span class=\"nw\">車両の日常点検と</span><span class=\"nw\">3か月ごとの定期点検を</span><span class=\"nw\">行っています。</span> At 320px this becomes 「乗務前後の対面点呼と健康チェック、」 / 「車両の日常点検と3か月ごとの定期点検を」 / 「行っています。」, which is phrase-whole and has no two-character widow.",
+     "needs_company_ok": false,
+     "caused_by_draft": true
+    },
+    {
+     "page": "index",
+     "section": "会社案内 lead",
+     "kind": "mobile",
+     "severity": "medium",
+     "issue": "On phone, the number in 「約35名」 is cut off from 約: 「約」 ends one line and 「35名が働いています。」 starts the next. It is the only place on the home page that gives the head count, and it reads as a typo. The old text had <span class=\"nw\">約35名</span>; the draft dropped it.",
+     "evidence": "Measured @390 (w=358): 「昭和50年（1975年）に東京・板橋で」 / 「創業しました。現在は3拠点で、約」 / 「35名が働いています。」. current/index.html line 643 had <span class=\"nw\">約35名</span>. Screen: ours-index-draft-phone-04.",
+     "fix": "昭和<span class=\"nw\">50年</span>（<span class=\"nw\">1975年</span>）に東京・板橋で<span class=\"nw\">創業しました。</span>現在は<span class=\"nw\">3拠点で、</span><span class=\"nw\">約35名が</span><span class=\"nw\">働いています。</span>",
+     "needs_company_ok": false,
+     "caused_by_draft": true
+    },
+    {
+     "page": "index",
+     "section": "採用 lead (ドライバーと倉庫スタッフを募集しています)",
+     "kind": "layout",
+     "severity": "medium",
+     "issue": "On desktop the line now breaks after 「流通加工）」, so the next line starts with the particle 「は、」, which a Japanese reader sees as a typesetting slip. The old text broke at 「は、/資格・経験を」.",
+     "evidence": "Measured @1440 (w=588): 「…倉庫スタッフ（入出庫・ピッキング・流通加工）」 / 「は、資格も経験も問いません。業務に必要な資格は、」 / 「資格取得支援制度で取得できます。」. Screen: ours-index-draft-desktop-02 (recruit block).",
+     "fix": "…<span class=\"nw\">倉庫スタッフ（入出庫・</span>ピッキング・<span class=\"nw\">流通加工）は、</span><span class=\"nw\">資格も経験も</span><span class=\"nw\">問いません。</span>業務に必要な資格は、<span class=\"nw\">資格取得支援制度で</span><span class=\"nw\">取得できます。</span>",
+     "needs_company_ok": false,
+     "caused_by_draft": true
+    },
+    {
+     "page": "business",
+     "section": "03 流通加工 – body text",
+     "kind": "layout",
+     "severity": "medium",
+     "issue": "On desktop the line splits 「拠/点」, the same word that sits right beside it in 「拠点の間で」. On phone it ends on a two-character widow 「ます。」 and splits 「合わせ/て」. This is a service block a buyer reads closely, so a split word looks careless.",
+     "evidence": "Measured @1440 (w=556): 「納品先ごとの梱包やラベルなどの指定に合わせて仕上げます。保管と同じ拠」 / 「点で作業するため、拠点の間で荷物を運び直す横持ち輸送を減らせます。」. @390: 「…指定に合わせ」 / 「て仕上げます。…」 / 「…横持ち輸送を減らせ」 / 「ます。」 (47px). Screens: ours-business-draft-desktop-02, ours-business-draft-phone-03.",
+     "fix": "納品先ごとの梱包やラベルなどの指定に<span class=\"nw\">合わせて</span><span class=\"nw\">仕上げます。</span>保管と同じ<span class=\"nw\">拠点で</span>作業するため、<span class=\"nw\">拠点の間で</span>荷物を運び直す<span class=\"nw\">横持ち輸送を</span><span class=\"nw\">減らせます。</span>",
+     "needs_company_ok": false,
+     "caused_by_draft": true
+    },
+    {
+     "page": "index",
+     "section": "事業内容 section lead and 輸送・配送 card",
+     "kind": "mobile",
+     "severity": "low",
+     "issue": "The centred section lead on phone breaks 「いずれか / ひとつだけでも」, splitting one phrase across a centred line, which shows more on centred text. The 輸送・配送 card on phone splits 「自社の / 車両で」. On desktop both are fine, with balanced lines of 597 and 514 px.",
+     "evidence": "Measured @390: lead 「輸送・倉庫保管・流通加工は、いずれか」 / 「ひとつだけでも、組み合わせても」 / 「ご依頼いただけます。」; card 「定期便・ルート配送から幹線輸送まで、自社の」 / 「車両で対応しています。」. Screen: ours-index-draft-phone-01.",
+     "fix": "Lead: 輸送・倉庫保管・<span class=\"nw\">流通加工は、</span><span class=\"nw\">いずれかひとつだけでも、</span><span class=\"nw\">組み合わせても</span><span class=\"nw\">ご依頼いただけます。</span> Card: 定期便・ルート配送から<span class=\"nw\">幹線輸送まで、</span><span class=\"nw\">自社の車両で</span><span class=\"nw\">対応しています。</span>",
+     "needs_company_ok": false,
+     "caused_by_draft": true
+    },
+    {
+     "page": "reasons",
+     "section": "POINT 03 and POINT 04 body text",
+     "kind": "mobile",
+     "severity": "low",
+     "issue": "On phone the edited texts split katakana and compound words: 「定期/的な」, 「ドラ/イバー」 in POINT 03; 「そのま/ま」, 「保管から輸送ま/での」, 「責任の所/在」 in POINT 04. On desktop POINT 03 now ends on a widow 「ています。」. The old texts broke mid-word too (「当/社一社」, 「工程/間」), so this is partly pre-existing. It is worth fixing now because these lines are being replaced anyway.",
+     "evidence": "Measured @390 POINT 03: 「…3か月ごとの定期点検、定期」 / 「的な安全研修を行っています。安全をドラ」 / 「イバー一人ひとりの…」; POINT 04: 「倉庫で保管・流通加工した荷物を、そのま」 / 「ま当社の車両で運びます。保管から輸送ま」 / 「での受け渡しを社内で行うため、責任の所」 / 「在が明確です。…」. @1440 POINT 03 last line 「ています。」 (80px). Screens: ours-reasons-draft-phone-02/03, ours-reasons-draft-desktop-02.",
+     "fix": "POINT 03: 乗務前後の対面点呼と<span class=\"nw\">健康チェック、</span>車両の日常点検と<span class=\"nw\">3か月ごとの定期点検、</span><span class=\"nw\">定期的な安全研修を</span>行っています。安全を<span class=\"nw\">ドライバー一人ひとりの</span>注意力だけに頼らず、<span class=\"nw\">会社の仕組みとして</span><span class=\"nw\">支えています。</span> POINT 04: 倉庫で保管・流通加工した荷物を、<span class=\"nw\">そのまま</span>当社の車両で運びます。<span class=\"nw\">保管から輸送までの</span>受け渡しを社内で行うため、<span class=\"nw\">責任の所在が</span><span class=\"nw\">明確です。</span>「物流のどこから相談すればよいか分からない」という場合も、まずはお声がけ<span class=\"nw\">ください。</span>",
+     "needs_company_ok": false,
+     "caused_by_draft": true
+    },
+    {
+     "page": "business",
+     "section": "事業概要 p2 and 02 倉庫保管 p1",
+     "kind": "mobile",
+     "severity": "low",
+     "issue": "On phone, 事業概要 p2 splits 「ひとつだ/けでも」 (the old text split 「ひとつだ/けの」 the same way), and 倉庫保管 p1 splits 「合わせ/て」 and 「保管し/ます」. The second 倉庫保管 paragraph, directly below and unedited, is over-spanned. The two paragraphs side by side show uneven texture: one breaks anywhere, the next is ragged.",
+     "evidence": "Measured @390: p2 「輸送・倉庫保管・流通加工は、いずれかひとつだ」 / 「けでも、組み合わせてもご依頼いただけます。」; 倉庫 p1 「志木営業所を中心に、荷姿や出荷頻度に合わせ」 / 「て置き場所を決め、お預かりした商品を保管し」 / 「ます。…」. Screens: ours-business-draft-phone-01/02.",
+     "fix": "事業概要 p2: <span>輸送・倉庫保管・<span class=\"nw\">流通加工は、</span><span class=\"nw\">いずれかひとつだけでも、</span><span class=\"nw\">組み合わせても</span><span class=\"nw\">ご依頼いただけます。</span></span>… 倉庫保管 p1: 志木営業所を中心に、荷姿や出荷頻度に<span class=\"nw\">合わせて</span><span class=\"nw\">置き場所を決め、</span>お預かりした商品を<span class=\"nw\">保管します。</span><span class=\"nw\">在庫数の管理や</span><span class=\"nw\">棚卸しも行います。</span>",
+     "needs_company_ok": false,
+     "caused_by_draft": true
+    },
+    {
+     "page": "business",
+     "section": "02 倉庫保管 p2 and 04 3PL body",
+     "kind": "mobile",
+     "severity": "low",
+     "issue": "Pre-existing: too many spans cause the opposite problem. 倉庫保管 p2 wraps every phrase in nw, so on phone it goes ragged: 「…全長18mの」 / 「トレーラーが乗り入れ可能な」 / 「荷捌きヤード」 / 「があり、小口から大口まで、幅広い」. One line starts with 「があり」 and several right edges are 60–100 px short. The 3PL text keeps its 「サービスです。」 span, which leaves an 85 px gap after 「受託する」, then splits 「改善/をご提案し」.",
+     "evidence": "draft/business.html line 179: …<span class=\"nw\">全長18m</span>の<span class=\"nw\">トレーラーが</span><span class=\"nw\">乗り入れ可能な</span><span class=\"nw\">荷捌きヤード</span>があり…; measured 3PL @390 「3PLは、物流業務を一括して受託する」 (273 of 358px) / 「サービスです。担当者がコストや業務効率の改善」 / 「をご提案し、…」. Screens: ours-business-current/draft-phone-02 and -03.",
+     "fix": "倉庫 p2: merge the run so the noun keeps its particle: 志木営業所には<span class=\"nw\">全長18mの</span>トレーラーが乗り入れ可能な<span class=\"nw\">荷捌きヤードがあり、</span>小口から大口まで、幅広い<span class=\"nw\">荷量に対応できます。</span> 3PL: <span class=\"nw\">3PL</span>は、物流業務を<span class=\"nw\">一括して受託する</span>サービスです。担当者がコストや業務効率の<span class=\"nw\">改善をご提案し、</span>運用の設計から<span class=\"nw\">お手伝いします。</span> General rule for the author: in body paragraphs of three or more lines, span only numbers with their units, place names, katakana words and the last phrase. Japanese body text may break anywhere else.",
+     "needs_company_ok": false,
+     "caused_by_draft": false
+    },
+    {
+     "page": "reasons",
+     "section": "POINT 01 body vs checklist",
+     "kind": "visual",
+     "severity": "low",
+     "issue": "The checklist repeats the body almost word for word, so 平判・巻取紙 appears four times and ロールクランプ twice in one block, and the parenthesis 「（平判・巻取紙）」 is what forces the bad breaks. Other blocks' checklists add a detail (POINT 03 adds 添乗指導, POINT 04 adds 3PL); this one adds nothing, so the block looks padded beside them.",
+     "evidence": "draft/reasons.html lines 351–355: body 「…印刷物や原紙（平判・巻取紙）などをパレットで輸送…平判・巻取紙の保管も承り…ロールクランプを備えています。」; li 「印刷物・原紙（平判・巻取紙）のパレット輸送」「平判・巻取紙の保管」「巻取紙用のロールクランプ（板橋・志木）」. Screen: ours-reasons-draft-desktop-01.",
+     "fix": "Make the bullets the short version of facts already on the site: <li>紙に特化した<span class=\"nw\">配送部門</span></li> / <li>平判・巻取紙の<span class=\"nw\">保管（板橋・志木）</span></li> / <li>ロールクランプ<span class=\"nw\">（板橋1台・志木3台）</span></li>. The counts come from fleet.html's 荷役機器 table, so no fact is added; the company should confirm before the counts go on this page.",
+     "needs_company_ok": true,
+     "caused_by_draft": true
+    },
+    {
+     "page": "all three",
+     "section": "Illustrations across home, 選ばれる理由 and 事業内容",
+     "kind": "visual",
+     "severity": "low",
+     "issue": "Pre-existing: the same five drawings carry all three pages. art-transport appears on the home 輸送 card, reasons POINT 02 and business 01; art-warehouse on the home 倉庫 card, reasons POINT 04 and business 02; art-itabashi-exit on home 採用 and reasons POINT 03; art-office on home 会社案内 and reasons POINT 01. A buyer clicking home → reasons → business sees the same trucks three times, and the reasons blocks read as filler rather than evidence. The reference sites all show their own trucks, depots and people in photos.",
+     "evidence": "draft/reasons.html lines 161/177/192/208 vs index.html service cards and recruit/company blocks; assets/img holds only art-itabashi-exit, art-loading-bay, art-office, art-processing, art-transport, art-warehouse plus three road photos. Reference sheets refs-desktop-1..3 (nakayama-transport.com, saitama-haisou.co.jp, kasuga1969.co.jp, kline1999.jp, daiwabutsuryu.co.jp all use real photos).",
+     "fix": "Keep the illustration style; it is coherent and suits the hero film. Give each reason block its own scene. POINT 01: roll clamp and 巻取紙 (see the first finding). POINT 03: a 点呼 or pre-trip inspection scene, not the 板橋出口 street already used for recruiting. Reuse on the home page is acceptable, but no picture should appear on all three pages. When the company can supply photos, put one real photo of their own warehouse or fleet in the reasons intro next to the expressway photo.",
+     "needs_company_ok": true,
+     "caused_by_draft": false
+    },
+    {
+     "page": "index",
+     "section": "車両・設備 band",
+     "kind": "layout",
+     "severity": "low",
+     "issue": "Pre-existing, untouched by the drafts: the FLEET band puts the heading at the bottom of the left column and the text and button at the top of the right column. The two columns don't line up, and the band leaves about 120 px of empty space above and below on desktop. It looks like a section that lost its picture.",
+     "evidence": "Screens ours-index-current-desktop-02 and -draft-desktop-02: 「車両・設備」 h2 at y≈830 (960-scale), lead at y≈771, button at y≈830; band height ≈240px with no image.",
+     "fix": "Align the two columns at the top (align-items:start on the band's grid, h2 in line with the first text line), or give the band the lineup picture that fleet.html already uses and lay it out like the 拠点・配送エリア block above it.",
+     "needs_company_ok": false,
+     "caused_by_draft": false
+    }
+   ],
+   "keep": [
+    "Service cards on home: the shorter 輸送・配送 text (2 lines against 3) is fine because .svc-card pushes every link to the bottom, so all four links still share one baseline on desktop (y≈942 in both versions).",
+    "business.html is calmer in the draft: the page-head lead fits one line at desktop (689px), the 事業概要 lead drops to 2 lines, and the 3PL text to 2. The service blocks now balance their pictures better than before.",
+    "The site's type system: Zen Old Mincho on h1/h2, sans for h3/body, 15–16px body at line-height 1.8–1.85, and auto-phrase plus text-wrap:balance on headings. Headings never broke badly in any measurement; keep this and don't put auto-phrase on long body paragraphs.",
+    "The reason blocks' alternating picture/text grid (rs-item, 4/8 columns, picture side alternating) and the home 2×2 POINT grid with the reasons heading and buttons on the left read as professionally as the better references (kline1999.jp, izumiunyu.co.jp).",
+    "The 1-row reasons page index chips and the four figure tiles (1975年 / 32台 / 3拠点 / 約35名) are clean and specific. Keep them; just style the new lead with .sec-lead.",
+    "The existing <span class=\"nw\"> convention is the right cross-browser tool (iPhone Safari ignores word-break:auto-phrase). The fix is to reapply it with restraint, not to replace it."
+   ]
+  }
+ }
+]
