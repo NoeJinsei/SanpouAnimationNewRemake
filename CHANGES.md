@@ -2129,3 +2129,24 @@ to the top edge; in a phone's strip for about 4 s (half or more of it in open sk
 for 3.1). That is the pace of a calm crossing for a hero: well over the second or so the eye needs to
 read it as a plane, and nowhere near a dart; and it still clearly gathers speed. Slowing the climb for
 a phone would bring back the crawl he asked to lose, so the phone figure stays as it is.
+
+## Round 14 (2026-12-15): the depot's name reads across
+
+The owner: "Having it top to bottom (vertical) looks odd so I wanted to make it horizontal." Part
+`r14-depot-name`; before/after pictures on `evidence/2026-12-15-r14-depot-name/index.html`. **Waiting for the
+owner's verdict.**
+
+- **The depot of scene 05:** the stair core (x 1092 to 1166, top 734) with 三豊運輸 written downward in
+  46 px is gone. The office is one block from x 956 to 1176, top 776, three ribbons of glazing of seven
+  panes each (y 844, 886, 928), the two entrances as they were. The name is on a navy band across its top
+  (x 988 to 1168, y 784 to 834, `whSign`, lit edge on top, a 3.5 px shade under it), 36 px, weight 800,
+  letter spacing 6, white: the same navy and white as the scene 02 sign. The roof plant (x 1118 to 1166,
+  top 752) moved to the right end. Dock hall, docks, shutter, trucks: unchanged.
+- **Why the band sits right:** a phone's left edge drifts from stage x 942 to 994, so the text starts at
+  x 999. The band's right edge lines up with the glazing's.
+- **Checks:** `loop-check` 6,240 moments, every node the same 52 s later; `what-moves 32000 84000` 0.00 %;
+  `same-check` scenes 01 to 04: the picture is the same at every moment (the only node difference is the
+  hidden finale's child count under the map, 7 to 4); `cloud-check` 0 clouds below a roof;
+  `plane-visible` half or more 2.5 s (2.4), 80 % 1.7 s (1.6), a quarter 3.1 s (3.1); `node-count` finale
+  941 (944); `check-viewer` 0 console errors; `check-seams`; the loop and buttons in the real player on a
+  phone; `motion-check` 27000 to 84000 0 frozen steps, 0 pops; `sha256sum -c` 7 of 7.

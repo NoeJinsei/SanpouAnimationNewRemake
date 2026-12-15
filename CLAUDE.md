@@ -230,7 +230,7 @@ loading strips; its new-versus-old lines are in the script. Details and check nu
   composed again under its climb line (it was `y = 968 - 0.56 (x - 614)`; since the fix below the climb is
   steeper, `PLANE.SLOPE` 0.92, so every roof has more room, but still think of the plane before raising any
   roof in `cityFinale()` or anything at the airport); the airport; the Sanpou depot with
-  三豊運輸 written downward on a navy band; two-axle road trucks.
+  三豊運輸 on a navy band (written downward until round 14; across since then); two-axle road trucks.
 - **Values** (`r4-values`): `CITY_LOOK` and `CITY_HAZE` widened from navy to air.
 - **The batch was accepted, and four fixes were made on it (2026-11-15, parts `r5-*`, one commit each,
   shown together on the same review page under "The four fixes"; accepted, and round 6 below builds on
@@ -665,6 +665,23 @@ The clouds were not touched. The loop is intact (`what-moves round2 32000 84000`
   the last of the drawing leaves the stage, not when the gear passes x 1860** (it is out of sight by then).
 - `films/remake-4.mp4` is the film after this round; remake-1, remake-2 and remake-3 are untouched. The
   remake's two recordings on the film page were made again.
+
+## Round 14 (2026-12-15): the depot's name reads across. Waiting for the owner's verdict
+
+His words: "Having it top to bottom (vertical) looks odd so I wanted to make it horizontal." The building
+is the Sanpou depot of scene 05, the only one with the name written downward (scene 02's warehouse sign
+already reads across, and the map's depots carry name cards). Part `r14-depot-name`; pictures on
+`evidence/2026-12-15-r14-depot-name/index.html`. **Check his verdict before building on it.** Done in Opus
+5.5 (the owner moved the session off Fable to save his usage), following Fable's rules.
+
+- The narrow stair core is gone; the office is one wide block (x 956 to 1176, top 776) with a navy name
+  band across its top (x 988 to 1168, y 784 to 834, its right edge on the glazing's), 三豊運輸 in 36 px
+  white type, one text node (it was four). The roof plant stands at the right end (top 752).
+- **A phone decides where the name goes:** its left edge drifts from stage x 942 to 994, so the text
+  runs from x 999 to 1163 and all four characters are in every phone frame. Do not move the band left.
+- The depot's right end is 18 px lower than the core was, so a phone sees the plane in open sky a little
+  longer: half or more for 2.5 s (2.4), 80 % for 1.7 s (1.6). Loop, scenes 01 to 04, clouds unchanged.
+- Nodes: the finale has 3 fewer (941, was 944).
 
 ## WHERE IT STANDS WHEN YOU PICK THIS UP (2026-11-17, the owner logged off)
 
