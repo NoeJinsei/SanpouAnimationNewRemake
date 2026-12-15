@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>選ばれる理由・事業内容の文章：書き直し案 2（2026-12-16）</title>
+<style>
+  :root { --ink: #13263f; --soft: #51627c; --line: #d5dde8; --bg: #f4f7fb; --card: #ffffff; --new: #e9f6ee; --old: #fbeeee; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.75 "Noto Sans JP", "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 32px 16px 80px; }
+  h1 { font-size: 26px; line-height: 1.3; margin: 0 0 8px; }
+  h2 { font-size: 20px; margin: 44px 0 8px; padding-top: 16px; border-top: 3px solid var(--ink); }
+  p, ul, ol { max-width: 80ch; }
+  .lead { color: var(--soft); }
+  table { border-collapse: collapse; width: 100%; background: var(--card); font-size: 15px; }
+  .wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; margin: 10px 0 20px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #e9eff6; font-size: 13px; }
+  td.b { background: var(--old); width: 32%; }
+  td.a { background: var(--new); width: 32%; }
+  td.w { font-size: 13px; color: var(--soft); }
+  td.k { font-size: 13px; }
+  .same { color: var(--soft); font-style: italic; }
+  .note { background: #fff7e8; border: 1px solid #ecd9ae; border-radius: 6px; padding: 10px 14px; margin: 12px 0 18px; max-width: 80ch; }
+</style>
+</head>
+<body>
+<main>
+<h1>選ばれる理由・事業内容の文章：書き直し案 2</h1>
+<p>Draft 2, 2026-12-16. <b>Nothing on the website has been changed.</b> Current text in pink, proposed in green. Only the rows that change are listed; every other sentence on the two pages stays as the company wrote it.</p>
+<p class="lead"><b>How it was checked.</b> Two readers went through the why-us pages and the services pages of <b>59 Japanese logistics companies</b>. Three checkers then judged every row from one angle each: naturalness, corporate-site format, and faithfulness to the company's wording, facts, style guide and open questions. Draft 2 takes the majority on each row. Their full verdicts: <code>check-results.json</code>. Together with the home page check, about 170 Japanese sites have now been read.</p>
+
+<h2>What the checkers caught in my draft 1</h2>
+<ul>
+  <li><b>Two claims the site does not make.</b> 「自社の車両と倉庫で」 would say the company owns its warehouses; the site only says it owns its 32 trucks. And 「平判・巻取紙は板橋・志木の倉庫でお預かりし」 would say paper is stored at both warehouses; the site only says the roll clamps are at both. Both removed.</li>
+  <li><b>The site's 「など」 had been dropped</b> from 「印刷物や原紙（平判・巻取紙）などのパレット輸送」, narrowing what they carry. Restored.</li>
+  <li><b>Spoken forms crept in:</b> 「ので」 where the company writes 「ため」, 「はっきり」 for 「明確」. Back to the company's words.</li>
+  <li><b>A safety sentence was already sent to the company</b> as a question (F-4) with an exact replacement. Draft 2 uses that sentence instead of inventing a third version.</li>
+  <li><b>「保管と同じ倉庫で」 was inaccurate:</b> at 志木 the processing room is a separate room from the warehouse. Back to 「同じ拠点」.</li>
+</ul>
+
+<h2>選ばれる理由 (reasons.html)</h2>
+<div class="wrap"><table>
+<tr><th>Section</th><th>Now</th><th>Draft 2</th><th>Why</th></tr>
+<tr><td class="k">POINT 01</td>
+<td class="b"><b>創業から半世紀の輸送実績</b><br>当社は昭和50年（1975年）の創業以来、約50年にわたり関東を中心にお客様の荷物をお運びしてまいりました。時代や景気が移り変わるなかで事業を続けてこられたのは、長くお取引いただいているお客様のおかげです。これからも一便一便を大切に、ご信頼にお応えしてまいります。</td>
+<td class="a"><b>印刷物・原紙の輸送と保管</b><br>紙に特化した配送部門で、印刷物や原紙（平判・巻取紙）などをパレットで輸送しています。平判・巻取紙の保管も承り、板橋・志木の両方の倉庫に、巻取紙の荷役に使うロールクランプを備えています。</td>
+<td class="w">Follows the home page. Same heading on both pages, as the style guide requires. Every fact from 事業内容 and 車両・設備.</td></tr>
+<tr><td class="k">POINT 01 list</td>
+<td class="b">創業 昭和50年（1975年）／長年お取引いただいているお客様が多数／地域に根ざした、顔の見える対応</td>
+<td class="a">印刷物・原紙（平判・巻取紙）のパレット輸送／平判・巻取紙の保管／巻取紙用のロールクランプ（板橋・志木）</td>
+<td class="w">The list now follows the heading's two nouns (transport, storage) plus the equipment, like the lists under POINT 02 and 03.</td></tr>
+<tr><td class="k">POINT 02</td>
+<td class="b" colspan="2"><span class="same">No change.</span> Waiting on the company's answers about subcontracted trucks and the 「お約束した便をお守りします」 promise (D-4, D-6).</td>
+<td class="w">All three: keep for now.</td></tr>
+<tr><td class="k">POINT 03 text</td>
+<td class="b">乗務前後の対面点呼と健康チェック、車両の定期点検、定期的な安全研修を欠かしません。安全をドライバー個人の注意力に委ねず、会社の仕組みとして積み重ねています。</td>
+<td class="a">乗務前後の対面点呼と健康チェック、車両の日常点検と3か月ごとの定期点検、定期的な安全研修を行っています。安全をドライバー一人ひとりの注意力だけに頼らず、会社の仕組みとして支えています。</td>
+<td class="w">Heading unchanged (it is with the company as F-4). 「欠かしません」 goes for the same reason as on the home page. The second sentence is the one already sent to the company in F-4, word for word.</td></tr>
+<tr><td class="k">POINT 04 text</td>
+<td class="b">倉庫保管・流通加工から輸配送までを、当社一社で一貫してお引き受けします。工程間の受け渡しを社内で行うため責任の所在が明確で、在庫管理から納品までをスムーズにつなぐことができます。「物流のどこから相談すればよいか分からない」という場合も、まずはお声がけください。</td>
+<td class="a">倉庫で保管・流通加工した荷物を、そのまま当社の車両で運びます。保管から輸送までの受け渡しを社内で行うため、責任の所在が明確です。「物流のどこから相談すればよいか分からない」という場合も、まずはお声がけください。</td>
+<td class="w">Says what physically happens, keeps the company's 「ため」 and 「責任の所在が明確」, drops 一貫して and スムーズ.</td></tr>
+</table></div>
+
+<h2>事業内容 (business.html)</h2>
+<div class="wrap"><table>
+<tr><th>Section</th><th>Now</th><th>Draft 2</th><th>Why</th></tr>
+<tr><td class="k">Page lead</td>
+<td class="b">輸送・配送から倉庫保管、流通加工、3PLまで、物流に関わる業務をひとつの窓口でお引き受けしています。</td>
+<td class="a">輸送・配送から倉庫保管、流通加工、3PLまで、物流業務をお引き受けしています。</td>
+<td class="w">The site's own fixed description of this page, word for word. 「ひとつの窓口」 keeps its one home in the 3PL section.</td></tr>
+<tr><td class="k">事業概要 1</td>
+<td class="b">当社は輸送に加え、保管・流通加工・在庫管理までを含めた物流業務に対応し、お客様の業務効率の向上とコストの適正化をお手伝いしています。</td>
+<td class="a">当社は輸送に加え、倉庫での保管・流通加工・在庫管理も行っています。</td>
+<td class="w">Keeps the company's 「輸送に加え」. Drops 「業務効率の向上とコストの適正化」, the benefit filler the references flag (it stays where it belongs, in the 3PL text).</td></tr>
+<tr><td class="k">事業概要 2</td>
+<td class="b">輸送・倉庫保管・流通加工は、いずれかひとつだけのご依頼も承ります。仕入れから保管・加工・配送までをまとめたご依頼にもお応えします。本社（板橋）・志木営業所・入間営業所の3拠点から、関東1都6県と新潟県新潟市方面への輸送を行っています。</td>
+<td class="a">輸送・倉庫保管・流通加工は、いずれかひとつだけでも、組み合わせてもご依頼いただけます。本社（板橋）・志木営業所・入間営業所の3拠点から、関東1都6県と新潟県新潟市方面への輸送を行っています。</td>
+<td class="w">The same sentence as the home page lead. <b>「仕入れから…」 is removed only if the company confirms</b> it belonged to the paper-slitting service they stopped (procurement is a service, so its removal is a fact change).</td></tr>
+<tr><td class="k">倉庫保管</td>
+<td class="b">志木営業所を中心に、荷姿や出荷頻度に応じたレイアウトで、お預かりした商品を丁寧に保管します。在庫数の管理や棚卸しにも対応しています。</td>
+<td class="a">志木営業所を中心に、荷姿や出荷頻度に合わせて置き場所を決め、お預かりした商品を保管します。在庫数の管理や棚卸しも行います。</td>
+<td class="w">Drops 「丁寧に」 (filler with no example). The next paragraph already ends twice on 対応, so this one does not.</td></tr>
+<tr><td class="k">流通加工</td>
+<td class="b">納品先ごとの要件に合わせて、丁寧に仕上げます。保管と同じ拠点で作業を行うため、拠点間の横持ち輸送を抑えられます。</td>
+<td class="a">納品先ごとの梱包やラベルなどの指定に合わせて仕上げます。保管と同じ拠点で作業するため、拠点の間で荷物を運び直す横持ち輸送を減らせます。</td>
+<td class="w">Says what the 「要件」 are, keeps 「仕上げます」 and 「拠点」, and explains 横持ち for readers who do not know the trade word.</td></tr>
+<tr><td class="k">3PL</td>
+<td class="b">3PLは、物流業務を一括して受託するサービスです。担当者がコストや業務効率の改善をご提案し、運用の設計からお手伝いします。物流を当社にお任せいただくことで、お客様には本業に専念していただけます。</td>
+<td class="a">3PLは、物流業務を一括して受託するサービスです。担当者がコストや業務効率の改善をご提案し、運用の設計からお手伝いします。</td>
+<td class="w">Only the stock last sentence goes (本業に専念 is marked template on the references). The company's order is kept.</td></tr>
+</table></div>
+
+<div class="note">
+<b>Decisions for you, before this goes to the company</b>
+<ol>
+  <li><b>A company claim would leave the site.</b> With the paper reason on both the home page and 選ばれる理由, 「長くお取引いただいているお客様が多い」 appears on no page. Keep it somewhere? It could stay as one line on 選ばれる理由 (for example in the numbers strip at the top), or go.</li>
+  <li><b>Things that must change with POINT 01:</b> the page's search description (it still says 「創業以来の輸送実績」), POINT 01's link 「沿革を見る」 (better: 倉庫設備・荷役機器を見る) and its picture, and the site-wide card that describes 選ばれる理由 as 「創業からの実績や自社車両…」.</li>
+  <li><b>New questions for the company:</b> is 仕入れ (procurement for the customer) still a service? Is 流通加工 done at 志木 only, or also at 板橋? Are the paper texts (専属配送, 紙に特化した配送部門, paper storage) confirmed? Those last ones are still this project's drafts from the old site (question B-3).</li>
+</ol>
+A native Japanese writer should read the paper reason before it ships: none of the 59 sites writes about paper, so there was no wording to borrow.</div>
+</main>
+</body>
+</html>
