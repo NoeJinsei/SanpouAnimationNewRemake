@@ -32,13 +32,16 @@ refused the connection).
    Every service, every page, every news item "undertakes". A person varies the verb with the thing:
    運ぶ, 預かる, 保管する, 組む, 届ける, 手配する.
 2. **The founding year is everywhere.** 「創業」 19 times, 「昭和50年」 14, 「半世紀」 5. The home page alone says
-   it **8 times** (tag, sub-copy, reason 1, the company block). The owner has already said not to lean on the
+   it in **6 places** (the hero tag and sub-copy, reason 1's heading and text, the company block, a link),
+   plus the search description. The owner has already said not to lean on the
    years of operation (2026-11-16). Once on the home page and once on the company page is what the
    references do.
 3. **The same idea in the same words on several pages.** 「ひとつの窓口」／「窓口はひとつ」 9 times on 4 pages;
    「安全は、すべての業務の基本です」 word for word on the home page and in the greeting; 「顔の見える」 and
    「小回り」 on several pages. A reader who opens two pages notices the copy-paste.
-4. **The greeting is a template letter.** It has the parts every template greeting has, in the usual order:
+4. **The greeting is a template letter.** (Correction, same day: the site's style guide marks the greeting as
+   the company's own text, kept word for word, so only the company can change it; the questions below are for
+   them.) It has the parts every template greeting has, in the usual order:
    history → 「当たり前のこと」 → 「大手にはない小回りと、地域に根ざした顔の見える対応」 → 「総合力」 → 「安全は
    …基本」 → 「次の50年に向けて…着実に歩んでまいります」 → 「今後とも変わらぬご愛顧を賜りますよう」. Not one
    sentence in it could only have been written by this company: no person, no place on a route, no cargo, no

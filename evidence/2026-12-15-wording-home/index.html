@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>トップページの文章：書き直し案（2026-12-15）</title>
+<style>
+  :root { --ink: #13263f; --soft: #51627c; --line: #d5dde8; --bg: #f4f7fb; --card: #ffffff; --new: #e9f6ee; --old: #fbeeee; --verm: #e16347; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.75 "Noto Sans JP", "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 32px 16px 80px; }
+  h1 { font-size: 26px; line-height: 1.3; margin: 0 0 8px; }
+  h2 { font-size: 20px; margin: 44px 0 8px; padding-top: 16px; border-top: 3px solid var(--ink); }
+  p, ul { max-width: 80ch; }
+  .lead { color: var(--soft); }
+  table { border-collapse: collapse; width: 100%; background: var(--card); font-size: 15px; }
+  .wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; margin: 10px 0 20px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #e9eff6; font-size: 13px; }
+  td.b { background: var(--old); width: 34%; }
+  td.a { background: var(--new); width: 34%; }
+  td.w { font-size: 13px; color: var(--soft); }
+  td.k { font-size: 13px; white-space: nowrap; }
+  .same { color: var(--soft); font-style: italic; }
+  .tag { display: inline-block; font-size: 12px; padding: 1px 7px; border-radius: 10px; border: 1px solid var(--line); background: #fff; margin: 2px 0; }
+  .tag.c { border-color: #d9b46a; background: #fff7e8; }
+  .note { background: #fff7e8; border: 1px solid #ecd9ae; border-radius: 6px; padding: 10px 14px; margin: 12px 0 18px; max-width: 80ch; }
+</style>
+</head>
+<body>
+<main>
+<h1>トップページの文章：書き直し案</h1>
+<p>Draft 1, 2026-12-15. <b>Nothing on the website has been changed.</b> Each row shows the current text (pink) and the proposed one (green), what changed and why. Facts are not added, removed or altered; every fact in the new text is already on the site.</p>
+<p class="lead">Two kinds of text. <span class="tag c">company's wording</span> came from the company's own corrections (高橋様); the site's style guide allows only typo fixes to these, so each change below is a <b>proposal to put to the company</b>. <span class="tag">our draft</span> is text this project wrote and may change freely. Left out of this pass: the hero (its headline is still an open question), the page title, and the cards that link to other pages (their wording is fixed across the whole site).</p>
+
+<h2>What changes, in numbers</h2>
+<div class="wrap"><table>
+<tr><th>On the home page</th><th>Now</th><th>Proposed</th></tr>
+<tr><td>Places that mention the founding (昭和50年・半世紀), not counting the search description</td><td class="k">6</td><td class="k">4 (hero tag, hero sub, 会社案内, the 沿革 link)</td></tr>
+<tr><td>「お引き受け」 / 「承ります」</td><td class="k">4 / 1</td><td class="k">1 / 1 (the one left is in the hero, not touched)</td></tr>
+<tr><td>「ひとつの窓口」 / 「窓口はひとつ」</td><td class="k">1 / 1</td><td class="k">0 / 1</td></tr>
+<tr><td>「32台」</td><td class="k">5</td><td class="k">4</td></tr>
+<tr><td>Places that mention paper (原紙・巻取紙・ロールクランプ)</td><td class="k">0</td><td class="k">2 (倉庫保管, reason 01)</td></tr>
+<tr><td>Value lines at the end of a paragraph (「〜が当社の誇りです」「安全は、すべての業務の基本です」「地域の物流を担っています」)</td><td class="k">3</td><td class="k">0</td></tr>
+</table></div>
+
+<h2>Section by section</h2>
+<div class="wrap"><table>
+<tr><th>Section</th><th>Now</th><th>Proposed</th><th>What changed, and why</th></tr>
+
+<tr><td class="k">事業内容<br>(lead)<br><span class="tag c">company's wording</span></td>
+<td class="b">物流に関わる業務を、ひとつの窓口でお引き受けしています。輸送・倉庫保管・流通加工は、いずれかひとつだけのご依頼も承ります。</td>
+<td class="a">輸送・倉庫保管・流通加工は、どれかひとつだけのご依頼も、まとめてのご依頼も承ります。</td>
+<td class="w">One sentence instead of two. 「ひとつの窓口」 is said once on this page, in reason 4, where it belongs. 「いずれか」 → 「どれか」: what a person says.</td></tr>
+
+<tr><td class="k">輸送・配送<br><span class="tag c">company's wording</span></td>
+<td class="b">軽1BOXから13t車まで、32台の自社車両で定期便・ルート配送・幹線輸送に対応します。</td>
+<td class="a">関東1都6県への定期便・ルート配送と、新潟県新潟市方面への幹線輸送を、自社の車両で行っています。</td>
+<td class="w">Says where to, which is what a buyer looks for first. The fleet (32台, 軽1BOX〜13t) is said two sections down, in 車両・設備, and in reason 2.</td></tr>
+
+<tr><td class="k">倉庫保管<br><span class="tag c">company's wording</span></td>
+<td class="b">本社（板橋）と志木営業所の2拠点で、入庫から保管・ピッキング・出荷までお引き受けします。</td>
+<td class="a">本社（板橋）と志木営業所の倉庫で、入庫から保管・ピッキング・出荷までを行います。巻取紙の荷役に使うロールクランプも、両方の倉庫に備えています。</td>
+<td class="w">Plain verb instead of 「お引き受けします」. Adds the one thing no competitor advertises, in the site's own words (車両・設備 page: 「巻取紙の荷役に使うロールクランプ」 at both depots).</td></tr>
+
+<tr><td class="k">流通加工<br><span class="tag c">company's wording</span></td>
+<td class="b">検品・梱包・ラベル貼付・セット組みなど、出荷前の作業を倉庫内で行います。</td>
+<td class="a"><span class="same">No change.</span></td>
+<td class="w">Already plain and concrete. Not everything needs rewriting.</td></tr>
+
+<tr><td class="k">3PL<br><span class="tag c">company's wording</span></td>
+<td class="b">輸送・保管・流通加工をまとめてお任せいただける、物流業務の一括受託です。</td>
+<td class="a"><span class="same">No change.</span></td>
+<td class="w">Plain, and 「物流業務の一括受託」 is the site's fixed term for 3PL.</td></tr>
+
+<tr><td class="k">理由 01<br>heading + text<br><span class="tag c">company's wording</span></td>
+<td class="b"><b>創業から半世紀の輸送実績</b><br>昭和50年の創業以来、関東を中心にお客様の荷物を運び続けてきました。長くお取引いただいているお客様が多いことが、当社の誇りです。</td>
+<td class="a"><b>印刷物と紙の輸送・保管</b><br>印刷物や原紙（平判・巻取紙）を運び、倉庫でお預かりしています。巻取紙は、荷役用のロールクランプで扱います。</td>
+<td class="w">You asked not to lean on the years. The founding is already in the hero and in 会社案内. The reason that is only theirs is paper (their goods list: 「一般貨物、印刷物、原紙（平判・巻取紙）」; 4 roll clamps). <b>Biggest change in this draft; the same reason is on 選ばれる理由, which would follow.</b> If the company wants to keep a reason about long customer relationships, it needs one real fact (how long their oldest customer has been with them).</td></tr>
+
+<tr><td class="k">理由 02<br><span class="tag c">company's wording</span></td>
+<td class="b"><b>32台すべてが自社車両</b><br>軽1BOXから13t車まで32台を自社で保有しています。繁忙期や急な増便にも、自社の車両とドライバーで対応します。</td>
+<td class="a"><span class="same">No change for now.</span></td>
+<td class="w">Plain already. Its claim (no subcontracted trucks) is waiting on the company's answer to question D-6, so it is left as it is.</td></tr>
+
+<tr><td class="k">理由 03<br><span class="tag c">company's wording</span></td>
+<td class="b"><b>無事故を目指す、日々の安全管理</b><br>乗務前後の対面点呼と健康チェック、車両の定期点検を欠かさず行っています。安全は、すべての業務の基本です。</td>
+<td class="a"><b>乗務前後の点呼と、車両の点検</b><br>乗務の前と後に対面で点呼を行い、ドライバーの体調を確かめています。車両は始業前の日常点検に加え、3か月ごとに定期点検を受けています。</td>
+<td class="w">The heading names what they do, instead of an aim. The text says what happens and when (facts from 選ばれる理由: 「始業前の日常点検と3か月ごとの定期点検」). 「安全は、すべての業務の基本です」 is in the president's greeting word for word; the greeting keeps it.</td></tr>
+
+<tr><td class="k">理由 04<br><span class="tag c">company's wording</span></td>
+<td class="b"><b>保管から配送まで、窓口はひとつ</b><br>板橋・志木の倉庫での保管・流通加工から輸送までを、当社で一貫してお引き受けします。工程間の受け渡しが社内で完結するため、在庫管理から納品までスムーズに対応できます。</td>
+<td class="a"><b>保管から配送まで、窓口はひとつ</b><br>板橋と志木の倉庫で保管・流通加工した荷物を、そのまま当社の車両で運びます。在庫のことも配送のことも、同じ窓口でご相談いただけます。</td>
+<td class="w">Says what physically happens (stored here, loaded onto our own trucks) instead of 「一貫して」「完結」「スムーズ」. Same facts.</td></tr>
+
+<tr><td class="k">拠点・配送エリア<br><span class="tag c">company's wording</span></td>
+<td class="b">板橋・志木・入間の3拠点から、関東1都6県と新潟県新潟市方面への輸送を行っています。</td>
+<td class="a"><span class="same">No change.</span></td>
+<td class="w">It is what this section is for.</td></tr>
+
+<tr><td class="k">車両・設備<br><span class="tag c">company's wording</span></td>
+<td class="b">保有車両は、軽1BOXから13tの大型ウイング車までの32台です。パワーゲート付きの車両も備え、荷物の量や納品先の条件に合わせて車両を手配します。</td>
+<td class="a"><span class="same">No change.</span></td>
+<td class="w">Concrete and plain. This is the one place on the page the fleet is spelled out.</td></tr>
+
+<tr><td class="k">採用<br><span class="tag c">company's wording</span></td>
+<td class="b">未経験の方、中途入社の方も歓迎します。ドライバー職は日帰りの運行が基本で、入社後は先輩ドライバーとの同乗研修から始められます。倉庫スタッフ（入出庫・ピッキング・流通加工）は、資格・経験を問いません。業務に必要な資格は、資格取得支援制度を利用して取得できます。</td>
+<td class="a">ドライバー職は、日帰りの運行が基本です。入社後は、先輩ドライバーの車に同乗する研修から始めます。倉庫スタッフ（入出庫・ピッキング・流通加工）は、資格も経験も問いません。業務に必要な免許や資格は、資格取得支援制度で取ることができます。未経験の方、中途入社の方も歓迎します。</td>
+<td class="w">Opens with what the job is like, which is what a driver reads for; 「歓迎します」 moves to the end. Shorter sentences, varied endings. Same facts.</td></tr>
+
+<tr><td class="k">会社案内<br><span class="tag c">company's wording</span></td>
+<td class="b">昭和50年（1975年）に東京・板橋で創業しました。現在は3つの拠点と約35名の従業員で、地域の物流を担っています。</td>
+<td class="a">昭和50年（1975年）に東京・板橋で創業しました。いまは板橋・志木・入間の3拠点で、約35名が働いています。</td>
+<td class="w">The one place in the page body that keeps the founding. 「地域の物流を担っています」 is a value line any carrier could write; the three place names say more.</td></tr>
+</table></div>
+
+<div class="note"><b>Checked:</b> every fact in the green column appears elsewhere on the site today, with the same numbers. Style guide rules kept: です・ます, 当社, 関東1都6県 / 新潟県新潟市方面, 「お届け」 not used, no 「。」 in headings, no ending repeated three times in a row. Checked by hand against the natural-japanese and stop-ai-slop-jp rules; the automatic checker was not run (it needs the sudachipy library, which would be a new install).</div>
+
+<h2>What happens next</h2>
+<ul>
+  <li>If you like the direction, the same is done for 選ばれる理由 and 事業内容 (reason 01 and the 32台 line carry over to them).</li>
+  <li>Because these are the company's own words, the changes go to the company as one proposal (in the format of the site's open questions, section D), not straight onto the site.</li>
+  <li>Putting the approved text into the site is the website task; this project only drafts it.</li>
+</ul>
+</main>
+</body>
+</html>
