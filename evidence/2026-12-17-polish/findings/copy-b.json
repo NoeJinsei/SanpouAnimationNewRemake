@@ -1,0 +1,50 @@
+[
+  {
+    "id": "copy-b-01",
+    "page": "news-20260620",
+    "section": "お知らせ本文",
+    "kind": "wording",
+    "severity": "medium",
+    "now": "<p><span class=\"nw\">2026年8月13日（木）</span>から<span class=\"nw\">8月16日（日）</span>まで、夏季休業とさせて<span class=\"nw\">いただきます。</span></p>",
+    "proposal": "<p><span class=\"nw\">誠に勝手ながら、</span><span class=\"nw\">2026年8月13日（木）</span>から<span class=\"nw\">8月16日（日）</span>まで、<span class=\"nw\">夏季休業と</span><span class=\"nw\">させていただきます。</span></p>\n<p><span class=\"nw\">休業期間中に</span><span class=\"nw\">いただいた</span><span class=\"nw\">お問い合わせには、</span><span class=\"nw\">8月17日（月）以降、</span><span class=\"nw\">順次</span><span class=\"nw\">対応いたします。</span></p>",
+    "why": "A closure notice from a carrier is read by shippers who want to know when they will get an answer; the notice gives only the dates, and its bare 「させていただきます」 without 「誠に勝手ながら」 reads clipped to a Japanese reader. The second sentence is the rule contact.html already states (「土日祝・夏季休業・年末年始にいただいたお問い合わせは、翌営業日以降の対応となります。」) applied to these dates: 8月16日 is a Sunday, so the next business day is 8月17日（月）. The company should also confirm whether the 志木 warehouse closes on the same dates: terms.html says of 夏季休業 「…の営業については、お電話でお問い合わせください」.",
+    "evidence": "Opened 2026-12-17: 大井運送 https://www.5115.co.jp/news/20260729/ (「誠に勝手ながら、下記の期間を休業とさせていただきます。」 then 「休業期間中にいただきましたお問い合わせにつきましては、8月17日（月）以降、順次対応させていただきます。」); 九州商運 https://www.kyushu-shoun.co.jp/blog/【夏季休業のお知らせ】/ (dates, reopening day, inquiries answered in order after reopening); 知多産業運輸 https://chita-trans.co.jp/information/ (「誠に勝手ながら、弊社は下記の期間につきまして夏季休業とさせていただきます。」, separate dates for 運輸事業 and 倉庫事業). Measured: 2026-08-16 is a Sunday (Python datetime). wraps.mjs on the scratch copy: 390 「誠に勝手ながら、2026年8月13日（木）から / 8月16日（日）まで、夏季休業と / させていただきます。」「休業期間中にいただいたお問い合わせには、 / 8月17日（月）以降、順次対応いたします。」; 1440 two lines and one line; overflow 0, console errors 0.",
+    "needs_company_ok": true
+  },
+  {
+    "id": "copy-b-02",
+    "page": "news-20260515",
+    "section": "お知らせ本文",
+    "kind": "wording",
+    "severity": "low",
+    "now": "<p>志木営業所に大型ウイング車を<span class=\"nw\">2台</span><span class=\"nw\">増車しました。</span></p>",
+    "proposal": "<p><span class=\"nw\">このたび、</span><span class=\"nw\">志木営業所に</span><span class=\"nw\">大型ウイング車を</span><span class=\"nw\">2台</span><span class=\"nw\">増車しました。</span></p>",
+    "why": "The body's first sentence is the h1 word for word, a few lines below it; with only two sentences in the body, a native reader takes the echo as a page filled in by a template. 「このたび、」 is how Japanese companies open this kind of notice. No fact changes; nothing else (no 「今後とも…」 closing) is added.",
+    "evidence": "Opened 2026-12-17: hishiki-unso.co.jp https://www.hishiki-unso.co.jp/newsdetail?wgd=news-50&wgdo=date-DESC (a carrier's vehicle notice: title 「新車両を導入しました」, body opens 「この度、弊社では新たに大型ウイング車を導入いたしました。」); kitabutsu.com https://www.kitabutsu.com/topics/page.php?id=6 (title 「ホームページをリニューアルしました」, body opens 「このたび、…」). Measured: draft4 h1 and first body sentence are identical strings. wraps.mjs on a scratch copy (shots/site-mock/copyb-try, gitignored): 390 「このたび、志木営業所に大型ウイング車を / 2台増車しました。」, 1440 one line, overflow 0, console errors 0.",
+    "needs_company_ok": false
+  },
+  {
+    "id": "copy-b-03",
+    "page": "news-20260401",
+    "section": "お知らせ本文",
+    "kind": "wording",
+    "severity": "low",
+    "now": "<p><span class=\"nw\">2026年度の</span><span class=\"nw\">ドライバー・</span><span class=\"nw\">倉庫スタッフの</span><span class=\"nw\">募集を開始しました。</span></p>",
+    "proposal": "<p><span class=\"nw\">このたび、</span><span class=\"nw\">2026年度の</span><span class=\"nw\">ドライバー・</span><span class=\"nw\">倉庫スタッフの</span><span class=\"nw\">募集を開始しました。</span></p>",
+    "why": "Same echo as copy-b-02: the first sentence repeats the h1 「2026年度 ドライバー・倉庫スタッフの募集を開始しました」. Take it together with copy-b-02 or not at all, so the three notices open the same way where they open with news (the 夏季休業 notice opens with 「誠に勝手ながら」, copy-b-01).",
+    "evidence": "Opened 2026-12-17: marushou-unyu.co.jp (丸正運輸) https://www.marushou-unyu.co.jp/6288/ (recruiting notice; body opens 「現在、事務スタッフ（物流事務・営業事務）を募集しております。」, not with its title); hishiki-unso.co.jp and kitabutsu.com as in copy-b-02. wraps.mjs on the scratch copy: 390 「このたび、2026年度のドライバー・ / 倉庫スタッフの募集を開始しました。」, 1440 one line, overflow 0, console errors 0.",
+    "needs_company_ok": false
+  },
+  {
+    "id": "copy-b-04",
+    "page": "recruit",
+    "section": "募集職種 (sec-lead)",
+    "kind": "consistency",
+    "severity": "low",
+    "now": "<p class=\"sec-lead\">ドライバー職・倉庫スタッフとも正社員の募集です。<span class=\"nw\">パート・アルバイトについても</span><span class=\"nw\">ご相談いただけます。</span></p>",
+    "proposal": "<p class=\"sec-lead\"><span class=\"nw\">パート・アルバイトについても</span><span class=\"nw\">ご相談いただけます。</span></p>",
+    "why": "Since the owner's ★ page lead 「ドライバー職と倉庫スタッフを、正社員で募集しています。」 (built 2026-12-17), the page says 正社員 twice in two leads; one fact, one home. The cut sentence is also the only text in the section without phrase guards. The alternatives note that offered the ★ lead predicted this repeat and suggested exactly this cut; it was not built.",
+    "evidence": "wraps.mjs on the scratch copy: 390 「パート・アルバイトについても / ご相談いただけます。」, 1440 one line, overflow 0, console errors 0. Measured in draft4: recruit.html page-header lead and the 募集職種 sec-lead both state 正社員 (recruit-draft4-phone-01.jpg top, recruit-draft4-phone-02.jpg middle); evidence/2026-12-16-all-pages/recruit/alternatives.md row A ★ (「The 募集職種 lead below says it again … so that line could keep only its パート・アルバイト half」).",
+    "needs_company_ok": true
+  }
+]

@@ -751,6 +751,13 @@ and asked for it to be checked against real Japanese corporate sites, with sever
   sends it himself) is `evidence/2026-12-16-all-pages/proposal/提案書.html` / `.md`, checked item by item against
   current and draft4. **It is kept OUT of git** (it is addressed to the client and names their contact); rebuild with
   its `build.py`.
+- **Polish round 2 (2026-12-17, "keep reviewing… as many agents as possible"): draft 5.** 13 agents: eight lens
+  reviewers (wording x2 with the two skills, design, the buyer's journey, accessibility, the job seeker, search/IA,
+  phone), each citing live sites they opened; a triage (46 findings -> 22 accepted, 24 rejected); three builders and a
+  final pass. Review page `evidence/2026-12-17-polish/index.html`; `triage.md` lists six decisions only the owner can
+  make (the contact band's 採用情報 link, JSON-LD structured data, descriptive titles and 求人, the home description
+  without the year, pay on the recruit cards after D-11, one page per job). The proposal is now 47 items + 30 questions.
+  The draft copy is `shots/site-mock/draft5`. Nothing on the real site changed.
 - **Next (older line, kept):** his answers to the decisions on that page (English label rule, よくあるご質問 in the phone menu, the
   spec rows moved to fleet, removed drawings, the recruit contact band, the font block), then one proposal to the
   company with every "company OK needed" row and the merged questions. The hero headline question is still open.

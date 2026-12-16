@@ -1,0 +1,50 @@
+[
+  {
+    "id": "buyer-01",
+    "page": "index",
+    "section": "選ばれる理由 band (left column) / 事業内容 band",
+    "kind": "structure",
+    "severity": "medium",
+    "now": "<p class=\"more-row\"><a class=\"btn btn-outline btn-arrow\" href=\"reasons.html\">選ばれる理由を見る</a></p>\n<p class=\"more-row\"><a class=\"link-arrow\" href=\"business.html#faq\">よくあるご質問</a></p>   (reasons band, index.html line 196-197)\n<p class=\"more-row is-center\"><a class=\"link-arrow\" href=\"business.html#flow\">ご依頼の流れ</a></p>   (service band, line 187)",
+    "proposal": "Delete line 197 from the reasons band and put the FAQ link under ご依頼の流れ in the service band:\n<p class=\"more-row is-center\"><a class=\"link-arrow\" href=\"business.html#flow\">ご依頼の流れ</a></p>\n<p class=\"more-row is-center\"><a class=\"link-arrow\" href=\"business.html#faq\">よくあるご質問</a></p>",
+    "why": "The FAQ moved from reasons.html to business.html on 2026-12-16, but on the top page its link stayed in the reasons band and only the href changed, so a buyer finds a link to the 事業内容 page under 選ばれる理由. Under the service band it sits beside ご依頼の流れ, which is the section just above #faq on business.html, the same pair contact.html offers under 「ご依頼の前に」.",
+    "evidence": "Measured: index.html line 197 (reasons band) links business.html#faq; evidence/2026-12-16-sections-review/build-notes.md lines 26-27 show only the href was changed when the FAQ moved; contact.html line 366 already pairs よくあるご質問 + ご依頼の流れ. Live: abc-butsuryu.com puts its sample buyer questions in the consultation block beside the enquiry, not in its strengths block. Two stacked .more-row paragraphs get 12px between them (site.css `.more-row + .more-row`), so no new CSS is needed.",
+    "needs_company_ok": false
+  },
+  {
+    "id": "buyer-02",
+    "page": "index",
+    "section": "shared contact band (cta-band), customer version: on index, business, reasons, network, fleet and the other non-recruit pages",
+    "kind": "structure",
+    "severity": "medium",
+    "now": "<a class=\"link-arrow link-on-dark\" href=\"recruit.html\">採用情報を見る</a>   (under the 「お問い合わせフォーム」 button in the 「お問い合わせ・お見積もり」 band)",
+    "proposal": "<a class=\"link-arrow link-on-dark\" href=\"business.html#faq\">よくあるご質問</a>",
+    "why": "The band is headed 「お問い合わせ・お見積もり」 and its lead speaks to a shipper, but the only other way out of it goes to recruiting. A buyer who is not ready to send the form is better served by the FAQ (whether the quote is free, small lots, the area). Applicants lose nothing: the recruit pages carry their own entry band, the recruiting notice has its applicant band, and 採用情報 is in the header, drawer and footer of every page.",
+    "evidence": "Live sites opened 2026-12-17: none of nine puts a recruit link inside its enquiry band. juwa.com (band has only the phone), daiwayuso.co.jp (only 「お問い合わせ」 under 「物流業務のことは、お気軽にご用命ください。」), fujilogi.co.jp (phone and mail only), abc-butsuryu.com (WEBお問い合わせ, 資料ダウンロード, phone), hoko-exp.co.jp (phone, hours, mail link; recruit is a separate section above), kasuga1969.co.jp (contact links only), shintoyusou.jp (お見積り and phone; recruit above the band). shutoken.net and saitama-haisou.co.jp have no band, only footer text lists. Measured: draft4 recruit.html, recruit-requirements.html and recruit-entry.html have no cta-band (grep), and news-20260401.html already uses a separate 応募方法 band, so the customer band is the only one changed.",
+    "needs_company_ok": false
+  },
+  {
+    "id": "buyer-03",
+    "page": "contact",
+    "section": "フォーム: お問い合わせ内容 hint",
+    "kind": "wording",
+    "severity": "low",
+    "now": "<p class=\"form-hint\" id=\"h-message\">ご相談の内容やご希望の時期などを、<span class=\"nw\">3,000文字以内で</span><span class=\"nw\">ご記入ください。</span></p>",
+    "proposal": "<p class=\"form-hint\" id=\"h-message\"><span class=\"nw\">ご相談の内容や</span><span class=\"nw\">開始のご希望時期、</span><span class=\"nw\">保管の場合は</span><span class=\"nw\">保管期間などを、</span><span class=\"nw\">3,000文字以内で</span><span class=\"nw\">ご記入ください。</span></p>",
+    "why": "The estimate fields (発地・着地・荷物の種類・数量・頻度) are written for transport, yet they also show for 倉庫保管. A warehouse quote needs the storage period, and nothing on the form asks for it. Changing the hint asks for it without a new field, so the server and the mail stay the same.",
+    "evidence": "Live: abc-butsuryu.com/contact/ has a separate warehouse form asking for 保管商品の種類, 荷姿, 物量, 保管期間 and 開始予定日, and a transport form asking for 利用期間 and 開始予定日. Measured: contact.html #row-quote has data-show-when=\"type=輸送・配送,倉庫保管,流通加工,3PL\" and no storage-period field. Line wraps not yet measured: run wraps.mjs once it is built into draft5.",
+    "needs_company_ok": false
+  },
+  {
+    "id": "buyer-04",
+    "page": "fleet",
+    "section": "車種と主な用途",
+    "kind": "consistency",
+    "severity": "low",
+    "now": "Count chart: 2t箱車・3tウイング車・4tウイング車・7tウイング車. Use cards: 2tトラック・4tトラック, with no card for 3t or 7t.",
+    "proposal": "No change in this round. It is already company question B-5 (whether 2tトラック/4tトラック are the 2t箱車/4tウイング車, and what the 3t and 7t are used for). Close it with the company before launch.",
+    "why": "A buyer matching the use cards to the count chart finds two names that do not match and two vehicle types with no card. Recorded here so it is not lost. The fix depends on facts only the company has.",
+    "evidence": "Measured: fleet.html count chart vs #types cards; COPY-STYLE-ja.md line 54 fixes the names as 2t箱車・3t／4t／7tウイング車; evidence/2026-12-16-all-pages/fleet-safety/review.md line 45 (B-5).",
+    "needs_company_ok": true
+  }
+]

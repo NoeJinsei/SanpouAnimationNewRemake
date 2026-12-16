@@ -1,0 +1,292 @@
+[
+ {
+  "name": "nittsu",
+  "url": "https://www.nittsu.co.jp/",
+  "title": "日本通運",
+  "h": 11917,
+  "ovf": 0,
+  "bodyFs": 16,
+  "pFs": [
+   16,
+   16,
+   16,
+   16,
+   16,
+   16,
+   16,
+   20
+  ],
+  "fixed": [],
+  "tels": [],
+  "burger": [
+   [
+    32,
+    24,
+    ""
+   ]
+  ],
+  "hdrH": 108,
+  "forms": 5
+ },
+ {
+  "name": "yamato",
+  "url": "https://www.kuronekoyamato.co.jp/",
+  "title": "ヤマト運輸",
+  "h": 941,
+  "ovf": 0,
+  "bodyFs": 14,
+  "pFs": [],
+  "fixed": [
+   [
+    "HEADER.Header",
+    0,
+    390,
+    60,
+    "JP EN CN"
+   ]
+  ],
+  "tels": [],
+  "burger": [],
+  "hdrH": 60,
+  "forms": 0
+ },
+ {
+  "name": "sagawa",
+  "url": "https://www2.sagawa-exp.co.jp/",
+  "title": "【佐川急便】佐川急便株式会社＜ＳＧホールディングスグループ＞",
+  "h": 2126,
+  "ovf": 0,
+  "bodyFs": 16,
+  "pFs": [
+   12,
+   12,
+   12
+  ],
+  "fixed": [],
+  "tels": [],
+  "burger": [
+   [
+    52,
+    55,
+    "日本語"
+   ],
+   [
+    48,
+    55,
+    ""
+   ],
+   [
+    24,
+    24,
+    ""
+   ]
+  ],
+  "hdrH": 56,
+  "forms": 3
+ },
+ {
+  "name": "fukutsu",
+  "url": "https://corp.fukutsu.co.jp/",
+  "title": "福山通運",
+  "h": 9632,
+  "ovf": 0,
+  "bodyFs": 15,
+  "pFs": [
+   15,
+   13,
+   16,
+   18,
+   18,
+   18,
+   12,
+   18
+  ],
+  "fixed": [
+   [
+    "HEADER.l-header js-header",
+    0,
+    390,
+    60,
+    "配達状況照会 お知らせ お問い合わせ English サービ"
+   ],
+   [
+    "UL.l-side js-side",
+    784,
+    390,
+    60,
+    "集荷のご依頼 営業所検索 電子請求書配信サービス 代引精算明"
+   ]
+  ],
+  "tels": [],
+  "burger": [
+   [
+    50,
+    50,
+    ""
+   ]
+  ],
+  "hdrH": 60,
+  "forms": 1
+ },
+ {
+  "name": "seino",
+  "url": "https://www.seino.co.jp/",
+  "title": "西濃運輸 | トップ",
+  "h": 7145,
+  "ovf": 0,
+  "bodyFs": 16,
+  "pFs": [
+   16,
+   14,
+   14,
+   14,
+   14,
+   14,
+   14,
+   16
+  ],
+  "fixed": [
+   [
+    "NAV.fixed-bottom z-2 d-flex f",
+    844,
+    390,
+    70,
+    "営業所検索 集荷依頼 （新しいウィンドウで開きます） お問い"
+   ]
+  ],
+  "tels": [],
+  "burger": [
+   [
+    56,
+    48,
+    ""
+   ],
+   [
+    20,
+    2,
+    ""
+   ],
+   [
+    364,
+    58,
+    "過去の災害による配送"
+   ]
+  ],
+  "hdrH": 65,
+  "forms": 3
+ },
+ {
+  "name": "tonami",
+  "url": "https://www.tonami.co.jp/",
+  "title": "トナミ運輸株式会社",
+  "h": 8246,
+  "ovf": 0,
+  "bodyFs": 5.2026,
+  "pFs": [
+   35.3777,
+   14.5673,
+   35.3777,
+   14.5673,
+   35.3777,
+   14.5673,
+   35.3777,
+   14.5673
+  ],
+  "fixed": [
+   [
+    "HEADER.header_outer",
+    0,
+    390,
+    57,
+    "採用情報 サービス 輸送事業 トラック輸送 ビジネスサポート"
+   ]
+  ],
+  "tels": [],
+  "burger": [],
+  "hdrH": 57,
+  "forms": 2
+ },
+ {
+  "name": "maruwa",
+  "url": "https://www.maruwa-g.com/",
+  "title": "株式会社MARUWA",
+  "h": 6897,
+  "ovf": 0,
+  "bodyFs": 10,
+  "pFs": [
+   30,
+   15,
+   13,
+   15,
+   13,
+   15,
+   13,
+   15
+  ],
+  "fixed": [],
+  "tels": [],
+  "burger": [
+   [
+    28,
+    22,
+    ""
+   ]
+  ],
+  "hdrH": 65,
+  "forms": 0
+ },
+ {
+  "name": "konoike",
+  "url": "https://www.konoike.net/",
+  "title": "鴻池運輸｜KONOIKEグループ",
+  "h": 844,
+  "ovf": 0,
+  "bodyFs": 14,
+  "pFs": [
+   16,
+   20,
+   16,
+   20,
+   16,
+   20,
+   16,
+   20
+  ],
+  "fixed": [
+   [
+    "HEADER.header inc_common_header",
+    0,
+    390,
+    60,
+    "Who we are 企業情報 企業情報 会社概要 企業理念"
+   ],
+   [
+    "A.footer-pagetop",
+    824,
+    40,
+    40,
+    ""
+   ]
+  ],
+  "tels": [],
+  "burger": [
+   [
+    60,
+    60,
+    ""
+   ],
+   [
+    307,
+    469,
+    "Who we are"
+   ],
+   [
+    307,
+    52,
+    "Who we are"
+   ]
+  ],
+  "hdrH": 60,
+  "forms": 1
+ }
+]

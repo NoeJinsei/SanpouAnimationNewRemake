@@ -1,0 +1,1568 @@
+{
+ "404": {
+  "h": 3666,
+  "vh": 844,
+  "overflow": 1538,
+  "small": [],
+  "fs": {},
+  "tables": [],
+  "sticky": [],
+  "forms": 0,
+  "details": 0,
+  "ul": []
+ },
+ "index": {
+  "h": 10159,
+  "vh": 844,
+  "overflow": 0,
+  "small": [
+   [
+    "A",
+    "輸送・配送の対応内容",
+    182,
+    42,
+    "MAIN"
+   ],
+   [
+    "A",
+    "倉庫保管の対応内容",
+    166,
+    42,
+    "MAIN"
+   ],
+   [
+    "A",
+    "流通加工の対応内容",
+    166,
+    42,
+    "MAIN"
+   ],
+   [
+    "A",
+    "3PLの対応内容",
+    129,
+    42,
+    "MAIN"
+   ],
+   [
+    "A",
+    "夏季休業のご案内（8月13日〜16日）",
+    326,
+    27,
+    "MAIN"
+   ],
+   [
+    "A",
+    "沿革",
+    29,
+    44,
+    "NAV"
+   ]
+  ],
+  "fs": {
+   "12": [
+    "東京・板橋の運送・倉庫会社",
+    "メニュー",
+    "Service",
+    "Reason"
+   ]
+  },
+  "tables": [],
+  "sticky": [
+   [
+    "A",
+    "skip-link",
+    54,
+    "fixed"
+   ],
+   [
+    "HEADER",
+    "site-header",
+    60,
+    "fixed"
+   ],
+   [
+    "NAV",
+    "mobile-bar",
+    56,
+    "fixed"
+   ]
+  ],
+  "forms": 0,
+  "details": 0,
+  "ul": []
+ },
+ "company": {
+  "h": 9276,
+  "vh": 844,
+  "overflow": 0,
+  "small": [
+   [
+    "A",
+    "ホーム",
+    43,
+    44,
+    "NAV"
+   ],
+   [
+    "A",
+    "沿革",
+    29,
+    44,
+    "NAV"
+   ]
+  ],
+  "fs": {
+   "12": [
+    "東京・板橋の運送・倉庫会社",
+    "メニュー",
+    "Company",
+    "Contact"
+   ]
+  },
+  "tables": [
+   {
+    "w": 358,
+    "sw": 358,
+    "wrapOverflow": false,
+    "cls": "ledger"
+   },
+   {
+    "w": 358,
+    "sw": 358,
+    "wrapOverflow": false,
+    "cls": "ledger co-history"
+   },
+   {
+    "w": 358,
+    "sw": 358,
+    "wrapOverflow": false,
+    "cls": "ledger co-access"
+   }
+  ],
+  "sticky": [
+   [
+    "A",
+    "skip-link",
+    54,
+    "fixed"
+   ],
+   [
+    "HEADER",
+    "site-header",
+    60,
+    "fixed"
+   ],
+   [
+    "NAV",
+    "mobile-bar",
+    56,
+    "fixed"
+   ]
+  ],
+  "forms": 0,
+  "details": 0,
+  "ul": []
+ },
+ "business": {
+  "h": 11020,
+  "vh": 844,
+  "overflow": 0,
+  "small": [
+   [
+    "A",
+    "ホーム",
+    43,
+    44,
+    "NAV"
+   ],
+   [
+    "A",
+    "沿革",
+    29,
+    44,
+    "NAV"
+   ]
+  ],
+  "fs": {
+   "12": [
+    "東京・板橋の運送・倉庫会社",
+    "メニュー",
+    "Service",
+    "01Transport"
+   ]
+  },
+  "tables": [],
+  "sticky": [
+   [
+    "A",
+    "skip-link",
+    54,
+    "fixed"
+   ],
+   [
+    "HEADER",
+    "site-header",
+    60,
+    "fixed"
+   ],
+   [
+    "NAV",
+    "mobile-bar",
+    56,
+    "fixed"
+   ]
+  ],
+  "forms": 0,
+  "details": 3,
+  "ul": []
+ },
+ "reasons": {
+  "h": 6973,
+  "vh": 844,
+  "overflow": 0,
+  "small": [
+   [
+    "A",
+    "ホーム",
+    43,
+    44,
+    "NAV"
+   ],
+   [
+    "A",
+    "沿革",
+    29,
+    44,
+    "NAV"
+   ]
+  ],
+  "fs": {
+   "12": [
+    "東京・板橋の運送・倉庫会社",
+    "メニュー",
+    "Reason",
+    "Point 01"
+   ]
+  },
+  "tables": [],
+  "sticky": [
+   [
+    "A",
+    "skip-link",
+    54,
+    "fixed"
+   ],
+   [
+    "HEADER",
+    "site-header",
+    60,
+    "fixed"
+   ],
+   [
+    "NAV",
+    "mobile-bar",
+    56,
+    "fixed"
+   ]
+  ],
+  "forms": 0,
+  "details": 0,
+  "ul": []
+ },
+ "fleet": {
+  "h": 7704,
+  "vh": 844,
+  "overflow": 0,
+  "small": [
+   [
+    "A",
+    "ホーム",
+    43,
+    44,
+    "NAV"
+   ],
+   [
+    "A",
+    "沿革",
+    29,
+    44,
+    "NAV"
+   ]
+  ],
+  "fs": {
+   "12": [
+    "東京・板橋の運送・倉庫会社",
+    "メニュー",
+    "Fleet",
+    "Contact"
+   ]
+  },
+  "tables": [
+   {
+    "w": 358,
+    "sw": 358,
+    "wrapOverflow": false,
+    "cls": "ledger fl-types"
+   },
+   {
+    "w": 358,
+    "sw": 358,
+    "wrapOverflow": false,
+    "cls": "ledger fl-eq"
+   },
+   {
+    "w": 358,
+    "sw": 358,
+    "wrapOverflow": false,
+    "cls": "ledger fl-eq"
+   }
+  ],
+  "sticky": [
+   [
+    "A",
+    "skip-link",
+    54,
+    "fixed"
+   ],
+   [
+    "HEADER",
+    "site-header",
+    60,
+    "fixed"
+   ],
+   [
+    "NAV",
+    "mobile-bar",
+    56,
+    "fixed"
+   ]
+  ],
+  "forms": 0,
+  "details": 0,
+  "ul": []
+ },
+ "network": {
+  "h": 7942,
+  "vh": 844,
+  "overflow": 0,
+  "small": [
+   [
+    "A",
+    "ホーム",
+    43,
+    44,
+    "NAV"
+   ],
+   [
+    "A",
+    "沿革",
+    29,
+    44,
+    "NAV"
+   ]
+  ],
+  "fs": {
+   "12": [
+    "東京・板橋の運送・倉庫会社",
+    "メニュー",
+    "Network",
+    "Contact"
+   ]
+  },
+  "tables": [
+   {
+    "w": 326,
+    "sw": 326,
+    "wrapOverflow": false,
+    "cls": "ledger nb-spec"
+   },
+   {
+    "w": 326,
+    "sw": 326,
+    "wrapOverflow": false,
+    "cls": "ledger nb-spec"
+   },
+   {
+    "w": 326,
+    "sw": 326,
+    "wrapOverflow": false,
+    "cls": "ledger nb-spec"
+   }
+  ],
+  "sticky": [
+   [
+    "A",
+    "skip-link",
+    54,
+    "fixed"
+   ],
+   [
+    "HEADER",
+    "site-header",
+    60,
+    "fixed"
+   ],
+   [
+    "NAV",
+    "mobile-bar",
+    56,
+    "fixed"
+   ]
+  ],
+  "forms": 0,
+  "details": 0,
+  "ul": []
+ },
+ "receiving": {
+  "h": 6081,
+  "vh": 844,
+  "overflow": 0,
+  "small": [
+   [
+    "A",
+    "ホーム",
+    43,
+    44,
+    "NAV"
+   ],
+   [
+    "A",
+    "沿革",
+    29,
+    44,
+    "NAV"
+   ]
+  ],
+  "fs": {
+   "12": [
+    "東京・板橋の運送・倉庫会社",
+    "メニュー",
+    "Receiving",
+    "Contact"
+   ]
+  },
+  "tables": [
+   {
+    "w": 0,
+    "sw": 0,
+    "wrapOverflow": false,
+    "cls": "ledger rc-plain"
+   },
+   {
+    "w": 358,
+    "sw": 358,
+    "wrapOverflow": false,
+    "cls": "ledger"
+   },
+   {
+    "w": 358,
+    "sw": 358,
+    "wrapOverflow": false,
+    "cls": "ledger"
+   }
+  ],
+  "sticky": [
+   [
+    "A",
+    "skip-link",
+    54,
+    "fixed"
+   ],
+   [
+    "HEADER",
+    "site-header",
+    60,
+    "fixed"
+   ]
+  ],
+  "forms": 0,
+  "details": 0,
+  "ul": []
+ },
+ "safety": {
+  "h": 6477,
+  "vh": 844,
+  "overflow": 0,
+  "small": [
+   [
+    "A",
+    "ホーム",
+    43,
+    44,
+    "NAV"
+   ],
+   [
+    "A",
+    "沿革",
+    29,
+    44,
+    "NAV"
+   ]
+  ],
+  "fs": {
+   "12": [
+    "東京・板橋の運送・倉庫会社",
+    "メニュー",
+    "Safety",
+    "Contact"
+   ]
+  },
+  "tables": [
+   {
+    "w": 358,
+    "sw": 358,
+    "wrapOverflow": false,
+    "cls": "ledger sf-checks"
+   },
+   {
+    "w": 0,
+    "sw": 0,
+    "wrapOverflow": false,
+    "cls": "sf-table"
+   },
+   {
+    "w": 0,
+    "sw": 0,
+    "wrapOverflow": false,
+    "cls": "sf-table"
+   },
+   {
+    "w": 0,
+    "sw": 0,
+    "wrapOverflow": false,
+    "cls": "sf-table"
+   },
+   {
+    "w": 0,
+    "sw": 0,
+    "wrapOverflow": false,
+    "cls": "ledger"
+   }
+  ],
+  "sticky": [
+   [
+    "A",
+    "skip-link",
+    54,
+    "fixed"
+   ],
+   [
+    "HEADER",
+    "site-header",
+    60,
+    "fixed"
+   ],
+   [
+    "NAV",
+    "mobile-bar",
+    56,
+    "fixed"
+   ]
+  ],
+  "forms": 0,
+  "details": 0,
+  "ul": []
+ },
+ "recruit": {
+  "h": 8656,
+  "vh": 844,
+  "overflow": 0,
+  "small": [
+   [
+    "A",
+    "ホーム",
+    43,
+    44,
+    "NAV"
+   ],
+   [
+    "A",
+    "沿革",
+    29,
+    44,
+    "NAV"
+   ]
+  ],
+  "fs": {
+   "12": [
+    "東京・板橋の運送・倉庫会社",
+    "メニュー",
+    "Recruit",
+    "Point 01"
+   ]
+  },
+  "tables": [],
+  "sticky": [
+   [
+    "A",
+    "skip-link",
+    54,
+    "fixed"
+   ],
+   [
+    "HEADER",
+    "site-header",
+    60,
+    "fixed"
+   ],
+   [
+    "NAV",
+    "mobile-bar",
+    56,
+    "fixed"
+   ]
+  ],
+  "forms": 0,
+  "details": 0,
+  "ul": []
+ },
+ "recruit-requirements": {
+  "h": 6204,
+  "vh": 844,
+  "overflow": 0,
+  "small": [
+   [
+    "A",
+    "ホーム",
+    43,
+    44,
+    "NAV"
+   ],
+   [
+    "A",
+    "各拠点の所在地",
+    126,
+    43,
+    "MAIN"
+   ],
+   [
+    "A",
+    "各拠点の所在地",
+    126,
+    43,
+    "MAIN"
+   ],
+   [
+    "A",
+    "沿革",
+    29,
+    44,
+    "NAV"
+   ]
+  ],
+  "fs": {
+   "12": [
+    "東京・板橋の運送・倉庫会社",
+    "メニュー",
+    "Requirements"
+   ]
+  },
+  "tables": [
+   {
+    "w": 358,
+    "sw": 358,
+    "wrapOverflow": false,
+    "cls": "ledger rec-ledger"
+   },
+   {
+    "w": 358,
+    "sw": 358,
+    "wrapOverflow": false,
+    "cls": "ledger rec-ledger"
+   }
+  ],
+  "sticky": [
+   [
+    "A",
+    "skip-link",
+    54,
+    "fixed"
+   ],
+   [
+    "HEADER",
+    "site-header",
+    60,
+    "fixed"
+   ],
+   [
+    "NAV",
+    "mobile-bar",
+    56,
+    "fixed"
+   ]
+  ],
+  "forms": 0,
+  "details": 0,
+  "ul": []
+ },
+ "recruit-entry": {
+  "h": 5053,
+  "vh": 844,
+  "overflow": 0,
+  "small": [
+   [
+    "A",
+    "ホーム",
+    43,
+    44,
+    "NAV"
+   ],
+   [
+    "LABEL",
+    "氏名必須",
+    358,
+    24,
+    "FORM"
+   ],
+   [
+    "LABEL",
+    "フリガナ必須",
+    358,
+    24,
+    "FORM"
+   ],
+   [
+    "LABEL",
+    "年齢任意",
+    358,
+    24,
+    "FORM"
+   ],
+   [
+    "LABEL",
+    "電話番号必須",
+    358,
+    24,
+    "FORM"
+   ],
+   [
+    "LABEL",
+    "メールアドレス任意",
+    358,
+    24,
+    "FORM"
+   ],
+   [
+    "INPUT",
+    "ドライバー職",
+    20,
+    20,
+    "FORM"
+   ],
+   [
+    "INPUT",
+    "倉庫スタッフ",
+    20,
+    20,
+    "FORM"
+   ],
+   [
+    "INPUT",
+    "未定・相談したい",
+    20,
+    20,
+    "FORM"
+   ],
+   [
+    "INPUT",
+    "本社（板橋）",
+    20,
+    20,
+    "FORM"
+   ],
+   [
+    "INPUT",
+    "志木営業所",
+    20,
+    20,
+    "FORM"
+   ],
+   [
+    "INPUT",
+    "入間営業所",
+    20,
+    20,
+    "FORM"
+   ],
+   [
+    "INPUT",
+    "こだわらない",
+    20,
+    20,
+    "FORM"
+   ],
+   [
+    "INPUT",
+    "普通",
+    20,
+    20,
+    "FORM"
+   ],
+   [
+    "INPUT",
+    "準中型",
+    20,
+    20,
+    "FORM"
+   ],
+   [
+    "INPUT",
+    "中型",
+    20,
+    20,
+    "FORM"
+   ],
+   [
+    "INPUT",
+    "大型",
+    20,
+    20,
+    "FORM"
+   ],
+   [
+    "INPUT",
+    "フォークリフト",
+    20,
+    20,
+    "FORM"
+   ],
+   [
+    "INPUT",
+    "なし・取得予定",
+    20,
+    20,
+    "FORM"
+   ],
+   [
+    "INPUT",
+    "あり",
+    20,
+    20,
+    "FORM"
+   ],
+   [
+    "INPUT",
+    "なし",
+    20,
+    20,
+    "FORM"
+   ],
+   [
+    "LABEL",
+    "ご連絡の希望時間帯任意",
+    358,
+    24,
+    "FORM"
+   ],
+   [
+    "LABEL",
+    "ご質問・備考任意",
+    358,
+    24,
+    "FORM"
+   ],
+   [
+    "INPUT",
+    "同意する",
+    20,
+    20,
+    "FORM"
+   ],
+   [
+    "LABEL",
+    "この欄は空欄のままにしてください",
+    16,
+    468,
+    "FORM"
+   ],
+   [
+    "INPUT",
+    "ref_note",
+    209,
+    36,
+    "FORM"
+   ],
+   [
+    "A",
+    "沿革",
+    29,
+    44,
+    "NAV"
+   ]
+  ],
+  "fs": {
+   "12": [
+    "東京・板橋の運送・倉庫会社",
+    "メニュー",
+    "Entry"
+   ]
+  },
+  "tables": [
+   {
+    "w": 0,
+    "sw": 0,
+    "wrapOverflow": false,
+    "cls": "ledger form-confirm-table"
+   }
+  ],
+  "sticky": [
+   [
+    "A",
+    "skip-link",
+    54,
+    "fixed"
+   ],
+   [
+    "HEADER",
+    "site-header",
+    60,
+    "fixed"
+   ]
+  ],
+  "forms": 1,
+  "details": 0,
+  "ul": []
+ },
+ "news": {
+  "h": 3277,
+  "vh": 844,
+  "overflow": 0,
+  "small": [
+   [
+    "A",
+    "ホーム",
+    43,
+    44,
+    "NAV"
+   ],
+   [
+    "A",
+    "夏季休業のご案内（8月13日〜16日）",
+    326,
+    27,
+    "MAIN"
+   ],
+   [
+    "A",
+    "沿革",
+    29,
+    44,
+    "NAV"
+   ]
+  ],
+  "fs": {
+   "12": [
+    "東京・板橋の運送・倉庫会社",
+    "メニュー",
+    "News",
+    "Contact"
+   ]
+  },
+  "tables": [],
+  "sticky": [
+   [
+    "A",
+    "skip-link",
+    54,
+    "fixed"
+   ],
+   [
+    "HEADER",
+    "site-header",
+    60,
+    "fixed"
+   ],
+   [
+    "NAV",
+    "mobile-bar",
+    56,
+    "fixed"
+   ]
+  ],
+  "forms": 0,
+  "details": 0,
+  "ul": []
+ },
+ "news-20260401": {
+  "h": 4007,
+  "vh": 844,
+  "overflow": 0,
+  "small": [
+   [
+    "A",
+    "ホーム",
+    43,
+    44,
+    "NAV"
+   ],
+   [
+    "A",
+    "沿革",
+    29,
+    44,
+    "NAV"
+   ]
+  ],
+  "fs": {
+   "12": [
+    "東京・板橋の運送・倉庫会社",
+    "メニュー",
+    "News",
+    "Contact"
+   ]
+  },
+  "tables": [],
+  "sticky": [
+   [
+    "A",
+    "skip-link",
+    54,
+    "fixed"
+   ],
+   [
+    "HEADER",
+    "site-header",
+    60,
+    "fixed"
+   ],
+   [
+    "NAV",
+    "mobile-bar",
+    56,
+    "fixed"
+   ]
+  ],
+  "forms": 0,
+  "details": 0,
+  "ul": []
+ },
+ "news-20260515": {
+  "h": 3898,
+  "vh": 844,
+  "overflow": 0,
+  "small": [
+   [
+    "A",
+    "ホーム",
+    43,
+    44,
+    "NAV"
+   ],
+   [
+    "A",
+    "沿革",
+    29,
+    44,
+    "NAV"
+   ]
+  ],
+  "fs": {
+   "12": [
+    "東京・板橋の運送・倉庫会社",
+    "メニュー",
+    "News",
+    "Contact"
+   ]
+  },
+  "tables": [],
+  "sticky": [
+   [
+    "A",
+    "skip-link",
+    54,
+    "fixed"
+   ],
+   [
+    "HEADER",
+    "site-header",
+    60,
+    "fixed"
+   ],
+   [
+    "NAV",
+    "mobile-bar",
+    56,
+    "fixed"
+   ]
+  ],
+  "forms": 0,
+  "details": 0,
+  "ul": []
+ },
+ "news-20260620": {
+  "h": 3818,
+  "vh": 844,
+  "overflow": 0,
+  "small": [
+   [
+    "A",
+    "ホーム",
+    43,
+    44,
+    "NAV"
+   ],
+   [
+    "A",
+    "沿革",
+    29,
+    44,
+    "NAV"
+   ]
+  ],
+  "fs": {
+   "12": [
+    "東京・板橋の運送・倉庫会社",
+    "メニュー",
+    "News",
+    "Contact"
+   ]
+  },
+  "tables": [],
+  "sticky": [
+   [
+    "A",
+    "skip-link",
+    54,
+    "fixed"
+   ],
+   [
+    "HEADER",
+    "site-header",
+    60,
+    "fixed"
+   ],
+   [
+    "NAV",
+    "mobile-bar",
+    56,
+    "fixed"
+   ]
+  ],
+  "forms": 0,
+  "details": 0,
+  "ul": []
+ },
+ "contact": {
+  "h": 5981,
+  "vh": 844,
+  "overflow": 0,
+  "small": [
+   [
+    "A",
+    "ホーム",
+    43,
+    44,
+    "NAV"
+   ],
+   [
+    "INPUT",
+    "輸送・配送",
+    20,
+    20,
+    "FORM"
+   ],
+   [
+    "INPUT",
+    "倉庫保管",
+    20,
+    20,
+    "FORM"
+   ],
+   [
+    "INPUT",
+    "流通加工",
+    20,
+    20,
+    "FORM"
+   ],
+   [
+    "INPUT",
+    "3PL",
+    20,
+    20,
+    "FORM"
+   ],
+   [
+    "INPUT",
+    "採用",
+    20,
+    20,
+    "FORM"
+   ],
+   [
+    "INPUT",
+    "その他",
+    20,
+    20,
+    "FORM"
+   ],
+   [
+    "LABEL",
+    "会社名任意",
+    358,
+    24,
+    "FORM"
+   ],
+   [
+    "LABEL",
+    "部署任意",
+    358,
+    24,
+    "FORM"
+   ],
+   [
+    "LABEL",
+    "お名前必須",
+    358,
+    24,
+    "FORM"
+   ],
+   [
+    "LABEL",
+    "フリガナ任意",
+    358,
+    24,
+    "FORM"
+   ],
+   [
+    "LABEL",
+    "メールアドレス必須",
+    358,
+    24,
+    "FORM"
+   ],
+   [
+    "LABEL",
+    "電話番号任意",
+    358,
+    24,
+    "FORM"
+   ],
+   [
+    "LABEL",
+    "お問い合わせ内容必須",
+    358,
+    24,
+    "FORM"
+   ],
+   [
+    "INPUT",
+    "同意する",
+    20,
+    20,
+    "FORM"
+   ],
+   [
+    "LABEL",
+    "この欄は空欄のままにしてください",
+    16,
+    468,
+    "FORM"
+   ],
+   [
+    "INPUT",
+    "ref_note",
+    209,
+    36,
+    "FORM"
+   ],
+   [
+    "A",
+    "沿革",
+    29,
+    44,
+    "NAV"
+   ]
+  ],
+  "fs": {
+   "12": [
+    "東京・板橋の運送・倉庫会社",
+    "メニュー",
+    "Contact"
+   ]
+  },
+  "tables": [
+   {
+    "w": 0,
+    "sw": 0,
+    "wrapOverflow": false,
+    "cls": "ledger form-confirm-table"
+   }
+  ],
+  "sticky": [
+   [
+    "A",
+    "skip-link",
+    54,
+    "fixed"
+   ],
+   [
+    "HEADER",
+    "site-header",
+    60,
+    "fixed"
+   ]
+  ],
+  "forms": 1,
+  "details": 0,
+  "ul": []
+ },
+ "privacy": {
+  "h": 13281,
+  "vh": 844,
+  "overflow": 0,
+  "small": [
+   [
+    "A",
+    "ホーム",
+    43,
+    44,
+    "NAV"
+   ],
+   [
+    "A",
+    "沿革",
+    29,
+    44,
+    "NAV"
+   ]
+  ],
+  "fs": {
+   "12": [
+    "東京・板橋の運送・倉庫会社",
+    "メニュー",
+    "Privacy Policy",
+    "Contact"
+   ]
+  },
+  "tables": [
+   {
+    "w": 358,
+    "sw": 358,
+    "wrapOverflow": false,
+    "cls": "ledger lg-pv-tbl"
+   },
+   {
+    "w": 358,
+    "sw": 358,
+    "wrapOverflow": false,
+    "cls": "ledger lg-pv-tbl"
+   },
+   {
+    "w": 358,
+    "sw": 358,
+    "wrapOverflow": false,
+    "cls": "ledger lg-measures"
+   },
+   {
+    "w": 358,
+    "sw": 358,
+    "wrapOverflow": false,
+    "cls": "ledger lg-pv-tbl"
+   }
+  ],
+  "sticky": [
+   [
+    "A",
+    "skip-link",
+    54,
+    "fixed"
+   ],
+   [
+    "HEADER",
+    "site-header",
+    60,
+    "fixed"
+   ],
+   [
+    "NAV",
+    "mobile-bar",
+    56,
+    "fixed"
+   ]
+  ],
+  "forms": 0,
+  "details": 0,
+  "ul": []
+ },
+ "terms": {
+  "h": 4895,
+  "vh": 844,
+  "overflow": 0,
+  "small": [
+   [
+    "A",
+    "ホーム",
+    43,
+    44,
+    "NAV"
+   ],
+   [
+    "A",
+    "沿革",
+    29,
+    44,
+    "NAV"
+   ]
+  ],
+  "fs": {
+   "12": [
+    "東京・板橋の運送・倉庫会社",
+    "メニュー",
+    "Terms",
+    "Contact"
+   ]
+  },
+  "tables": [
+   {
+    "w": 358,
+    "sw": 358,
+    "wrapOverflow": false,
+    "cls": "ledger"
+   },
+   {
+    "w": 358,
+    "sw": 358,
+    "wrapOverflow": false,
+    "cls": "ledger"
+   }
+  ],
+  "sticky": [
+   [
+    "A",
+    "skip-link",
+    54,
+    "fixed"
+   ],
+   [
+    "HEADER",
+    "site-header",
+    60,
+    "fixed"
+   ],
+   [
+    "NAV",
+    "mobile-bar",
+    56,
+    "fixed"
+   ]
+  ],
+  "forms": 0,
+  "details": 0,
+  "ul": []
+ },
+ "sitepolicy": {
+  "h": 8189,
+  "vh": 844,
+  "overflow": 0,
+  "small": [
+   [
+    "A",
+    "ホーム",
+    43,
+    44,
+    "NAV"
+   ],
+   [
+    "A",
+    "沿革",
+    29,
+    44,
+    "NAV"
+   ]
+  ],
+  "fs": {
+   "12": [
+    "東京・板橋の運送・倉庫会社",
+    "メニュー",
+    "Site Policy",
+    "Contact"
+   ]
+  },
+  "tables": [
+   {
+    "w": 358,
+    "sw": 358,
+    "wrapOverflow": false,
+    "cls": "ledger"
+   }
+  ],
+  "sticky": [
+   [
+    "A",
+    "skip-link",
+    54,
+    "fixed"
+   ],
+   [
+    "HEADER",
+    "site-header",
+    60,
+    "fixed"
+   ],
+   [
+    "NAV",
+    "mobile-bar",
+    56,
+    "fixed"
+   ]
+  ],
+  "forms": 0,
+  "details": 0,
+  "ul": []
+ },
+ "sitemap": {
+  "h": 7697,
+  "vh": 844,
+  "overflow": 0,
+  "small": [
+   [
+    "A",
+    "ホーム",
+    43,
+    44,
+    "NAV"
+   ],
+   [
+    "A",
+    "沿革",
+    29,
+    44,
+    "NAV"
+   ]
+  ],
+  "fs": {
+   "12": [
+    "東京・板橋の運送・倉庫会社",
+    "メニュー",
+    "Site Map",
+    "Contact"
+   ]
+  },
+  "tables": [],
+  "sticky": [
+   [
+    "A",
+    "skip-link",
+    54,
+    "fixed"
+   ],
+   [
+    "HEADER",
+    "site-header",
+    60,
+    "fixed"
+   ],
+   [
+    "NAV",
+    "mobile-bar",
+    56,
+    "fixed"
+   ]
+  ],
+  "forms": 0,
+  "details": 0,
+  "ul": []
+ }
+}

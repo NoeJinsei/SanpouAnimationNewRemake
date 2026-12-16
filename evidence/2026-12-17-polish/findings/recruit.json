@@ -1,0 +1,86 @@
+[
+ {
+  "page": "recruit",
+  "section": "募集職種 / 各職種カード（.rec-job-dl）",
+  "kind": "structure",
+  "severity": "high",
+  "now": "<dl class=\"rec-job-dl\"> 仕事内容 / 応募資格 の2行だけ（給与・勤務時間・休日はカードにない。募集要項ページへ移動しないと分からない）",
+  "proposal": "各カードの dl に「給与」「勤務時間」の2行を、仕事内容の次に足す（値は募集要項の表と同一）。\n<div><dt>給与</dt><dd>月給 <span class=\"nw\">25万円〜38万円</span>（<span class=\"nw\">経験・保有免許・車種により決定</span>）</dd></div>\n<div><dt>勤務時間</dt><dd><span class=\"nw\">8:00〜17:00</span>（<span class=\"nw\">実働8時間・休憩60分</span>）</dd></div>\n倉庫スタッフ側は「経験・保有資格により決定」。休日は D-1（週休2日制と年間休日105日の食い違い）が解決するまで入れない。",
+  "why": "求職者が最初に探すのは給与・時間・休みで、現状は職種カード（電話の画面で約2画面）を読んでも給与が出てこない。新しい事実は足さず、同じページ内の表の値を再掲するだけ（一事実一か所の例外は、カードは表の要約という役割で許容）。",
+  "evidence": "mitsuwa-ex.jp/recruit/ を本実行で開いた: 各職種カードの1行目に「月給 270,000円 ～ 350,000円以上（※経験・車種により異なる）」を表示し、表の行順は 雇用形態, 仕事内容, 給与, 応募資格, 勤務時間, 休日・休暇, 待遇・福利厚生。計測: draft4 の recruit-draft4-phone-02/03.jpg のカードに給与なし。ハローワーク求人票の案内ページ（hellowork.mhlw.go.jp/member/job_offer_search06.html）も賃金・就業時間・休日を条件の核としている。",
+  "needs_company_ok": true,
+  "id": "recruit-01"
+ },
+ {
+  "page": "recruit-requirements",
+  "section": "募集要項の表（ドライバー職・倉庫スタッフ共通）の行順",
+  "kind": "structure",
+  "severity": "medium",
+  "now": "募集職種 → 仕事内容 → 応募資格 → 雇用形態 → 契約期間 → 給与 → 勤務時間 → 時間外労働 → 休日・休暇 → 勤務地 → 変更の範囲 → 待遇・福利厚生 → 応募方法",
+  "proposal": "募集職種 → 仕事内容 → 給与 → 勤務時間 → 時間外労働 → 休日・休暇 → 勤務地 → 応募資格 → 雇用形態 → 契約期間 → 変更の範囲 → 待遇・福利厚生 → 応募方法（行の文言は一切変えず、tr を並べ替えるだけ。両方の表で同じ順に）",
+  "why": "現状は「応募資格」の行が免許の※注記を含めて長く、給与が6行目まで下がる。電話の画面では給与が約1400px下で、見えるまでに応募資格と雇用形態を読ませる。給与・時間・休みを先にし、資格以下の「条件の細目」を後ろに回す。法定明示項目（契約期間・時間外労働・変更の範囲）は表に残る。",
+  "evidence": "mitsuwa-ex.jp/recruit/（本実行で開いた）は 仕事内容 → 給与 → 応募資格 → 勤務時間 の順。kitabutsu.com/recruit/guideline.php（同）は 給与が最後で金額もなく「営業所へお問い合わせ」とあり、反例として避ける。計測: draft4 recruit-requirements-draft4-phone-01.jpg で給与行は表の6行目。",
+  "needs_company_ok": false,
+  "id": "recruit-02"
+ },
+ {
+  "page": "recruit",
+  "section": "募集職種カード（電話幅）",
+  "kind": "mobile",
+  "severity": "low",
+  "now": "電話幅では各カードが 写真（約220px）→ JOB 01 → ドライバー職 の順。ドライバー職のカードの写真は練馬ICの第三者写真で、会社の車両・拠点ではない",
+  "proposal": "CSSのみ: 767px以下で .rec-job-fig を .rec-job-body の後ろ（ボタンの下）へ order で移す、または写真を非表示にする。職種名・給与・ボタンを先に見せる。",
+  "why": "電話では写真が最初の画面を占め、職種名と条件が下に押し下げられる。写真は求職者の判断材料ではない（第三者の高速道路写真）。",
+  "evidence": "計測: recruit-draft4-phone-02.jpg で写真が y=900〜1110、職種名が y=1215。mitsuwa-ex.jp/recruit/ の職種カードは職種名と給与が先頭。本物の車両・社員の写真は E-5 の資料待ち。",
+  "needs_company_ok": false,
+  "id": "recruit-03"
+ },
+ {
+  "page": "recruit-requirements",
+  "section": "全体（構造化データ・Google しごと検索）",
+  "kind": "seo",
+  "severity": "medium",
+  "now": "1ページに2職種の表（#driver と #warehouse）。JobPosting の構造化データなし。サイトは現在 noindex（公開前）。",
+  "proposal": "公開時に Google しごと検索へ載せたい場合のみ: 職種ごとに1ページ（recruit-driver.html / recruit-warehouse.html）に分け、各ページに JobPosting を入れる。最小項目: title=ドライバー職, description=仕事内容の行, datePosted=2026-04-01, hiringOrganization=有限会社三豊運輸, jobLocation=板橋区徳丸ほかの3拠点, employmentType=FULL_TIME, baseSalary=minValue 250000 / maxValue 380000 / unitText MONTH。validThrough は入れない（期限なし）。載せない場合は現状のまま。",
+  "why": "Googleは「JobPosting は単一の求人だけのページに使う。求人一覧ページには付けない」と定めている。現在の2職種1ページ構成では付けられない。draft4 の説明（職種ごとに表を分けるのは Google しごと検索のため）は、表を分けても同じページに置く限り満たさない。方針の決定は持ち主が行う。",
+  "evidence": "developers.google.com/search/docs/appearance/structured-data/job-posting を本実行で開いた: 必須は datePosted, description, hiringOrganization, jobLocation, title。推奨に baseSalary, employmentType, directApply, validThrough。「The JobPosting markup must only be used on pages that contain a single job posting.」",
+  "needs_company_ok": true,
+  "id": "recruit-04"
+ },
+ {
+  "page": "news-20260401",
+  "section": "本文1段落目",
+  "kind": "wording",
+  "severity": "low",
+  "now": "2026年度のドライバー・倉庫スタッフの募集を開始しました。",
+  "proposal": "<span class=\"nw\">ドライバー職と</span><span class=\"nw\">倉庫スタッフを、</span><span class=\"nw\">正社員で</span><span class=\"nw\">募集しています。</span><span class=\"nw\">未経験の方、</span><span class=\"nw\">中途入社の方も</span><span class=\"nw\">歓迎します。</span>\n（meta description も同じ内容に合わせる。見出し・日付はそのまま）",
+  "why": "今の1段落目は見出しの言い直しで、読者に新しい情報がない。採用情報ページのリード文（案A）と POINT 02 の既存の事実を使うので、事実は増えない。",
+  "evidence": "計測: news-20260401-draft4-phone-01.jpg で見出しと1段落目が同文。採用情報ページのリード「ドライバー職と倉庫スタッフを、正社員で募集しています。」、POINT 02「未経験の方と中途入社の方を歓迎しています」と一致。kasuga1969.co.jp/recruit/（本実行で開いた）も採用ページの導入文に「未経験で入社された方が多数活躍しています。」と応募資格を先に置く。",
+  "needs_company_ok": false,
+  "id": "recruit-05"
+ },
+ {
+  "page": "news-20260401",
+  "section": "関連ページ（.ns-related）",
+  "kind": "design",
+  "severity": "low",
+  "now": "<ul class=\"ns-related-list\"><li><a class=\"link-arrow\" href=\"recruit-requirements.html\">募集要項を見る</a></li><li><a class=\"link-arrow\" href=\"recruit-entry.html\">採用エントリーフォームへ</a></li></ul>（応募につなぐ導線が小さな文字リンクだけ）",
+  "proposal": "本文の下にボタンを置く: <p class=\"btn-row\"><a class=\"btn btn-arrow\" href=\"recruit-requirements.html\">募集要項を見る</a><a class=\"btn btn-outline btn-arrow\" href=\"recruit-entry.html\">エントリーフォームへ</a></p> 。関連ページの枠は削除（ボタンと重複）。",
+  "why": "採用の告知は応募が目的の唯一のお知らせ。本文の最後にボタンがないと、電話の画面で「関連ページ」の枠まで探させる。採用情報ページの職種カードと同じ btn / btn-outline の組み合わせにそろう。",
+  "evidence": "計測: news-20260401-draft4-phone-01.jpg で応募への導線は小さな下線リンク2本。recruit.html の職種カードは btn + btn-outline の2ボタン（同じサイトの既存部品）。kasuga1969.co.jp トップは「採用情報はコチラ！」の大きなボタンで採用ページへ誘導（本実行で開いた）。",
+  "needs_company_ok": false,
+  "id": "recruit-06"
+ },
+ {
+  "page": "recruit-entry",
+  "section": "ページ冒頭リードと送信完了画面",
+  "kind": "wording",
+  "severity": "low",
+  "now": "リード:「…ご入力内容を確認のうえ、担当者より面接や職場見学の日程についてご連絡いたします。」／完了:「ご入力内容を確認のうえ、担当者より面接や職場見学の日程についてご連絡いたします。」（いつ連絡が来るか書いていない）",
+  "proposal": "会社が連絡の目安を決められるなら、「ご入力内容を確認のうえ、担当者より<span class=\"nw\">◯営業日以内に、</span>面接や職場見学の日程についてご連絡いたします。」とし、リードと完了画面で同じ文にする。目安を約束できないなら変更しない。",
+  "why": "応募後の待ち時間は応募者の最大の不安で、電話番号のみの応募者はすぐ確認できるが、フォーム応募者は待つしかない。ただし期間は会社にしか決められない事実なので、こちらでは数字を入れない。",
+  "evidence": "kasuga1969.co.jp/flow/（本実行で開いた）: 応募後「翌営業日以内に折り返しご連絡をいたします。」。azuma-grp.co.jp/recruit/beginner/ は「会社見学制度あり！」を見出しにして応募前の不安を減らしている。",
+  "needs_company_ok": true,
+  "id": "recruit-07"
+ }
+]

@@ -1,0 +1,192 @@
+有限会社三豊運輸｜東京・板橋の運送・倉庫保管 <a href=#main>本文へスキップ</a>
+  {img alt=}
+<a href=index.html>有限会社三豊運輸東京・板橋の運送・倉庫会社（トップページへ）</a>
+<a href=receiving.html>入庫のご案内（志木）</a>
+<a href=safety.html>安全への取り組み</a>
+<a href=sitemap.html>サイトマップ</a>
+<a href=tel:+81-3-3935-7741>電話 03-3935-7741</a> 受付 平日 9:00〜17:00
+<a href=business.html>事業内容</a>
+<a href=reasons.html>選ばれる理由</a>
+<a href=network.html>拠点・配送エリア</a>
+<a href=company.html>会社案内</a>
+<a href=recruit.html>採用情報</a>
+<a href=news.html>お知らせ</a>
+<a href=contact.html>お問い合わせ</a> <a href=tel:+81-3-3935-7741>電話をかける（03-3935-7741）</a> <a href=sitemap.html>メニュー</a>
+メニュー
+メニュー
+閉じる
+<a href=index.html>トップページ</a>
+事業・サービス
+<a href=business.html>事業内容</a>
+<a href=reasons.html>選ばれる理由</a>
+<a href=fleet.html>車両・設備</a>
+<a href=network.html>拠点・配送エリア</a>
+<a href=receiving.html>入庫のご案内（志木）</a>
+会社情報
+<a href=company.html>会社案内</a>
+<a href=safety.html>安全への取り組み</a>
+<a href=terms.html>運送約款・掲示事項</a>
+採用
+<a href=recruit.html>採用情報</a>
+<a href=recruit-requirements.html>募集要項</a>
+<a href=recruit-entry.html>採用エントリー</a>
+ご案内
+<a href=news.html>お知らせ</a>
+<a href=business.html#faq>よくあるご質問</a>
+<a href=contact.html>お問い合わせ</a>
+<a href=privacy.html>個人情報保護方針</a>
+<a href=sitepolicy.html>サイトポリシー</a>
+<a href=sitemap.html>サイトマップ</a>
+お電話でのお問い合わせ
+<a href=tel:+81-3-3935-7741>03-3935-7741</a>
+受付時間 平日 9:00〜17:00
+<a href=contact.html#form>お問い合わせフォーム</a> <a href=recruit-entry.html>採用エントリー</a>
+---- section sjx sanpou-journey
+[H1] 関東1都6県と新潟市方面へ、板橋からお届けします。
+昭和50年創業 輸送・保管・流通加工・3PL
+昭和50年の創業から半世紀、現在は板橋・志木・入間の3拠点と32台の自社車両で、輸送・配送から倉庫保管、流通加工、3PLまでお引き受けしています。
+<a href=business.html>事業内容を見る</a> <a href=contact.html>お問い合わせ</a>
+01
+入荷お預かりした荷物を、丁寧に検品します。
+---- section section service
+Service
+[H2] 事業内容
+輸送・倉庫保管・流通加工は、いずれかひとつだけでも、組み合わせてもご依頼いただけます。
+  {img alt=高速道路の案内標識の下を走る三豊運輸のトラック（イラスト）}
+[H3] 輸送・配送
+定期便・ルート配送から幹線輸送まで、自社の車両で対応しています。
+<a href=business.html#transport>輸送・配送の対応内容</a>
+  {img alt=倉庫の搬入口に着いたトラック（イラスト）}
+[H3] 倉庫保管
+本社（板橋）と志木営業所の倉庫で、入庫から保管・ピッキング・出荷までお引き受けします。
+<a href=business.html#warehouse>倉庫保管の対応内容</a>
+  {img alt=倉庫の前に止まるトラックと荷物（イラスト）}
+[H3] 流通加工
+検品・梱包・ラベル貼付・セット組みなど、出荷前の作業を倉庫内で行います。
+<a href=business.html#processing>流通加工の対応内容</a>
+  {img alt=倉庫の荷捌き場に並ぶトラック（イラスト）}
+[H3] 3PL・物流アウトソーシング
+輸送・保管・流通加工をまとめてお任せいただける、物流業務の一括受託です。
+<a href=business.html#threepl>3PLの対応内容</a>
+<a href=business.html#flow>ご依頼の流れ</a>
+---- section section band reasons
+Reason
+[H2] 三豊運輸が選ばれる理由
+<a href=reasons.html>選ばれる理由を見る</a>
+<a href=business.html#faq>よくあるご質問</a>
+Point 01
+[H3] 印刷物・原紙の輸送と保管
+紙に特化した配送部門で、印刷物や原紙（平判・巻取紙）などのパレット輸送と、平判・巻取紙の保管を承っています。
+<a href=fleet.html#equipment>倉庫設備・荷役機器を見る</a>
+Point 02
+[H3] 32台すべてが自社車両
+軽1BOXから13t車まで32台を自社で保有しています。繁忙期や急な増便にも、自社の車両とドライバーで対応します。
+<a href=fleet.html>車両・設備を見る</a>
+Point 03
+[H3] 無事故を目指す、日々の安全管理
+乗務前後の対面点呼と健康チェック、車両の日常点検と3か月ごとの定期点検を行っています。
+<a href=safety.html>安全への取り組みを見る</a>
+Point 04
+[H3] 保管から配送まで、窓口はひとつ
+保管・流通加工した荷物を、そのまま当社の車両で運びます。在庫のことも配送のことも、同じ窓口でご相談いただけます。
+<a href=business.html#threepl>3PLの対応内容</a>
+---- section section network
+配送対応エリア
+新潟県は新潟市方面のみ
+拠点
+地図：「地球地図日本」（国土地理院）をもとに当社作成
+Network
+[H2] 拠点・配送エリア
+板橋・志木・入間の3拠点から、関東1都6県と新潟県新潟市方面への輸送を行っています。
+配送対応エリア
+東京都・埼玉県・神奈川県・千葉県・茨城県・栃木県・群馬県・新潟県（新潟市方面）
+本社（板橋）
+〒175-0083 東京都板橋区徳丸3-35-9
+本社機能・配車管理・倉庫保管・運行拠点
+志木営業所
+〒353-0001 埼玉県志木市上宗岡2-11-30
+倉庫保管・加工・在庫管理・運行拠点
+入間営業所
+〒358-0045 埼玉県入間市寺竹1192-1
+関東北西部エリアの配送拠点
+<a href=network.html>拠点・配送エリアを見る</a>
+---- section section band fleet
+Fleet
+[H2] 車両・設備
+保有車両は、軽1BOXから13tの大型ウイング車までの32台です。パワーゲート付きの車両も備え、荷物の量や納品先の条件に合わせて車両を手配します。
+<a href=fleet.html>車両・設備を見る</a>
+---- section section recruit
+  {img alt=}
+「板橋 出口」の標識と三豊運輸のトラック（イラスト）
+Recruit
+[H2] ドライバーと倉庫スタッフを募集しています
+未経験の方、中途入社の方も歓迎します。ドライバー職は日帰りの運行が基本で、入社後は先輩ドライバーとの同乗研修から始められます。倉庫スタッフ（入出庫・ピッキング・流通加工）は、資格も経験も問いません。業務に必要な資格は、資格取得支援制度を利用して取得できます。
+<a href=recruit-requirements.html>募集要項を見る</a> <a href=recruit-entry.html>採用エントリー</a>
+<a href=recruit.html>採用情報のページへ</a>
+---- section section band company
+Company
+[H2] 会社案内
+昭和50年（1975年）に東京・板橋で創業しました。現在は3拠点で、約35名が働いています。
+  {img alt=}
+<a href=company.html#message>代表挨拶代表取締役 小松 雪惠からのごあいさつです。</a>
+<a href=company.html#profile>会社概要所在地・許認可・認証などの基本情報です。</a>
+<a href=company.html#history>沿革創業から現在までの歩みです。</a>
+<a href=company.html#bases>拠点・アクセス3拠点の所在地と、本社へのアクセスです。</a>
+<a href=safety.html>安全への取り組み点呼・健康管理、車両の点検・整備、安全教育と、輸送の安全に関する情報です。</a>
+<a href=terms.html>運送約款・掲示事項貨物自動車運送事業法・倉庫業法に基づく掲示事項をご案内しています。</a>
+---- section section home-news 
+News
+[H2] お知らせ
+2026.06.20重要 <a href=news-20260620.html>夏季休業のご案内（8月13日〜16日）</a>
+2026.05.15お知らせ <a href=news-20260515.html>志木営業所に大型ウイング車を2台増車しました</a>
+2026.04.01採用 <a href=news-20260401.html>2026年度 ドライバー・倉庫スタッフの募集を開始しました</a>
+<a href=news.html>お知らせ一覧</a>
+---- section cta-band 
+Contact
+[H2] お問い合わせ・お見積もり
+輸送・保管のご相談やお見積もりは無料です。まずはお気軽にお問い合わせください。
+お電話でのお問い合わせ
+<a href=tel:+81-3-3935-7741>03-3935-7741</a>
+受付時間 平日 9:00〜17:00（土日祝・夏季休業・年末年始を除く）
+FAX 03-3935-7544
+<a href=contact.html#form>お問い合わせフォーム</a> <a href=recruit.html>採用情報を見る</a>
+  {img alt=}
+有限会社三豊運輸
+本社（板橋）
+〒175-0083 東京都板橋区徳丸3-35-9
+TEL <a href=tel:+81-3-3935-7741>03-3935-7741</a> FAX 03-3935-7544
+志木営業所
+〒353-0001 埼玉県志木市上宗岡2-11-30
+TEL <a href=tel:+81-48-487-6181>048-487-6181</a> FAX 048-487-6184
+入間営業所
+〒358-0045 埼玉県入間市寺竹1192-1
+TEL <a href=tel:+81-4-2968-4488>04-2968-4488</a> FAX 04-2936-2200
+お電話の受付時間（本社）：平日 9:00〜17:00
+事業・サービス
+<a href=business.html>事業内容</a>
+<a href=reasons.html>選ばれる理由</a>
+<a href=fleet.html>車両・設備</a>
+<a href=network.html>拠点・配送エリア</a>
+<a href=receiving.html>入庫のご案内（志木）</a>
+会社情報
+<a href=company.html>会社案内</a>
+<a href=company.html#message>代表挨拶</a>
+<a href=company.html#profile>会社概要</a>
+<a href=company.html#history>沿革</a>
+<a href=safety.html>安全への取り組み</a>
+<a href=terms.html>運送約款・掲示事項</a>
+採用
+<a href=recruit.html>採用情報</a>
+<a href=recruit-requirements.html>募集要項</a>
+<a href=recruit-entry.html>採用エントリー</a>
+ご案内
+<a href=news.html>お知らせ</a>
+<a href=business.html#faq>よくあるご質問</a>
+<a href=contact.html>お問い合わせ</a>
+  {img alt=}
+<a href=https://privacymark.jp/>プライバシーマーク登録番号 10410126（新しいウィンドウで開きます）</a>
+<a href=privacy.html>個人情報保護方針</a>
+<a href=sitepolicy.html>サイトポリシー</a>
+<a href=sitemap.html>サイトマップ</a>
+© 2026 有限会社三豊運輸
+<a href=tel:+81-3-3935-7741>電話する</a> <a href=contact.html#form>お問い合わせ</a>

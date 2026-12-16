@@ -1,0 +1,98 @@
+[
+  {
+    "id": "copy-a-01",
+    "page": "reasons",
+    "section": "三豊運輸が選ばれる4つの理由 / Point 02 「32台すべてが自社車両」 body",
+    "kind": "wording",
+    "severity": "high",
+    "now": "<p><span class=\"nw\">軽1BOX</span>から<span class=\"nw\">13t</span>の大型ウイング車まで、<span class=\"nw\">32台</span>すべてを自社で保有し、乗務するのも自社のドライバーです。繁忙期の増便にも、外部の傭車に頼らず自社の車両とドライバーで対応できるため、品質のばらつきを抑え、お約束した便を<span class=\"nw\">お守りします。</span>パワーゲート付きの車両もご用意して<span class=\"nw\">います。</span></p>",
+    "proposal": "<p><span class=\"nw\">軽1BOX</span>から<span class=\"nw\">13tの大型</span><span class=\"nw\">ウイング車まで、</span><span class=\"nw\">32台すべてを</span><span class=\"nw\">自社で保有し、</span><span class=\"nw\">自社のドライバーが</span><span class=\"nw\">乗務しています。</span><span class=\"nw\">繁忙期の増便にも、</span><span class=\"nw\">傭車に頼らず</span><span class=\"nw\">自社の車両と</span><span class=\"nw\">ドライバーで</span><span class=\"nw\">対応できるため、</span><span class=\"nw\">品質のばらつきを</span><span class=\"nw\">抑え、</span><span class=\"nw\">お約束した便を</span><span class=\"nw\">お守りします。</span></p>",
+    "why": "Three faults in one paragraph. (1) 「保有し、乗務するのも…ドライバーです」 joins an action clause to a copula clause with a different subject (主述のねじれ); 「自社のドライバーが乗務しています」 says the same thing straight. (2) 「外部の傭車」 says 'outside' twice: 傭車 already means another carrier's vehicle. (3) The paragraph has almost no break guards and splits words. The last sentence 「パワーゲート付きの車両もご用意しています。」 is repeated word for word by the check-list item right under it, so it goes from the body (the fact stays on the page in the list). Nothing else changes; the D-4 promise wording 「お約束した便をお守りします」 is kept as it is.",
+    "evidence": "Measured (wraps.mjs draft4, reasons): at 390 px the lines break 「自社の車両とドラ / イバーで」, 「増便に / も、」, 「ばらつき / を抑え」, 「ご用意し / ています」; at 1440 px 「自社のドラ / イバーです」 and 「できるた / め」. The proposal measured in a scratch copy: 7 clean lines at 390, 3 at 1440, overflow 0, no split word. Definition of 傭車: the project's own CLIENT-QUESTIONS-ja.md D-6 glosses it as 「協力会社の車両（傭車）」. Live usage of the term pair: 大和物流 https://www.daiwabutsuryu.co.jp/feature/ (「440台以上の自社車両と1,700社を超える協力会社ネットワーク」) - nobody writes 「外部の協力会社」. Owned-fleet phrasing with 保有 as the verb: 新東輸送 https://shintoyusou.jp/feature/ (「自社で豊富な車両を保有しているほか」).",
+    "needs_company_ok": true
+  },
+  {
+    "id": "copy-a-02",
+    "page": "index",
+    "section": "三豊運輸が選ばれる理由 / Point 02 body",
+    "kind": "consistency",
+    "severity": "medium",
+    "now": "<p class=\"point-text\"><span class=\"nw\">軽1BOX</span>から<span class=\"nw\">13t車</span>まで<span class=\"nw\">32台</span>を自社で保有しています。繁忙期や急な増便にも、自社の車両とドライバーで<span class=\"nw\">対応します。</span></p>",
+    "proposal": "<p class=\"point-text\"><span class=\"nw\">軽1BOX</span>から<span class=\"nw\">13t車</span>まで<span class=\"nw\">32台</span>を<span class=\"nw\">自社で保有しています。</span><span class=\"nw\">繁忙期の増便にも、</span><span class=\"nw\">自社の車両と</span><span class=\"nw\">ドライバーで</span><span class=\"nw\">対応します。</span></p>",
+    "why": "The company removed its urgent-run claims (「当日・緊急スポット便に強い」), and the reasons page already says only 「繁忙期の増便」 (its 「当日の緊急便」 was taken out, D-6). The top page still offers 「急な増便」, which a buyer reads as a promise to add an urgent run; the two pages should say the same thing. The guards also fix the split 「保有して / います」.",
+    "evidence": "sanpou-site-v2/docs/feedback/README.md line 17 (「当日・緊急スポット便に強い」「チャーター・緊急スポット便」 claims removed); CLIENT-QUESTIONS-ja.md D-6 (reasons wording now 「繁忙期の増便」). Live usage showing 「急な」 is read as an urgent-service offer: 十和運送 https://www.juwa.com/features/ (「急な配送が必要なときは自社トラックを使った臨時便を出すことも可能です」). Measured (wraps.mjs draft4, index): 「32台を自社で保有して / います。」 at both 390 and 1440 px; the proposal measured clean at both widths (3 lines).",
+    "needs_company_ok": true
+  },
+  {
+    "id": "copy-a-03",
+    "page": "reasons",
+    "section": "Point 03 「無事故を目指し、会社の仕組みで安全を支える」 body + check-list",
+    "kind": "structure",
+    "severity": "medium",
+    "now": "<p>乗務前後の対面点呼と<span class=\"nw\">健康チェック、</span><span class=\"nw\">車両の定期点検、</span><span class=\"nw\">定期的な安全研修を</span><span class=\"nw\">行っています。</span><span class=\"nw\">安全を、</span><span class=\"nw\">ドライバー一人ひとりの</span><span class=\"nw\">注意力だけに任せず、</span><span class=\"nw\">会社として</span><span class=\"nw\">守っています。</span></p>\n<ul class=\"info-checks\">\n<li>乗務前後の対面点呼・<span class=\"nw\">健康チェック</span></li>\n<li><span class=\"nw\">始業前の</span><span class=\"nw\">日常点検と</span><span class=\"nw\">3か月ごとの</span><span class=\"nw\">定期点検</span></li>\n<li><span class=\"nw\">定期的な</span><span class=\"nw\">安全研修・</span><span class=\"nw\">添乗指導</span></li>\n</ul>",
+    "proposal": "<p>乗務前後の対面点呼と<span class=\"nw\">健康チェック、</span><span class=\"nw\">始業前の日常点検と</span><span class=\"nw\">3か月ごとの定期点検、</span><span class=\"nw\">定期的な安全研修と</span><span class=\"nw\">添乗指導を</span><span class=\"nw\">行っています。</span><span class=\"nw\">安全を、</span><span class=\"nw\">ドライバー一人ひとりの</span><span class=\"nw\">注意力だけに任せず、</span><span class=\"nw\">会社として</span><span class=\"nw\">守っています。</span></p>",
+    "why": "The same three safety items are said three times within about one phone screen: in the body, in the check-list right under it, and again in the 「品質と安全を支える体制」 cards that follow Point 04. The list adds only two details (始業前の日常点検・3か月ごと and 添乗指導), so they move into the body sentence and the list goes. No fact leaves the page; the second sentence (F-4①, waiting for the company) is untouched.",
+    "evidence": "Measured on the page and in shots-draft4/reasons-draft4-phone-02.jpg and -03.jpg: the three items appear in the Point 03 body, its check-list and the three cards below. Live 選ばれる理由 / 強み pages opened in this run give each reason one body and no list repeating it: 首都圏物流 https://shutoken.net/strengths/reason/, 十和運送 https://www.juwa.com/features/, 大和物流 https://www.daiwabutsuryu.co.jp/feature/, 大和輸送 https://www.daiwayuso.co.jp/business/advantage.html (short points only, no repeated paragraph). The proposal measured in a scratch copy: 8 lines at 390, 3 at 1440, no split word, overflow 0.",
+    "needs_company_ok": true
+  },
+  {
+    "id": "copy-a-04",
+    "page": "reasons",
+    "section": "Point 02 check-list, first item",
+    "kind": "wording",
+    "severity": "low",
+    "now": "<li><span class=\"nw\">軽1BOX〜13t車</span>まで<span class=\"nw\">32台</span>を自社保有</li>",
+    "proposal": "<li><span class=\"nw\">軽1BOX〜13t車の</span><span class=\"nw\">32台を</span><span class=\"nw\">自社保有</span></li>",
+    "why": "「〜」 already means 'up to', so 「〜13t車まで」 marks the range twice. The site's own forms are 「軽1BOX〜13t車」 (company table, home 数字で見る) or 「軽1BOXから13t車まで」 (body text); this item mixes them.",
+    "evidence": "COPY-STYLE-ja.md §2 (軽1BOX row: 「軽1BOXから13t車まで」) and the company table 「32台（軽1BOX〜13t車／…）」 on draft4/company.html. Measured: the proposal fits on one line at 390 and 1440 px.",
+    "needs_company_ok": false
+  },
+  {
+    "id": "copy-a-05",
+    "page": "business",
+    "section": "よくあるご質問 / 「お見積もりに費用はかかりますか？」 answer",
+    "kind": "wording",
+    "severity": "medium",
+    "now": "<p>お見積もりは無料です。荷物の種類や量、配送エリア、頻度などをお伺いしたうえで、輸送・保管の方法とあわせてお見積もりを<span class=\"nw\">ご提示します。</span>お問い合わせフォームまたはお電話にて<span class=\"nw\">ご相談ください。</span></p>",
+    "proposal": "<p>お見積もりは無料です。<span class=\"nw\">荷物の種類や量、</span><span class=\"nw\">配送エリア、</span><span class=\"nw\">頻度などを</span><span class=\"nw\">お伺いしたうえで</span><span class=\"nw\">ご提示します。</span><span class=\"nw\">お問い合わせフォーム</span><span class=\"nw\">またはお電話で</span><span class=\"nw\">ご相談ください。</span></p>",
+    "why": "「輸送・保管の方法とあわせて、お見積もりをご提示します。お見積もりは無料です。」 is already Step 03 of ご依頼の流れ on the same page, a few lines up; the answer repeats it word for word (one fact, one home per page). Dropping the repeated clause also removes 「お見積もり」 said twice in one sentence, and 「にて」 becomes the plain 「で」 the rest of the site uses. Unguarded, the answer splits words at both widths.",
+    "evidence": "Measured (wraps.mjs draft4, business): at 390 px 「お伺いし / たうえで」, 「あわせ / て」, 「お問い / 合わせ」; at 1440 px 「輸送・ / 保管」 and 「お電話に / てご相談」. Step 03 text on the same page: 「輸送・保管の方法とあわせて、お見積もりをご提示します。お見積もりは無料です。」. The proposal measured in a scratch copy: 5 lines at 390, 2 at 1440, no split word, overflow 0.",
+    "needs_company_ok": false
+  },
+  {
+    "id": "copy-a-06",
+    "page": "business",
+    "section": "02 倉庫保管 / second paragraph 「どちらの倉庫も、…」",
+    "kind": "mobile",
+    "severity": "medium",
+    "now": "<p>どちらの倉庫も、平置き・ラックでの保管に対応しています。本社（板橋）の倉庫は小回りの利く立地で、頻繁に管理が必要な商品の保管にも<span class=\"nw\">向いています。</span>志木営業所には<span class=\"nw\">全長18m</span>の<span class=\"nw\">トレーラーが</span><span class=\"nw\">乗り入れ可能な</span><span class=\"nw\">荷捌きヤード</span>があり、小口から大口まで、幅広い<span class=\"nw\">荷量に</span><span class=\"nw\">対応できます。</span></p>",
+    "proposal": "<p><span class=\"nw\">どちらの倉庫も、</span><span class=\"nw\">平置き・ラックでの</span><span class=\"nw\">保管に</span><span class=\"nw\">対応しています。</span><span class=\"nw\">本社（板橋）の倉庫は</span><span class=\"nw\">小回りの利く</span><span class=\"nw\">立地で、</span><span class=\"nw\">頻繁に管理が</span><span class=\"nw\">必要な商品の</span><span class=\"nw\">保管にも</span><span class=\"nw\">向いています。</span><span class=\"nw\">志木営業所には</span><span class=\"nw\">全長18mの</span><span class=\"nw\">トレーラーが</span><span class=\"nw\">乗り入れ可能な</span><span class=\"nw\">荷捌きヤードがあり、</span><span class=\"nw\">小口から大口まで、</span><span class=\"nw\">幅広い荷量に</span><span class=\"nw\">対応できます。</span></p>",
+    "why": "Same words, break guards only. The wording is good (it is the style guide's fixed sentence for the yard); the paragraph just lost its guards and splits words on a phone and lines start with a particle on a desktop.",
+    "evidence": "Measured (wraps.mjs draft4, business): at 390 px 「保管に対 / 応しています」, 「小回りの利 / く立地」, 「荷捌きヤード / があり」; at 1440 px 「本社（板橋） / の倉庫」. The proposal measured in a scratch copy: 7 lines at 390, 5 at 1440, no split word, no line starting with a particle, overflow 0.",
+    "needs_company_ok": false
+  },
+  {
+    "id": "copy-a-07",
+    "page": "business",
+    "section": "よくあるご質問 / answers 「少量の荷物でも…」 and 「対応エリアはどこまでですか？」",
+    "kind": "mobile",
+    "severity": "medium",
+    "now": "<p>はい、承ります。<span class=\"nw\">軽1BOX</span>での小口配送から<span class=\"nw\">13t車</span>での大口輸送まで、荷量に合わせた車両を<span class=\"nw\">ご提案します。</span></p> ／ …）と、新潟県新潟市方面に<span class=\"nw\">対応しています。</span>エリア外への輸送についても、まずは<span class=\"nw\">ご相談ください。</span></p>",
+    "proposal": "<p>はい、承ります。<span class=\"nw\">軽1BOXでの</span><span class=\"nw\">小口配送から</span><span class=\"nw\">13t車での</span><span class=\"nw\">大口輸送まで、</span><span class=\"nw\">荷量に合わせた</span><span class=\"nw\">車両を</span><span class=\"nw\">ご提案します。</span></p> ／ …）と、<span class=\"nw\">新潟県新潟市方面に</span><span class=\"nw\">対応しています。</span><span class=\"nw\">エリア外への</span><span class=\"nw\">輸送についても、</span><span class=\"nw\">まずは</span><span class=\"nw\">ご相談ください。</span></p>",
+    "why": "Same words, break guards only. The worst one is on the desktop, where every visitor sees it: the area answer splits the place name itself, 「新潟市方 / 面」.",
+    "evidence": "Measured (wraps.mjs draft4, business): at 1440 px 「新潟県新潟市方 / 面に対応しています」 and 「荷量に合わせた車両 / をご提案します」; at 390 px 「小口配送 / から13t車」 and 「荷量に合 / わせた」. The proposal measured in a scratch copy: no split word at either width, overflow 0.",
+    "needs_company_ok": false
+  },
+  {
+    "id": "copy-a-08",
+    "page": "index",
+    "section": "三豊運輸が選ばれる理由 / Point 01 body (same change applies to reasons Point 01: 「平判・巻取紙の保管も」 → 「原紙の保管も」)",
+    "kind": "wording",
+    "severity": "low",
+    "now": "<p class=\"point-text\">紙に特化した<span class=\"nw\">配送部門で、</span><span class=\"nw\">印刷物や</span><span class=\"nw\">原紙（平判・巻取紙）</span><span class=\"nw\">などのパレット輸送と、</span><span class=\"nw\">平判・巻取紙の保管を</span><span class=\"nw\">承っています。</span></p>",
+    "proposal": "<p class=\"point-text\">紙に特化した<span class=\"nw\">配送部門で、</span><span class=\"nw\">印刷物や</span><span class=\"nw\">原紙（平判・巻取紙）などの</span><span class=\"nw\">パレット輸送と、</span><span class=\"nw\">原紙の保管を</span><span class=\"nw\">承っています。</span></p>",
+    "why": "The parenthesis has just defined 原紙 as 平判・巻取紙, so saying 「平判・巻取紙」 a second time in the same sentence adds nothing; 「原紙の保管」 still excludes 印刷物 from storage, which is the point of the wording. The guard change also stops 「原紙（平判・巻取紙）」 standing alone on its own line.",
+    "evidence": "Measured (wraps.mjs draft4, index): 4 lines at both 390 and 1440 px, the second line being only 「原紙（平判・巻取紙）」; the proposal measured 4 lines at 390 and 3 at 1440, no split word. The paper texts are waiting for the company (CLIENT-QUESTIONS B-3) and a native writer's read, so this goes with that proposal.",
+    "needs_company_ok": true
+  }
+]

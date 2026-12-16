@@ -1,0 +1,86 @@
+[
+ {
+  "id": "seo-ia-01",
+  "page": "index.html",
+  "section": "head (structured data)",
+  "kind": "seo",
+  "severity": "medium",
+  "now": "No structured data on any of the 21 pages. docs/CLIENT-QUESTIONS-ja.md line 105 says: 構造化データ（JSON-LD）は、新しいサイトでは使っていません（ページの中に書くプログラムを動かさない安全の設定のためです）. The site's CSP is script-src 'self' (no inline script).",
+  "proposal": "Add ONE data block to index.html <head> (a JSON-LD block is data, not a script, and is not blocked by script-src 'self'). Content = only facts already printed in the footer, no foundingDate, no staff count:\n<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebSite\",\"@id\":\"https://{{DOMAIN}}/#website\",\"url\":\"https://{{DOMAIN}}/\",\"name\":\"有限会社三豊運輸\",\"alternateName\":\"三豊運輸\",\"inLanguage\":\"ja\"},{\"@type\":\"Organization\",\"@id\":\"https://{{DOMAIN}}/#org\",\"name\":\"有限会社三豊運輸\",\"alternateName\":\"三豊運輸\",\"url\":\"https://{{DOMAIN}}/\",\"logo\":\"https://{{DOMAIN}}/assets/brand/apple-touch-icon.png\",\"telephone\":\"+81-3-3935-7741\",\"faxNumber\":\"+81-3-3935-7544\",\"address\":{\"@type\":\"PostalAddress\",\"postalCode\":\"175-0083\",\"addressRegion\":\"東京都\",\"addressLocality\":\"板橋区\",\"streetAddress\":\"徳丸3-35-9\",\"addressCountry\":\"JP\"},\"location\":[{\"@type\":\"Place\",\"name\":\"志木営業所\",\"telephone\":\"+81-48-487-6181\",\"address\":{\"@type\":\"PostalAddress\",\"postalCode\":\"353-0001\",\"addressRegion\":\"埼玉県\",\"addressLocality\":\"志木市\",\"streetAddress\":\"上宗岡2-11-30\",\"addressCountry\":\"JP\"}},{\"@type\":\"Place\",\"name\":\"入間営業所\",\"telephone\":\"+81-4-2968-4488\",\"address\":{\"@type\":\"PostalAddress\",\"postalCode\":\"358-0045\",\"addressRegion\":\"埼玉県\",\"addressLocality\":\"入間市\",\"streetAddress\":\"寺竹1192-1\",\"addressCountry\":\"JP\"}}]}]}</script>\nReplace {{DOMAIN}} at launch like the other placeholders (add to DEPLOY-ja.md §3-2 list). Change the 制作メモ line in CLIENT-QUESTIONS-ja.md to say the data block is used and why it is safe.",
+  "why": "WebSite + alternateName is the way Google is told that 三豊運輸 and 有限会社三豊運輸 are one site name, and the home page is where it reads it. The company already prints the same address and numbers in the footer, so nothing new is claimed. The stated reason for leaving it out does not hold for a JSON-LD data block.",
+  "evidence": "Measured in this run: Chromium (Playwright) with the site's header Content-Security-Policy (default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none') and an inline <script type=\"application/ld+json\"> -> 0 console messages, content readable by JSON.parse. Google Search Central, Site names (https://developers.google.com/search/docs/appearance/site-names): 'add WebSite structured data to your home page', alternateName for a second name. Live carriers with JSON-LD, opened in this run: 株式会社光和 https://www.mitsuwa-ex.jp/ (Organization, PostalAddress, WebSite, BreadcrumbList), 丸正運輸 https://www.marushou-unyu.co.jp/ (Organization, WebSite, BreadcrumbList), 南総通運 https://www.nanso.co.jp/ (WebPage, WebSite, BreadcrumbList), ロジクエスト https://logiquest.co.jp/ (WebSite, BreadcrumbList).",
+  "needs_company_ok": true
+ },
+ {
+  "id": "seo-ia-02",
+  "page": "all inner pages (19, not index, not 404)",
+  "section": "breadcrumb",
+  "kind": "seo",
+  "severity": "medium",
+  "now": "Every inner page has a visible trail <nav class=\"breadcrumb\" aria-label=\"パンくずリスト\"><ol>… (ホーム › 事業内容; news details: ホーム › お知らせ › title; recruit-entry: ホーム › 採用情報 › 採用エントリー) but no BreadcrumbList data.",
+  "proposal": "One data block per inner page that repeats the visible trail exactly (same names, same order, last item = the page itself). business.html example:\n<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"ホーム\",\"item\":\"https://{{DOMAIN}}/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"事業内容\",\"item\":\"https://{{DOMAIN}}/business.html\"}]}</script>\nNames and parents: reasons, fleet, network, receiving, safety, company, terms, recruit, news, contact, privacy, sitepolicy, sitemap = ホーム › <h1 name>. recruit-requirements and recruit-entry = ホーム › 採用情報 › <name>. news-2026xxxx = ホーム › お知らせ › <the news title as in the h1>. No title text is rewritten.",
+  "why": "The trail already exists and is correct, so the data costs nothing in content. It lets the result show 'ホーム › 事業内容' instead of a raw URL, which also helps on a phone where the URL is cut.",
+  "evidence": "Google Search Central, Breadcrumb (https://developers.google.com/search/docs/appearance/structured-data/breadcrumb): JSON-LD BreadcrumbList example; the data must match the visible trail. Live: 光和 https://www.mitsuwa-ex.jp/company.html, 丸正運輸 https://www.marushou-unyu.co.jp/company/, 南総通運 https://www.nanso.co.jp/company/history/, ロジクエスト https://logiquest.co.jp/company/about.html all carry BreadcrumbList. Same CSP measurement as seo-ia-01 (0 violations).",
+  "needs_company_ok": false
+ },
+ {
+  "id": "seo-ia-03",
+  "page": "business.html, fleet.html, network.html, company.html, safety.html",
+  "section": "<title> and og:title",
+  "kind": "seo",
+  "severity": "medium",
+  "now": "business: 事業内容｜有限会社三豊運輸 (13 chars); fleet: 車両・設備｜有限会社三豊運輸 (14); network: 拠点・配送エリア｜有限会社三豊運輸 (17); company: 会社案内｜有限会社三豊運輸 (13); safety: 安全への取り組み｜有限会社三豊運輸 (17). COPY-STYLE §7: title is 「ページ名｜有限会社三豊運輸」.",
+  "proposal": "business: 事業内容｜輸送・倉庫保管・流通加工・3PL｜有限会社三豊運輸 (30 chars)\nfleet: 車両・設備｜自社車両32台と倉庫設備｜有限会社三豊運輸 (27)\nnetwork: 拠点・配送エリア｜板橋・志木・入間｜有限会社三豊運輸 (26)\ncompany: 会社案内｜東京都板橋区の運送会社｜有限会社三豊運輸 (25)\nsafety: 安全への取り組み｜点呼・点検・研修｜有限会社三豊運輸 (26)\nog:title the same as the title (COPY-STYLE rule kept). Keep the page name first and the company last, so the form 「ページ名｜…｜有限会社三豊運輸」 stays recognisable; update COPY-STYLE §7 to say 'ページ名｜内容を表す短い語｜有限会社三豊運輸 (30字まで)'. Only words that are page headings or facts already on the page.",
+  "why": "A bare page name plus the company name says nothing to a person who searches for what the company does (運送 板橋, 倉庫保管 志木). A few descriptive words add that without keyword stuffing. 30 full-width characters stays inside what Google normally shows.",
+  "evidence": "Live carriers opened in this run: 光和 https://www.mitsuwa-ex.jp/services.html title '事業内容｜トラック輸送・温度管理輸送・軽貨物配送｜株式会社光和' (same page-name-first form); 南総通運 https://www.nanso.co.jp/company/history/ '沿革｜南総通運株式会社｜千葉を中心とした総合物流・倉庫'; 名正運輸 https://www.meisho-unyu.co.jp/service/ and /company/ add 輸送配送・愛知の物流センター運営・寄託倉庫保管 after the page name; 丸正運輸 https://www.marushou-unyu.co.jp/storage/ '東京で倉庫保管・流通加工会社をお探しなら'. Google title links (https://developers.google.com/search/docs/appearance/title-link): 'It's sometimes helpful to have a few descriptive terms in the <title>'; title is truncated to fit the device width. Counter-example kept in view: 福山通運 https://www.fukutsu.co.jp/ and 是則運輸倉庫 https://www.korenori.co.jp/ keep bare page names, so this is a gain, not a necessity.",
+  "needs_company_ok": true
+ },
+ {
+  "id": "seo-ia-04",
+  "page": "recruit.html, recruit-requirements.html (and recruit-entry.html)",
+  "section": "<title>, meta description, og:title",
+  "kind": "seo",
+  "severity": "medium",
+  "now": "recruit: 採用情報｜有限会社三豊運輸; recruit-requirements: 募集要項｜有限会社三豊運輸; recruit-entry: 採用エントリー｜有限会社三豊運輸. The word 求人 occurs on none of the three pages or their titles/descriptions (it appears once, in privacy.html). The recruit description starts 「有限会社三豊運輸の採用情報です。ドライバー職（軽1BOX〜大型ウイング）と倉庫スタッフを募集しています。」",
+  "proposal": "recruit title/og:title: 採用情報｜ドライバー・倉庫スタッフの求人｜有限会社三豊運輸 (29)\nrecruit-requirements title/og:title: 募集要項｜ドライバー・倉庫スタッフの求人｜有限会社三豊運輸 (29)\nrecruit-entry title unchanged (a form page; the entry is not a search landing page).\nrecruit description: 有限会社三豊運輸のドライバー職（軽1BOX〜大型ウイング）と倉庫スタッフの求人・採用情報です。未経験の方・中途入社の方も歓迎します。当社で働く理由、募集職種、選考の流れをご案内します。 (95 chars; same facts as now)",
+  "why": "People who look for a job type the word 求人, not 採用情報. Without it the recruiting pages are matched only by name. The text of the pages stays 採用 / 募集, only the search-facing title and description take the word.",
+  "evidence": "Live carriers opened in this run: 名正運輸 https://www.meisho-unyu.co.jp/recruit-hp/ title '採用情報(新卒・中途採用) | 名正運輸 トラックドライバー・倉庫員など職種が選べる採用求人'; 光和 https://www.mitsuwa-ex.jp/recruit.html '採用情報・募集要項｜トラックドライバー求人｜株式会社光和' (also JobPosting data). docs/CLIENT-QUESTIONS-ja.md B-line ⑦ already asks the company about splitting 募集要項 for Google しごと検索, so the recruit side is already being considered; this change does not depend on the answer.",
+  "needs_company_ok": true
+ },
+ {
+  "id": "seo-ia-05",
+  "page": "index.html",
+  "section": "meta description and og:description",
+  "kind": "seo",
+  "severity": "low",
+  "now": "有限会社三豊運輸は、昭和50年（1975年）創業の運送会社です。本社（板橋）・志木営業所・入間営業所の3拠点と32台の自社車両で、関東1都6県と新潟県新潟市方面への輸送と倉庫保管をお引き受けしています。 (101 chars)",
+  "proposal": "有限会社三豊運輸は、東京都板橋区に本社を置く運送会社です。本社（板橋）・志木営業所・入間営業所の3拠点と32台の自社車両で、関東1都6県と新潟県新潟市方面への輸送と倉庫保管をお引き受けしています。 (98 chars). og:description the same.",
+  "why": "The owner's rule is not to lean on the years in business, and company.html already lost its year in the description (X-05). The home description is the one left. The replacement says where the company is, which is what a searcher checks first, and every fact is already on the page.",
+  "evidence": "evidence/2026-12-16-all-pages/cross-site.md X-05 and the 'Not changed, and why' note listing this description for the owner; Live: 南総通運 https://www.nanso.co.jp/ description opens with 千葉県を中心に… (place first), 光和 https://www.mitsuwa-ex.jp/ '北海道札幌市白石区の運送会社です'.",
+  "needs_company_ok": true
+ },
+ {
+  "id": "seo-ia-06",
+  "page": "sitemap.xml",
+  "section": "lastmod",
+  "kind": "seo",
+  "severity": "low",
+  "now": "All 20 <url> entries have <lastmod>2026-11-04</lastmod>, including the three news pages dated 2026-04-01, 2026-05-15 and 2026-06-20.",
+  "proposal": "At launch (DEPLOY-ja.md §9) write each page's real last-edit date; for news-20260401.html / news-20260515.html / news-20260620.html use 2026-04-01, 2026-05-15, 2026-06-20 (the same as article:published_time and <time datetime>). If dates cannot be kept true, remove <lastmod> altogether.",
+  "why": "A date that is the same everywhere is not true for any page, and search engines ignore a lastmod that is not accurate.",
+  "evidence": "Google Search Central, Build a sitemap (https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap): 'Google uses the <lastmod> value if it's consistently and verifiably accurate'. Measured: news-2026*.html carry article:published_time 2026-04-01 / 2026-05-15 / 2026-06-20.",
+  "needs_company_ok": false
+ },
+ {
+  "id": "seo-ia-07",
+  "page": "index.html",
+  "section": "h1 (hero headline)",
+  "kind": "consistency",
+  "severity": "low",
+  "now": "<h1>関東1都6県と新潟市方面へ、板橋からお届けします。</h1>",
+  "proposal": "Do not decide here: the hero headline is the owner's open thread. Until he picks, keep the h1 free of 「お届けします」: 関東1都6県と新潟市方面へ、板橋から運びます。 (the h1 is also the one heading a search engine reads on the page).",
+  "why": "COPY-STYLE §1 says 「〜をお届けします」 is not used where an ordinary verb will do, and §4 table sets 配送 (not お届け) for B2B explanatory text. The h1 is the one line that still breaks the rule. The title and description already say 運送・輸送.",
+  "evidence": "sanpou-site-v2/docs/COPY-STYLE-ja.md lines 31, 45, 138, 183 (お届けします / お届けしています listed as avoided); evidence/2026-12-16-all-pages/cross-site.md lists the hero wording as the owner's open thread. Peer check: 光和 https://www.mitsuwa-ex.jp/ uses a slogan h1, so this is a style point, not an SEO necessity; the page's title and description already carry the keywords. so this is a style point, not an SEO necessity.",
+  "needs_company_ok": true
+ }
+]

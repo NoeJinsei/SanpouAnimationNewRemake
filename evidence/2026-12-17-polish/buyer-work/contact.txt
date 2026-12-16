@@ -1,0 +1,214 @@
+お問い合わせ｜有限会社三豊運輸 <a href=#main>本文へスキップ</a>
+  {img alt=}
+<a href=index.html>有限会社三豊運輸東京・板橋の運送・倉庫会社（トップページへ）</a>
+<a href=receiving.html>入庫のご案内（志木）</a>
+<a href=safety.html>安全への取り組み</a>
+<a href=sitemap.html>サイトマップ</a>
+<a href=tel:+81-3-3935-7741>電話 03-3935-7741</a> 受付 平日 9:00〜17:00
+<a href=business.html>事業内容</a>
+<a href=reasons.html>選ばれる理由</a>
+<a href=network.html>拠点・配送エリア</a>
+<a href=company.html>会社案内</a>
+<a href=recruit.html>採用情報</a>
+<a href=news.html>お知らせ</a>
+<a href=contact.html>お問い合わせ</a> <a href=tel:+81-3-3935-7741>電話をかける（03-3935-7741）</a> <a href=sitemap.html>メニュー</a>
+メニュー
+メニュー
+閉じる
+<a href=index.html>トップページ</a>
+事業・サービス
+<a href=business.html>事業内容</a>
+<a href=reasons.html>選ばれる理由</a>
+<a href=fleet.html>車両・設備</a>
+<a href=network.html>拠点・配送エリア</a>
+<a href=receiving.html>入庫のご案内（志木）</a>
+会社情報
+<a href=company.html>会社案内</a>
+<a href=safety.html>安全への取り組み</a>
+<a href=terms.html>運送約款・掲示事項</a>
+採用
+<a href=recruit.html>採用情報</a>
+<a href=recruit-requirements.html>募集要項</a>
+<a href=recruit-entry.html>採用エントリー</a>
+ご案内
+<a href=news.html>お知らせ</a>
+<a href=business.html#faq>よくあるご質問</a>
+<a href=contact.html>お問い合わせ</a>
+<a href=privacy.html>個人情報保護方針</a>
+<a href=sitepolicy.html>サイトポリシー</a>
+<a href=sitemap.html>サイトマップ</a>
+お電話でのお問い合わせ
+<a href=tel:+81-3-3935-7741>03-3935-7741</a>
+受付時間 平日 9:00〜17:00
+<a href=contact.html#form>お問い合わせフォーム</a> <a href=recruit-entry.html>採用エントリー</a>
+  {img alt=}
+Contact
+[H1] お問い合わせ
+輸送・倉庫保管・流通加工・3PLのご相談やお見積もり、採用に関するお問い合わせは、お電話またはフォームからお気軽にご連絡ください。
+<a href=index.html>ホーム</a>
+お問い合わせ
+<a href=#tel>お電話でのお問い合わせ</a>
+<a href=#form>フォームでのお問い合わせ</a>
+<a href=#recruit-note>採用へのご応募</a>
+---- section section ct-tel-sec tel
+[H2] お電話でのお問い合わせ
+ご相談やお見積もりのご依頼は本社へ、入出庫のご予約は志木営業所へお電話ください。
+[H3] 本社（板橋）
+ご相談・お見積もり・お問い合わせ全般
+<a href=tel:+81-3-3935-7741>電話 03-3935-7741</a>
+受付時間 平日 9:00〜17:00（土日祝・夏季休業・年末年始を除く）
+FAX
+03-3935-7544
+所在地
+〒175-0083 東京都板橋区徳丸3-35-9
+<a href=company.html#access>本社へのアクセス</a>
+[H3] 志木営業所
+入出庫のお問い合わせ
+<a href=tel:+81-48-487-6181>電話 048-487-6181</a>
+受付時間 平日 9:00〜17:30
+FAX
+048-487-6184
+<a href=receiving.html>入庫のご案内（志木）</a>
+[H3] 入間営業所
+関東北西部エリアの配送拠点
+<a href=tel:+81-4-2968-4488>電話 04-2968-4488</a>
+FAX
+04-2936-2200
+ご相談・お見積もりは本社（03-3935-7741）で承ります。
+---- section section band form-section ct-form-sec form
+[H2] フォームでのお問い合わせ
+内容を確認のうえ、担当者よりご連絡いたします。土日祝・夏季休業・年末年始にいただいたお問い合わせは、翌営業日以降の対応となります。営業・勧誘を目的としたご連絡はご遠慮ください。
+1入力
+2確認
+3完了
+フォームの送信にはJavaScriptが必要です。お手数ですが、お電話（ <a href=tel:+81-3-3935-7741>03-3935-7741</a> ／受付 平日 9:00〜17:00）またはFAX（03-3935-7544）でお問い合わせください。
+[H3] 入力内容をご確認ください
+  {input hidden name=form req=False ph=None ac=None}
+  {input hidden name=token req=False ph=None ac=None}
+必須の項目は必ずご入力ください。
+お問い合わせ種別必須
+輸送・配送、倉庫保管、流通加工、3PLのご相談では、会社名と電話番号も必須となります。
+  {input radio name=type req=True ph=None ac=None}
+輸送・配送
+  {input radio name=type req=False ph=None ac=None}
+倉庫保管
+  {input radio name=type req=False ph=None ac=None}
+流通加工
+  {input radio name=type req=False ph=None ac=None}
+3PL（物流業務の一括受託）
+  {input radio name=type req=False ph=None ac=None}
+採用
+  {input radio name=type req=False ph=None ac=None}
+その他
+会社名任意
+  {input text name=company req=False ph=None ac=organization}
+部署任意
+  {input text name=dept req=False ph=None ac=None}
+お名前必須
+  {input text name=name req=True ph=例：山田 太郎 ac=name}
+フリガナ任意
+  {input text name=furigana req=False ph=例：ヤマダ タロウ ac=None}
+全角カタカナでご入力ください（ひらがなは自動でカタカナに変わります）。
+メールアドレス必須
+  {input email name=email req=True ph=例：name@example.co.jp ac=email}
+電話番号任意
+  {input tel name=tel req=False ph=例：03-0000-0000 ac=tel}
+日中にご連絡のつく番号を、市外局番からご入力ください。
+お見積もりの参考情報任意
+お見積もりをご希望の場合は、分かる範囲でご記入ください。
+発地（集荷先）
+  {input text name=pickup req=False ph=例：埼玉県志木市 ac=None}
+着地（納品先）
+  {input text name=delivery req=False ph=例：東京都板橋区 ac=None}
+荷物の種類
+  {input text name=cargo req=False ph=例：巻取紙、段ボール箱 ac=None}
+数量・頻度
+  {input text name=volume req=False ph=例：パレット10枚・週2回 ac=None}
+お問い合わせ内容必須
+  {textarea  name=message req=True ph=None ac=None}
+ご相談の内容やご希望の時期などを、3,000文字以内でご記入ください。
+個人情報の取扱い必須
+個人情報の取扱いについて
+事業者の名称・住所・代表者
+有限会社三豊運輸 〒175-0083 東京都板橋区徳丸3-35-9 代表取締役 小松 雪惠
+個人情報保護管理者
+高橋 愛（有限会社三豊運輸 板橋本社） TEL： <a href=tel:+81-3-3935-7741>03-3935-7741</a>
+利用目的
+お問い合わせ内容の確認およびお問い合わせへの回答のため（採用に関するお問い合わせは、採用応募者への連絡と当社の採用業務管理のため）
+第三者への提供
+法令に基づく場合等を除き、ご本人の同意なく第三者に提供することはありません。
+取扱いの委託
+個人情報の取扱いの全部または一部を委託する場合は、当社の基準を満たす委託先を選定し、必要な監督を行います。
+開示等のご請求
+利用目的の通知、開示、内容の訂正・追加・削除、利用の停止・消去、第三者への提供の停止のご請求は、当社の個人情報苦情相談窓口（上記の個人情報保護管理者）で承ります。ご請求は書面でお願いしております。詳しくは <a href=privacy.html>個人情報保護方針（別ウィンドウで開きます）</a> をご覧ください。
+個人情報のご提供の任意性
+個人情報のご提供は任意です。ただし、必須の項目をご入力いただけない場合は、お問い合わせにお答えできないことがあります。
+容易に認識できない方法による取得
+不正な送信を防ぐため、送信元のIPアドレスを取得します。
+  {input checkbox name=privacy req=True ph=None ac=None}
+上記の個人情報の取扱いに同意する
+この欄は空欄のままにしてください
+  {input text name=ref_note req=False ph=None ac=off}
+入力内容を確認する
+フォームの送信にはJavaScriptが必要です。お手数ですが、お電話（ <a href=tel:+81-3-3935-7741>03-3935-7741</a> ／受付 平日 9:00〜17:00）またはFAX（03-3935-7544）でお問い合わせください。
+[H3] 入力内容の確認
+以下の内容で送信します。よろしければ「この内容で送信する」を押してください。
+入力内容
+[H4] 送信できませんでした
+ご入力いただいた内容はそのまま残っています。お電話（ <a href=tel:+81-3-3935-7741>03-3935-7741</a> ／受付 平日 9:00〜17:00）でも承ります。
+この内容で送信する
+入力内容を修正する
+[H3] お問い合わせを受け付けました
+お問い合わせいただき、ありがとうございます。内容を確認のうえ、担当者よりご連絡いたします。
+受付番号：
+お急ぎの場合は、お電話（ <a href=tel:+81-3-3935-7741>03-3935-7741</a> ／受付 平日 9:00〜17:00）でお問い合わせください。
+<a href=index.html>トップページへ戻る</a>
+お急ぎの場合はお電話で
+<a href=tel:+81-3-3935-7741>電話 03-3935-7741</a>
+本社（板橋） 受付時間 平日 9:00〜17:00
+ご依頼の前に
+よくあるご質問や、お問い合わせから業務開始までの流れもご覧いただけます。
+<a href=business.html#faq>よくあるご質問</a> <a href=business.html#flow>ご依頼の流れ</a>
+採用へのご応募について
+採用へのご応募は、採用エントリーフォームでも受け付けています。採用に関するご質問は、このフォームのお問い合わせ種別で「採用」をお選びください。
+<a href=recruit-entry.html>採用エントリーフォームへ</a> <a href=recruit-requirements.html>募集要項を見る</a>
+  {img alt=}
+有限会社三豊運輸
+本社（板橋）
+〒175-0083 東京都板橋区徳丸3-35-9
+TEL <a href=tel:+81-3-3935-7741>03-3935-7741</a> FAX 03-3935-7544
+志木営業所
+〒353-0001 埼玉県志木市上宗岡2-11-30
+TEL <a href=tel:+81-48-487-6181>048-487-6181</a> FAX 048-487-6184
+入間営業所
+〒358-0045 埼玉県入間市寺竹1192-1
+TEL <a href=tel:+81-4-2968-4488>04-2968-4488</a> FAX 04-2936-2200
+お電話の受付時間（本社）：平日 9:00〜17:00
+事業・サービス
+<a href=business.html>事業内容</a>
+<a href=reasons.html>選ばれる理由</a>
+<a href=fleet.html>車両・設備</a>
+<a href=network.html>拠点・配送エリア</a>
+<a href=receiving.html>入庫のご案内（志木）</a>
+会社情報
+<a href=company.html>会社案内</a>
+<a href=company.html#message>代表挨拶</a>
+<a href=company.html#profile>会社概要</a>
+<a href=company.html#history>沿革</a>
+<a href=safety.html>安全への取り組み</a>
+<a href=terms.html>運送約款・掲示事項</a>
+採用
+<a href=recruit.html>採用情報</a>
+<a href=recruit-requirements.html>募集要項</a>
+<a href=recruit-entry.html>採用エントリー</a>
+ご案内
+<a href=news.html>お知らせ</a>
+<a href=business.html#faq>よくあるご質問</a>
+<a href=contact.html>お問い合わせ</a>
+  {img alt=}
+<a href=https://privacymark.jp/>プライバシーマーク登録番号 10410126（新しいウィンドウで開きます）</a>
+<a href=privacy.html>個人情報保護方針</a>
+<a href=sitepolicy.html>サイトポリシー</a>
+<a href=sitemap.html>サイトマップ</a>
+© 2026 有限会社三豊運輸
+<a href=tel:+81-3-3935-7741>電話する</a> <a href=contact.html#form>お問い合わせ</a>

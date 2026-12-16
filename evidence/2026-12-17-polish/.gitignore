@@ -1,0 +1,5 @@
+# full copies of the (unpublished) site pages used by the build scripts: kept on disk, not in the public repo
+base/
+*/base/
+*/check/base/
+proposal/

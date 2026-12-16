@@ -1,0 +1,15 @@
+import { createRequire } from 'module';
+const require = createRequire('C:/Users/RTX4070TI/Desktop/Logistics-Website-Animation/journey/verify/package.json');
+const { chromium } = require('playwright');
+const b = await chromium.launch();
+const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
+const p = await ctx.newPage();
+await p.goto('http://127.0.0.1:8791/shots/site-mock/draft4/business.html',{waitUntil:'networkidle'});
+await p.evaluate(()=>scrollTo(0,1500));
+await p.click('button.hd-menu'); await p.waitForTimeout(600);
+console.log(await p.evaluate(()=>({html:getComputedStyle(document.documentElement).overflow,body:getComputedStyle(document.body).overflow,cls:document.documentElement.className+'|'+document.body.className,expanded:document.querySelector('button.hd-menu').getAttribute('aria-expanded'),barDisp:getComputedStyle(document.getElementById('mobileBar')).display,barZ:getComputedStyle(document.getElementById('mobileBar')).zIndex,drawerZ:getComputedStyle(document.querySelector('.drawer')).zIndex,focus:document.activeElement.className})));
+await p.mouse.wheel(0,400); await p.waitForTimeout(300);
+console.log('scrollY after wheel',await p.evaluate(()=>scrollY));
+await p.keyboard.press('Escape'); await p.waitForTimeout(500);
+console.log('after esc expanded:',await p.evaluate(()=>document.querySelector('button.hd-menu').getAttribute('aria-expanded')), 'focus:',await p.evaluate(()=>document.activeElement.className));
+await b.close();

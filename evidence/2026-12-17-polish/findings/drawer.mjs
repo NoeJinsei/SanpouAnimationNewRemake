@@ -1,0 +1,13 @@
+import { createRequire } from 'module';
+const require = createRequire('C:/Users/RTX4070TI/Desktop/Logistics-Website-Animation/journey/verify/package.json');
+const { chromium } = require('playwright');
+const b = await chromium.launch();
+const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce', deviceScaleFactor: 1 });
+const p = await ctx.newPage();
+await p.goto('http://127.0.0.1:8791/shots/site-mock/draft4/index.html',{waitUntil:'networkidle'});
+await p.click('button.hd-menu'); await p.waitForTimeout(700);
+await p.screenshot({path:'tmp/drawer.png'});
+console.log(JSON.stringify(await p.evaluate(()=>{const d=document.querySelector('.drawer');const r=d.getBoundingClientRect();const links=[...d.querySelectorAll('a')].filter(a=>a.getClientRects().length).map(a=>{const b=a.getBoundingClientRect();return [a.textContent.trim().slice(0,12),Math.round(b.top),Math.round(b.height)]});return {drawer:[Math.round(r.top),Math.round(r.height),d.scrollHeight,d.clientHeight],n:links.length,last:links.slice(-3),small:links.filter(l=>l[2]<44),bodyLocked:getComputedStyle(document.body).overflow,tel:[...d.querySelectorAll('a[href^=tel]')].map(a=>a.textContent.trim().slice(0,30))}})));
+await p.keyboard.press('Escape'); await p.waitForTimeout(400);
+console.log('esc closes:', await p.evaluate(()=>document.querySelector('.drawer').getAttribute('aria-hidden')||document.querySelector('.hd-menu').getAttribute('aria-expanded')));
+await b.close();

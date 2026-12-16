@@ -1,0 +1,11 @@
+import { createRequire } from 'module';
+const require = createRequire('C:/Users/RTX4070TI/Desktop/Logistics-Website-Animation/journey/verify/package.json');
+const { chromium } = require('playwright');
+const b = await chromium.launch().catch(() => chromium.launch({ channel: 'chrome' }));
+const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce', deviceScaleFactor: 2 });
+const [pg, js] = [process.argv[2], process.argv[3]];
+const p = await ctx.newPage();
+await p.goto('http://127.0.0.1:8791/shots/site-mock/' + (process.argv[4] || 'draft4') + '/' + pg + '.html', { waitUntil: 'networkidle' });
+await p.waitForTimeout(400);
+console.log(JSON.stringify(await p.evaluate(new Function('return (' + js + ')')()), null, 1));
+await b.close();

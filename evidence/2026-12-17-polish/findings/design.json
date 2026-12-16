@@ -1,0 +1,122 @@
+[
+  {
+    "id": "design-01",
+    "page": "index",
+    "section": "#fleet (車両・設備 band)",
+    "kind": "design",
+    "severity": "high",
+    "now": "HTML: <section class=\"section band\" id=\"fleet\"> holds only <div class=\"split split-5-7 home-fleet-head\">(sec-head + one paragraph + 「車両・設備を見る」)</div>. CSS (site.css l.1046): .home-fleet-head { align-items: end; margin-bottom: 40px; } and in the 767.98 block (l.1072): .home-fleet-head { margin-bottom: 24px; }",
+    "proposal": "Give the band the size ladder from fleet.html #count, silhouettes only (no .lu-name, no .lu-count, so no spec moves onto the top page). HTML, inside #fleet .container after the closing </div> of .home-fleet-head: <ul class=\"lineup home-fleet-art\" aria-hidden=\"true\"><li class=\"lu lu-k\">[the svg.lu-truck of 軽1BOX車, copied from fleet.html #count]</li><li class=\"lu lu-2\">[svg 2t]</li><li class=\"lu lu-3\">[svg 3t]</li><li class=\"lu lu-4\">[svg 4t]</li><li class=\"lu lu-7\">[svg 7t]</li><li class=\"lu lu-13\">[svg 13t]</li></ul>. CSS: change l.1046 to .home-fleet-head { align-items: start; margin-bottom: 0; } and delete .home-fleet-head { margin-bottom: 24px; } from the 767.98 block; append AFTER the line-up rules (after l.1076): .home-fleet-art { margin-top: 48px; padding: 0 8px; border-bottom: 2px solid var(--line-strong); align-items: flex-end; } .home-fleet-art .lu-truck { display: block; } @media (max-width: 1023.98px) { .home-fleet-art { display: flex; gap: 12px; } } @media (max-width: 767.98px) { .home-fleet-art { margin-top: 28px; padding: 0; gap: 6px; } .home-fleet-art .lu-truck { max-height: 44px; } .home-fleet-art li:nth-child(2), .home-fleet-art li:nth-child(5) { display: none; } }",
+    "why": "This is the band the owner called unfinished. The line-up figure that used to fill it was taken off the top page (the CSS comment at l.1371 still says 'shared .lineup-fig markup from index.html'), and the head kept the bottom-alignment and 40px gap that were made for it, so the band is 359px tall with 167px of content, the heading sits 73px below the top of its own paragraph, and it is the only band on the page with neither a picture nor cards. The silhouettes show 'small to large, one fleet' at a glance without repeating a number.",
+    "evidence": "Measured on draft4 at 1440: section 359px, padding 96+96, content 127px + 40px dead margin, h2 top 169px vs paragraph top 96px from the band top. Tried in the browser without editing any file: band 453px desktop / 475px phone, heading aligned with the text, 0px horizontal overflow (before/after pictures made in the review run). Live: 中山運送 https://www.nakayama-transport.com/ puts its fleet on the top page as a picture band (truck photo behind 当社の強み); 大和物流 https://www.daiwabutsuryu.co.jp/ shows a truck in its 大和物流の強み band; 丸全昭和運輸 https://www.maruzenshowa.co.jp/ gives every top-page band an image.",
+    "needs_company_ok": false
+  },
+  {
+    "id": "design-02",
+    "page": "receiving",
+    "section": "phone bar (shared:mobile-bar) and contact band (shared:cta)",
+    "kind": "mobile",
+    "severity": "high",
+    "now": "<a class=\"mb-tel\" href=\"tel:+81-3-3935-7741\">…電話する</a> and the shared band 「お問い合わせ・お見積もり／輸送・保管のご相談やお見積もりは無料です。…」 with 03-3935-7741 and 「採用情報を見る」.",
+    "proposal": "A per-page variant through the site's tools/sync.py, the same mechanism the owner approved for the recruiting notice (shared:cta-recruit). Phone bar on receiving.html only: <a class=\"mb-tel\" href=\"tel:+81-48-487-6181\" aria-label=\"志木営業所に電話する\"> (visible label unchanged). Band <!-- shared:cta-receiving --> with the same classes: cta-title 「志木営業所へのご予約・お問い合わせ」 (the page's own box heading), cta-lead 「入出庫のご予約は、前日までにお電話でご連絡ください。」 (the page's own sentence), cta-tel-num <a href=\"tel:+81-48-487-6181\">048-487-6181</a>, cta-tel-hrs 「事務所 平日 9:00〜17:30」, cta-fax 「FAX 048-487-6184」, cta-act: the form button unchanged and <a class=\"link-arrow link-on-dark\" href=\"network.html#shiki\">志木営業所の詳細</a> in place of 「採用情報を見る」.",
+    "why": "入庫のご案内 is read by drivers and shippers bringing goods to 志木, on a phone, often in the cab. The page gives 048-487-6181 twice, but the button that stays on screen the whole time and the band at the foot both dial the head office. A driver who taps 電話する to book a slot reaches the wrong office.",
+    "evidence": "Measured in draft4 receiving.html: l.344 mb-tel href tel:+81-3-3935-7741; the cta band text is the generic quote band; the page's own 志木 number is at l.146 and l.207. Live: 大和物流 https://www.daiwabutsuryu.co.jp/ gives inbound drivers their own entry (当社センターへ乗り入れされるドライバーのみなさまへ), separate from the customer enquiry route.",
+    "needs_company_ok": true
+  },
+  {
+    "id": "design-03",
+    "page": "reasons",
+    "section": "#reasons POINT 02 (32台すべてが自社車両)",
+    "kind": "mobile",
+    "severity": "medium",
+    "now": "<p><span class=\"nw\">軽1BOX</span>から<span class=\"nw\">13t</span>の大型ウイング車まで、<span class=\"nw\">32台</span>すべてを自社で保有し、乗務するのも自社のドライバーです。繁忙期の増便にも、外部の傭車に頼らず自社の車両とドライバーで対応できるため、品質のばらつきを抑え、お約束した便を<span class=\"nw\">お守りします。</span>パワーゲート付きの車両もご用意して<span class=\"nw\">います。</span></p>",
+    "proposal": "<p><span class=\"nw\">軽1BOX</span>から<span class=\"nw\">13t</span>の大型ウイング車まで、<span class=\"nw\">32台</span>すべてを自社で保有し、乗務するのも自社の<span class=\"nw\">ドライバーです。</span>繁忙期の<span class=\"nw\">増便にも、</span>外部の傭車に頼らず自社の<span class=\"nw\">車両とドライバーで</span>対応できるため、<span class=\"nw\">品質のばらつきを</span><span class=\"nw\">抑え、</span>お約束した便を<span class=\"nw\">お守りします。</span>パワーゲート付きの車両もご用意して<span class=\"nw\">います。</span></p>",
+    "why": "The word ドライバー is cut ドラ|イバー on BOTH the phone and the desktop, and on the phone a line starts with 「も、」. Words unchanged, only break guards.",
+    "evidence": "Measured with a line walker on draft4: 390px 「…自社の車両とドラ|イバーで…」 and 「…増便に|も、外部の…」; 1440px 「…乗務するのも自社のドラ|イバーです。」. The proposed markup tried in the browser at 390/768/1024/1440: no word split, no line starting with a particle (390: 「自社のドライバーです。繁忙期の／増便にも、外部の傭車に頼らず自社の／車両とドライバーで対応できるため、／品質のばらつきを抑え、お約束した便を／…」). A scan of every text block on 19 pages found this paragraph to be the only katakana word split on the site.",
+    "needs_company_ok": false
+  },
+  {
+    "id": "design-04",
+    "page": "all (recruit, reasons, business, fleet, network, index, company)",
+    "section": "pictures",
+    "kind": "design",
+    "severity": "medium",
+    "now": "6 flat illustrations fill 23 picture slots on 9 pages: art-transport ×5 (business, fleet, index, reasons, recruit), art-processing ×5 (business, index, network, recruit-requirements, recruit), art-warehouse ×4, art-loading-bay ×4, art-itabashi-exit ×3, art-office ×2; three Wikimedia road photos (関越道, 練馬IC, 国道254号) stand in for the company's own places.",
+    "proposal": "Ask the company for a small set of its own photos, and replace in this order (no new captions beyond what the photo shows): (1) recruit.html 働く理由 figure and the top-page recruit band: two or three staff (a driver, a warehouse member) with their consent; (2) reasons POINT 01 and fleet #equipment: a roll clamp handling a 巻取紙 roll at 板橋 or 志木; (3) the top-page company band and company #message: the 本社 building; (4) fleet 保有車両: a 13t wing truck of their own at the 志木 yard. Keep the illustrations where no photo exists. Until then, no further reuse of the same drawing on one page.",
+    "why": "A buyer or applicant meets the same truck-under-a-sign drawing five times. Every live reference shows its own people and trucks, above all on recruiting, and real photos are the strongest trust signal a small carrier can give. This is the largest visual gap between this site and the references, and it can only be closed with the company's material.",
+    "evidence": "Counted in draft4 HTML (grep of src=\"assets/img/…\"). Live: 中山運送 https://www.nakayama-transport.com/ recruit band = three staff portraits; 大和物流 https://www.daiwabutsuryu.co.jp/ recruit band = staff photos; 篠崎運送倉庫 https://shinozaki.co.jp/ トピックス = staff portraits and its own warehouses; 丸全昭和運輸 https://www.maruzenshowa.co.jp/ 採用 = group photo of new staff; 首都圏物流 https://www.shutoken.net/recruiting/requirements/ every job card carries a photo of its own trucks and drivers.",
+    "needs_company_ok": true
+  },
+  {
+    "id": "design-05",
+    "page": "fleet",
+    "section": "#types 車種と主な用途 (table.fl-types)",
+    "kind": "mobile",
+    "severity": "low",
+    "now": "On a phone the table keeps two columns: th 112px, td 246px. The 13t row runs 8 lines (側面が大きく開く／ウイングボディで、／積み下ろしを／効率よく行えます。関東から／…); table 1016px tall.",
+    "proposal": "Append to site.css (beside X-12, the same rule already approved for sitepolicy #environment): @media (max-width: 767.98px) { .page-fleet .fl-types :is(tr, th, td) { display: block; width: auto; } .page-fleet .fl-types th { padding-bottom: 8px; border-bottom: 0; } .page-fleet .fl-types td { padding-top: 12px; } }",
+    "why": "Each row's label is a vehicle name, which reads naturally as a small heading over its text; the side column leaves the description 13 characters a line.",
+    "evidence": "Measured at 390: 13t row 8 lines -> 5 lines with the rule, rows 5/5/6/8/7 lines before; table 1016 -> 972px; 0px overflow (tried in the browser, no file edited). Live: 篠崎運送倉庫 会社概要 on a phone https://shinozaki.co.jp/company/overview/ stacks each label above its value.",
+    "needs_company_ok": false
+  },
+  {
+    "id": "design-06",
+    "page": "company, network, receiving, terms",
+    "section": "external links (a.link-arrow.ext, 9 links)",
+    "kind": "layout",
+    "severity": "low",
+    "now": ".link-arrow::after (chevron) is drawn after the external-link icon and the hidden 「（新しいウィンドウで開きます）」, so each external link carries two icons (↗ ›), and on a phone the chevron drops to a line of its own under 「Googleマップで本社（板橋）の場所を見る」.",
+    "proposal": "Append to site.css: .link-arrow.ext::after { content: none; }",
+    "why": "One link, one icon: the ↗ already says where the link goes. It also removes the orphaned chevron.",
+    "evidence": "Measured on company.html at 390: the link box is 68px tall with the chevron alone on the third line; with the rule 44px, one line plus icon. Seen also on network.html phone (入間営業所 map link) and terms.html desktop (国土交通省：標準運送約款 ↗ ›). Counted: company 1, network 3, receiving 1, terms 4.",
+    "needs_company_ok": false
+  },
+  {
+    "id": "design-07",
+    "page": "index",
+    "section": ".home-news (お知らせ)",
+    "kind": "layout",
+    "severity": "low",
+    "now": "CSS l.1011-1012: .home-news-in { display: grid; grid-template-columns: 200px minmax(0, 1fr) auto; … } .home-news-more { align-self: end; } — the list stops at x 1163 and 「お知らせ一覧」 floats in a third column at the bottom right.",
+    "proposal": "Append to site.css: @media (min-width: 768px) { .home-news-in { grid-template-columns: 200px minmax(0, 1fr); } .home-news-head { grid-row: 1; } .home-news .news-list { grid-column: 2; grid-row: 1 / span 2; } .home-news-more { grid-column: 1; grid-row: 2; align-self: start; } }",
+    "why": "The link then sits under the heading exactly where 「選ばれる理由を見る」 sits in the 選ばれる理由 band of the same page, and the list runs to the same right edge (x 1320) as every other band.",
+    "evidence": "Measured at 1440: list right edge 1163px against 1320px for the cards above; link at x 1203. Tried in the browser: list 360-1320, link under the heading, phone layout unchanged. Live: 大和物流 https://www.daiwabutsuryu.co.jp/ puts 「お知らせをすべて見る」 under its お知らせ heading in the left column.",
+    "needs_company_ok": false
+  },
+  {
+    "id": "design-08",
+    "page": "recruit-requirements",
+    "section": "#driver and #warehouse (.rec-rq-side)",
+    "kind": "layout",
+    "severity": "low",
+    "now": "At 1440 the side figure is 384 x 314px beside a 1372px table (warehouse 1313px), leaving an empty column 1058px (999px) tall.",
+    "proposal": "Append to site.css: @media (min-width: 1024px) { .page-recruit-requirements .rec-rq-side { position: sticky; top: 112px; align-self: start; } }",
+    "why": "The picture travels with the conditions the applicant is reading instead of leaving a tall blank strip; no content changes.",
+    "evidence": "Measured on draft4. Tried in the browser: at scroll 1200 and 1700 the figure stays at y 120-434, clear of the fixed header (88px, 64px when scrolled). Live: 首都圏物流 https://www.shutoken.net/recruiting/requirements/ keeps each job's picture and apply buttons within the job's own block.",
+    "needs_company_ok": false
+  },
+  {
+    "id": "design-09",
+    "page": "recruit-entry",
+    "section": "#row-license 保有免許・資格",
+    "kind": "mobile",
+    "severity": "low",
+    "now": "At 390 the six choices sit 2 + 2, then 「フォークリフト（技能講習修了）」 on a full row, then 「なし・取得予定」 alone in half a row.",
+    "proposal": "Append to site.css (next to X-11): @media (max-width: 767.98px) { .page-recruit-entry #row-license .form-choice:last-child { grid-column: 1 / -1; } }",
+    "why": "Same fault and same fix as X-11 for the job choices; the answer that means 'none yet' gets a full-width target like the forklift choice above it.",
+    "evidence": "Measured at 390: なし・取得予定 at x16 w175 alone; with the rule w358. Desktop (3 columns) unchanged.",
+    "needs_company_ok": false
+  },
+  {
+    "id": "design-10",
+    "page": "company",
+    "section": "#history 沿革",
+    "kind": "layout",
+    "severity": "low",
+    "now": "Two rows both headed 2025年／令和7年: <tr><th scope=\"row\"><span class=\"co-y\">2025年</span><span class=\"co-j\">令和7年</span></th><td><p class=\"co-ev\">創業50周年、車両32台・3拠点体制へ</p><p>関東1都6県と…続けています。</p></td></tr> and <tr data-draft=\"案13 …\"><th scope=\"row\">…2025年…令和7年</th><td><p class=\"co-ev\">4月　小松 雪惠が代表取締役社長に就任</p></td></tr>",
+    "proposal": "One row: keep the first <tr> and move the second row's <p class=\"co-ev\"><span class=\"nw\">4月</span>　<span class=\"nw\">小松 雪惠が</span><span class=\"nw\">代表取締役社長に就任</span></p> to the end of its <td> (carry data-draft=\"案13 沿革（2025年4月の代表取締役社長就任）\" onto that <p>); delete the second <tr>.",
+    "why": "The year column is the table's scanning axis; a repeated year reads like a typing slip. The site's CSS already provides for two events in one year (.co-history td p + p.co-ev { margin-top: 12px; }).",
+    "evidence": "Measured in draft4 company.html l.202-203: the only repeated year in the table. site.css l.1783 rule for a second event in one cell.",
+    "needs_company_ok": false
+  }
+]
