@@ -12,7 +12,8 @@
   "status": "revised",
   "final": "<p class=\"page-head-lead\"><span class=\"nw\">軽1BOXから</span><span class=\"nw\">大型ウイング車までの</span><span class=\"nw\">ドライバー職と、</span><span class=\"nw\">倉庫スタッフを</span><span class=\"nw\">募集しています。</span></p>",
   "verifier_note": "Idea right: the slogan 「地域の物流を一緒に支えてくださる方」 goes and the vehicle range comes in (it is the page description's own content, §7). Second sentence dropped as well: once recruit-08 puts 日帰り first, POINT 01 ends 「地元で腰を据えて働きたい方に向いています。」 a few centimetres below, so 「地元で長く働きたい方をお待ちしています。」 says the same thing twice on the first screen, and 「お待ちしています」 is already the #apply lead's ending. One sentence, no fact lost (地元 stays in POINT 01). Vehicle terms checked against COPY-STYLE §2 (軽1BOX in body text, not 軽1BOX車).",
-  "built": true
+  "built": true,
+  "superseded_by": "recruit-alt-01"
  },
  {
   "id": "recruit-02",
@@ -42,7 +43,8 @@
   "status": "accepted",
   "final": "<p class=\"point-text\">当社には、<span class=\"nw\">運送業未経験で</span><span class=\"nw\">入社し、</span><span class=\"nw\">現在活躍している</span><span class=\"nw\">社員もいます。</span><span class=\"nw\">入社後は</span><span class=\"nw\">先輩ドライバーによる</span><span class=\"nw\">同乗研修で、</span><span class=\"nw\">配送ルートや</span><span class=\"nw\">荷物の扱い方を</span><span class=\"nw\">一から丁寧に</span><span class=\"nw\">お教えします。</span><span class=\"nw\">年齢や経歴、</span><span class=\"nw\">性別にかかわらず、</span><span class=\"nw\">「まじめに続けたい」</span><span class=\"nw\">という気持ちを</span><span class=\"nw\">大切にしています。</span></p>",
   "verifier_note": "Text compared character by character with draft4: identical; spans only. The splits it fixes are confirmed in check/before-wraps.txt (390: 先輩ドライ/バー, 続けた/い; 1440: 丁/寧). 「丁寧に」 here has its example (配送ルートや荷物の扱い方), so it is not the stock filler.",
-  "built": true
+  "built": true,
+  "superseded_by": "recruit-alt-03"
  },
  {
   "id": "recruit-04",
@@ -57,7 +59,8 @@
   "status": "accepted",
   "final": "<p class=\"point-text\"><span class=\"nw\">無理のない</span><span class=\"nw\">運行計画を</span><span class=\"nw\">組んでいます。</span><span class=\"nw\">10年、20年と</span><span class=\"nw\">勤続している</span><span class=\"nw\">社員もいます。</span></p>",
   "verifier_note": "Dropped items are value claims, not facts in the §0 sense (numbers, names, places, services, dates, hours, vehicles, conditions); the triad and the closing value line are exactly what the wording study §6 lists. 「大切にしています」 → 「組んでいます」 states the plan as practice rather than intention; that is no stronger than the company's own heading 「無理なく、長く働ける職場」, so not an over-claim. needs_company_ok is right: send it with the other proposals. When built, CLIENT-QUESTIONS D-8 quotes the old sentence (「…在籍しており、…」) and must be updated so the company is asked about the text it will see.",
-  "built": true
+  "built": true,
+  "superseded_by": "recruit-alt-04"
  },
  {
   "id": "recruit-05",
@@ -72,7 +75,8 @@
   "status": "accepted",
   "final": "<p class=\"point-text\">当社の配送は<span class=\"nw\">関東1都6県が</span><span class=\"nw\">中心で、</span><span class=\"nw\">日帰りの運行が</span><span class=\"nw\">基本です。</span><span class=\"nw\">業務を終えたら</span><span class=\"nw\">自宅に帰れるので、</span><span class=\"nw\">家族や趣味の時間も</span><span class=\"nw\">確保しやすく</span><span class=\"nw\">なります。</span><span class=\"nw\">地元で腰を据えて</span><span class=\"nw\">働きたい方に</span><span class=\"nw\">向いています。</span></p>",
   "verifier_note": "Text identical to draft4; spans only; splits confirmed in before-wraps.txt (帰/れる, しやす/く at 390; 腰/を据えて at 1440). B-6 (are 新潟市方面 runs day trips) stays open with the company; not re-asked.",
-  "built": true
+  "built": true,
+  "superseded_by": "recruit-alt-02"
  },
  {
   "id": "recruit-06",
@@ -87,7 +91,8 @@
   "status": "accepted",
   "final": "<h3 class=\"point-title\">資格取得支援で<span class=\"nw\">ステップアップ</span></h3>",
   "verifier_note": "Follows from recruit-07 (training leaves POINT 04, so the heading names what is left). No 。, a name-like heading. Company heading, so a proposal, as marked. Build only together with recruit-07.",
-  "built": true
+  "built": true,
+  "superseded_by": "recruit-alt-05"
  },
  {
   "id": "recruit-07",
@@ -117,7 +122,8 @@
   "status": "accepted",
   "final": "<ol class=\"points\">\n<li class=\"point\">\n<p class=\"point-no\" lang=\"en\">Point <b>01</b></p>\n<h3 class=\"point-title\">日帰り中心で、<span class=\"nw\">生活リズムを保てる運行</span></h3>\n<p class=\"point-text\">当社の配送は<span class=\"nw\">関東1都6県が</span><span class=\"nw\">中心で、</span><span class=\"nw\">日帰りの運行が</span><span class=\"nw\">基本です。</span><span class=\"nw\">業務を終えたら</span><span class=\"nw\">自宅に帰れるので、</span><span class=\"nw\">家族や趣味の時間も</span><span class=\"nw\">確保しやすく</span><span class=\"nw\">なります。</span><span class=\"nw\">地元で腰を据えて</span><span class=\"nw\">働きたい方に</span><span class=\"nw\">向いています。</span></p>\n</li>\n<li class=\"point\">\n<p class=\"point-no\" lang=\"en\">Point <b>02</b></p>\n<h3 class=\"point-title\">未経験の方・<span class=\"nw\">中途入社の方も歓迎</span></h3>\n<p class=\"point-text\">当社には、<span class=\"nw\">運送業未経験で</span><span class=\"nw\">入社し、</span><span class=\"nw\">現在活躍している</span><span class=\"nw\">社員もいます。</span><span class=\"nw\">入社後は</span><span class=\"nw\">先輩ドライバーによる</span><span class=\"nw\">同乗研修で、</span><span class=\"nw\">配送ルートや</span><span class=\"nw\">荷物の扱い方を</span><span class=\"nw\">一から丁寧に</span><span class=\"nw\">お教えします。</span><span class=\"nw\">年齢や経歴、</span><span class=\"nw\">性別にかかわらず、</span><span class=\"nw\">「まじめに続けたい」</span><span class=\"nw\">という気持ちを</span><span class=\"nw\">大切にしています。</span></p>\n</li>\n<li class=\"point\">\n<p class=\"point-no\" lang=\"en\">Point <b>03</b></p>\n<h3 class=\"point-title\">無理なく、<span class=\"nw\">長く働ける職場</span></h3>\n<p class=\"point-text\"><span class=\"nw\">無理のない</span><span class=\"nw\">運行計画を</span><span class=\"nw\">組んでいます。</span><span class=\"nw\">10年、20年と</span><span class=\"nw\">勤続している</span><span class=\"nw\">社員もいます。</span></p>\n</li>\n<li class=\"point\">\n<p class=\"point-no\" lang=\"en\">Point <b>04</b></p>\n<h3 class=\"point-title\">資格取得支援で<span class=\"nw\">ステップアップ</span></h3>\n<p class=\"point-text\"><span class=\"nw\">中型・大型免許や</span><span class=\"nw\">フォークリフト</span><span class=\"nw\">運転技能講習など、</span><span class=\"nw\">業務に必要な資格は、</span><span class=\"nw\">資格取得支援制度を</span><span class=\"nw\">利用して</span><span class=\"nw\">取得できます。</span></p>\n<a class=\"link-arrow\" href=\"#driver-step\">ドライバー職の<span class=\"nw\">ステップアップ</span></a>\n</li>\n</ol>",
   "verifier_note": "Order only; every text inside is the accepted text of recruit-03..07 (recruit-04 as accepted). Checked: no other page links to a point by number (sitemap links #why only), and the 2 × 2 grid stays balanced (two long points on the first row, two short on the second). The owner decides the order; this was already proposed on 2026-11-19 and is still open.",
-  "built": true
+  "built": true,
+  "superseded_by": "recruit-alt-02..05 (order kept; texts inside changed)"
  },
  {
   "id": "recruit-09",
@@ -357,6 +363,81 @@
   "status": "accepted",
   "final": "<section class=\"section rec-entry-jobs\" id=\"jobs\" aria-labelledby=\"entry-jobs-title\">\n<div class=\"container split split-4-8\">\n<div class=\"sec-head\">\n<h2 id=\"entry-jobs-title\">募集職種</h2>\n<p class=\"sec-lead\">給与や勤務時間、休日などの条件は、<span class=\"nw\">募集要項で</span><span class=\"nw\">ご確認いただけます。</span></p>\n</div>\n<ul class=\"link-cards\">\n<li><a class=\"link-card\" href=\"recruit-requirements.html#driver\"><span class=\"link-card-title\">ドライバー職の募集要項</span><span class=\"link-card-text\" data-draft=\"案6 募集要項の追加項目（仕事内容）\"><span class=\"nw\">関東1都6県の</span><span class=\"nw\">ルート配送・</span><span class=\"nw\">定期便と、</span><span class=\"nw\">新潟県新潟市方面への</span><span class=\"nw\">幹線輸送</span></span></a></li>\n<li><a class=\"link-card\" href=\"recruit-requirements.html#warehouse\"><span class=\"link-card-title\">倉庫スタッフの募集要項</span><span class=\"link-card-text\" data-draft=\"案6 募集要項の追加項目（仕事内容）\"><span class=\"nw\">入出庫・</span><span class=\"nw\">ピッキング・</span><span class=\"nw\">検品・</span><span class=\"nw\">梱包・</span><span class=\"nw\">ラベル貼付・</span><span class=\"nw\">セット組み</span><span class=\"nw\">などの</span><span class=\"nw\">倉庫内作業</span></span></a></li>\n</ul>\n</div>\n</section>",
   "verifier_note": "Confirmed on the phone pictures: the two 588 px picture cards sit after the submit button. The two links, the heading and the lead stay; the card texts are the 案6 text as accepted in recruit-10 (data-draft kept on the spans). The photo credit leaves with the photo, which is correct. CSS notes for integration are in review.md.",
+  "built": true
+ },
+ {
+  "id": "recruit-alt-01",
+  "page": "recruit",
+  "section": "page-head lead",
+  "kind": "wording",
+  "now": "ドライバー職と倉庫スタッフを募集しています。地元で長く働きたい方、地域の物流を一緒に支えてくださる方をお待ちしています。",
+  "draft": "ドライバー職と倉庫スタッフを、正社員で募集しています。",
+  "why": "Pick A. Replaces recruit-01 (the vehicle-range lead spoke only to drivers). 正社員 is the one fact both jobs share and the first thing a job seeker looks for. Source: alternatives.md (owner's ★ picks, 2026-12-17).",
+  "fact_source": "雇用形態 正社員 in both tables of recruit-requirements.html; the 募集職種 lead 「ドライバー職・倉庫スタッフとも正社員の募集です。」",
+  "needs_company_ok": true,
+  "status": "accepted",
+  "final": "<p class=\"page-head-lead\"><span class=\"nw\">ドライバー職と</span><span class=\"nw\">倉庫スタッフを、</span><span class=\"nw\">正社員で</span><span class=\"nw\">募集しています。</span></p>",
+  "verifier_note": "Built from the owner's pick word for word; wraps checked at 390 and 1440 (check/alt-wraps.txt).",
+  "built": true
+ },
+ {
+  "id": "recruit-alt-02",
+  "page": "recruit",
+  "section": "#why POINT 01 (日帰り) heading and text",
+  "kind": "wording",
+  "now": "見出し「日帰り中心で、生活リズムを保てる運行」／当社の配送は関東1都6県が中心で、日帰りの運行が基本です。業務を終えたら自宅に帰れるので、家族や趣味の時間も確保しやすくなります。地元で腰を据えて働きたい方に向いています。",
+  "draft": "見出し「仕事を終えたら、自宅に帰れる働き方」／ドライバー職の運行は関東1都6県が中心で、日帰りが基本です。家族や趣味の時間も確保しやすくなります。地元で腰を据えて働きたい方に向いています。",
+  "why": "Pick A. The heading is the company's own phrase (業務を終えたら自宅に帰れる) and holds for both jobs; the driver fact is labelled ドライバー職; 「業務を終えたら自宅に帰れるので、」 leaves the body because the heading says it. Supersedes recruit-05's text. Source: alternatives.md (owner's ★ picks, 2026-12-17).",
+  "fact_source": "Unchanged facts (client sample POINT 03). 日帰り for 新潟市方面 still open (B-6, proposal Q13).",
+  "needs_company_ok": true,
+  "status": "accepted",
+  "final": "<h3 class=\"point-title\"><span class=\"nw\">仕事を終えたら、</span><span class=\"nw\">自宅に帰れる働き方</span></h3>\n<p class=\"point-text\"><span class=\"nw\">ドライバー職の</span><span class=\"nw\">運行は</span><span class=\"nw\">関東1都6県が</span><span class=\"nw\">中心で、</span><span class=\"nw\">日帰りが</span><span class=\"nw\">基本です。</span><span class=\"nw\">家族や趣味の時間も</span><span class=\"nw\">確保しやすく</span><span class=\"nw\">なります。</span><span class=\"nw\">地元で腰を据えて</span><span class=\"nw\">働きたい方に</span><span class=\"nw\">向いています。</span></p>",
+  "verifier_note": "Built from the owner's pick word for word; wraps checked at 390 and 1440 (check/alt-wraps.txt).",
+  "built": true
+ },
+ {
+  "id": "recruit-alt-03",
+  "page": "recruit",
+  "section": "#why POINT 02 (未経験・中途) heading and text",
+  "kind": "wording",
+  "now": "見出し「未経験の方・中途入社の方も歓迎」／当社には、運送業未経験で入社し、現在活躍している社員もいます。入社後は先輩ドライバーによる同乗研修で、配送ルートや荷物の扱い方を一から丁寧にお教えします。年齢や経歴、性別にかかわらず、「まじめに続けたい」という気持ちを大切にしています。",
+  "draft": "見出し「未経験の方も、経験のある方も歓迎」／ドライバー職・倉庫スタッフとも、未経験の方と中途入社の方を歓迎しています。運送業未経験で入社し、現在活躍している社員もいます。ドライバー職の方には、入社後、先輩ドライバーによる同乗研修で、配送ルートや荷物の扱い方を一から丁寧にお教えします。年齢や経歴、性別にかかわらず、「まじめに続けたい」という気持ちを大切にしています。",
+  "why": "Pick A. Names both jobs, keeps the proof sentence, labels the driver-only training. 「まじめに続けたい」という気持ちを is now one guard (it started a line with と at both widths). Supersedes recruit-03's text. Source: alternatives.md (owner's ★ picks, 2026-12-17).",
+  "fact_source": "応募資格 未経験・中途歓迎 (both tables); 中型・大型免許歓迎 and pay 経験…により決定 (tables) for 経験のある方.",
+  "needs_company_ok": true,
+  "status": "accepted",
+  "final": "<h3 class=\"point-title\"><span class=\"nw\">未経験の方も、</span><span class=\"nw\">経験のある方も歓迎</span></h3>\n<p class=\"point-text\"><span class=\"nw\">ドライバー職・</span><span class=\"nw\">倉庫スタッフとも、</span><span class=\"nw\">未経験の方と</span><span class=\"nw\">中途入社の方を</span><span class=\"nw\">歓迎しています。</span><span class=\"nw\">運送業未経験で</span><span class=\"nw\">入社し、</span><span class=\"nw\">現在活躍している</span><span class=\"nw\">社員もいます。</span><span class=\"nw\">ドライバー職の方には、</span><span class=\"nw\">入社後、</span><span class=\"nw\">先輩ドライバーによる</span><span class=\"nw\">同乗研修で、</span><span class=\"nw\">配送ルートや</span><span class=\"nw\">荷物の扱い方を</span><span class=\"nw\">一から丁寧に</span><span class=\"nw\">お教えします。</span><span class=\"nw\">年齢や経歴、</span><span class=\"nw\">性別にかかわらず、</span><span class=\"nw\">「まじめに続けたい」という気持ちを</span><span class=\"nw\">大切にしています。</span></p>",
+  "verifier_note": "Built from the owner's pick word for word; wraps checked at 390 and 1440 (check/alt-wraps.txt).",
+  "built": true
+ },
+ {
+  "id": "recruit-alt-04",
+  "page": "recruit",
+  "section": "#why POINT 03 (長く働ける) text",
+  "kind": "wording",
+  "now": "入社した方に長く働き続けていただけるよう、無理のない運行計画、相談しやすい人間関係、公正な評価を大切にしています。10年、20年と勤続している社員も在籍しており、これからも働きやすい職場づくりを続けていきます。",
+  "draft": "10年、20年と勤続している社員もいます。ドライバー職の運行は、無理のない計画で組んでいます。",
+  "why": "Pick A. The fact both jobs share first, the driver part labelled; heading unchanged. Supersedes recruit-04 (same two facts, other order). Source: alternatives.md (owner's ★ picks, 2026-12-17).",
+  "fact_source": "Client sample POINT 02 (D-8, proposal Q15, still open).",
+  "needs_company_ok": true,
+  "status": "accepted",
+  "final": "<h3 class=\"point-title\">無理なく、<span class=\"nw\">長く働ける職場</span></h3>\n<p class=\"point-text\"><span class=\"nw\">10年、20年と</span><span class=\"nw\">勤続している</span><span class=\"nw\">社員もいます。</span><span class=\"nw\">ドライバー職の</span><span class=\"nw\">運行は、</span><span class=\"nw\">無理のない計画で</span><span class=\"nw\">組んでいます。</span></p>",
+  "verifier_note": "Built from the owner's pick word for word; wraps checked at 390 and 1440 (check/alt-wraps.txt).",
+  "built": true
+ },
+ {
+  "id": "recruit-alt-05",
+  "page": "recruit",
+  "section": "#why POINT 04 (資格取得支援) heading",
+  "kind": "wording",
+  "now": "研修と資格取得支援でステップアップ",
+  "draft": "大型免許もフォークリフトも、取得を支援",
+  "why": "Pick B. One licence each job needs, named; promises only the 制度. Supersedes recruit-06. The body is recruit-07, unchanged. Source: alternatives.md (owner's ★ picks, 2026-12-17).",
+  "fact_source": "資格取得支援制度, 中型・大型免許, フォークリフト運転技能講習: client sample POINT 04 and 待遇・福利厚生.",
+  "needs_company_ok": true,
+  "status": "accepted",
+  "final": "<h3 class=\"point-title\"><span class=\"nw\">大型免許も</span><span class=\"nw\">フォークリフトも、</span><span class=\"nw\">取得を支援</span></h3>",
+  "verifier_note": "Built from the owner's pick word for word; wraps checked at 390 and 1440 (check/alt-wraps.txt).",
   "built": true
  }
 ]

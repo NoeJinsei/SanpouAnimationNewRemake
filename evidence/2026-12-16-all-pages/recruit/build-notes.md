@@ -172,3 +172,41 @@ already in draft4 before this build.
 -<li><a href="reasons.html#faq">よくあるご質問</a></li>
 +<li><a href="business.html#faq">よくあるご質問</a></li>
 ```
+
+## 2026-12-17: the owner's picks from alternatives.md (lead A, POINT 01 A, 02 A, 03 A, 04 B)
+
+- Built word for word in `shots/site-mock/draft4/recruit.html` by `shots/copy/apply_recruit_alt.py`; rows
+  `recruit-alt-01..05` in `rows.json` (`check/alt_rows.py`; the rows they replace carry `superseded_by`). POINT order kept
+  (日帰り first). Every changed sentence has `<span class="nw">` guards; 「まじめに続けたい」という気持ちを is now one guard
+  (it started a line with と at both widths).
+- Wraps (`check/alt-wraps.txt`, 390 and 1440): no word split, no line starting with a particle, no 1-3 character last
+  line, overflow 0 px, console errors 0. Links (`check/links.py`): 0 problems. Shots retaken in `after/`.
+- Lines elsewhere that repeat a changed one, left as they are (none contradicts the page): the meta description
+  (ドライバー職（軽1BOX〜大型ウイング）と倉庫スタッフを募集…未経験の方・中途入社の方も歓迎します。), og:description, the 募集職種
+  lead (…とも正社員の募集です。, now said twice with the new lead), and the recruit band of index.html (未経験の方、中途入社の方も
+  歓迎します。ドライバー職は日帰りの運行が基本で、…). COPY-STYLE §7 would have the meta description follow the lead: the owner's call.
+- Added to the company proposal (`../proposal/`), replacing the earlier items for the same lines.
+
+```diff
+--- draft4/recruit.html (before the picks)
++++ draft4/recruit.html
+@@ -123 +123 @@
+-<p class="page-head-lead"><span class="nw">軽1BOXから</span><span class="nw">大型ウイング車までの</span><span class="nw">ドライバー職と、</span><span class="nw">倉庫スタッフを</span><span class="nw">募集しています。</span></p>
++<p class="page-head-lead"><span class="nw">ドライバー職と</span><span class="nw">倉庫スタッフを、</span><span class="nw">正社員で</span><span class="nw">募集しています。</span></p>
+@@ -149,2 +149,2 @@
+-<h3 class="point-title">日帰り中心で、<span class="nw">生活リズムを保てる運行</span></h3>
+-<p class="point-text">当社の配送は<span class="nw">関東1都6県が</span><span class="nw">中心で、</span><span class="nw">日帰りの運行が</span><span class="nw">基本です。</span><span class="nw">業務を終えたら</span><span class="nw">自宅に帰れるので、</span><span class="nw">家族や趣味の時間も</span><span class="nw">確保しやすく</span><span class="nw">なります。</span><span class="nw">地元で腰を据えて</span><span class="nw">働きたい方に</span><span class="nw">向いています。</span></p>
++<h3 class="point-title"><span class="nw">仕事を終えたら、</span><span class="nw">自宅に帰れる働き方</span></h3>
++<p class="point-text"><span class="nw">ドライバー職の</span><span class="nw">運行は</span><span class="nw">関東1都6県が</span><span class="nw">中心で、</span><span class="nw">日帰りが</span><span class="nw">基本です。</span><span class="nw">家族や趣味の時間も</span><span class="nw">確保しやすく</span><span class="nw">なります。</span><span class="nw">地元で腰を据えて</span><span class="nw">働きたい方に</span><span class="nw">向いています。</span></p>
+@@ -154,2 +154,2 @@
+-<h3 class="point-title">未経験の方・<span class="nw">中途入社の方も歓迎</span></h3>
+-<p class="point-text">当社には、<span class="nw">運送業未経験で</span><span class="nw">入社し、</span><span class="nw">現在活躍している</span><span class="nw">社員もいます。</span><span class="nw">入社後は</span><span class="nw">先輩ドライバーによる</span><span class="nw">同乗研修で、</span><span class="nw">配送ルートや</span><span class="nw">荷物の扱い方を</span><span class="nw">一から丁寧に</span><span class="nw">お教えします。</span><span class="nw">年齢や経歴、</span><span class="nw">性別にかかわらず、</span><span class="nw">「まじめに続けたい」</span><span class="nw">という気持ちを</span><span class="nw">大切にしています。</span></p>
++<h3 class="point-title"><span class="nw">未経験の方も、</span><span class="nw">経験のある方も歓迎</span></h3>
++<p class="point-text"><span class="nw">ドライバー職・</span><span class="nw">倉庫スタッフとも、</span><span class="nw">未経験の方と</span><span class="nw">中途入社の方を</span><span class="nw">歓迎しています。</span><span class="nw">運送業未経験で</span><span class="nw">入社し、</span><span class="nw">現在活躍している</span><span class="nw">社員もいます。</span><span class="nw">ドライバー職の方には、</span><span class="nw">入社後、</span><span class="nw">先輩ドライバーによる</span><span class="nw">同乗研修で、</span><span class="nw">配送ルートや</span><span class="nw">荷物の扱い方を</span><span class="nw">一から丁寧に</span><span class="nw">お教えします。</span><span class="nw">年齢や経歴、</span><span class="nw">性別にかかわらず、</span><span class="nw">「まじめに続けたい」という気持ちを</span><span class="nw">大切にしています。</span></p>
+@@ -160 +160 @@
+-<p class="point-text"><span class="nw">無理のない</span><span class="nw">運行計画を</span><span class="nw">組んでいます。</span><span class="nw">10年、20年と</span><span class="nw">勤続している</span><span class="nw">社員もいます。</span></p>
++<p class="point-text"><span class="nw">10年、20年と</span><span class="nw">勤続している</span><span class="nw">社員もいます。</span><span class="nw">ドライバー職の</span><span class="nw">運行は、</span><span class="nw">無理のない計画で</span><span class="nw">組んでいます。</span></p>
+@@ -164 +164 @@
+-<h3 class="point-title">資格取得支援で<span class="nw">ステップアップ</span></h3>
++<h3 class="point-title"><span class="nw">大型免許も</span><span class="nw">フォークリフトも、</span><span class="nw">取得を支援</span></h3>
+```

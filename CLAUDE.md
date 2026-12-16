@@ -745,7 +745,8 @@ and asked for it to be checked against real Japanese corporate sites, with sever
   warehouse specs only on 車両・設備, the removed drawings, 日帰り as recruit POINT 01; a recruiting contact band (only
   the recruiting notice news-20260401 needed it; the recruit pages already end on 応募方法); the 「フォントについて」
   block removed. Built in draft4, notes in `evidence/2026-12-16-all-pages/decisions/`. He asked for alternative recruit
-  lines, neutral and equally inviting to everyone: `recruit/alternatives.md` (picks marked ★, not built).
+  lines, neutral and equally inviting to everyone: `recruit/alternatives.md`; he chose the ★ picks (2026-12-17), built in
+  draft4 recruit.html and added to the proposal (now 43 items, 30 questions).
 - **The proposal to the company** (Japanese, 40 wording items + 30 questions, Q1 = the 入間 行政処分 publication; he
   sends it himself) is `evidence/2026-12-16-all-pages/proposal/提案書.html` / `.md`, checked item by item against
   current and draft4. **It is kept OUT of git** (it is addressed to the client and names their contact); rebuild with

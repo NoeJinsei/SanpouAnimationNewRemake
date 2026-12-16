@@ -1,4 +1,4 @@
-# 採用情報 (recruit.html): other wordings for the lead and the four points (for the owner; NOT built)
+# 採用情報 (recruit.html): other wordings for the lead and the four points (the owner picked the ★ rows; built in draft4 on 2026-12-17, see build-notes.md)
 
 Written 2026-12-16 after the owner kept the four points in their new order (日帰り first). Nothing here is in
 `shots/site-mock/draft4`. The page as built is the baseline ("now" below).
