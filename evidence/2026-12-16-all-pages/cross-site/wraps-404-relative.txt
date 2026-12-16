@@ -1,0 +1,8 @@
+
+=== 404-relcheck @390  overflow 0px  console errors 0
+  [ページが見つかりません] ページが見つかりません
+  [サイトマップ] サイトマップ
+
+=== 404-relcheck @1440  overflow 0px  console errors 0
+  [ページが見つかりません] ページが見つかりません
+  [サイトマップ] サイトマップ

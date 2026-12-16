@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All 21 pages reviewed: wording, structure and design (draft 4, 2026-12-16)</title>
+<style>
+body { font: 16px/1.65 system-ui, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; color: #1c2533; margin: 0; background: #f6f7f9; }
+main { max-width: 1120px; margin: 0 auto; padding: 32px 24px 80px; }
+h1 { font-size: 28px; line-height: 1.3; margin: 0 0 8px; }
+h2 { font-size: 22px; margin: 48px 0 12px; padding-top: 12px; border-top: 2px solid #1c3d5a; }
+h3 { font-size: 19px; margin: 0 0 8px; }
+h3 code { font-size: 13px; color: #5a6676; font-weight: 400; margin-left: 6px; }
+table { border-collapse: collapse; width: 100%; background: #fff; font-size: 14px; margin: 8px 0; }
+th, td { border: 1px solid #d5dbe3; padding: 7px 9px; vertical-align: top; text-align: left; }
+th { background: #e9eef4; }
+td[lang="ja"] { font-family: "Hiragino Sans", "Noto Sans JP", "Yu Gothic", sans-serif; }
+.pg { background: #fff; border: 1px solid #d5dbe3; border-radius: 6px; padding: 18px 20px; margin: 16px 0; }
+.pg table { font-size: 13.5px; }
+.note { color: #3b4a5c; margin: 0 0 8px; }
+.small { font-size: 13.5px; color: #4a5767; margin: 6px 0; }
+.stays { margin: 10px 0 2px; }
+ul.stays { margin: 0 0 8px; font-size: 14px; }
+.shots { background: #f1f4f8; border-radius: 4px; padding: 6px 10px; font-size: 13px; margin-top: 8px; }
+.shots p { margin: 3px 0; }
+.ok { display: inline-block; font-size: 11px; background: #fff3d6; border: 1px solid #e0b64a; border-radius: 3px; padding: 0 4px; white-space: nowrap; }
+.toc { font-size: 14px; line-height: 2; }
+.box { background: #fff; border-left: 4px solid #1c3d5a; padding: 12px 16px; margin: 12px 0; }
+.lead { font-size: 17px; }
+code { font-size: 13px; background: #eef1f5; padding: 0 3px; border-radius: 3px; }
+li { margin: 3px 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>All 21 pages reviewed: wording, structure and design</h1>
+<p class="lead">Draft 4, 16 December 2026. <b>Nothing on the website has been changed.</b> Every change on this page was
+made in a copy of the site (<code>shots/site-mock/draft4</code>), so it can be seen in the real layout on a 1440&nbsp;px
+desktop and a 390&nbsp;px phone, and taken or left one row at a time.</p>
+
+<div class="box">
+<p><b>In one paragraph.</b> The site's skeleton is already what a well-made Japanese corporate site looks like, and
+several pages are better than anything in the reference set (the coverage map, the vehicle count drawn to scale, the
+receiving page's live clock, the recruit career ladder). What made the Japanese read as "not written by a person" was
+smaller and everywhere: words breaking in the middle on a phone, the same sentence said two or three times on one
+page, the founding year leaned on, stock phrases (「欠かさず」「一貫して」「お気軽に」 repeated), and labels or links that
+said slightly different things for the same place. Draft 4 fixes those on all 21 pages: <b>117 changes by five page
+groups, then 12 site-wide fixes</b>, without adding, removing or changing a single fact.</p>
+</div>
+
+<h2>How it was done</h2>
+<ul>
+<li><b>Read first, by every group:</b> the company's 84 corrections (<code>docs/feedback/</code>), the site's style guide
+(fixed terms and the texts that must stay word for word), the open questions to the company, the wording changes of
+November, the 79-finding page review of 19 November and its list of what already works, the wording study of
+15 December and the draft&nbsp;3 review of this morning. The writing checklists of the two Japanese-writing skills
+(natural-japanese, stop-ai-slop-jp) were used as checklists; their scripts were not run.</li>
+<li><b>Compared with real Japanese sites:</b> each group read the live sites of carriers and warehouse companies for its
+own pages (about 15 per group: for example Kline, Marushou, Zenkei, Hamakyorex, Karitsu, Hoko, Kitabutsu, Mitsuwa,
+Kasuga, Juwa, Daiwa, Fujilogi, Meitetsu), on top of the 18 sites studied on screen and the 170 read for the earlier
+wording rounds.</li>
+<li><b>Agents:</b> five groups, one per set of pages (会社案内・拠点・入庫 / 車両・安全 / 採用 / お問い合わせ・お知らせ・404 /
+個人情報・サイトポリシー・約款・サイトマップ). In each group one reviewer proposed changes row by row, a separate checker
+tried to refute every row against the company's text and the facts (133 rows: 117 kept or corrected and built, 11 turned down, 5 held back as questions or decisions for you),
+and a builder put the kept rows into the copy. Then one cross-site pass read all 21 pages together. Index, reasons and
+business carry draft&nbsp;3 from this morning.</li>
+<li><b>Checks on the finished copy (all 21 pages):</b> every changed sentence measured line by line at 390 and 1440&nbsp;px
+(no word split, no line starting with a particle); <b>no sideways scrolling and no console errors on any page at either
+width</b>; <b>1,606 links checked, 0 broken</b>; the texts that must stay word for word (the greeting, the privacy
+policy, the consent texts) unchanged; every draft marker and hidden placeholder still in place; none of the banned words
+(関東一円, 株式会社, 冷蔵冷凍, Gマーク, お届け in business text, 欠かさず …) anywhere.</li>
+</ul>
+
+<h2>Site-wide fixes (the cross-site pass)</h2>
+<p>After the groups, one pass read the site as a whole. Details, markup and checks: <a href="cross-site.md">cross-site.md</a>;
+pictures: <code>cross-site/after/</code>.</p>
+<table>
+<thead><tr><th>What</th><th>Now</th><th>Draft</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Card to 選ばれる理由 (事業内容)</td><td lang="ja">創業からの実績や自社車両、安全の仕組みなど、…</td><td lang="ja">自社車両や安全の仕組み、保管から配送までの体制など、当社の強みをご紹介します。</td><td>One card, one text on every page; it no longer leads with the years.</td></tr>
+<tr><td>Card to the safety policy (約款, 選ばれる理由)</td><td lang="ja">two titles and two texts</td><td lang="ja">安全方針・公表事項／輸送の安全に関する基本的な方針と、法令に基づく公表事項です。</td><td>Same card, same words; the title is the section's own name.</td></tr>
+<tr><td>Links to the head office access (お問い合わせ, サイトマップ)</td><td lang="ja">本社アクセス</td><td lang="ja">本社へのアクセス</td><td>The section was renamed; the links now match.</td></tr>
+<tr><td>Sitemap section links</td><td lang="ja">保有車両ラインナップ／営業時間・休業日</td><td lang="ja">保有車両／(removed); + 採用へのご応募</td><td>The sitemap follows each page's sections as they are now.</td></tr>
+<tr><td>会社案内 search description</td><td lang="ja">…昭和50年（1975年）創業、東京都板橋区に…</td><td lang="ja">…東京都板橋区に本社を置き、…</td><td>It says what the page's opening line says; no year up front.</td></tr>
+<tr><td>Map link and network link labels</td><td lang="ja">本社の場所を見る／配送エリアを見る</td><td lang="ja">本社（板橋）の場所を見る／拠点・配送エリアを見る</td><td>One label for one destination, as everywhere else.</td></tr>
+<tr><td>トップページ 「拠点・アクセス」 card</td><td>lands on the access section</td><td>lands on the 拠点一覧</td><td>The card promises the three depots as well.</td></tr>
+<tr><td><b>English labels</b> (7 pages)</td><td>13 labels over some sections: Flow, FAQ, Message, History, Access, Reasons, Entry, Business, Company, Recruit</td><td>none inside pages</td><td><b>One rule: an English label names a page.</b> One over every page title, one over each band of the top page, one over the contact band. Nothing inside a page. (Numbers such as Point&nbsp;01, Step&nbsp;01 stay.)</td></tr>
+<tr><td><b>Phone menu</b> (all 21 pages)</td><td lang="ja">お知らせ、お問い合わせ、…</td><td lang="ja">お知らせ、よくあるご質問、お問い合わせ、…</td><td>The footer already links the FAQ; the phone menu now carries the same items.</td></tr>
+<tr><td>採用エントリー job choices, on a phone</td><td>「未定・相談したい」 alone in half a row, on two lines</td><td>one full row, one line</td><td>Easier to read and tap. The label itself is unchanged.</td></tr>
+<tr><td>サイトポリシー 推奨環境 table, on a phone</td><td>answers squeezed into a narrow column (11 lines)</td><td>each label above its answer (6 lines)</td><td>Readable on a phone.</td></tr>
+</tbody>
+</table>
+<p class="small">Shared parts checked on all 21 pages and left as they are, because they already follow Japanese
+corporate convention: the header (company name with 「東京・板橋の運送・倉庫会社」, phone with 「受付 平日 9:00〜17:00」, six
+menu items, the お問い合わせ button), the footer (all three depots with TEL and FAX, the Privacy Mark number, the legal
+links), the contact band, the breadcrumbs (ホーム ＞ group ＞ page) and the phone bar (電話する／お問い合わせ).</p>
+
+<h2>Page by page</h2>
+<p class="toc"><!--TOC--></p>
+<p class="small">Each table shows the main changes (Japanese quotes shortened with …). "Company OK needed" marks a
+change to text the company wrote; those go to them as one proposal, and the site keeps their wording until they agree.
+Picture links open the pieces of each page, desktop and phone, before and after.</p>
+<!--PAGES-->
+
+<h2>Decisions for you</h2>
+<p>Built in the copy, so you can look first; each can be undone on its own.</p>
+<ol>
+<li><b>The English label rule</b> (above): one label per page, none inside pages. The other way to make them even is a
+label on every section, which would bring back the 47 words cut in November.</li>
+<li><b>よくあるご質問 in the phone menu.</b></li>
+<li><b>拠点・配送エリア:</b> the warehouse spec rows (軒高, 保管方式, 温度帯, 荷役機器) now live only on 車両・設備, with a link from
+each depot. Nothing is lost; the tables are shorter. Removing rows from a page is your call.</li>
+<li><b>会社案内:</b> the three depot drawings are gone from the 拠点一覧 (they are on the network page). A portrait for the
+greeting, in place of the office drawing, would make the page more personal; it needs a photo from the company.</li>
+<li><b>安全への取り組み:</b> the two truck drawings (which showed no inspection or training) are gone, so the page is text
+between its header picture and the footer until the company's photos arrive. The checker recommends it; serious
+carriers' safety pages read this way.</li>
+<li><b>採用情報:</b> the four points now start with 「日帰り中心で、生活リズムを保てる運行」, the company's most concrete one.</li>
+<li><b>The top page's opening still leans on the founding year:</b> the tag 「昭和50年創業　輸送・保管・流通加工・3PL」, the line
+「昭和50年の創業から半世紀、…」 and the search description 「…昭和50年（1975年）創業の運送会社です。」. They belong to the
+headline question you have open in the animation project, so they were not changed here.</li>
+<li><b>The contact band under the recruiting notice</b> says 「お見積もりは無料です」 to someone looking for a job. A
+different band on that one page needs a small change to how the site is built. Leave it, or make the variant?</li>
+<li><b>サイトポリシー:</b> keep the 「フォントについて」 block (it reads like a developer's note on a carrier's site)?</li>
+<li><b>入庫のご案内:</b> a photo of the 志木 gate and yard would replace the borrowed road photograph. (A 志木 version of the
+contact band was proposed and turned down by the checker: it would print the 志木 number a fourth time.)</li>
+<li><b>Still open from draft&nbsp;3:</b> the top page's 車両・設備 band looks unfinished; a new roll-clamp illustration for
+the paper reason; the paper reason's heading 「紙に特化した配送部門」 as an alternative.</li>
+<li><b>Send the company one proposal</b> with every row marked "company OK needed" (list below), as with draft&nbsp;3?</li>
+<li><b>The news list is out of date:</b> the newest notice is a summer closure that ended in August and still carries
+「重要」, and there is no year-end notice yet (already asked as B-12; worth chasing now).</li>
+<li><b>The recruit page still has no person in it.</b> That needs the company's material (a staff voice, E-5; their FAQ,
+E-1), not our writing.</li>
+</ol>
+
+<h2>Questions for the company (merged from all groups, nothing asked twice)</h2>
+<p>All of these are already in <code>docs/CLIENT-QUESTIONS-ja.md</code> unless marked <b>new</b>. Several quotes there
+must be updated to the draft-4 wording before it is sent (B-4, B-6, B-9, B-10, D-8, D-15, F-4①, A-1&nbsp;6③, the A-4 memo).</p>
+<h3>Before the site can go live</h3>
+<ul>
+<li><b>A-1&nbsp;6</b> The 行政処分 of 24 June 2025 at 入間 must be published with the company's own 講じた措置 and 講じようとする措置.
+<b>A-1&nbsp;6③</b> Confirm every practice sentence on the safety page is what they do (including the 同乗研修 item and
+「体調に不安のある乗務員は乗務させません」).</li>
+<li><b>The safety policy's 制定日</b> (the signed policy is hidden only for want of a date), and the goals and accident
+statistics.</li>
+<li><b>A-4</b> The passive-smoking measure, the last-updated date of the 募集要項, and the applicants' harassment
+consultation window (a hidden slot is ready on the recruit page).</li>
+<li><b>A-2&nbsp;8</b> The 倉庫業 registration: the ministry's list does not show the company, and the whole 倉庫業 part of
+運送約款・掲示事項 rests on it. <b>A-2&nbsp;1–3</b> the insurance rate, the warehouse type, the 寄託約款.</li>
+</ul>
+<h3>Facts to confirm</h3>
+<ul>
+<li><b>C-1</b> 創立 or 設立 (or 創業) for 昭和50年1月31日.</li>
+<li><b>A-3&nbsp;1–3</b> 雪恵 or 雪惠; <b>代表取締役 or 代表取締役社長</b> (the greeting and table say the first, the 2025 history
+row and the privacy policy the second); 「運搬業務ため」. <b>A-3&nbsp;4</b> 9:30 or 9:00 in the privacy policy.
+<b>A-3&nbsp;7</b> the shorter purpose list, the two titles 管理者／管理責任者, and <b>new:</b> the disclosure procedure is
+printed twice, word for word, in the privacy policy. <b>D-13</b> half-width katakana and number formats.</li>
+<li><b>B-5</b> The date the vehicle count refers to; whether 2tトラック／4tトラック are the 2t箱車／4tウイング車 of the count;
+the uses of the 3t and 7t; and how 2 trucks added in May 2026 square with 32台 (asked word for word).</li>
+<li><b>D-1</b> 「週休2日制（土日祝）」 and 「年間休日105日」 cannot both be true. <b>D-11</b> pay and hours for warehouse staff,
+part-time, fixed overtime, travel allowance and bonus, commuting by car. <b>F-3②</b> warehouse staff at 入間?
+<b>B-6</b> who drives the 新潟市方面 runs, and are they day trips? <b>B-7</b> the real selection steps. <b>D-8</b> the basis for
+「10年、20年と勤続」.</li>
+<li><b>B-1</b> How often training happens and who runs it (the page can only say 「定期的に」 until then). Also asked: does
+「添乗指導」 happen beyond new drivers' 同乗研修? <b>E-3</b> any certifications.</li>
+<li><b>B-3</b> the paper texts (roll clamps, what is stored where). <b>D-15</b> the 志木 warehouse sentence.</li>
+<li><b>B-4①</b> whether 「8:00より前は…10分前までは」 covers only the 8:00 slot. <b>F-5</b> 入間's hours and uses.
+<b>C-7</b> a reference date for 約35名, the permit number, banks and associations, and 入間's nearest IC or station.
+<b>E-8</b> the month of each history entry.</li>
+<li><b>B-12</b> take 「重要」 off the ended closure; the year-end dates; the sentence about enquiries during closures.
+<b>F-7</b> cookies. <b>A-5&nbsp;6</b> the launch date (サイトポリシー's 制定日). Whether the notices are really posted in the
+offices (one line on 運送約款 waits on it).</li>
+<li><b>The greeting</b> (word for word, so only as questions): its heading ends in 「。」, which headings do not use; it says
+「お届け」 three times; and 「次の50年」 also appeared in the history (cut from the history in this draft).</li>
+</ul>
+<h3>Wording to propose in one message (their text, our suggestion)</h3>
+<ul>
+<li><span lang="ja">会社案内</span>: the opening line without the year (company-01); 案10 without 「欠かさず」 (company-02, with B-10);
+the 2025 and 2020 history rows, one fact each (company-04, -05); the 拠点一覧 lead removed (company-11).</li>
+<li><span lang="ja">拠点・配送エリア</span>: the paragraph under the map (network-01); the 拠点案内 lead removed (network-02);
+「…についても、ご相談ください。」 (network-03).</li>
+<li><span lang="ja">車両・設備</span>: 「保有車両」 as the heading (fleet-01); the base date slot (fleet-03, with B-5); the warehouse
+sentence (fleet-06, with D-15).</li>
+<li><span lang="ja">安全への取り組み</span>: the opening (safety-01) together with 選ばれる理由 POINT&nbsp;03 (one sentence, F-4①);
+「…乗務させません」 (safety-02) and the 同乗研修 item (safety-06), with D-14 and A-1&nbsp;6③.</li>
+<li><span lang="ja">採用情報</span>: the opening of the points (recruit-02); POINT&nbsp;02 without the list of three values (recruit-04);
+POINT&nbsp;04 as the licence point only (recruit-06/-07).</li>
+<li><span lang="ja">お問い合わせ</span>: which number is for what (contact-03); where applications go (contact-07).</li>
+<li><span lang="ja">運送約款・掲示事項</span>: 営業時間 and 休業日 as two rows (terms-03, with B-2/B-4).</li>
+</ul>
+
+<h2>Build instructions (for whoever puts this into the site)</h2>
+<ol>
+<li>Each group's <code>build-notes.md</code> has the exact markup and the line-by-line diff for its pages:
+<a href="company/build-notes.md">company</a> (会社案内・拠点・入庫), <a href="fleet-safety/build-notes.md">fleet-safety</a>,
+<a href="recruit/build-notes.md">recruit</a>, <a href="contact-news/build-notes.md">contact-news</a>,
+<a href="legal-nav/build-notes.md">legal-nav</a>; draft&nbsp;3 (トップ・選ばれる理由・事業内容):
+<a href="../2026-12-16-sections-review/build-notes.md">sections-review/build-notes.md</a>. Then the cross-site pass:
+<a href="cross-site.md">cross-site.md</a> and <code>cross-site/build.py</code> (every replacement, in order).</li>
+<li>Shared parts go into <code>partials/</code> only, then <code>python3 tools/sync.py</code>: <code>drawer.html</code> (よくあるご質問
+in ご案内), <code>form-contact.html</code> (the 案9 intro and 「着地（納品先）」). <code>templates/news-detail.html</code> loses the
+前の／次のお知らせ pager in the same commit as the three notices.</li>
+<li>CSS: the two rules in <code>cross-site.md</code> go into <code>css-src/68-forms.css</code> and <code>css-src/62-legal.css</code>.</li>
+<li>Keep every <code>&lt;span class="nw"&gt;</code> exactly as drafted: iPhone Safari ignores the browser's phrase breaking, and
+without them words split on a phone. Keep every <code>data-draft</code>; leave <code>data-pending</code> blocks alone.</li>
+<li>Docs that change with it: COPY-STYLE §3 (two card texts), §2 (the お客様 example, and the RFC&nbsp;9116 row if that
+sentence is cut), and the CLIENT-QUESTIONS quotes listed above.</li>
+<li>Run the site's own gates (<code>bash tools/run_gates.sh</code>, including copy, verbatim and lineprobe); they were
+not run here because the site is read-only for this project.</li>
+<li>Rows marked "company OK needed" stay in the company's wording on the live site until they agree.</li>
+</ol>
+</main>
+</body>
+</html>

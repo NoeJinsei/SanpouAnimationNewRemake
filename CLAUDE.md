@@ -731,8 +731,19 @@ and asked for it to be checked against real Japanese corporate sites, with sever
   eyebrow labels used unevenly. **Open for the company:** is 仕入れ still a service; is 流通加工 done at 志木 only;
   are the paper texts confirmed (B-3); the amended F-4① safety sentence. A native Japanese writer should read the
   paper reason before it ships.
-- **Next, when he is back:** ask whether to carry the same method to the remaining pages (company, fleet, network,
-  safety, recruit), or to settle the open decisions first. The hero headline question (below) is still open too.
+- **2026-12-16, after he came back ("go all in"; he chose to go past the 85 % cap): ALL 21 PAGES done as draft 4.**
+  `evidence/2026-12-16-all-pages/index.html` is the one review page (what changed per page, decisions for him, the
+  merged questions for the company, build instructions). One workflow, 21 agents: per page group a Sonnet reader of
+  ~16 live JP sites, an Opus drafter, an Opus verifier (adversarial, against the facts, the 84 corrections, the style
+  guide and the open questions) and an Opus builder; then one cross-site pass (header, footer, menu, terms, labels).
+  Groups: company/network/receiving, fleet/safety, recruit x3, contact/news x4/404, privacy/sitepolicy/terms/sitemap.
+  Each group folder has rows.json (every change with status and final text), review.md, build-notes.md (diffs),
+  before/after screenshot pieces. The draft copy is `shots/site-mock/draft4` (gitignored); the `*/base/` copies of the
+  site pages are kept on disk but out of git (the repo is public, the site unpublished). Wraps, overflow, console
+  errors and links checked on every page. Nothing on the real site changed.
+- **Next:** his answers to the decisions on that page (English label rule, よくあるご質問 in the phone menu, the
+  spec rows moved to fleet, removed drawings, the recruit contact band, the font block), then one proposal to the
+  company with every "company OK needed" row and the merged questions. The hero headline question is still open.
 
 ## EARLIER STATE NOTE (2026-11-17, the owner logged off)
 
