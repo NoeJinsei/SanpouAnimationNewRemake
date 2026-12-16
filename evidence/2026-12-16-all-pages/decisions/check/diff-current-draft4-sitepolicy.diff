@@ -1,0 +1,83 @@
+--- current/sitepolicy.html
++++ draft4/sitepolicy.html
+@@ -100,0 +101 @@
++<li><a href="business.html#faq">よくあるご質問</a></li>
+@@ -131 +132 @@
+-<li><a href="#cookies">Cookie・外部サービス</a></li>
++<li><a href="#cookies" aria-label="Cookie・外部サービス"><span><span class="nw">Cookie・</span><wbr><span class="nw">外部サービス</span></span></a></li>
+@@ -144 +145 @@
+-<p>当サイトに掲載している文章、写真、イラスト、図、ロゴマークなどの著作権は、有限会社三豊運輸または正当な権利を持つ第三者に<span class="nw">帰属します。</span></p>
++<p><span class="nw">当サイトに</span><span class="nw">掲載している</span><span class="nw">文章、</span><span class="nw">写真、</span><span class="nw">イラスト、</span><span class="nw">図、</span><span class="nw">ロゴマークなどの</span><span class="nw">著作権は、</span><span class="nw">有限会社三豊運輸</span><span class="nw">または</span><span class="nw">正当な</span><span class="nw">権利を</span><span class="nw">持つ</span><span class="nw">第三者に</span><span class="nw">帰属します。</span></p>
+@@ -146 +147 @@
+-<p>ただし、「写真について」に記載した写真は、それぞれのライセンスの<span class="nw">条件に従って</span><span class="nw">利用できます。</span></p>
++<p><span class="nw">ただし、</span><span class="nw">「写真について」に</span><span class="nw">記載した写真は、</span><span class="nw">それぞれの</span><span class="nw">ライセンスの</span><span class="nw">条件に従って</span><span class="nw">利用できます。</span></p>
+@@ -148,2 +149,2 @@
+-<p>当サイトのイラストは、当サイトのために作成したもので、実際の施設や車両の様子をそのまま表したものでは<span class="nw">ありません。</span>イラストの説明には「（イラスト）」と<span class="nw">記載しています。</span></p>
+-<p>拠点・配送エリアなどの地図は、国土地理院の<a class="ext" href="https://www.gsi.go.jp/kankyochiri/gm_jpn.html" target="_blank" rel="noopener noreferrer"><span class="nw">「地球地図日本」<svg class="ico-ext" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M14 4.75h5.25V10M19.25 4.75 11 13M10 5.75H4.75v13.5h13.5V14"/></svg></span><span class="sr-only">（新しいウィンドウで開きます）</span></a>をもとに、有限会社三豊運輸が<span class="nw">加工して</span><span class="nw">作成しています。</span></p>
++<p><span class="nw">当サイトの</span><span class="nw">イラストは、</span><span class="nw">当サイトのために</span><span class="nw">作成したもので、</span><span class="nw">実際の</span><span class="nw">施設や</span><span class="nw">車両の</span><span class="nw">様子を</span><span class="nw">そのまま</span><span class="nw">表したものでは</span><span class="nw">ありません。</span><span class="nw">イラストの</span><span class="nw">説明には</span>「<span class="nw">（イラスト）」と</span><span class="nw">記載しています。</span></p>
++<p>拠点・配送エリアなどの地図は、国土地理院の<a class="ext" href="https://www.gsi.go.jp/kankyochiri/gm_jpn.html" target="_blank" rel="noopener noreferrer"><span class="nw">「地球地図日本」<svg class="ico-ext" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M14 4.75h5.25V10M19.25 4.75 11 13M10 5.75H4.75v13.5h13.5V14"/></svg></span><span class="sr-only">（新しいウィンドウで開きます）</span></a>をもとに、<span class="nw">当社が加工して</span><span class="nw">作成しています。</span></p>
+@@ -151 +152 @@
+-<p>次の写真は、ウィキメディア・<span class="nw">コモンズ（<span lang="en">Wikimedia</span></span> <span lang="en">Commons</span>）で公開されているものを、各ライセンスに基づいて使用しています。掲載にあたり縮小し、ページによっては表示の際に一部を<span class="nw">切り抜いています。</span></p>
++<p><span class="nw">次の</span><span class="nw">写真は、</span><span class="nw">ウィキメディア・</span><span class="nw">コモンズ（<span lang="en">Wikimedia</span></span> <span lang="en">Commons</span><span class="nw">）で</span><span class="nw">公開されている</span><span class="nw">ものを、</span><span class="nw">各ライセンスに</span><span class="nw">基づいて</span><span class="nw">使用しています。</span><span class="nw">掲載にあたり</span><span class="nw">縮小し、</span><span class="nw">ページによっては</span><span class="nw">表示の</span><span class="nw">際に</span><span class="nw">一部を</span><span class="nw">切り抜いています。</span></p>
+@@ -181,6 +181,0 @@
+-<h3>フォントについて</h3>
+-<p>当サイトの文字は、フォント「<span lang="en">Noto Sans JP</span>」と「<span lang="en">Zen Old Mincho</span>」で表示しています。どちらも<span class="nw" lang="en">SIL Open Font License 1.1</span>に基づいて使用しています。</p>
+-<ul class="lg-links">
+-<li><a class="link-arrow" href="assets/fonts/OFL-noto-sans-jp.txt"><span lang="en">Noto Sans JP</span>の<span class="nw">ライセンス（英文）</span></a></li>
+-<li><a class="link-arrow" href="assets/fonts/OFL-zen-old-mincho.txt"><span lang="en">Zen Old Mincho</span>の<span class="nw">ライセンス（英文）</span></a></li>
+-</ul>
+@@ -198 +193 @@
+-<p>当サイトへのリンクは、原則として自由に設定していただいて<span class="nw">構いません。</span>ただし、次のようなリンクは<span class="nw">お断りします。</span></p>
++<p><span class="nw">当サイトへの</span><span class="nw">リンクは、</span><span class="nw">原則として</span><span class="nw">自由に</span><span class="nw">設定していただいて</span><span class="nw">構いません。</span><span class="nw">ただし、</span><span class="nw">次のような</span><span class="nw">リンクは</span><span class="nw">お断りします。</span></p>
+@@ -200,2 +195,2 @@
+-<li>当社または当サイトの信用を損なうおそれのあるサイトからの<span class="nw">リンク</span></li>
+-<li>当サイトのページを、ほかのサイトの一部であるかのように表示する<span class="nw">リンク（フレーム</span>内での<span class="nw">表示など）</span></li>
++<li><span class="nw">当社または</span><span class="nw">当サイトの</span><span class="nw">信用を</span><span class="nw">損なう</span><span class="nw">おそれのある</span><span class="nw">サイトからの</span><span class="nw">リンク</span></li>
++<li><span class="nw">当サイトのページを、</span><span class="nw">ほかのサイトの</span><span class="nw">一部であるかのように</span><span class="nw">表示する</span><span class="nw">リンク（フレーム内での</span><span class="nw">表示など）</span></li>
+@@ -203 +198 @@
+-<p>当サイトのページのアドレス（URL）は、予告なく変更または削除する場合が<span class="nw">あります。</span></p>
++<p><span class="nw">当サイトの</span><span class="nw">ページの</span><span class="nw">アドレス</span><span class="nw">（URL）は、</span><span class="nw">予告なく</span><span class="nw">変更または</span><span class="nw">削除する</span><span class="nw">場合が</span><span class="nw">あります。</span></p>
+@@ -205,2 +200,2 @@
+-<p>当サイトから外部のサイト（国土交通省、<span class="nw">e-Gov法令検索、</span>Googleマップ、プライバシーマーク制度のサイトなど）へのリンクは、新しいウィンドウで<span class="nw">開きます。</span></p>
+-<p>外部サイトへ移動する際は、当サイトのどのページから移動したかという情報を、リンク先に送らない設定にしています。リンク先のサイトの内容や情報の取扱いについては、各サイトの運営者にお問い合わせ<span class="nw">ください。</span></p>
++<p><span class="nw">当サイトから</span><span class="nw">外部の</span><span class="nw">サイト</span><span class="nw">（国土交通省、</span><span class="nw">e-Gov法令検索、</span><span class="nw">Googleマップ、</span><span class="nw">プライバシーマーク</span><span class="nw">制度の</span><span class="nw">サイトなど）へのリンクは、</span><span class="nw">新しいウィンドウで</span><span class="nw">開きます。</span></p>
++<p><span class="nw">外部サイトへ</span><span class="nw">移動する</span><span class="nw">際は、</span><span class="nw">当サイトのどの</span><span class="nw">ページから</span><span class="nw">移動したかという</span><span class="nw">情報を、</span><span class="nw">リンク先に</span><span class="nw">送らない</span><span class="nw">設定にしています。</span><span class="nw">リンク先の</span><span class="nw">サイトの内容や</span><span class="nw">情報の</span><span class="nw">取扱いについては、</span><span class="nw">各サイトの</span><span class="nw">運営者に</span><span class="nw">お問い合わせください。</span></p>
+@@ -217,2 +212,2 @@
+-<p>当サイトの情報は、掲載時点で正確な内容となるよう努めていますが、その正確性や完全性を保証するものではありません。当サイトの利用によって生じた損害について、当社は責任を<span class="nw">負いかねます。</span></p>
+-<p>当サイトの内容は、予告なく変更または削除する場合が<span class="nw">あります。</span></p>
++<p><span class="nw">当サイトの</span><span class="nw">情報は、</span><span class="nw">掲載時点で</span><span class="nw">正確な内容となるよう</span><span class="nw">努めていますが、</span><span class="nw">その</span><span class="nw">正確性や</span><span class="nw">完全性を</span><span class="nw">保証するものではありません。</span><span class="nw">当サイトの</span><span class="nw">利用によって</span><span class="nw">生じた</span><span class="nw">損害について、</span><span class="nw">当社は</span><span class="nw">責任を負いかねます。</span></p>
++<p><span class="nw">当サイトの</span><span class="nw">内容は、</span><span class="nw">予告なく</span><span class="nw">変更または</span><span class="nw">削除する</span><span class="nw">場合が</span><span class="nw">あります。</span></p>
+@@ -229,2 +224,2 @@
+-<p>当サイトは、Cookie（クッキー）を使用していません。アクセス解析ツールや、広告を配信するための仕組みも<span class="nw">使用していません。</span></p>
+-<p>文字の表示に使うフォントは当サイトのサーバーから配信しており、外部のフォント配信サービスは利用していません。Googleマップなどの外部の地図サービスは、ページに埋め込んでいません。各拠点の場所は、Googleマップへのリンク（外部サイト）で<span class="nw">ご案内しています。</span></p>
++<p><span class="nw">当サイトは、</span><span class="nw">Cookie</span><span class="nw">（クッキー）を</span><span class="nw">使用していません。</span><span class="nw">アクセス解析ツールや、</span><span class="nw">広告を</span><span class="nw">配信するための</span><span class="nw">仕組みも</span><span class="nw">使用していません。</span></p>
++<p><span class="nw">文字の</span><span class="nw">表示に</span><span class="nw">使う</span><span class="nw">フォントは、</span><span class="nw">外部の</span><span class="nw">配信サービスを</span><span class="nw">使わず、</span><span class="nw">当サイトの</span><span class="nw">サーバーから</span><span class="nw">配信しています。</span><span class="nw">Googleマップなどの</span><span class="nw">外部の</span><span class="nw">地図サービスは</span><span class="nw">ページに</span><span class="nw">埋め込まず、</span><span class="nw">各拠点の</span><span class="nw">場所を</span><span class="nw">Googleマップへの</span><span class="nw">リンク</span><span class="nw">（外部サイト）で</span><span class="nw">ご案内しています。</span></p>
+@@ -232 +227 @@
+-<p>お問い合わせフォームおよび採用エントリーフォームでお預かりする個人情報は、<a href="privacy.html">個人情報保護方針</a>に基づいて取り扱います。また、不正な送信を防ぐため、送信の際に送信元の<span class="nw">IPアドレスを</span><span class="nw">取得します。</span></p>
++<p><span class="nw">お問い合わせフォームおよび</span><span class="nw">採用エントリーフォームで</span><span class="nw">お預かりする</span><span class="nw">個人情報は、</span><a href="privacy.html"><span class="nw">個人情報保護方針</span></a>に<span class="nw">基づいて</span><span class="nw">取り扱います。</span><span class="nw">また、</span><span class="nw">不正な</span><span class="nw">送信を</span><span class="nw">防ぐため、</span><span class="nw">送信の</span><span class="nw">際に</span><span class="nw">送信元の</span><span class="nw">IPアドレスを</span><span class="nw">取得します。</span></p>
+@@ -244,2 +239,2 @@
+-<p>当サイトのセキュリティ上の問題（脆弱性）にお気づきの場合は、ファイル「<a href=".well-known/security.txt" lang="en">security.txt</a>」に記載した連絡先までお知らせください。このファイルは、脆弱性の連絡先を示すための<span class="nw">仕様（<span lang="en">RFC 9116</span>）に</span><span class="nw">沿って</span><span class="nw">公開しています。</span></p>
+-<p>事業やサービスについてのご質問は、<a href="contact.html#form">お問い合わせフォーム</a>または<span class="nw">お電話（<a href="tel:+81-3-3935-7741">03-3935-7741</a>／</span><span class="nw">平日 9:00〜17:00）で</span><span class="nw">承ります。</span></p>
++<p><span class="nw">当サイトの</span><span class="nw">セキュリティ上の</span><span class="nw">問題（脆弱性）に</span><span class="nw">お気づきの</span><span class="nw">場合は、</span><span class="nw">ファイル</span>「<a href=".well-known/security.txt" lang="en">security.txt</a><span class="nw">」に</span><span class="nw">記載した連絡先まで</span><span class="nw">お知らせください。</span></p>
++<p><span class="nw">事業や</span><span class="nw">サービスについてのご質問は、</span><a href="contact.html#form"><span class="nw">お問い合わせフォーム</span></a><span class="nw">または</span><span class="nw">お電話（<a href="tel:+81-3-3935-7741">03-3935-7741</a>／</span><span class="nw">平日 9:00〜17:00）で</span><span class="nw">承ります。</span></p>
+@@ -260 +255 @@
+-<tr><th scope="row">パソコン</th><td>Google Chrome、Microsoft Edge、Safari、Mozilla Firefoxの<span class="nw">各最新版</span></td></tr>
++<tr><th scope="row">パソコン</th><td><span class="nw">Google Chrome、</span><span class="nw">Microsoft Edge、</span><span class="nw">Safari、</span><span class="nw">Mozilla Firefoxの</span><span class="nw">各最新版</span></td></tr>
+@@ -262,2 +257,2 @@
+-<tr><th scope="row"><span lang="en">JavaScript</span></th><td>有効にしてご覧ください。無効の場合、フォームの送信、トップページのアニメーション、拠点・配送エリアの地図の操作などの<span class="nw">機能をご利用</span><span class="nw">いただけません。</span>また、メニューボタンを押すと、メニューの代わりにサイトマップのページが<span class="nw">開きます。</span></td></tr>
+-<tr><th scope="row">文字の大きさ</th><td>ブラウザの拡大・縮小機能で変更できます。WindowsはCtrlキー、Macはcommandキーを押しながら、「＋」または「－」キーを<span class="nw">押してください。</span></td></tr>
++<tr><th scope="row"><span lang="en">JavaScript</span></th><td><span class="nw">有効にしてご覧ください。</span><span class="nw">無効の場合、</span><span class="nw">フォームの</span><span class="nw">送信、</span><span class="nw">トップページの</span><span class="nw">アニメーション、</span><span class="nw">拠点・配送エリアの</span><span class="nw">地図の</span><span class="nw">操作などの</span><span class="nw">機能をご利用</span><span class="nw">いただけません。</span><span class="nw">また、</span><span class="nw">メニューボタンを</span><span class="nw">押すと、</span><span class="nw">メニューの代わりに</span><span class="nw">サイトマップの</span><span class="nw">ページが</span><span class="nw">開きます。</span></td></tr>
++<tr><th scope="row"><span class="nw">文字の</span><span class="nw">大きさ</span></th><td><span class="nw">ブラウザの</span><span class="nw">拡大・縮小機能で</span><span class="nw">変更できます。</span><span class="nw">Windowsは</span><span class="nw">Ctrlキー、</span><span class="nw">Macは</span><span class="nw">commandキーを</span><span class="nw">押しながら、</span><span class="nw">「＋」</span><span class="nw">または「－」キーを</span><span class="nw">押してください。</span></td></tr>
+@@ -273 +268 @@
+-<h2 id="accessibility-title">アクセシビリティ<wbr>について</h2>
++<h2 id="accessibility-title">アクセシビリティ</h2>
+@@ -276,3 +271,3 @@
+-<p>当サイトは、<span class="nw">JIS X 8341-3:2016</span>の適合レベルAAに準拠することを<span class="nw">目標としています。</span>対象は当サイトのすべての<span class="nw">ページです（リンク先の</span>外部サイトは<span class="nw">対象外です）。</span></p>
+-<p>トップページのアニメーションには、一時停止ボタンを設けています。端末で動きを減らす設定をしている場合は、アニメーションを再生せず、止まった画面を<span class="nw">表示します。</span></p>
+-<p>お気づきの点がありましたら、<a href="contact.html#form">お問い合わせフォーム</a>または<span class="nw">お電話（<a href="tel:+81-3-3935-7741">03-3935-7741</a>／</span><span class="nw">平日 9:00〜17:00）で</span><span class="nw">お知らせください。</span></p>
++<p><span class="nw">当サイトは、</span><span class="nw">JIS X 8341-3:2016</span>の<span class="nw">適合レベルAAに</span><span class="nw">準拠することを</span><span class="nw">目標としています。</span><span class="nw">対象は</span><span class="nw">当サイトの</span><span class="nw">すべての</span><span class="nw">ページです（リンク先の</span><span class="nw">外部サイトは</span><span class="nw">対象外です）。</span></p>
++<p><span class="nw">トップページの</span><span class="nw">アニメーションには、</span><span class="nw">一時停止ボタンを</span><span class="nw">設けています。</span><span class="nw">端末で</span><span class="nw">動きを</span><span class="nw">減らす</span><span class="nw">設定をしている</span><span class="nw">場合は、</span><span class="nw">アニメーションを</span><span class="nw">再生せず、</span><span class="nw">止まった</span><span class="nw">画面を</span><span class="nw">表示します。</span></p>
++<p><span class="nw">お気づきの</span><span class="nw">点がありましたら、</span><a href="contact.html#form"><span class="nw">お問い合わせフォーム</span></a><span class="nw">または</span><span class="nw">お電話（<a href="tel:+81-3-3935-7741">03-3935-7741</a>／</span><span class="nw">平日 9:00〜17:00）で</span><span class="nw">お知らせください。</span></p>
+@@ -350 +345 @@
+-<li><a href="reasons.html#faq">よくあるご質問</a></li>
++<li><a href="business.html#faq">よくあるご質問</a></li>

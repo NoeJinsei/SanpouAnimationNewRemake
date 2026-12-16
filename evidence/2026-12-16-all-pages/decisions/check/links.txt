@@ -1,0 +1,4 @@
+news-20260401.html: 72 local links checked
+sitepolicy.html: 73 local links checked
+problems: 0
+links to the font block or the licence files: none

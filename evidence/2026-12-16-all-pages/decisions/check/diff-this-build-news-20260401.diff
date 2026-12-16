@@ -1,0 +1,21 @@
+--- draft4 before this build/news-20260401.html
++++ draft4/news-20260401.html
+@@ -173 +173 @@
+-<!-- shared:cta -->
++<!-- shared:cta-recruit -->
+@@ -178,2 +178,2 @@
+-<h2 class="cta-title" id="ctaTitle">お問い合わせ・お見積もり</h2>
+-<p class="cta-lead">輸送・保管のご相談やお見積もりは無料です。<wbr>まずはお気軽にお問い合わせください。</p>
++<h2 class="cta-title" id="ctaTitle">応募方法</h2>
++<p class="cta-lead"><span class="nw">フォームまたは</span><span class="nw">お電話で</span><span class="nw">受け付けています。</span><span class="nw">職場見学だけの</span><span class="nw">ご希望も</span><span class="nw">歓迎します。</span></p>
+@@ -182 +182 @@
+-<p class="cta-tel-label">お電話でのお問い合わせ</p>
++<p class="cta-tel-label">お電話での応募</p>
+@@ -185 +184,0 @@
+-<p class="cta-fax">FAX <span class="nw">03-3935-7544</span></p>
+@@ -188 +187 @@
+-<a class="btn btn-lg cta-btn" href="contact.html#form"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3.75 5.75h16.5v12.5H3.75Z"/><path d="m3.75 6.5 8.25 6.75 8.25-6.75"/></svg><span><span class="nw">お問い合わせ</span><span class="nw">フォーム</span></span></a>
++<a class="btn btn-lg cta-btn" href="recruit-entry.html"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3.75 5.75h16.5v12.5H3.75Z"/><path d="m3.75 6.5 8.25 6.75 8.25-6.75"/></svg><span><span class="nw">採用エントリー</span><span class="nw">フォーム</span></span></a>
+@@ -193 +192 @@
+-<!-- /shared:cta -->
++<!-- /shared:cta-recruit -->

@@ -1,0 +1,9 @@
+--- draft4 before this build/sitepolicy.html
++++ draft4/sitepolicy.html
+@@ -182,6 +181,0 @@
+-<h3>フォントについて</h3>
+-<p><span class="nw">当サイトの</span><span class="nw">文字は、</span><span class="nw">フォント</span>「<span class="nw" lang="en">Noto Sans JP</span><span class="nw">」と</span>「<span class="nw" lang="en">Zen Old Mincho</span><span class="nw">」で</span><span class="nw">表示しています。</span><span class="nw">どちらも</span><span class="nw" lang="en">SIL Open Font License 1.1</span>に<span class="nw">基づいて</span><span class="nw">使用しています。</span></p>
+-<ul class="lg-links">
+-<li><a class="link-arrow" href="assets/fonts/OFL-noto-sans-jp.txt"><span lang="en">Noto Sans JP</span>の<span class="nw">ライセンス（英文）</span></a></li>
+-<li><a class="link-arrow" href="assets/fonts/OFL-zen-old-mincho.txt"><span lang="en">Zen Old Mincho</span>の<span class="nw">ライセンス（英文）</span></a></li>
+-</ul>

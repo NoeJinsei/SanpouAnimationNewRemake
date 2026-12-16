@@ -1,0 +1,38 @@
+--- current/news-20260401.html
++++ draft4/news-20260401.html
+@@ -101,0 +102 @@
++<li><a href="business.html#faq">よくあるご質問</a></li>
+@@ -137 +138 @@
+-<p data-draft="案12 お知らせの本文">募集職種と条件は、<span class="nw">募集要項の</span><span class="nw">ページを</span><span class="nw">ご覧ください。</span><span class="nw">エントリーフォーム、</span>または<span class="nw">お電話（<a href="tel:+81-3-3935-7741">03-3935-7741</a>／</span><span class="nw">平日 9:00〜17:00）で</span><span class="nw">ご応募いただけます。</span></p>
++<p data-draft="案12 お知らせの本文"><span class="nw">募集職種と条件は、</span><span class="nw">募集要項の</span><span class="nw">ページを</span><span class="nw">ご覧ください。</span><span class="nw">エントリーフォーム、</span><span class="nw">または</span><span class="nw">お電話（<a href="tel:+81-3-3935-7741">03-3935-7741</a>／</span><span class="nw">平日 9:00〜17:00）で</span><span class="nw">ご応募ください。</span><span class="nw">担当者より</span><span class="nw">面接日程を</span><span class="nw">ご案内します。</span></p>
+@@ -144,4 +145 @@
+-<nav class="ns-pager" aria-label="前後のお知らせ">
+-<ul class="ns-pager-list">
+-<li class="ns-pager-next"><a href="news-20260515.html"><span class="ns-pager-k">次のお知らせ<span class="sr-only">：</span></span><span class="ns-pager-t">志木営業所に大型ウイング車を<span class="nw">2台</span><span class="nw">増車しました</span></span></a></li>
+-</ul>
++<div class="ns-pager">
+@@ -149 +147 @@
+-</nav>
++</div>
+@@ -175 +173 @@
+-<!-- shared:cta -->
++<!-- shared:cta-recruit -->
+@@ -180,2 +178,2 @@
+-<h2 class="cta-title" id="ctaTitle">お問い合わせ・お見積もり</h2>
+-<p class="cta-lead">輸送・保管のご相談やお見積もりは無料です。<wbr>まずはお気軽にお問い合わせください。</p>
++<h2 class="cta-title" id="ctaTitle">応募方法</h2>
++<p class="cta-lead"><span class="nw">フォームまたは</span><span class="nw">お電話で</span><span class="nw">受け付けています。</span><span class="nw">職場見学だけの</span><span class="nw">ご希望も</span><span class="nw">歓迎します。</span></p>
+@@ -184 +182 @@
+-<p class="cta-tel-label">お電話でのお問い合わせ</p>
++<p class="cta-tel-label">お電話での応募</p>
+@@ -187 +184,0 @@
+-<p class="cta-fax">FAX <span class="nw">03-3935-7544</span></p>
+@@ -190 +187 @@
+-<a class="btn btn-lg cta-btn" href="contact.html#form"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3.75 5.75h16.5v12.5H3.75Z"/><path d="m3.75 6.5 8.25 6.75 8.25-6.75"/></svg><span><span class="nw">お問い合わせ</span><span class="nw">フォーム</span></span></a>
++<a class="btn btn-lg cta-btn" href="recruit-entry.html"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3.75 5.75h16.5v12.5H3.75Z"/><path d="m3.75 6.5 8.25 6.75 8.25-6.75"/></svg><span><span class="nw">採用エントリー</span><span class="nw">フォーム</span></span></a>
+@@ -195 +192 @@
+-<!-- /shared:cta -->
++<!-- /shared:cta-recruit -->
+@@ -242 +239 @@
+-<li><a href="reasons.html#faq">よくあるご質問</a></li>
++<li><a href="business.html#faq">よくあるご質問</a></li>
