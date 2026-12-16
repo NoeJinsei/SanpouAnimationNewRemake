@@ -1,0 +1,229 @@
+diff --git a/tmp-decisions/draft5-before/business.html b/site-mock/draft5/business.html
+index 8ddddff..71bfe68 100644
+--- a/tmp-decisions/draft5-before/business.html
++++ b/site-mock/draft5/business.html
+@@ -15 +15 @@
+-<title>事業内容｜有限会社三豊運輸</title>
++<title>事業内容｜輸送・倉庫保管・流通加工・3PL｜有限会社三豊運輸</title>
+@@ -23 +23 @@
+-<meta property="og:title" content="事業内容｜有限会社三豊運輸">
++<meta property="og:title" content="事業内容｜輸送・倉庫保管・流通加工・3PL｜有限会社三豊運輸">
+@@ -30,0 +31 @@
++<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://{{DOMAIN}}/"},{"@type":"ListItem","position":2,"name":"事業内容","item":"https://{{DOMAIN}}/business.html"}]}</script>
+@@ -341 +341,0 @@
+-<a class="link-arrow link-on-dark" href="recruit.html">採用情報を見る</a>
+diff --git a/tmp-decisions/draft5-before/company.html b/site-mock/draft5/company.html
+index b26f5bf..1cf6192 100644
+--- a/tmp-decisions/draft5-before/company.html
++++ b/site-mock/draft5/company.html
+@@ -15 +15 @@
+-<title>会社案内｜有限会社三豊運輸</title>
++<title>会社案内｜東京都板橋区の運送会社｜有限会社三豊運輸</title>
+@@ -23 +23 @@
+-<meta property="og:title" content="会社案内｜有限会社三豊運輸">
++<meta property="og:title" content="会社案内｜東京都板橋区の運送会社｜有限会社三豊運輸">
+@@ -30,0 +31 @@
++<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://{{DOMAIN}}/"},{"@type":"ListItem","position":2,"name":"会社案内","item":"https://{{DOMAIN}}/company.html"}]}</script>
+@@ -315 +316 @@
+-<a class="link-arrow link-on-dark" href="recruit.html">採用情報を見る</a>
++<a class="link-arrow link-on-dark" href="business.html#faq"><span class="nw">よくあるご質問</span></a>
+diff --git a/tmp-decisions/draft5-before/contact.html b/site-mock/draft5/contact.html
+index 32c48d6..ef94029 100644
+--- a/tmp-decisions/draft5-before/contact.html
++++ b/site-mock/draft5/contact.html
+@@ -31,0 +32 @@
++<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://{{DOMAIN}}/"},{"@type":"ListItem","position":2,"name":"お問い合わせ","item":"https://{{DOMAIN}}/contact.html"}]}</script>
+diff --git a/tmp-decisions/draft5-before/fleet.html b/site-mock/draft5/fleet.html
+index bae9680..4a4c393 100644
+--- a/tmp-decisions/draft5-before/fleet.html
++++ b/site-mock/draft5/fleet.html
+@@ -15 +15 @@
+-<title>車両・設備｜有限会社三豊運輸</title>
++<title>車両・設備｜32台の自社車両と倉庫設備｜有限会社三豊運輸</title>
+@@ -23 +23 @@
+-<meta property="og:title" content="車両・設備｜有限会社三豊運輸">
++<meta property="og:title" content="車両・設備｜32台の自社車両と倉庫設備｜有限会社三豊運輸">
+@@ -30,0 +31 @@
++<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://{{DOMAIN}}/"},{"@type":"ListItem","position":2,"name":"事業内容","item":"https://{{DOMAIN}}/business.html"},{"@type":"ListItem","position":3,"name":"車両・設備","item":"https://{{DOMAIN}}/fleet.html"}]}</script>
+@@ -282 +283 @@
+-<a class="link-arrow link-on-dark" href="recruit.html">採用情報を見る</a>
++<a class="link-arrow link-on-dark" href="business.html#faq"><span class="nw">よくあるご質問</span></a>
+diff --git a/tmp-decisions/draft5-before/index.html b/site-mock/draft5/index.html
+index d431392..54c21da 100644
+--- a/tmp-decisions/draft5-before/index.html
++++ b/site-mock/draft5/index.html
+@@ -16 +16 @@
+-<meta name="description" content="有限会社三豊運輸は、昭和50年（1975年）創業の運送会社です。本社（板橋）・志木営業所・入間営業所の3拠点と32台の自社車両で、関東1都6県と新潟県新潟市方面への輸送と倉庫保管をお引き受けしています。">
++<meta name="description" content="有限会社三豊運輸は、輸送と倉庫保管をお引き受けする運送会社です。本社（板橋）・志木営業所・入間営業所の3拠点と32台の自社車両で、関東1都6県と新潟県新潟市方面に対応しています。">
+@@ -24 +24 @@
+-<meta property="og:description" content="昭和50年（1975年）創業の運送会社です。本社（板橋）・志木営業所・入間営業所の3拠点と32台の自社車両で、関東1都6県と新潟県新潟市方面への輸送と倉庫保管をお引き受けしています。">
++<meta property="og:description" content="輸送と倉庫保管をお引き受けする運送会社です。本社（板橋）・志木営業所・入間営業所の3拠点と32台の自社車両で、関東1都6県と新潟県新潟市方面に対応しています。">
+@@ -30,0 +31 @@
++<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://{{DOMAIN}}/#website","url":"https://{{DOMAIN}}/","name":"有限会社三豊運輸","alternateName":"三豊運輸","inLanguage":"ja","publisher":{"@id":"https://{{DOMAIN}}/#org"}},{"@type":"Organization","@id":"https://{{DOMAIN}}/#org","name":"有限会社三豊運輸","alternateName":"三豊運輸","url":"https://{{DOMAIN}}/","logo":"https://{{DOMAIN}}/assets/brand/logo.png","telephone":"+81-3-3935-7741","faxNumber":"+81-3-3935-7544","address":{"@type":"PostalAddress","postalCode":"175-0083","addressRegion":"東京都","addressLocality":"板橋区","streetAddress":"徳丸3-35-9","addressCountry":"JP"},"location":[{"@type":"Place","name":"志木営業所","telephone":"+81-48-487-6181","address":{"@type":"PostalAddress","postalCode":"353-0001","addressRegion":"埼玉県","addressLocality":"志木市","streetAddress":"上宗岡2-11-30","addressCountry":"JP"}},{"@type":"Place","name":"入間営業所","telephone":"+81-4-2968-4488","address":{"@type":"PostalAddress","postalCode":"358-0045","addressRegion":"埼玉県","addressLocality":"入間市","streetAddress":"寺竹1192-1","addressCountry":"JP"}}]}]}</script>
+@@ -361 +362 @@
+-<a class="link-arrow link-on-dark" href="recruit.html">採用情報を見る</a>
++<a class="link-arrow link-on-dark" href="business.html#faq"><span class="nw">よくあるご質問</span></a>
+diff --git a/tmp-decisions/draft5-before/network.html b/site-mock/draft5/network.html
+index d8d4db8..405722c 100644
+--- a/tmp-decisions/draft5-before/network.html
++++ b/site-mock/draft5/network.html
+@@ -15 +15 @@
+-<title>拠点・配送エリア｜有限会社三豊運輸</title>
++<title>拠点・配送エリア｜板橋・志木・入間の3拠点｜有限会社三豊運輸</title>
+@@ -23 +23 @@
+-<meta property="og:title" content="拠点・配送エリア｜有限会社三豊運輸">
++<meta property="og:title" content="拠点・配送エリア｜板橋・志木・入間の3拠点｜有限会社三豊運輸">
+@@ -31,0 +32 @@
++<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://{{DOMAIN}}/"},{"@type":"ListItem","position":2,"name":"拠点・配送エリア","item":"https://{{DOMAIN}}/network.html"}]}</script>
+@@ -347 +348 @@
+-<a class="link-arrow link-on-dark" href="recruit.html">採用情報を見る</a>
++<a class="link-arrow link-on-dark" href="business.html#faq"><span class="nw">よくあるご質問</span></a>
+diff --git a/tmp-decisions/draft5-before/news-20260401.html b/site-mock/draft5/news-20260401.html
+index ecfa0a6..5ca2d7a 100644
+--- a/tmp-decisions/draft5-before/news-20260401.html
++++ b/site-mock/draft5/news-20260401.html
+@@ -31,0 +32 @@
++<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://{{DOMAIN}}/"},{"@type":"ListItem","position":2,"name":"お知らせ","item":"https://{{DOMAIN}}/news.html"},{"@type":"ListItem","position":3,"name":"2026年度 ドライバー・倉庫スタッフの募集を開始しました","item":"https://{{DOMAIN}}/news-20260401.html"}]}</script>
+@@ -188 +189 @@
+-<a class="link-arrow link-on-dark" href="recruit.html">採用情報を見る</a>
++<a class="link-arrow link-on-dark" href="business.html#faq"><span class="nw">よくあるご質問</span></a>
+diff --git a/tmp-decisions/draft5-before/news-20260515.html b/site-mock/draft5/news-20260515.html
+index 8b22027..620c12a 100644
+--- a/tmp-decisions/draft5-before/news-20260515.html
++++ b/site-mock/draft5/news-20260515.html
+@@ -31,0 +32 @@
++<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://{{DOMAIN}}/"},{"@type":"ListItem","position":2,"name":"お知らせ","item":"https://{{DOMAIN}}/news.html"},{"@type":"ListItem","position":3,"name":"志木営業所に大型ウイング車を2台増車しました","item":"https://{{DOMAIN}}/news-20260515.html"}]}</script>
+@@ -189 +190 @@
+-<a class="link-arrow link-on-dark" href="recruit.html">採用情報を見る</a>
++<a class="link-arrow link-on-dark" href="business.html#faq"><span class="nw">よくあるご質問</span></a>
+diff --git a/tmp-decisions/draft5-before/news-20260620.html b/site-mock/draft5/news-20260620.html
+index 7b7b60b..1fe23cd 100644
+--- a/tmp-decisions/draft5-before/news-20260620.html
++++ b/site-mock/draft5/news-20260620.html
+@@ -31,0 +32 @@
++<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://{{DOMAIN}}/"},{"@type":"ListItem","position":2,"name":"お知らせ","item":"https://{{DOMAIN}}/news.html"},{"@type":"ListItem","position":3,"name":"夏季休業のご案内（8月13日〜16日）","item":"https://{{DOMAIN}}/news-20260620.html"}]}</script>
+@@ -189 +190 @@
+-<a class="link-arrow link-on-dark" href="recruit.html">採用情報を見る</a>
++<a class="link-arrow link-on-dark" href="business.html#faq"><span class="nw">よくあるご質問</span></a>
+diff --git a/tmp-decisions/draft5-before/news.html b/site-mock/draft5/news.html
+index 83048d9..a6abe1f 100644
+--- a/tmp-decisions/draft5-before/news.html
++++ b/site-mock/draft5/news.html
+@@ -30,0 +31 @@
++<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://{{DOMAIN}}/"},{"@type":"ListItem","position":2,"name":"お知らせ","item":"https://{{DOMAIN}}/news.html"}]}</script>
+@@ -186 +187 @@
+-<a class="link-arrow link-on-dark" href="recruit.html">採用情報を見る</a>
++<a class="link-arrow link-on-dark" href="business.html#faq"><span class="nw">よくあるご質問</span></a>
+diff --git a/tmp-decisions/draft5-before/privacy.html b/site-mock/draft5/privacy.html
+index 14381dc..87a766b 100644
+--- a/tmp-decisions/draft5-before/privacy.html
++++ b/site-mock/draft5/privacy.html
+@@ -30,0 +31 @@
++<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://{{DOMAIN}}/"},{"@type":"ListItem","position":2,"name":"個人情報保護方針","item":"https://{{DOMAIN}}/privacy.html"}]}</script>
+@@ -366 +367 @@
+-<a class="link-arrow link-on-dark" href="recruit.html">採用情報を見る</a>
++<a class="link-arrow link-on-dark" href="business.html#faq"><span class="nw">よくあるご質問</span></a>
+diff --git a/tmp-decisions/draft5-before/reasons.html b/site-mock/draft5/reasons.html
+index d2d7ef3..d7891e3 100644
+--- a/tmp-decisions/draft5-before/reasons.html
++++ b/site-mock/draft5/reasons.html
+@@ -30,0 +31 @@
++<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://{{DOMAIN}}/"},{"@type":"ListItem","position":2,"name":"選ばれる理由","item":"https://{{DOMAIN}}/reasons.html"}]}</script>
+@@ -257 +258 @@
+-<a class="link-arrow link-on-dark" href="recruit.html">採用情報を見る</a>
++<a class="link-arrow link-on-dark" href="business.html#faq"><span class="nw">よくあるご質問</span></a>
+diff --git a/tmp-decisions/draft5-before/receiving.html b/site-mock/draft5/receiving.html
+index 37f7fed..cfdba4d 100644
+--- a/tmp-decisions/draft5-before/receiving.html
++++ b/site-mock/draft5/receiving.html
+@@ -31,0 +32 @@
++<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://{{DOMAIN}}/"},{"@type":"ListItem","position":2,"name":"拠点・配送エリア","item":"https://{{DOMAIN}}/network.html"},{"@type":"ListItem","position":3,"name":"入庫のご案内","item":"https://{{DOMAIN}}/receiving.html"}]}</script>
+@@ -272 +273 @@
+-<a class="link-arrow link-on-dark" href="recruit.html">採用情報を見る</a>
++<a class="link-arrow link-on-dark" href="business.html#faq"><span class="nw">よくあるご質問</span></a>
+diff --git a/tmp-decisions/draft5-before/recruit-entry.html b/site-mock/draft5/recruit-entry.html
+index 500a972..f336a5e 100644
+--- a/tmp-decisions/draft5-before/recruit-entry.html
++++ b/site-mock/draft5/recruit-entry.html
+@@ -31,0 +32 @@
++<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://{{DOMAIN}}/"},{"@type":"ListItem","position":2,"name":"採用情報","item":"https://{{DOMAIN}}/recruit.html"},{"@type":"ListItem","position":3,"name":"採用エントリー","item":"https://{{DOMAIN}}/recruit-entry.html"}]}</script>
+diff --git a/tmp-decisions/draft5-before/recruit-requirements.html b/site-mock/draft5/recruit-requirements.html
+index a4b5b22..9aaeb11 100644
+--- a/tmp-decisions/draft5-before/recruit-requirements.html
++++ b/site-mock/draft5/recruit-requirements.html
+@@ -15,2 +15,2 @@
+-<title>募集要項｜有限会社三豊運輸</title>
+-<meta name="description" content="有限会社三豊運輸の募集要項です。ドライバー職・倉庫スタッフそれぞれの仕事内容、給与・勤務時間・休日などの条件と、応募方法をご案内します。">
++<title>募集要項｜ドライバー・倉庫スタッフの求人｜有限会社三豊運輸</title>
++<meta name="description" content="有限会社三豊運輸の求人（ドライバー職・倉庫スタッフ）の募集要項です。それぞれの仕事内容、給与・勤務時間・休日などの条件と、応募方法をご案内します。">
+@@ -23,2 +23,2 @@
+-<meta property="og:title" content="募集要項｜有限会社三豊運輸">
+-<meta property="og:description" content="ドライバー職・倉庫スタッフの募集要項です。">
++<meta property="og:title" content="募集要項｜ドライバー・倉庫スタッフの求人｜有限会社三豊運輸">
++<meta property="og:description" content="ドライバー職・倉庫スタッフの求人の条件と応募方法です。">
+@@ -30,0 +31 @@
++<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://{{DOMAIN}}/"},{"@type":"ListItem","position":2,"name":"採用情報","item":"https://{{DOMAIN}}/recruit.html"},{"@type":"ListItem","position":3,"name":"募集要項","item":"https://{{DOMAIN}}/recruit-requirements.html"}]}</script>
+diff --git a/tmp-decisions/draft5-before/recruit.html b/site-mock/draft5/recruit.html
+index 40d5c9f..4f3ee68 100644
+--- a/tmp-decisions/draft5-before/recruit.html
++++ b/site-mock/draft5/recruit.html
+@@ -15,2 +15,2 @@
+-<title>採用情報｜有限会社三豊運輸</title>
+-<meta name="description" content="有限会社三豊運輸の採用情報です。ドライバー職（軽1BOX〜大型ウイング）と倉庫スタッフを募集しています。未経験の方・中途入社の方も歓迎します。当社で働く理由、募集職種、選考の流れをご案内します。">
++<title>採用情報｜ドライバー・倉庫スタッフの求人｜有限会社三豊運輸</title>
++<meta name="description" content="有限会社三豊運輸のドライバー職（軽1BOX〜大型ウイング）と倉庫スタッフの求人・採用情報です。未経験の方・中途入社の方も歓迎します。当社で働く理由、募集職種、選考の流れをご案内します。">
+@@ -23,2 +23,2 @@
+-<meta property="og:title" content="採用情報｜有限会社三豊運輸">
+-<meta property="og:description" content="ドライバー職と倉庫スタッフを募集しています。未経験の方・中途入社の方も歓迎します。">
++<meta property="og:title" content="採用情報｜ドライバー・倉庫スタッフの求人｜有限会社三豊運輸">
++<meta property="og:description" content="ドライバー職と倉庫スタッフの求人です。未経験の方・中途入社の方も歓迎します。">
+@@ -30,0 +31 @@
++<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://{{DOMAIN}}/"},{"@type":"ListItem","position":2,"name":"採用情報","item":"https://{{DOMAIN}}/recruit.html"}]}</script>
+@@ -191,0 +193,2 @@
++<div hidden data-pending="職種カードの給与・勤務時間（CLIENT-QUESTIONS D-11 ①③のお答え待ち。値は募集要項の表と同じ）"><dt>給与</dt><dd>月給 <span class="nw">25万円〜38万円</span>（<span class="nw">経験・保有免許・</span><span class="nw">車種により決定</span>）</dd></div>
++<div hidden data-pending="職種カードの給与・勤務時間（CLIENT-QUESTIONS D-11 ①③のお答え待ち。値は募集要項の表と同じ）"><dt>勤務時間</dt><dd><span class="nw">8:00〜17:00</span>（<span class="nw">実働8時間・休憩60分</span>）</dd></div>
+@@ -222,0 +226,2 @@
++<div hidden data-pending="職種カードの給与・勤務時間（CLIENT-QUESTIONS D-11 ①③のお答え待ち。値は募集要項の表と同じ）"><dt>給与</dt><dd>月給 <span class="nw">25万円〜38万円</span>（<span class="nw">経験・保有資格により決定</span>）</dd></div>
++<div hidden data-pending="職種カードの給与・勤務時間（CLIENT-QUESTIONS D-11 ①③のお答え待ち。値は募集要項の表と同じ）"><dt>勤務時間</dt><dd><span class="nw">8:00〜17:00</span>（<span class="nw">実働8時間・休憩60分</span>）</dd></div>
+diff --git a/tmp-decisions/draft5-before/safety.html b/site-mock/draft5/safety.html
+index a391e91..f617546 100644
+--- a/tmp-decisions/draft5-before/safety.html
++++ b/site-mock/draft5/safety.html
+@@ -15 +15 @@
+-<title>安全への取り組み｜有限会社三豊運輸</title>
++<title>安全への取り組み｜点呼・点検・研修｜有限会社三豊運輸</title>
+@@ -23 +23 @@
+-<meta property="og:title" content="安全への取り組み｜有限会社三豊運輸">
++<meta property="og:title" content="安全への取り組み｜点呼・点検・研修｜有限会社三豊運輸">
+@@ -30,0 +31 @@
++<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://{{DOMAIN}}/"},{"@type":"ListItem","position":2,"name":"会社案内","item":"https://{{DOMAIN}}/company.html"},{"@type":"ListItem","position":3,"name":"安全への取り組み","item":"https://{{DOMAIN}}/safety.html"}]}</script>
+@@ -310 +311 @@
+-<a class="link-arrow link-on-dark" href="recruit.html">採用情報を見る</a>
++<a class="link-arrow link-on-dark" href="business.html#faq"><span class="nw">よくあるご質問</span></a>
+diff --git a/tmp-decisions/draft5-before/sitemap.html b/site-mock/draft5/sitemap.html
+index 7464b91..604ce02 100644
+--- a/tmp-decisions/draft5-before/sitemap.html
++++ b/site-mock/draft5/sitemap.html
+@@ -30,0 +31 @@
++<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://{{DOMAIN}}/"},{"@type":"ListItem","position":2,"name":"サイトマップ","item":"https://{{DOMAIN}}/sitemap.html"}]}</script>
+@@ -343 +344 @@
+-<a class="link-arrow link-on-dark" href="recruit.html">採用情報を見る</a>
++<a class="link-arrow link-on-dark" href="business.html#faq"><span class="nw">よくあるご質問</span></a>
+diff --git a/tmp-decisions/draft5-before/sitepolicy.html b/site-mock/draft5/sitepolicy.html
+index b060e5b..423183c 100644
+--- a/tmp-decisions/draft5-before/sitepolicy.html
++++ b/site-mock/draft5/sitepolicy.html
+@@ -30,0 +31 @@
++<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://{{DOMAIN}}/"},{"@type":"ListItem","position":2,"name":"サイトポリシー","item":"https://{{DOMAIN}}/sitepolicy.html"}]}</script>
+@@ -294 +295 @@
+-<a class="link-arrow link-on-dark" href="recruit.html">採用情報を見る</a>
++<a class="link-arrow link-on-dark" href="business.html#faq"><span class="nw">よくあるご質問</span></a>
+diff --git a/tmp-decisions/draft5-before/terms.html b/site-mock/draft5/terms.html
+index 08fd3fc..0a9e7da 100644
+--- a/tmp-decisions/draft5-before/terms.html
++++ b/site-mock/draft5/terms.html
+@@ -30,0 +31 @@
++<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ホーム","item":"https://{{DOMAIN}}/"},{"@type":"ListItem","position":2,"name":"会社案内","item":"https://{{DOMAIN}}/company.html"},{"@type":"ListItem","position":3,"name":"運送約款・掲示事項","item":"https://{{DOMAIN}}/terms.html"}]}</script>
+@@ -213 +214 @@
+-<a class="link-arrow link-on-dark" href="recruit.html">採用情報を見る</a>
++<a class="link-arrow link-on-dark" href="business.html#faq"><span class="nw">よくあるご質問</span></a>

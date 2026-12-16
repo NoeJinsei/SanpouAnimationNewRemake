@@ -1,0 +1,767 @@
+{
+ "problems": [],
+ "pages": {
+  "business.html@390": {
+   "band": [
+    [
+     "contact.html#form",
+     "お問い合わせフォーム"
+    ]
+   ],
+   "slots": [],
+   "ld": [
+    "BreadcrumbList"
+   ],
+   "jobsDt": null,
+   "overflow": 0,
+   "errors": [],
+   "badLinks": []
+  },
+  "company.html@390": {
+   "band": [
+    [
+     "contact.html#form",
+     "お問い合わせフォーム"
+    ],
+    [
+     "business.html#faq",
+     "よくあるご質問"
+    ]
+   ],
+   "slots": [],
+   "ld": [
+    "BreadcrumbList"
+   ],
+   "jobsDt": null,
+   "overflow": 0,
+   "errors": [],
+   "badLinks": []
+  },
+  "contact.html@390": {
+   "band": [],
+   "slots": [],
+   "ld": [
+    "BreadcrumbList"
+   ],
+   "jobsDt": null,
+   "overflow": 0,
+   "errors": [],
+   "badLinks": []
+  },
+  "fleet.html@390": {
+   "band": [
+    [
+     "contact.html#form",
+     "お問い合わせフォーム"
+    ],
+    [
+     "business.html#faq",
+     "よくあるご質問"
+    ]
+   ],
+   "slots": [],
+   "ld": [
+    "BreadcrumbList"
+   ],
+   "jobsDt": null,
+   "overflow": 0,
+   "errors": [],
+   "badLinks": []
+  },
+  "index.html@390": {
+   "band": [
+    [
+     "contact.html#form",
+     "お問い合わせフォーム"
+    ],
+    [
+     "business.html#faq",
+     "よくあるご質問"
+    ]
+   ],
+   "slots": [],
+   "ld": [
+    "WebSite+Organization"
+   ],
+   "jobsDt": null,
+   "overflow": 0,
+   "errors": [],
+   "badLinks": []
+  },
+  "network.html@390": {
+   "band": [
+    [
+     "contact.html#form",
+     "お問い合わせフォーム"
+    ],
+    [
+     "business.html#faq",
+     "よくあるご質問"
+    ]
+   ],
+   "slots": [],
+   "ld": [
+    "BreadcrumbList"
+   ],
+   "jobsDt": null,
+   "overflow": 0,
+   "errors": [],
+   "badLinks": []
+  },
+  "news-20260401.html@390": {
+   "band": [
+    [
+     "recruit-entry.html",
+     "採用エントリーフォーム"
+    ],
+    [
+     "business.html#faq",
+     "よくあるご質問"
+    ]
+   ],
+   "slots": [],
+   "ld": [
+    "BreadcrumbList"
+   ],
+   "jobsDt": null,
+   "overflow": 0,
+   "errors": [],
+   "badLinks": []
+  },
+  "news-20260515.html@390": {
+   "band": [
+    [
+     "contact.html#form",
+     "お問い合わせフォーム"
+    ],
+    [
+     "business.html#faq",
+     "よくあるご質問"
+    ]
+   ],
+   "slots": [],
+   "ld": [
+    "BreadcrumbList"
+   ],
+   "jobsDt": null,
+   "overflow": 0,
+   "errors": [],
+   "badLinks": []
+  },
+  "news-20260620.html@390": {
+   "band": [
+    [
+     "contact.html#form",
+     "お問い合わせフォーム"
+    ],
+    [
+     "business.html#faq",
+     "よくあるご質問"
+    ]
+   ],
+   "slots": [],
+   "ld": [
+    "BreadcrumbList"
+   ],
+   "jobsDt": null,
+   "overflow": 0,
+   "errors": [],
+   "badLinks": []
+  },
+  "news.html@390": {
+   "band": [
+    [
+     "contact.html#form",
+     "お問い合わせフォーム"
+    ],
+    [
+     "business.html#faq",
+     "よくあるご質問"
+    ]
+   ],
+   "slots": [],
+   "ld": [
+    "BreadcrumbList"
+   ],
+   "jobsDt": null,
+   "overflow": 0,
+   "errors": [],
+   "badLinks": []
+  },
+  "privacy.html@390": {
+   "band": [
+    [
+     "contact.html#form",
+     "お問い合わせフォーム"
+    ],
+    [
+     "business.html#faq",
+     "よくあるご質問"
+    ]
+   ],
+   "slots": [],
+   "ld": [
+    "BreadcrumbList"
+   ],
+   "jobsDt": null,
+   "overflow": 0,
+   "errors": [],
+   "badLinks": []
+  },
+  "reasons.html@390": {
+   "band": [
+    [
+     "contact.html#form",
+     "お問い合わせフォーム"
+    ],
+    [
+     "business.html#faq",
+     "よくあるご質問"
+    ]
+   ],
+   "slots": [],
+   "ld": [
+    "BreadcrumbList"
+   ],
+   "jobsDt": null,
+   "overflow": 0,
+   "errors": [],
+   "badLinks": []
+  },
+  "receiving.html@390": {
+   "band": [
+    [
+     "contact.html#form",
+     "お問い合わせフォーム"
+    ],
+    [
+     "business.html#faq",
+     "よくあるご質問"
+    ]
+   ],
+   "slots": [],
+   "ld": [
+    "BreadcrumbList"
+   ],
+   "jobsDt": null,
+   "overflow": 0,
+   "errors": [],
+   "badLinks": []
+  },
+  "recruit-entry.html@390": {
+   "band": [],
+   "slots": [],
+   "ld": [
+    "BreadcrumbList"
+   ],
+   "jobsDt": [],
+   "overflow": 0,
+   "errors": [],
+   "badLinks": []
+  },
+  "recruit-requirements.html@390": {
+   "band": [],
+   "slots": [],
+   "ld": [
+    "BreadcrumbList"
+   ],
+   "jobsDt": null,
+   "overflow": 0,
+   "errors": [],
+   "badLinks": []
+  },
+  "recruit.html@390": {
+   "band": [],
+   "slots": [
+    {
+     "display": "none",
+     "h": 0,
+     "rects": 0
+    },
+    {
+     "display": "none",
+     "h": 0,
+     "rects": 0
+    },
+    {
+     "display": "none",
+     "h": 0,
+     "rects": 0
+    },
+    {
+     "display": "none",
+     "h": 0,
+     "rects": 0
+    }
+   ],
+   "ld": [
+    "BreadcrumbList"
+   ],
+   "jobsDt": null,
+   "overflow": 0,
+   "errors": [],
+   "badLinks": []
+  },
+  "safety.html@390": {
+   "band": [
+    [
+     "contact.html#form",
+     "お問い合わせフォーム"
+    ],
+    [
+     "business.html#faq",
+     "よくあるご質問"
+    ]
+   ],
+   "slots": [],
+   "ld": [
+    "BreadcrumbList"
+   ],
+   "jobsDt": null,
+   "overflow": 0,
+   "errors": [],
+   "badLinks": []
+  },
+  "sitemap.html@390": {
+   "band": [
+    [
+     "contact.html#form",
+     "お問い合わせフォーム"
+    ],
+    [
+     "business.html#faq",
+     "よくあるご質問"
+    ]
+   ],
+   "slots": [],
+   "ld": [
+    "BreadcrumbList"
+   ],
+   "jobsDt": null,
+   "overflow": 0,
+   "errors": [],
+   "badLinks": []
+  },
+  "sitepolicy.html@390": {
+   "band": [
+    [
+     "contact.html#form",
+     "お問い合わせフォーム"
+    ],
+    [
+     "business.html#faq",
+     "よくあるご質問"
+    ]
+   ],
+   "slots": [],
+   "ld": [
+    "BreadcrumbList"
+   ],
+   "jobsDt": null,
+   "overflow": 0,
+   "errors": [],
+   "badLinks": []
+  },
+  "terms.html@390": {
+   "band": [
+    [
+     "contact.html#form",
+     "お問い合わせフォーム"
+    ],
+    [
+     "business.html#faq",
+     "よくあるご質問"
+    ]
+   ],
+   "slots": [],
+   "ld": [
+    "BreadcrumbList"
+   ],
+   "jobsDt": null,
+   "overflow": 0,
+   "errors": [],
+   "badLinks": []
+  },
+  "business.html@1440": {
+   "band": [
+    [
+     "contact.html#form",
+     "お問い合わせフォーム"
+    ]
+   ],
+   "slots": [],
+   "ld": [
+    "BreadcrumbList"
+   ],
+   "jobsDt": null,
+   "overflow": 0,
+   "errors": [],
+   "badLinks": []
+  },
+  "company.html@1440": {
+   "band": [
+    [
+     "contact.html#form",
+     "お問い合わせフォーム"
+    ],
+    [
+     "business.html#faq",
+     "よくあるご質問"
+    ]
+   ],
+   "slots": [],
+   "ld": [
+    "BreadcrumbList"
+   ],
+   "jobsDt": null,
+   "overflow": 0,
+   "errors": [],
+   "badLinks": []
+  },
+  "contact.html@1440": {
+   "band": [],
+   "slots": [],
+   "ld": [
+    "BreadcrumbList"
+   ],
+   "jobsDt": null,
+   "overflow": 0,
+   "errors": [],
+   "badLinks": []
+  },
+  "fleet.html@1440": {
+   "band": [
+    [
+     "contact.html#form",
+     "お問い合わせフォーム"
+    ],
+    [
+     "business.html#faq",
+     "よくあるご質問"
+    ]
+   ],
+   "slots": [],
+   "ld": [
+    "BreadcrumbList"
+   ],
+   "jobsDt": null,
+   "overflow": 0,
+   "errors": [],
+   "badLinks": []
+  },
+  "index.html@1440": {
+   "band": [
+    [
+     "contact.html#form",
+     "お問い合わせフォーム"
+    ],
+    [
+     "business.html#faq",
+     "よくあるご質問"
+    ]
+   ],
+   "slots": [],
+   "ld": [
+    "WebSite+Organization"
+   ],
+   "jobsDt": null,
+   "overflow": 0,
+   "errors": [],
+   "badLinks": []
+  },
+  "network.html@1440": {
+   "band": [
+    [
+     "contact.html#form",
+     "お問い合わせフォーム"
+    ],
+    [
+     "business.html#faq",
+     "よくあるご質問"
+    ]
+   ],
+   "slots": [],
+   "ld": [
+    "BreadcrumbList"
+   ],
+   "jobsDt": null,
+   "overflow": 0,
+   "errors": [],
+   "badLinks": []
+  },
+  "news-20260401.html@1440": {
+   "band": [
+    [
+     "recruit-entry.html",
+     "採用エントリーフォーム"
+    ],
+    [
+     "business.html#faq",
+     "よくあるご質問"
+    ]
+   ],
+   "slots": [],
+   "ld": [
+    "BreadcrumbList"
+   ],
+   "jobsDt": null,
+   "overflow": 0,
+   "errors": [],
+   "badLinks": []
+  },
+  "news-20260515.html@1440": {
+   "band": [
+    [
+     "contact.html#form",
+     "お問い合わせフォーム"
+    ],
+    [
+     "business.html#faq",
+     "よくあるご質問"
+    ]
+   ],
+   "slots": [],
+   "ld": [
+    "BreadcrumbList"
+   ],
+   "jobsDt": null,
+   "overflow": 0,
+   "errors": [],
+   "badLinks": []
+  },
+  "news-20260620.html@1440": {
+   "band": [
+    [
+     "contact.html#form",
+     "お問い合わせフォーム"
+    ],
+    [
+     "business.html#faq",
+     "よくあるご質問"
+    ]
+   ],
+   "slots": [],
+   "ld": [
+    "BreadcrumbList"
+   ],
+   "jobsDt": null,
+   "overflow": 0,
+   "errors": [],
+   "badLinks": []
+  },
+  "news.html@1440": {
+   "band": [
+    [
+     "contact.html#form",
+     "お問い合わせフォーム"
+    ],
+    [
+     "business.html#faq",
+     "よくあるご質問"
+    ]
+   ],
+   "slots": [],
+   "ld": [
+    "BreadcrumbList"
+   ],
+   "jobsDt": null,
+   "overflow": 0,
+   "errors": [],
+   "badLinks": []
+  },
+  "privacy.html@1440": {
+   "band": [
+    [
+     "contact.html#form",
+     "お問い合わせフォーム"
+    ],
+    [
+     "business.html#faq",
+     "よくあるご質問"
+    ]
+   ],
+   "slots": [],
+   "ld": [
+    "BreadcrumbList"
+   ],
+   "jobsDt": null,
+   "overflow": 0,
+   "errors": [],
+   "badLinks": []
+  },
+  "reasons.html@1440": {
+   "band": [
+    [
+     "contact.html#form",
+     "お問い合わせフォーム"
+    ],
+    [
+     "business.html#faq",
+     "よくあるご質問"
+    ]
+   ],
+   "slots": [],
+   "ld": [
+    "BreadcrumbList"
+   ],
+   "jobsDt": null,
+   "overflow": 0,
+   "errors": [],
+   "badLinks": []
+  },
+  "receiving.html@1440": {
+   "band": [
+    [
+     "contact.html#form",
+     "お問い合わせフォーム"
+    ],
+    [
+     "business.html#faq",
+     "よくあるご質問"
+    ]
+   ],
+   "slots": [],
+   "ld": [
+    "BreadcrumbList"
+   ],
+   "jobsDt": null,
+   "overflow": 0,
+   "errors": [],
+   "badLinks": []
+  },
+  "recruit-entry.html@1440": {
+   "band": [],
+   "slots": [],
+   "ld": [
+    "BreadcrumbList"
+   ],
+   "jobsDt": [],
+   "overflow": 0,
+   "errors": [],
+   "badLinks": []
+  },
+  "recruit-requirements.html@1440": {
+   "band": [],
+   "slots": [],
+   "ld": [
+    "BreadcrumbList"
+   ],
+   "jobsDt": null,
+   "overflow": 0,
+   "errors": [],
+   "badLinks": []
+  },
+  "recruit.html@1440": {
+   "band": [],
+   "slots": [
+    {
+     "display": "none",
+     "h": 0,
+     "rects": 0
+    },
+    {
+     "display": "none",
+     "h": 0,
+     "rects": 0
+    },
+    {
+     "display": "none",
+     "h": 0,
+     "rects": 0
+    },
+    {
+     "display": "none",
+     "h": 0,
+     "rects": 0
+    }
+   ],
+   "ld": [
+    "BreadcrumbList"
+   ],
+   "jobsDt": null,
+   "overflow": 0,
+   "errors": [],
+   "badLinks": []
+  },
+  "safety.html@1440": {
+   "band": [
+    [
+     "contact.html#form",
+     "お問い合わせフォーム"
+    ],
+    [
+     "business.html#faq",
+     "よくあるご質問"
+    ]
+   ],
+   "slots": [],
+   "ld": [
+    "BreadcrumbList"
+   ],
+   "jobsDt": null,
+   "overflow": 0,
+   "errors": [],
+   "badLinks": []
+  },
+  "sitemap.html@1440": {
+   "band": [
+    [
+     "contact.html#form",
+     "お問い合わせフォーム"
+    ],
+    [
+     "business.html#faq",
+     "よくあるご質問"
+    ]
+   ],
+   "slots": [],
+   "ld": [
+    "BreadcrumbList"
+   ],
+   "jobsDt": null,
+   "overflow": 0,
+   "errors": [],
+   "badLinks": []
+  },
+  "sitepolicy.html@1440": {
+   "band": [
+    [
+     "contact.html#form",
+     "お問い合わせフォーム"
+    ],
+    [
+     "business.html#faq",
+     "よくあるご質問"
+    ]
+   ],
+   "slots": [],
+   "ld": [
+    "BreadcrumbList"
+   ],
+   "jobsDt": null,
+   "overflow": 0,
+   "errors": [],
+   "badLinks": []
+  },
+  "terms.html@1440": {
+   "band": [
+    [
+     "contact.html#form",
+     "お問い合わせフォーム"
+    ],
+    [
+     "business.html#faq",
+     "よくあるご質問"
+    ]
+   ],
+   "slots": [],
+   "ld": [
+    "BreadcrumbList"
+   ],
+   "jobsDt": null,
+   "overflow": 0,
+   "errors": [],
+   "badLinks": []
+  }
+ }
+}

@@ -758,6 +758,10 @@ and asked for it to be checked against real Japanese corporate sites, with sever
   make (the contact band's 採用情報 link, JSON-LD structured data, descriptive titles and 求人, the home description
   without the year, pay on the recruit cards after D-11, one page per job). The proposal is now 47 items + 30 questions.
   The draft copy is `shots/site-mock/draft5`. Nothing on the real site changed.
+  **His answers (2026-12-17):** the band's 採用情報 link becomes よくあるご質問 (dropped on business); JSON-LD added
+  (the site's csp.mjs check fails inline scripts, so the integration must allow ld+json); descriptive titles and
+  求人 (COPY-STYLE §7 to be updated at integration); the home description without the year; pay/hours slots hidden on
+  the recruit cards until D-11; one page per job waits for D-11. Built in draft5: `decisions/build-notes.md`.
 - **Next (older line, kept):** his answers to the decisions on that page (English label rule, よくあるご質問 in the phone menu, the
   spec rows moved to fleet, removed drawings, the recruit contact band, the font block), then one proposal to the
   company with every "company OK needed" row and the merged questions. The hero headline question is still open.
