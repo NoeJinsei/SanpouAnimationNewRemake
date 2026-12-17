@@ -1,0 +1,13 @@
+reasons overflow at [] console [
+  '1024 error Failed to load resource: net::ERR_NETWORK_CHANGED',
+  '1024 error Failed to load resource: net::ERR_NETWORK_CHANGED',
+  '1024 error Failed to load resource: net::ERR_NETWORK_CHANGED'
+] failed [
+  '1024 http://127.0.0.1:8791/shots/site-mock/draft7/assets/fonts/noto-sans-jp-71-400-normal.woff2',
+  '1024 http://127.0.0.1:8791/shots/site-mock/draft7/assets/img/art-transport-480.jpg',
+  '1024 http://127.0.0.1:8791/shots/site-mock/draft7/assets/img/art-itabashi-exit-480.jpg'
+] anchors []
+terms overflow at [] console [ '1440 error Failed to load resource: net::ERR_NO_BUFFER_SPACE' ] failed [
+  '1440 http://127.0.0.1:8791/shots/site-mock/draft7/assets/fonts/zen-old-mincho-117-700-normal.woff2'
+] anchors []
+pages with a problem: 2 of 21

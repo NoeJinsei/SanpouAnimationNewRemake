@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- shared:head-common -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#101f36">
+<link rel="icon" href="../../../../shots/site-mock/draft7/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../../../../shots/site-mock/draft7/assets/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="../../../../shots/site-mock/draft7/assets/brand/apple-touch-icon.png">
+<link rel="stylesheet" href="../../../../shots/site-mock/draft7/assets/fonts/fonts.css">
+<link rel="stylesheet" href="../../../../shots/site-mock/draft7/assets/css/site.css">
+<!-- /shared:head-common -->
+<!-- WHY THIS PAGE USES ROOT-RELATIVE URLS (/assets/…, /company.html)
+     The server shows this file for every missing address (.htaccess: ErrorDocument 404 /404.html, also 403)
+     WITHOUT redirecting, so the browser resolves its URLs against the address that was asked for, e.g.
+     /old/dir/page.html. A relative "company.html" would then point to /old/dir/company.html, another 404.
+     So, on this page only, every URL outside the shared blocks starts at the site root. Every other page stays
+     relative (docs/COMPONENTS.md), so the site still opens from file://; this one shows its picture and runs
+     site.js only when served from the domain root (the site must sit there, see the .htaccess header).
+     The shared blocks (head-common, header, drawer, footer, mobile-bar) are written by tools/sync.py with
+     relative URLs. Their images and styles still load at any depth through the assets fallback of .htaccess §8;
+     their page links work from a missing address one level deep (/foo.html, /foo/), the usual case.
+     No <base href="/">: the CSP (base-uri 'none') forbids it. No CTA band on this page (SPEC §4.6).
+     このページだけは、存在しないアドレスでも表示が崩れないよう「/」から始まるアドレスで書いています。 -->
+<title>ページが見つかりません｜有限会社三豊運輸</title>
+<meta name="description" content="お探しのページは見つかりませんでした。有限会社三豊運輸のトップページ、サイトマップ、主なページへのリンクと、お電話でのお問い合わせ先をご案内します。">
+<meta name="robots" content="noindex">
+<script src="../../../../shots/site-mock/draft7/assets/js/site.js" defer></script>
+</head>
+<body class="page-404">
+<!-- shared:header -->
+<a class="skip-link" href="#main">本文へスキップ</a>
+<header class="site-header" id="siteHeader">
+<div class="hd-in">
+<a class="hd-brand" href="/index.html"><img class="hd-mark" src="../../../../shots/site-mock/draft7/assets/brand/logo-96.png" alt="" width="44" height="44"><span class="hd-name"><span class="hd-name-main">有限会社三豊運輸</span><span class="hd-name-sub">東京・板橋の運送・倉庫会社</span></span><span class="sr-only">（トップページへ）</span></a>
+<div class="hd-area">
+<ul class="hd-util" aria-label="ご案内">
+<li><a href="/receiving.html"><span>入庫の<span class="nw">ご案内（志木）</span></span></a></li>
+<li><a href="/safety.html">安全への取り組み</a></li>
+<li><a href="/sitemap.html">サイトマップ</a></li>
+</ul>
+<div class="hd-tel"><a class="hd-tel-a" href="tel:+81-3-3935-7741"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M8.6 3.75 4.75 4.6C4.75 12.6 11.4 19.25 19.4 19.25l.85-3.85-4.1-1.8-2.05 2.05c-2.6-1.15-4.6-3.15-5.75-5.75L10.4 7.85Z"/></svg><span class="sr-only">電話 </span><span class="hd-tel-num">03-3935-7741</span></a><span class="hd-tel-hrs">受付 平日 9:00〜17:00</span></div>
+<nav class="gnav" aria-label="グローバルナビゲーション">
+<ul>
+<li><a class="gnav-a" href="/business.html">事業内容</a></li>
+<li><a class="gnav-a" href="/reasons.html">選ばれる理由</a></li>
+<li><a class="gnav-a" href="/network.html">拠点・配送エリア</a></li>
+<li><a class="gnav-a" href="/company.html">会社案内</a></li>
+<li><a class="gnav-a" href="/recruit.html">採用情報</a></li>
+<li><a class="gnav-a" href="/news.html">お知らせ</a></li>
+</ul>
+</nav>
+</div>
+<a class="hd-contact" href="/contact.html"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3.75 5.75h16.5v12.5H3.75Z"/><path d="m3.75 6.5 8.25 6.75 8.25-6.75"/></svg><span>お問い合わせ</span></a>
+<a class="hd-tel-btn" href="tel:+81-3-3935-7741"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8.6 3.75 4.75 4.6C4.75 12.6 11.4 19.25 19.4 19.25l.85-3.85-4.1-1.8-2.05 2.05c-2.6-1.15-4.6-3.15-5.75-5.75L10.4 7.85Z"/></svg><span class="sr-only">電話をかける（03-3935-7741）</span></a>
+<a class="hd-menu" href="/sitemap.html" data-menu-fallback><svg class="ico" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3.5 6.75h17M3.5 12h17M3.5 17.25h17"/></svg><span class="hd-menu-label">メニュー</span></a>
+<button class="hd-menu" type="button" data-menu-open aria-controls="drawer" aria-expanded="false" aria-haspopup="dialog" hidden><svg class="ico" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M3.5 6.75h17M3.5 12h17M3.5 17.25h17"/></svg><span class="hd-menu-label">メニュー</span></button>
+</div>
+</header>
+<!-- /shared:header -->
+<!-- shared:drawer -->
+<dialog class="drawer" id="drawer" aria-labelledby="drawerTitle">
+<div class="drawer-bar">
+<p class="drawer-title" id="drawerTitle">メニュー</p>
+<button class="drawer-close" type="button" data-menu-close><svg class="ico" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg><span>閉じる</span></button>
+</div>
+<nav class="drawer-nav" aria-label="サイト内のページ">
+<p class="drawer-home"><a href="/index.html">トップページ</a></p>
+<div class="drawer-group">
+<p class="drawer-h" id="dw-biz">事業・サービス</p>
+<ul aria-labelledby="dw-biz">
+<li><a href="/business.html">事業内容</a></li>
+<li><a href="/reasons.html">選ばれる理由</a></li>
+<li><a href="/fleet.html">車両・設備</a></li>
+<li><a href="/network.html">拠点・配送エリア</a></li>
+<li><a href="/receiving.html"><span>入庫の<span class="nw">ご案内（志木）</span></span></a></li>
+</ul>
+</div>
+<div class="drawer-group">
+<p class="drawer-h" id="dw-co">会社情報</p>
+<ul aria-labelledby="dw-co">
+<li><a href="/company.html">会社案内</a></li>
+<li><a href="/safety.html">安全への取り組み</a></li>
+<li><a href="/terms.html"><span>運送約款・<span class="nw">掲示事項</span></span></a></li>
+</ul>
+</div>
+<div class="drawer-group">
+<p class="drawer-h" id="dw-rec">採用</p>
+<ul aria-labelledby="dw-rec">
+<li><a href="/recruit.html">採用情報</a></li>
+<li><a href="/recruit-requirements.html">募集要項</a></li>
+<li><a href="/recruit-entry.html">採用エントリー</a></li>
+</ul>
+</div>
+<div class="drawer-group">
+<p class="drawer-h" id="dw-info">ご案内</p>
+<ul aria-labelledby="dw-info">
+<li><a href="/news.html">お知らせ</a></li>
+<li><a href="/business.html#faq">よくあるご質問</a></li>
+<li><a href="/contact.html">お問い合わせ</a></li>
+<li><a href="/privacy.html">個人情報保護方針</a></li>
+<li><a href="/sitepolicy.html">サイトポリシー</a></li>
+<li><a href="/sitemap.html">サイトマップ</a></li>
+</ul>
+</div>
+</nav>
+<div class="drawer-contact">
+<p class="drawer-tel-label">お電話でのお問い合わせ</p>
+<p class="drawer-tel"><a href="tel:+81-3-3935-7741"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M8.6 3.75 4.75 4.6C4.75 12.6 11.4 19.25 19.4 19.25l.85-3.85-4.1-1.8-2.05 2.05c-2.6-1.15-4.6-3.15-5.75-5.75L10.4 7.85Z"/></svg>03-3935-7741</a></p>
+<p class="drawer-tel-hrs">受付時間 平日 <span class="nw">9:00〜17:00</span></p>
+<p class="drawer-btns"><a class="btn btn-block" href="/contact.html#form">お問い合わせフォーム</a><a class="btn btn-outline btn-block" href="/recruit-entry.html">採用エントリー</a></p>
+</div>
+</dialog>
+<!-- /shared:drawer -->
+<main id="main" tabindex="-1">
+<div class="page-head">
+<img class="page-head-art" src="../../../../shots/site-mock/draft7/assets/img/head-skyline-1920.jpg" alt="" width="1920" height="560" decoding="async">
+<div class="container">
+<p class="en-label" lang="en" aria-hidden="true">404 Not Found</p>
+<h1>ページが<wbr><span class="nw">見つかりません</span></h1>
+<p class="page-head-lead">ご不便をおかけして<span class="nw">申し訳ございません。</span></p>
+</div>
+</div>
+<nav class="breadcrumb" aria-label="パンくずリスト"><ol class="container"><li><a href="/">ホーム</a></li><li aria-current="page">ページが見つかりません</li></ol></nav>
+
+<div class="section">
+<div class="container split split-7-5">
+<div class="lg-nf-text">
+<p class="lead">次のような理由で、ページを表示できなかった<span class="nw">可能性があります。</span></p>
+<ul class="lg-list">
+<li>アドレス（URL）の入力に<span class="nw">誤りがある</span></li>
+<li>ホームページのリニューアル<span class="nw">により、</span><span class="nw">ページの場所が</span><span class="nw">変わった</span></li>
+<li>ページが<span class="nw">削除された</span></li>
+</ul>
+<p>お手数ですが、<span class="nw">トップページまたは</span><span class="nw">サイトマップから、</span><span class="nw">目的のページを</span><span class="nw">お探しください。</span></p>
+<p class="btn-row"><a class="btn btn-arrow" href="/">トップページへ</a><a class="btn btn-outline btn-arrow" href="/sitemap.html">サイトマップを見る</a></p>
+</div>
+<aside class="lg-nf-tel" aria-labelledby="nf-tel-title" data-hide-mobile-bar>
+<h2 class="lg-nf-tel-h" id="nf-tel-title">お電話でのお問い合わせ</h2>
+<p class="lg-nf-tel-num"><a href="tel:+81-3-3935-7741"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="M8.6 3.75 4.75 4.6C4.75 12.6 11.4 19.25 19.4 19.25l.85-3.85-4.1-1.8-2.05 2.05c-2.6-1.15-4.6-3.15-5.75-5.75L10.4 7.85Z"/></svg>03-3935-7741</a></p>
+<dl class="dl-rows">
+<div><dt>受付時間</dt><dd>平日 <span class="nw">9:00〜17:00</span></dd></div>
+<div><dt>FAX</dt><dd><span class="nw">03-3935-7544</span></dd></div>
+</dl>
+<p class="more-row"><a class="link-arrow" href="/contact.html#form">お問い合わせフォームへ</a></p>
+</aside>
+</div>
+</div>
+
+<section class="section band" aria-labelledby="nf-pages-title">
+<div class="container">
+<div class="sec-head">
+<h2 id="nf-pages-title">主なページ</h2>
+</div>
+<ul class="link-cards lg-nf-cards">
+<li><a class="link-card" href="/business.html"><span class="link-card-title">事業内容</span><span class="link-card-text">輸送・配送から倉庫保管、流通加工、<span class="nw">3PLまで、</span><span class="nw">物流業務を</span><span class="nw">お引き受けしています。</span></span></a></li>
+<li><a class="link-card" href="/network.html"><span class="link-card-title">拠点・配送エリア</span><span class="link-card-text"><span class="nw">3拠点</span>の所在地と、<span class="nw">配送対応エリアです。</span></span></a></li>
+<li><a class="link-card" href="/company.html"><span class="link-card-title">会社案内</span><span class="link-card-text">代表挨拶・会社概要・沿革と、<span class="nw">本社（板橋）・</span><span class="nw">志木営業所・</span><span class="nw">入間営業所の</span><span class="nw">3拠点を</span><span class="nw">ご案内します。</span></span></a></li>
+<li><a class="link-card" href="/recruit.html"><span class="link-card-title">採用情報</span><span class="link-card-text"><span class="nw">ドライバー職・</span><span class="nw">倉庫スタッフの</span>募集と、<span class="nw">選考の流れを</span><span class="nw">ご案内します。</span></span></a></li>
+</ul>
+<ul class="lg-nf-more">
+<li><a class="link-arrow" href="/reasons.html">選ばれる理由</a></li>
+<li><a class="link-arrow" href="/fleet.html">車両・設備</a></li>
+<li><a class="link-arrow" href="/receiving.html">入庫の<span class="nw">ご案内（志木）</span></a></li>
+<li><a class="link-arrow" href="/news.html">お知らせ</a></li>
+<li><a class="link-arrow" href="/contact.html">お問い合わせ</a></li>
+</ul>
+</div>
+</section>
+</main>
+<!-- shared:footer -->
+<footer class="site-footer">
+<div class="container ft-main">
+<div class="ft-company">
+<p class="ft-name"><span class="ft-mark"><img src="../../../../shots/site-mock/draft7/assets/brand/logo-96.png" alt="" width="40" height="40"></span>有限会社三豊運輸</p>
+<ul class="ft-bases">
+<li><p class="ft-base-name">本社（板橋）</p><p><span class="nw">〒175-0083</span> <span class="nw">東京都板橋区徳丸3-35-9</span></p><p><span class="nw">TEL <a href="tel:+81-3-3935-7741">03-3935-7741</a></span>　<span class="nw">FAX 03-3935-7544</span></p></li>
+<li><p class="ft-base-name">志木営業所</p><p><span class="nw">〒353-0001</span> <span class="nw">埼玉県志木市上宗岡2-11-30</span></p><p><span class="nw">TEL <a href="tel:+81-48-487-6181">048-487-6181</a></span>　<span class="nw">FAX 048-487-6184</span></p></li>
+<li><p class="ft-base-name">入間営業所</p><p><span class="nw">〒358-0045</span> <span class="nw">埼玉県入間市寺竹1192-1</span></p><p><span class="nw">TEL <a href="tel:+81-4-2968-4488">04-2968-4488</a></span>　<span class="nw">FAX 04-2936-2200</span></p></li>
+</ul>
+<p class="ft-hours">お電話の受付時間（本社）：平日 <span class="nw">9:00〜17:00</span></p>
+</div>
+<nav class="ft-nav" aria-label="フッターメニュー">
+<div class="ft-col">
+<p class="ft-h" id="ft-biz">事業・サービス</p>
+<ul aria-labelledby="ft-biz">
+<li><a href="/business.html">事業内容</a></li>
+<li><a href="/reasons.html">選ばれる理由</a></li>
+<li><a href="/fleet.html">車両・設備</a></li>
+<li><a href="/network.html">拠点・配送エリア</a></li>
+<li><a href="/receiving.html"><span>入庫の<span class="nw">ご案内（志木）</span></span></a></li>
+</ul>
+</div>
+<div class="ft-col">
+<p class="ft-h" id="ft-co">会社情報</p>
+<ul aria-labelledby="ft-co">
+<li><a href="/company.html">会社案内</a></li>
+<li><a href="/company.html#message">代表挨拶</a></li>
+<li><a href="/company.html#profile">会社概要</a></li>
+<li><a href="/company.html#history">沿革</a></li>
+<li><a href="/safety.html">安全への取り組み</a></li>
+<li><a href="/terms.html"><span>運送約款・<span class="nw">掲示事項</span></span></a></li>
+</ul>
+</div>
+<div class="ft-col">
+<p class="ft-h" id="ft-rec">採用</p>
+<ul aria-labelledby="ft-rec">
+<li><a href="/recruit.html">採用情報</a></li>
+<li><a href="/recruit-requirements.html">募集要項</a></li>
+<li><a href="/recruit-entry.html">採用エントリー</a></li>
+</ul>
+</div>
+<div class="ft-col">
+<p class="ft-h" id="ft-info">ご案内</p>
+<ul aria-labelledby="ft-info">
+<li><a href="/news.html">お知らせ</a></li>
+<li><a href="/business.html#faq">よくあるご質問</a></li>
+<li><a href="/contact.html">お問い合わせ</a></li>
+</ul>
+</div>
+</nav>
+</div>
+<div class="ft-bottom">
+<div class="container ft-bottom-in">
+<a class="ft-pmark" href="https://privacymark.jp/" target="_blank" rel="noopener noreferrer"><img src="../../../../shots/site-mock/draft7/assets/brand/pmark-white.png" alt="" width="72" height="72"><span class="ft-pmark-txt">プライバシーマーク<br><span class="nw">登録番号 10410126</span></span><span class="sr-only">（新しいウィンドウで開きます）</span></a>
+<ul class="ft-legal">
+<li><a href="/privacy.html">個人情報保護方針</a></li>
+<li><a href="/sitepolicy.html">サイトポリシー</a></li>
+<li><a href="/sitemap.html">サイトマップ</a></li>
+</ul>
+<p class="ft-copy"><small>© 2026 有限会社三豊運輸</small></p>
+</div>
+</div>
+</footer>
+<!-- /shared:footer -->
+<!-- shared:mobile-bar -->
+<nav class="mobile-bar" id="mobileBar" aria-label="電話・お問い合わせ">
+<a class="mb-tel" href="tel:+81-3-3935-7741"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M8.6 3.75 4.75 4.6C4.75 12.6 11.4 19.25 19.4 19.25l.85-3.85-4.1-1.8-2.05 2.05c-2.6-1.15-4.6-3.15-5.75-5.75L10.4 7.85Z"/></svg><span>電話する</span></a>
+<a class="mb-form" href="/contact.html#form"><svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M3.75 5.75h16.5v12.5H3.75Z"/><path d="m3.75 6.5 8.25 6.75 8.25-6.75"/></svg><span>お問い合わせ</span></a>
+</nav>
+<!-- /shared:mobile-bar -->
+</body>
+</html>

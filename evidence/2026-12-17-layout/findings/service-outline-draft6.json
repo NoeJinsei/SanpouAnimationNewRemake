@@ -1,0 +1,2448 @@
+{
+ "business": {
+  "pc": {
+   "own": {
+    "docH": 7185,
+    "headerH": 88,
+    "blocks": [
+     {
+      "k": "page-head",
+      "y": 88,
+      "h": 280,
+      "pctVh": 41,
+      "h1": "事業内容"
+     },
+     {
+      "k": "overview",
+      "cls": "section biz-intro",
+      "y": 476,
+      "h": 281,
+      "pt": 96,
+      "pb": 96,
+      "bg": "rgba(0, 0, 0, 0)",
+      "h2": "事業概要",
+      "innerW": 1248,
+      "imgs": []
+     },
+     {
+      "k": "transport",
+      "cls": "section band biz-svc",
+      "y": 757,
+      "h": 827,
+      "pt": 96,
+      "pb": 96,
+      "bg": "rgb(238, 242, 244)",
+      "h2": "輸送・配送",
+      "innerW": 1248,
+      "imgs": [
+       {
+        "tag": "img",
+        "src": "art-transport-960.jpg",
+        "x": 120,
+        "y": 96,
+        "w": 588,
+        "h": 392,
+        "pl": "left"
+       }
+      ]
+     },
+     {
+      "k": "warehouse",
+      "cls": "section biz-svc is-rev",
+      "y": 1584,
+      "h": 1049,
+      "pt": 96,
+      "pb": 96,
+      "bg": "rgba(0, 0, 0, 0)",
+      "h2": "倉庫保管",
+      "innerW": 1248,
+      "imgs": [
+       {
+        "tag": "img",
+        "src": "art-warehouse-960.jpg",
+        "x": 732,
+        "y": 96,
+        "w": 588,
+        "h": 392,
+        "pl": "right"
+       }
+      ]
+     },
+     {
+      "k": "processing",
+      "cls": "section band biz-svc",
+      "y": 2634,
+      "h": 673,
+      "pt": 96,
+      "pb": 96,
+      "bg": "rgb(238, 242, 244)",
+      "h2": "流通加工",
+      "innerW": 1248,
+      "imgs": [
+       {
+        "tag": "img",
+        "src": "art-processing-960.jpg",
+        "x": 120,
+        "y": 96,
+        "w": 588,
+        "h": 392,
+        "pl": "left"
+       }
+      ]
+     },
+     {
+      "k": "threepl",
+      "cls": "section biz-svc is-rev",
+      "y": 3307,
+      "h": 1216,
+      "pt": 96,
+      "pb": 96,
+      "bg": "rgba(0, 0, 0, 0)",
+      "h2": "3PL・物流アウトソーシング",
+      "innerW": 1248,
+      "imgs": [
+       {
+        "tag": "img",
+        "src": "art-loading-bay-960.jpg",
+        "x": 732,
+        "y": 96,
+        "w": 588,
+        "h": 294,
+        "pl": "right"
+       },
+       {
+        "tag": "figure",
+        "src": "tpl-fig",
+        "x": 120,
+        "y": 634,
+        "w": 1200,
+        "h": 427,
+        "pl": "center"
+       }
+      ]
+     },
+     {
+      "k": "flow",
+      "cls": "section",
+      "y": 4523,
+      "h": 696,
+      "pt": 96,
+      "pb": 96,
+      "bg": "rgba(0, 0, 0, 0)",
+      "h2": "ご依頼の流れ",
+      "innerW": 1248,
+      "imgs": []
+     },
+     {
+      "k": "faq",
+      "cls": "section",
+      "y": 5219,
+      "h": 389,
+      "pt": 96,
+      "pb": 96,
+      "bg": "rgba(0, 0, 0, 0)",
+      "h2": "よくあるご質問",
+      "innerW": 1248,
+      "imgs": []
+     },
+     {
+      "k": "related",
+      "cls": "section band",
+      "y": 5607,
+      "h": 467,
+      "pt": 96,
+      "pb": 96,
+      "bg": "rgb(238, 242, 244)",
+      "h2": "関連ページ",
+      "innerW": 1248,
+      "imgs": []
+     },
+     {
+      "k": "cta-band",
+      "cls": "cta-band",
+      "y": 6075,
+      "h": 510,
+      "pt": 80,
+      "pb": 80,
+      "bg": "rgb(10, 20, 36)",
+      "h2": "お問い合わせ・お見積もり",
+      "innerW": 1248,
+      "imgs": []
+     }
+    ],
+    "footer": {
+     "y": 6585,
+     "h": 601
+    },
+    "firstCta": {
+     "y": 1444,
+     "t": "輸送・配送について相談する",
+     "screens": 1.6,
+     "pctDoc": 20
+    },
+    "ctaPctDoc": [
+     20,
+     35,
+     44,
+     61,
+     70,
+     78,
+     89
+    ],
+    "fixed": [
+     {
+      "cls": "skip-link",
+      "top": -100,
+      "h": 54,
+      "w": 154
+     },
+     {
+      "cls": "site-header",
+      "top": 0,
+      "h": 88,
+      "w": 1440
+     }
+    ]
+   },
+   "crawl": {
+    "hero": {
+     "y": 88,
+     "h": 280,
+     "bottom": 368,
+     "hPctVh": 41,
+     "type": "still",
+     "cls": "page-head",
+     "hasCtaBtn": false
+    },
+    "nSections": 10,
+    "firstCta": {
+     "y": 1444,
+     "yPctVh": 160,
+     "t": "輸送・配送について相談する",
+     "inHero": false
+    },
+    "imgCount": 5,
+    "footer": {
+     "y": 6585,
+     "h": 601
+    },
+    "header": {
+     "h": 88,
+     "w": 1440,
+     "pos": "fixed",
+     "top": 0,
+     "hasNav": true,
+     "hasContactBtn": true,
+     "hasTel": true
+    }
+   }
+  },
+  "sp": {
+   "own": {
+    "docH": 10964,
+    "headerH": 60,
+    "blocks": [
+     {
+      "k": "page-head",
+      "y": 60,
+      "h": 189,
+      "pctVh": 30,
+      "h1": "事業内容"
+     },
+     {
+      "k": "overview",
+      "cls": "section biz-intro",
+      "y": 469,
+      "h": 369,
+      "pt": 64,
+      "pb": 64,
+      "bg": "rgba(0, 0, 0, 0)",
+      "h2": "事業概要",
+      "innerW": 390,
+      "imgs": []
+     },
+     {
+      "k": "transport",
+      "cls": "section band biz-svc",
+      "y": 837,
+      "h": 1324,
+      "pt": 64,
+      "pb": 64,
+      "bg": "rgb(238, 242, 244)",
+      "h2": "輸送・配送",
+      "innerW": 390,
+      "imgs": [
+       {
+        "tag": "img",
+        "src": "art-transport-960.jpg",
+        "x": 16,
+        "y": 238,
+        "w": 358,
+        "h": 239,
+        "pl": "full"
+       }
+      ]
+     },
+     {
+      "k": "warehouse",
+      "cls": "section biz-svc is-rev",
+      "y": 2161,
+      "h": 1545,
+      "pt": 64,
+      "pb": 64,
+      "bg": "rgba(0, 0, 0, 0)",
+      "h2": "倉庫保管",
+      "innerW": 390,
+      "imgs": [
+       {
+        "tag": "img",
+        "src": "art-warehouse-960.jpg",
+        "x": 16,
+        "y": 238,
+        "w": 358,
+        "h": 239,
+        "pl": "full"
+       }
+      ]
+     },
+     {
+      "k": "processing",
+      "cls": "section band biz-svc",
+      "y": 3706,
+      "h": 1063,
+      "pt": 64,
+      "pb": 64,
+      "bg": "rgb(238, 242, 244)",
+      "h2": "流通加工",
+      "innerW": 390,
+      "imgs": [
+       {
+        "tag": "img",
+        "src": "art-processing-960.jpg",
+        "x": 16,
+        "y": 238,
+        "w": 358,
+        "h": 239,
+        "pl": "full"
+       }
+      ]
+     },
+     {
+      "k": "threepl",
+      "cls": "section biz-svc is-rev",
+      "y": 4769,
+      "h": 1980,
+      "pt": 64,
+      "pb": 64,
+      "bg": "rgba(0, 0, 0, 0)",
+      "h2": "3PL・物流アウトソーシング",
+      "innerW": 390,
+      "imgs": [
+       {
+        "tag": "img",
+        "src": "art-loading-bay-960.jpg",
+        "x": 16,
+        "y": 237,
+        "w": 358,
+        "h": 179,
+        "pl": "full"
+       },
+       {
+        "tag": "figure",
+        "src": "tpl-fig",
+        "x": 16,
+        "y": 933,
+        "w": 358,
+        "h": 923,
+        "pl": "full"
+       }
+      ]
+     },
+     {
+      "k": "flow",
+      "cls": "section",
+      "y": 6749,
+      "h": 1196,
+      "pt": 64,
+      "pb": 64,
+      "bg": "rgba(0, 0, 0, 0)",
+      "h2": "ご依頼の流れ",
+      "innerW": 390,
+      "imgs": []
+     },
+     {
+      "k": "faq",
+      "cls": "section",
+      "y": 7945,
+      "h": 516,
+      "pt": 64,
+      "pb": 64,
+      "bg": "rgba(0, 0, 0, 0)",
+      "h2": "よくあるご質問",
+      "innerW": 390,
+      "imgs": []
+     },
+     {
+      "k": "related",
+      "cls": "section band",
+      "y": 8460,
+      "h": 673,
+      "pt": 64,
+      "pb": 64,
+      "bg": "rgb(238, 242, 244)",
+      "h2": "関連ページ",
+      "innerW": 390,
+      "imgs": []
+     },
+     {
+      "k": "cta-band",
+      "cls": "cta-band",
+      "y": 9134,
+      "h": 578,
+      "pt": 56,
+      "pb": 56,
+      "bg": "rgb(10, 20, 36)",
+      "h2": "お問い合わせ・お見積もり",
+      "innerW": 390,
+      "imgs": []
+     }
+    ],
+    "footer": {
+     "y": 9712,
+     "h": 1196
+    },
+    "firstCta": {
+     "y": 2053,
+     "t": "輸送・配送について相談する",
+     "screens": 2.43,
+     "pctDoc": 19
+    },
+    "ctaPctDoc": [
+     19,
+     33,
+     43,
+     61,
+     71,
+     78,
+     87
+    ],
+    "fixed": [
+     {
+      "cls": "skip-link",
+      "top": -100,
+      "h": 54,
+      "w": 154
+     },
+     {
+      "cls": "site-header",
+      "top": 0,
+      "h": 60,
+      "w": 390
+     },
+     {
+      "cls": "mobile-bar",
+      "top": 788,
+      "h": 56,
+      "w": 390
+     }
+    ]
+   },
+   "crawl": {
+    "hero": {
+     "y": 469,
+     "h": 369,
+     "bottom": 838,
+     "hPctVh": 99,
+     "type": "still",
+     "cls": "section biz-intro",
+     "hasCtaBtn": false
+    },
+    "nSections": 10,
+    "firstCta": {
+     "y": 2053,
+     "yPctVh": 243,
+     "t": "輸送・配送について相談する",
+     "inHero": false
+    },
+    "imgCount": 5,
+    "footer": {
+     "y": 9712,
+     "h": 1196
+    },
+    "header": {
+     "h": 60,
+     "w": 390,
+     "pos": "fixed",
+     "top": 0,
+     "hasNav": true,
+     "hasContactBtn": false,
+     "hasTel": false
+    }
+   }
+  }
+ },
+ "reasons": {
+  "pc": {
+   "own": {
+    "docH": 5120,
+    "headerH": 88,
+    "blocks": [
+     {
+      "k": "page-head",
+      "y": 88,
+      "h": 280,
+      "pctVh": 41,
+      "h1": "選ばれる理由"
+     },
+     {
+      "k": "numbers",
+      "cls": "section rs-numbers",
+      "y": 476,
+      "h": 466,
+      "pt": 96,
+      "pb": 96,
+      "bg": "rgba(0, 0, 0, 0)",
+      "h2": "数字で見る三豊運輸",
+      "innerW": 1248,
+      "imgs": []
+     },
+     {
+      "k": "reasons",
+      "cls": "section band",
+      "y": 942,
+      "h": 2600,
+      "pt": 96,
+      "pb": 96,
+      "bg": "rgb(238, 242, 244)",
+      "h2": "三豊運輸が選ばれる4つの理由",
+      "innerW": 1248,
+      "imgs": [
+       {
+        "tag": "img",
+        "src": "kanetsu-higashimatsuyama-960.jpg",
+        "x": 732,
+        "y": 96,
+        "w": 588,
+        "h": 392,
+        "pl": "right"
+       },
+       {
+        "tag": "img",
+        "src": "art-warehouse-960.jpg",
+        "x": 168,
+        "y": 641,
+        "w": 352,
+        "h": 235,
+        "pl": "left"
+       },
+       {
+        "tag": "img",
+        "src": "art-transport-960.jpg",
+        "x": 920,
+        "y": 1090,
+        "w": 352,
+        "h": 235,
+        "pl": "right"
+       },
+       {
+        "tag": "img",
+        "src": "art-itabashi-exit-960.jpg",
+        "x": 168,
+        "y": 1537,
+        "w": 352,
+        "h": 235,
+        "pl": "left"
+       },
+       {
+        "tag": "img",
+        "src": "art-loading-bay-960.jpg",
+        "x": 920,
+        "y": 2023,
+        "w": 352,
+        "h": 235,
+        "pl": "right"
+       }
+      ]
+     },
+     {
+      "k": "quality",
+      "cls": "section",
+      "y": 3542,
+      "h": 467,
+      "pt": 96,
+      "pb": 96,
+      "bg": "rgba(0, 0, 0, 0)",
+      "h2": "品質と安全を支える体制",
+      "innerW": 1248,
+      "imgs": []
+     },
+     {
+      "k": "cta-band",
+      "cls": "cta-band",
+      "y": 4010,
+      "h": 510,
+      "pt": 80,
+      "pb": 80,
+      "bg": "rgb(10, 20, 36)",
+      "h2": "お問い合わせ・お見積もり",
+      "innerW": 1248,
+      "imgs": []
+     }
+    ],
+    "footer": {
+     "y": 4520,
+     "h": 601
+    },
+    "firstCta": {
+     "y": 3362,
+     "t": "お問い合わせフォームへ",
+     "screens": 3.74,
+     "pctDoc": 66
+    },
+    "ctaPctDoc": [
+     66,
+     84
+    ],
+    "fixed": [
+     {
+      "cls": "skip-link",
+      "top": -100,
+      "h": 54,
+      "w": 154
+     },
+     {
+      "cls": "site-header",
+      "top": 0,
+      "h": 88,
+      "w": 1440
+     }
+    ]
+   },
+   "crawl": {
+    "hero": {
+     "y": 88,
+     "h": 280,
+     "bottom": 368,
+     "hPctVh": 41,
+     "type": "still",
+     "cls": "page-head",
+     "hasCtaBtn": false
+    },
+    "nSections": 5,
+    "firstCta": {
+     "y": 3362,
+     "yPctVh": 374,
+     "t": "お問い合わせフォームへ",
+     "inHero": false
+    },
+    "imgCount": 6,
+    "footer": {
+     "y": 4520,
+     "h": 601
+    },
+    "header": {
+     "h": 88,
+     "w": 1440,
+     "pos": "fixed",
+     "top": 0,
+     "hasNav": true,
+     "hasContactBtn": true,
+     "hasTel": true
+    }
+   }
+  },
+  "sp": {
+   "own": {
+    "docH": 6944,
+    "headerH": 60,
+    "blocks": [
+     {
+      "k": "page-head",
+      "y": 60,
+      "h": 180,
+      "pctVh": 28,
+      "h1": "選ばれる理由"
+     },
+     {
+      "k": "numbers",
+      "cls": "section rs-numbers",
+      "y": 404,
+      "h": 522,
+      "pt": 64,
+      "pb": 64,
+      "bg": "rgba(0, 0, 0, 0)",
+      "h2": "数字で見る三豊運輸",
+      "innerW": 390,
+      "imgs": []
+     },
+     {
+      "k": "reasons",
+      "cls": "section band",
+      "y": 926,
+      "h": 3379,
+      "pt": 64,
+      "pb": 64,
+      "bg": "rgb(238, 242, 244)",
+      "h2": "三豊運輸が選ばれる4つの理由",
+      "innerW": 390,
+      "imgs": [
+       {
+        "tag": "img",
+        "src": "kanetsu-higashimatsuyama-960.jpg",
+        "x": 16,
+        "y": 239,
+        "w": 358,
+        "h": 239,
+        "pl": "full"
+       },
+       {
+        "tag": "img",
+        "src": "art-warehouse-960.jpg",
+        "x": 36,
+        "y": 606,
+        "w": 318,
+        "h": 159,
+        "pl": "center"
+       },
+       {
+        "tag": "img",
+        "src": "art-transport-960.jpg",
+        "x": 36,
+        "y": 1247,
+        "w": 318,
+        "h": 159,
+        "pl": "center"
+       },
+       {
+        "tag": "img",
+        "src": "art-itabashi-exit-960.jpg",
+        "x": 36,
+        "y": 1919,
+        "w": 318,
+        "h": 159,
+        "pl": "center"
+       },
+       {
+        "tag": "img",
+        "src": "art-loading-bay-960.jpg",
+        "x": 36,
+        "y": 2650,
+        "w": 318,
+        "h": 159,
+        "pl": "center"
+       }
+      ]
+     },
+     {
+      "k": "quality",
+      "cls": "section",
+      "y": 4304,
+      "h": 753,
+      "pt": 64,
+      "pb": 64,
+      "bg": "rgba(0, 0, 0, 0)",
+      "h2": "品質と安全を支える体制",
+      "innerW": 390,
+      "imgs": []
+     },
+     {
+      "k": "cta-band",
+      "cls": "cta-band",
+      "y": 5058,
+      "h": 634,
+      "pt": 56,
+      "pb": 56,
+      "bg": "rgb(10, 20, 36)",
+      "h2": "お問い合わせ・お見積もり",
+      "innerW": 390,
+      "imgs": []
+     }
+    ],
+    "footer": {
+     "y": 5692,
+     "h": 1196
+    },
+    "firstCta": {
+     "y": 4184,
+     "t": "お問い合わせフォームへ",
+     "screens": 4.96,
+     "pctDoc": 60
+    },
+    "ctaPctDoc": [
+     60,
+     79
+    ],
+    "fixed": [
+     {
+      "cls": "skip-link",
+      "top": -100,
+      "h": 54,
+      "w": 154
+     },
+     {
+      "cls": "site-header",
+      "top": 0,
+      "h": 60,
+      "w": 390
+     },
+     {
+      "cls": "mobile-bar",
+      "top": 788,
+      "h": 56,
+      "w": 390
+     }
+    ]
+   },
+   "crawl": {
+    "hero": {
+     "y": 404,
+     "h": 522,
+     "bottom": 926,
+     "hPctVh": 110,
+     "type": "still",
+     "cls": "section rs-numbers",
+     "hasCtaBtn": false
+    },
+    "nSections": 5,
+    "firstCta": {
+     "y": 4184,
+     "yPctVh": 496,
+     "t": "お問い合わせフォームへ",
+     "inHero": false
+    },
+    "imgCount": 6,
+    "footer": {
+     "y": 5692,
+     "h": 1196
+    },
+    "header": {
+     "h": 60,
+     "w": 390,
+     "pos": "fixed",
+     "top": 0,
+     "hasNav": true,
+     "hasContactBtn": false,
+     "hasTel": false
+    }
+   }
+  }
+ },
+ "company": {
+  "pc": {
+   "own": {
+    "docH": 6993,
+    "headerH": 88,
+    "blocks": [
+     {
+      "k": "page-head",
+      "y": 88,
+      "h": 280,
+      "pctVh": 41,
+      "h1": "会社案内"
+     },
+     {
+      "k": "message",
+      "cls": "section co-message",
+      "y": 476,
+      "h": 891,
+      "pt": 96,
+      "pb": 96,
+      "bg": "rgba(0, 0, 0, 0)",
+      "h2": "代表挨拶",
+      "innerW": 1248,
+      "imgs": [
+       {
+        "tag": "img",
+        "src": "art-office-800.jpg",
+        "x": 120,
+        "y": 198,
+        "w": 300,
+        "h": 375,
+        "pl": "left"
+       }
+      ]
+     },
+     {
+      "k": "profile",
+      "cls": "section band",
+      "y": 1367,
+      "h": 1639,
+      "pt": 96,
+      "pb": 96,
+      "bg": "rgb(238, 242, 244)",
+      "h2": "会社概要",
+      "innerW": 1248,
+      "imgs": [
+       {
+        "tag": "img",
+        "src": "pmark.png",
+        "x": 744,
+        "y": 1449,
+        "w": 72,
+        "h": 72,
+        "pl": "center"
+       }
+      ]
+     },
+     {
+      "k": "history",
+      "cls": "section",
+      "y": 3005,
+      "h": 1041,
+      "pt": 96,
+      "pb": 96,
+      "bg": "rgba(0, 0, 0, 0)",
+      "h2": "沿革",
+      "innerW": 1248,
+      "imgs": []
+     },
+     {
+      "k": "bases",
+      "cls": "section band",
+      "y": 4046,
+      "h": 660,
+      "pt": 96,
+      "pb": 96,
+      "bg": "rgb(238, 242, 244)",
+      "h2": "拠点一覧",
+      "innerW": 1248,
+      "imgs": []
+     },
+     {
+      "k": "access",
+      "cls": "section",
+      "y": 4706,
+      "h": 709,
+      "pt": 96,
+      "pb": 96,
+      "bg": "rgba(0, 0, 0, 0)",
+      "h2": "本社へのアクセス",
+      "innerW": 1248,
+      "imgs": [
+       {
+        "tag": "figure",
+        "src": "co-map",
+        "x": 732,
+        "y": 198,
+        "w": 588,
+        "h": 415,
+        "pl": "right"
+       }
+      ]
+     },
+     {
+      "k": "related",
+      "cls": "section band",
+      "y": 5415,
+      "h": 467,
+      "pt": 96,
+      "pb": 96,
+      "bg": "rgb(238, 242, 244)",
+      "h2": "関連ページ",
+      "innerW": 1248,
+      "imgs": []
+     },
+     {
+      "k": "cta-band",
+      "cls": "cta-band",
+      "y": 5882,
+      "h": 510,
+      "pt": 80,
+      "pb": 80,
+      "bg": "rgb(10, 20, 36)",
+      "h2": "お問い合わせ・お見積もり",
+      "innerW": 1248,
+      "imgs": []
+     }
+    ],
+    "footer": {
+     "y": 6393,
+     "h": 601
+    },
+    "firstCta": {
+     "y": 6161,
+     "t": "お問い合わせフォーム",
+     "screens": 6.85,
+     "pctDoc": 88
+    },
+    "ctaPctDoc": [
+     88
+    ],
+    "fixed": [
+     {
+      "cls": "skip-link",
+      "top": -100,
+      "h": 54,
+      "w": 154
+     },
+     {
+      "cls": "site-header",
+      "top": 0,
+      "h": 88,
+      "w": 1440
+     }
+    ]
+   },
+   "crawl": {
+    "hero": {
+     "y": 476,
+     "h": 891,
+     "bottom": 1367,
+     "hPctVh": 152,
+     "type": "still",
+     "cls": "section co-message",
+     "hasCtaBtn": false
+    },
+    "nSections": 8,
+    "firstCta": {
+     "y": 6161,
+     "yPctVh": 685,
+     "t": "お問い合わせフォーム",
+     "inHero": false
+    },
+    "imgCount": 2,
+    "footer": {
+     "y": 6393,
+     "h": 601
+    },
+    "header": {
+     "h": 88,
+     "w": 1440,
+     "pos": "fixed",
+     "top": 0,
+     "hasNav": true,
+     "hasContactBtn": true,
+     "hasTel": true
+    }
+   }
+  },
+  "sp": {
+   "own": {
+    "docH": 9203,
+    "headerH": 60,
+    "blocks": [
+     {
+      "k": "page-head",
+      "y": 60,
+      "h": 218,
+      "pctVh": 33,
+      "h1": "会社案内"
+     },
+     {
+      "k": "message",
+      "cls": "section co-message",
+      "y": 498,
+      "h": 1257,
+      "pt": 64,
+      "pb": 64,
+      "bg": "rgba(0, 0, 0, 0)",
+      "h2": "代表挨拶",
+      "innerW": 390,
+      "imgs": []
+     },
+     {
+      "k": "profile",
+      "cls": "section band",
+      "y": 1755,
+      "h": 1596,
+      "pt": 64,
+      "pb": 64,
+      "bg": "rgb(238, 242, 244)",
+      "h2": "会社概要",
+      "innerW": 390,
+      "imgs": []
+     },
+     {
+      "k": "history",
+      "cls": "section",
+      "y": 3351,
+      "h": 1477,
+      "pt": 64,
+      "pb": 64,
+      "bg": "rgba(0, 0, 0, 0)",
+      "h2": "沿革",
+      "innerW": 390,
+      "imgs": []
+     },
+     {
+      "k": "bases",
+      "cls": "section band",
+      "y": 4828,
+      "h": 1056,
+      "pt": 64,
+      "pb": 64,
+      "bg": "rgb(238, 242, 244)",
+      "h2": "拠点一覧",
+      "innerW": 390,
+      "imgs": []
+     },
+     {
+      "k": "access",
+      "cls": "section",
+      "y": 5884,
+      "h": 784,
+      "pt": 64,
+      "pb": 64,
+      "bg": "rgba(0, 0, 0, 0)",
+      "h2": "本社へのアクセス",
+      "innerW": 390,
+      "imgs": [
+       {
+        "tag": "figure",
+        "src": "co-map",
+        "x": 16,
+        "y": 440,
+        "w": 358,
+        "h": 280,
+        "pl": "full"
+       }
+      ]
+     },
+     {
+      "k": "related",
+      "cls": "section band",
+      "y": 6668,
+      "h": 650,
+      "pt": 64,
+      "pb": 64,
+      "bg": "rgb(238, 242, 244)",
+      "h2": "関連ページ",
+      "innerW": 390,
+      "imgs": []
+     },
+     {
+      "k": "cta-band",
+      "cls": "cta-band",
+      "y": 7317,
+      "h": 634,
+      "pt": 56,
+      "pb": 56,
+      "bg": "rgb(10, 20, 36)",
+      "h2": "お問い合わせ・お見積もり",
+      "innerW": 390,
+      "imgs": []
+     }
+    ],
+    "footer": {
+     "y": 7951,
+     "h": 1196
+    },
+    "firstCta": {
+     "y": 7759,
+     "t": "お問い合わせフォーム",
+     "screens": 9.19,
+     "pctDoc": 84
+    },
+    "ctaPctDoc": [
+     84
+    ],
+    "fixed": [
+     {
+      "cls": "skip-link",
+      "top": -100,
+      "h": 54,
+      "w": 154
+     },
+     {
+      "cls": "site-header",
+      "top": 0,
+      "h": 60,
+      "w": 390
+     },
+     {
+      "cls": "mobile-bar",
+      "top": 788,
+      "h": 56,
+      "w": 390
+     }
+    ]
+   },
+   "crawl": {
+    "hero": {
+     "y": 498,
+     "h": 1257,
+     "bottom": 1755,
+     "hPctVh": 208,
+     "type": "still",
+     "cls": "section co-message",
+     "hasCtaBtn": false
+    },
+    "nSections": 8,
+    "firstCta": {
+     "y": 7759,
+     "yPctVh": 919,
+     "t": "お問い合わせフォーム",
+     "inHero": false
+    },
+    "imgCount": 1,
+    "footer": {
+     "y": 7951,
+     "h": 1196
+    },
+    "header": {
+     "h": 60,
+     "w": 390,
+     "pos": "fixed",
+     "top": 0,
+     "hasNav": true,
+     "hasContactBtn": false,
+     "hasTel": false
+    }
+   }
+  }
+ },
+ "network": {
+  "pc": {
+   "own": {
+    "docH": 5351,
+    "headerH": 88,
+    "blocks": [
+     {
+      "k": "page-head",
+      "y": 88,
+      "h": 280,
+      "pctVh": 41,
+      "h1": "拠点・配送エリア"
+     },
+     {
+      "k": "area",
+      "cls": "section",
+      "y": 476,
+      "h": 1444,
+      "pt": 96,
+      "pb": 96,
+      "bg": "rgba(0, 0, 0, 0)",
+      "h2": "配送対応エリア",
+      "innerW": 1248,
+      "imgs": [
+       {
+        "tag": "figure",
+        "src": "covmap-fig cov-map",
+        "x": 120,
+        "y": 321,
+        "w": 792,
+        "h": 800,
+        "pl": "left"
+       }
+      ]
+     },
+     {
+      "k": "bases",
+      "cls": "section band",
+      "y": 1920,
+      "h": 2321,
+      "pt": 96,
+      "pb": 96,
+      "bg": "rgb(238, 242, 244)",
+      "h2": "拠点案内",
+      "innerW": 1248,
+      "imgs": [
+       {
+        "tag": "img",
+        "src": "art-itabashi-exit-960.jpg",
+        "x": 160,
+        "y": 297,
+        "w": 453,
+        "h": 302,
+        "pl": "left"
+       },
+       {
+        "tag": "img",
+        "src": "art-warehouse-960.jpg",
+        "x": 160,
+        "y": 903,
+        "w": 453,
+        "h": 302,
+        "pl": "left"
+       },
+       {
+        "tag": "img",
+        "src": "art-processing-960.jpg",
+        "x": 160,
+        "y": 1793,
+        "w": 453,
+        "h": 302,
+        "pl": "left"
+       }
+      ]
+     },
+     {
+      "k": "cta-band",
+      "cls": "cta-band",
+      "y": 4240,
+      "h": 510,
+      "pt": 80,
+      "pb": 80,
+      "bg": "rgb(10, 20, 36)",
+      "h2": "お問い合わせ・お見積もり",
+      "innerW": 1248,
+      "imgs": []
+     }
+    ],
+    "footer": {
+     "y": 4751,
+     "h": 601
+    },
+    "firstCta": {
+     "y": 1127,
+     "t": "配送エリアについて相談する",
+     "screens": 1.25,
+     "pctDoc": 21
+    },
+    "ctaPctDoc": [
+     21,
+     84
+    ],
+    "fixed": [
+     {
+      "cls": "skip-link",
+      "top": -100,
+      "h": 54,
+      "w": 154
+     },
+     {
+      "cls": "site-header",
+      "top": 0,
+      "h": 88,
+      "w": 1440
+     },
+     {
+      "cls": "nb-side",
+      "top": 2217,
+      "h": 440,
+      "w": 453
+     },
+     {
+      "cls": "nb-side",
+      "top": 2823,
+      "h": 500,
+      "w": 453
+     },
+     {
+      "cls": "nb-side",
+      "top": 3713,
+      "h": 388,
+      "w": 453
+     }
+    ]
+   },
+   "crawl": {
+    "hero": {
+     "y": 476,
+     "h": 1444,
+     "bottom": 1920,
+     "hPctVh": 213,
+     "type": "still",
+     "cls": "section",
+     "hasCtaBtn": true
+    },
+    "nSections": 4,
+    "firstCta": {
+     "y": 1127,
+     "yPctVh": 125,
+     "t": "配送エリアについて相談する",
+     "inHero": true
+    },
+    "imgCount": 4,
+    "footer": {
+     "y": 4751,
+     "h": 601
+    },
+    "header": {
+     "h": 88,
+     "w": 1440,
+     "pos": "fixed",
+     "top": 0,
+     "hasNav": true,
+     "hasContactBtn": true,
+     "hasTel": true
+    }
+   }
+  },
+  "sp": {
+   "own": {
+    "docH": 7894,
+    "headerH": 60,
+    "blocks": [
+     {
+      "k": "page-head",
+      "y": 60,
+      "h": 180,
+      "pctVh": 28,
+      "h1": "拠点・配送エリア"
+     },
+     {
+      "k": "area",
+      "cls": "section",
+      "y": 404,
+      "h": 2099,
+      "pt": 64,
+      "pb": 64,
+      "bg": "rgba(0, 0, 0, 0)",
+      "h2": "配送対応エリア",
+      "innerW": 390,
+      "imgs": [
+       {
+        "tag": "figure",
+        "src": "covmap-fig cov-map",
+        "x": 16,
+        "y": 326,
+        "w": 358,
+        "h": 498,
+        "pl": "full"
+       }
+      ]
+     },
+     {
+      "k": "bases",
+      "cls": "section band",
+      "y": 2503,
+      "h": 3505,
+      "pt": 64,
+      "pb": 64,
+      "bg": "rgb(238, 242, 244)",
+      "h2": "拠点案内",
+      "innerW": 390,
+      "imgs": [
+       {
+        "tag": "img",
+        "src": "art-itabashi-exit-960.jpg",
+        "x": 32,
+        "y": 236,
+        "w": 326,
+        "h": 217,
+        "pl": "center"
+       },
+       {
+        "tag": "img",
+        "src": "art-warehouse-960.jpg",
+        "x": 32,
+        "y": 1311,
+        "w": 326,
+        "h": 217,
+        "pl": "center"
+       },
+       {
+        "tag": "img",
+        "src": "art-processing-960.jpg",
+        "x": 32,
+        "y": 2757,
+        "w": 326,
+        "h": 217,
+        "pl": "center"
+       }
+      ]
+     },
+     {
+      "k": "cta-band",
+      "cls": "cta-band",
+      "y": 6008,
+      "h": 634,
+      "pt": 56,
+      "pb": 56,
+      "bg": "rgb(10, 20, 36)",
+      "h2": "お問い合わせ・お見積もり",
+      "innerW": 390,
+      "imgs": []
+     }
+    ],
+    "footer": {
+     "y": 6642,
+     "h": 1196
+    },
+    "firstCta": {
+     "y": 1547,
+     "t": "配送エリアについて相談する",
+     "screens": 1.83,
+     "pctDoc": 20
+    },
+    "ctaPctDoc": [
+     20,
+     82
+    ],
+    "fixed": [
+     {
+      "cls": "skip-link",
+      "top": -100,
+      "h": 54,
+      "w": 154
+     },
+     {
+      "cls": "site-header",
+      "top": 0,
+      "h": 60,
+      "w": 390
+     },
+     {
+      "cls": "mobile-bar",
+      "top": 788,
+      "h": 56,
+      "w": 390
+     }
+    ]
+   },
+   "crawl": {
+    "hero": {
+     "y": 404,
+     "h": 2099,
+     "bottom": 2503,
+     "hPctVh": 297,
+     "type": "still",
+     "cls": "section",
+     "hasCtaBtn": true
+    },
+    "nSections": 4,
+    "firstCta": {
+     "y": 1547,
+     "yPctVh": 183,
+     "t": "配送エリアについて相談する",
+     "inHero": true
+    },
+    "imgCount": 4,
+    "footer": {
+     "y": 6642,
+     "h": 1196
+    },
+    "header": {
+     "h": 60,
+     "w": 390,
+     "pos": "fixed",
+     "top": 0,
+     "hasNav": true,
+     "hasContactBtn": false,
+     "hasTel": false
+    }
+   }
+  }
+ },
+ "fleet": {
+  "pc": {
+   "own": {
+    "docH": 5386,
+    "headerH": 88,
+    "blocks": [
+     {
+      "k": "page-head",
+      "y": 88,
+      "h": 280,
+      "pctVh": 41,
+      "h1": "車両・設備"
+     },
+     {
+      "k": "lineup",
+      "cls": "section",
+      "y": 476,
+      "h": 1059,
+      "pt": 96,
+      "pb": 96,
+      "bg": "rgba(0, 0, 0, 0)",
+      "h2": "保有車両",
+      "innerW": 1248,
+      "imgs": [
+       {
+        "tag": "img",
+        "src": "art-transport-960.jpg",
+        "x": 732,
+        "y": 96,
+        "w": 588,
+        "h": 392,
+        "pl": "right"
+       },
+       {
+        "tag": "figure",
+        "src": "lineup-fig fl-lineup",
+        "x": 120,
+        "y": 578,
+        "w": 1200,
+        "h": 385,
+        "pl": "center"
+       }
+      ]
+     },
+     {
+      "k": "types",
+      "cls": "section band",
+      "y": 1535,
+      "h": 1094,
+      "pt": 96,
+      "pb": 96,
+      "bg": "rgb(238, 242, 244)",
+      "h2": "車種と主な用途",
+      "innerW": 1248,
+      "imgs": []
+     },
+     {
+      "k": "equipment",
+      "cls": "section",
+      "y": 2629,
+      "h": 1179,
+      "pt": 96,
+      "pb": 96,
+      "bg": "rgba(0, 0, 0, 0)",
+      "h2": "倉庫設備・荷役機器",
+      "innerW": 1248,
+      "imgs": [
+       {
+        "tag": "img",
+        "src": "art-loading-bay-960.jpg",
+        "x": 732,
+        "y": 96,
+        "w": 588,
+        "h": 294,
+        "pl": "right"
+       }
+      ]
+     },
+     {
+      "k": "related",
+      "cls": "section band",
+      "y": 3808,
+      "h": 467,
+      "pt": 96,
+      "pb": 96,
+      "bg": "rgb(238, 242, 244)",
+      "h2": "関連ページ",
+      "innerW": 1248,
+      "imgs": []
+     },
+     {
+      "k": "cta-band",
+      "cls": "cta-band",
+      "y": 4275,
+      "h": 510,
+      "pt": 80,
+      "pb": 80,
+      "bg": "rgb(10, 20, 36)",
+      "h2": "お問い合わせ・お見積もり",
+      "innerW": 1248,
+      "imgs": []
+     }
+    ],
+    "footer": {
+     "y": 4786,
+     "h": 601
+    },
+    "firstCta": {
+     "y": 2469,
+     "t": "車両について相談する",
+     "screens": 2.74,
+     "pctDoc": 46
+    },
+    "ctaPctDoc": [
+     46,
+     55,
+     85
+    ],
+    "fixed": [
+     {
+      "cls": "skip-link",
+      "top": -100,
+      "h": 54,
+      "w": 154
+     },
+     {
+      "cls": "site-header",
+      "top": 0,
+      "h": 88,
+      "w": 1440
+     }
+    ]
+   },
+   "crawl": {
+    "hero": {
+     "y": 476,
+     "h": 1059,
+     "bottom": 1535,
+     "hPctVh": 171,
+     "type": "still",
+     "cls": "section",
+     "hasCtaBtn": false
+    },
+    "nSections": 6,
+    "firstCta": {
+     "y": 2469,
+     "yPctVh": 274,
+     "t": "車両について相談する",
+     "inHero": false
+    },
+    "imgCount": 3,
+    "footer": {
+     "y": 4786,
+     "h": 601
+    },
+    "header": {
+     "h": 88,
+     "w": 1440,
+     "pos": "fixed",
+     "top": 0,
+     "hasNav": true,
+     "hasContactBtn": true,
+     "hasTel": true
+    }
+   }
+  },
+  "sp": {
+   "own": {
+    "docH": 7660,
+    "headerH": 60,
+    "blocks": [
+     {
+      "k": "page-head",
+      "y": 60,
+      "h": 189,
+      "pctVh": 30,
+      "h1": "車両・設備"
+     },
+     {
+      "k": "lineup",
+      "cls": "section",
+      "y": 413,
+      "h": 1545,
+      "pt": 64,
+      "pb": 64,
+      "bg": "rgba(0, 0, 0, 0)",
+      "h2": "保有車両",
+      "innerW": 390,
+      "imgs": [
+       {
+        "tag": "img",
+        "src": "art-transport-960.jpg",
+        "x": 16,
+        "y": 372,
+        "w": 358,
+        "h": 239,
+        "pl": "full"
+       },
+       {
+        "tag": "figure",
+        "src": "lineup-fig fl-lineup",
+        "x": 16,
+        "y": 720,
+        "w": 358,
+        "h": 760,
+        "pl": "full"
+       }
+      ]
+     },
+     {
+      "k": "types",
+      "cls": "section band",
+      "y": 1958,
+      "h": 1422,
+      "pt": 64,
+      "pb": 64,
+      "bg": "rgb(238, 242, 244)",
+      "h2": "車種と主な用途",
+      "innerW": 390,
+      "imgs": []
+     },
+     {
+      "k": "equipment",
+      "cls": "section",
+      "y": 3380,
+      "h": 1721,
+      "pt": 64,
+      "pb": 64,
+      "bg": "rgba(0, 0, 0, 0)",
+      "h2": "倉庫設備・荷役機器",
+      "innerW": 390,
+      "imgs": [
+       {
+        "tag": "img",
+        "src": "art-loading-bay-960.jpg",
+        "x": 16,
+        "y": 476,
+        "w": 358,
+        "h": 179,
+        "pl": "full"
+       }
+      ]
+     },
+     {
+      "k": "related",
+      "cls": "section band",
+      "y": 5101,
+      "h": 673,
+      "pt": 64,
+      "pb": 64,
+      "bg": "rgb(238, 242, 244)",
+      "h2": "関連ページ",
+      "innerW": 390,
+      "imgs": []
+     },
+     {
+      "k": "cta-band",
+      "cls": "cta-band",
+      "y": 5774,
+      "h": 634,
+      "pt": 56,
+      "pb": 56,
+      "bg": "rgb(10, 20, 36)",
+      "h2": "お問い合わせ・お見積もり",
+      "innerW": 390,
+      "imgs": []
+     }
+    ],
+    "footer": {
+     "y": 6408,
+     "h": 1196
+    },
+    "firstCta": {
+     "y": 3251,
+     "t": "車両について相談する",
+     "screens": 3.85,
+     "pctDoc": 42
+    },
+    "ctaPctDoc": [
+     42,
+     49,
+     81
+    ],
+    "fixed": [
+     {
+      "cls": "skip-link",
+      "top": -100,
+      "h": 54,
+      "w": 154
+     },
+     {
+      "cls": "site-header",
+      "top": 0,
+      "h": 60,
+      "w": 390
+     },
+     {
+      "cls": "mobile-bar",
+      "top": 788,
+      "h": 56,
+      "w": 390
+     }
+    ]
+   },
+   "crawl": {
+    "hero": {
+     "y": 413,
+     "h": 1545,
+     "bottom": 1958,
+     "hPctVh": 232,
+     "type": "still",
+     "cls": "section",
+     "hasCtaBtn": false
+    },
+    "nSections": 6,
+    "firstCta": {
+     "y": 3251,
+     "yPctVh": 385,
+     "t": "車両について相談する",
+     "inHero": false
+    },
+    "imgCount": 3,
+    "footer": {
+     "y": 6408,
+     "h": 1196
+    },
+    "header": {
+     "h": 60,
+     "w": 390,
+     "pos": "fixed",
+     "top": 0,
+     "hasNav": true,
+     "hasContactBtn": false,
+     "hasTel": false
+    }
+   }
+  }
+ },
+ "safety": {
+  "pc": {
+   "own": {
+    "docH": 4624,
+    "headerH": 88,
+    "blocks": [
+     {
+      "k": "page-head",
+      "y": 88,
+      "h": 280,
+      "pctVh": 41,
+      "h1": "安全への取り組み"
+     },
+     {
+      "k": "rollcall",
+      "cls": "section",
+      "y": 476,
+      "h": 375,
+      "pt": 96,
+      "pb": 96,
+      "bg": "rgba(0, 0, 0, 0)",
+      "h2": "点呼・健康管理",
+      "innerW": 1248,
+      "imgs": []
+     },
+     {
+      "k": "maintenance",
+      "cls": "section band",
+      "y": 851,
+      "h": 333,
+      "pt": 96,
+      "pb": 96,
+      "bg": "rgb(238, 242, 244)",
+      "h2": "車両の点検・整備",
+      "innerW": 1248,
+      "imgs": []
+     },
+     {
+      "k": "training",
+      "cls": "section",
+      "y": 1183,
+      "h": 616,
+      "pt": 96,
+      "pb": 96,
+      "bg": "rgba(0, 0, 0, 0)",
+      "h2": "安全教育・研修",
+      "innerW": 1248,
+      "imgs": []
+     },
+     {
+      "k": "policy",
+      "cls": "section band",
+      "y": 1800,
+      "h": 1246,
+      "pt": 96,
+      "pb": 96,
+      "bg": "rgb(238, 242, 244)",
+      "h2": "安全方針・公表事項",
+      "innerW": 1248,
+      "imgs": []
+     },
+     {
+      "k": "related",
+      "cls": "section",
+      "y": 3046,
+      "h": 467,
+      "pt": 96,
+      "pb": 96,
+      "bg": "rgba(0, 0, 0, 0)",
+      "h2": "関連ページ",
+      "innerW": 1248,
+      "imgs": []
+     },
+     {
+      "k": "cta-band",
+      "cls": "cta-band",
+      "y": 3513,
+      "h": 510,
+      "pt": 80,
+      "pb": 80,
+      "bg": "rgb(10, 20, 36)",
+      "h2": "お問い合わせ・お見積もり",
+      "innerW": 1248,
+      "imgs": []
+     }
+    ],
+    "footer": {
+     "y": 4023,
+     "h": 601
+    },
+    "firstCta": {
+     "y": 3792,
+     "t": "お問い合わせフォーム",
+     "screens": 4.21,
+     "pctDoc": 82
+    },
+    "ctaPctDoc": [
+     82
+    ],
+    "fixed": [
+     {
+      "cls": "skip-link",
+      "top": -100,
+      "h": 54,
+      "w": 154
+     },
+     {
+      "cls": "site-header",
+      "top": 0,
+      "h": 88,
+      "w": 1440
+     }
+    ]
+   },
+   "crawl": {
+    "hero": {
+     "y": 88,
+     "h": 280,
+     "bottom": 368,
+     "hPctVh": 41,
+     "type": "still",
+     "cls": "page-head",
+     "hasCtaBtn": false
+    },
+    "nSections": 7,
+    "firstCta": {
+     "y": 3792,
+     "yPctVh": 421,
+     "t": "お問い合わせフォーム",
+     "inHero": false
+    },
+    "imgCount": 1,
+    "footer": {
+     "y": 4023,
+     "h": 601
+    },
+    "header": {
+     "h": 88,
+     "w": 1440,
+     "pos": "fixed",
+     "top": 0,
+     "hasNav": true,
+     "hasContactBtn": true,
+     "hasTel": true
+    }
+   }
+  },
+  "sp": {
+   "own": {
+    "docH": 6477,
+    "headerH": 60,
+    "blocks": [
+     {
+      "k": "page-head",
+      "y": 60,
+      "h": 275,
+      "pctVh": 40,
+      "h1": "安全への取り組み"
+     },
+     {
+      "k": "rollcall",
+      "cls": "section",
+      "y": 499,
+      "h": 575,
+      "pt": 64,
+      "pb": 64,
+      "bg": "rgba(0, 0, 0, 0)",
+      "h2": "点呼・健康管理",
+      "innerW": 390,
+      "imgs": []
+     },
+     {
+      "k": "maintenance",
+      "cls": "section band",
+      "y": 1074,
+      "h": 331,
+      "pt": 64,
+      "pb": 64,
+      "bg": "rgb(238, 242, 244)",
+      "h2": "車両の点検・整備",
+      "innerW": 390,
+      "imgs": []
+     },
+     {
+      "k": "training",
+      "cls": "section",
+      "y": 1405,
+      "h": 810,
+      "pt": 64,
+      "pb": 64,
+      "bg": "rgba(0, 0, 0, 0)",
+      "h2": "安全教育・研修",
+      "innerW": 390,
+      "imgs": []
+     },
+     {
+      "k": "policy",
+      "cls": "section band",
+      "y": 2214,
+      "h": 1704,
+      "pt": 64,
+      "pb": 64,
+      "bg": "rgb(238, 242, 244)",
+      "h2": "安全方針・公表事項",
+      "innerW": 390,
+      "imgs": []
+     },
+     {
+      "k": "related",
+      "cls": "section",
+      "y": 3918,
+      "h": 673,
+      "pt": 64,
+      "pb": 64,
+      "bg": "rgba(0, 0, 0, 0)",
+      "h2": "関連ページ",
+      "innerW": 390,
+      "imgs": []
+     },
+     {
+      "k": "cta-band",
+      "cls": "cta-band",
+      "y": 4591,
+      "h": 634,
+      "pt": 56,
+      "pb": 56,
+      "bg": "rgb(10, 20, 36)",
+      "h2": "お問い合わせ・お見積もり",
+      "innerW": 390,
+      "imgs": []
+     }
+    ],
+    "footer": {
+     "y": 5226,
+     "h": 1196
+    },
+    "firstCta": {
+     "y": 5034,
+     "t": "お問い合わせフォーム",
+     "screens": 5.96,
+     "pctDoc": 78
+    },
+    "ctaPctDoc": [
+     78
+    ],
+    "fixed": [
+     {
+      "cls": "skip-link",
+      "top": -100,
+      "h": 54,
+      "w": 154
+     },
+     {
+      "cls": "site-header",
+      "top": 0,
+      "h": 60,
+      "w": 390
+     },
+     {
+      "cls": "mobile-bar",
+      "top": 788,
+      "h": 56,
+      "w": 390
+     }
+    ]
+   },
+   "crawl": {
+    "hero": {
+     "y": 499,
+     "h": 575,
+     "bottom": 1074,
+     "hPctVh": 127,
+     "type": "still",
+     "cls": "section",
+     "hasCtaBtn": false
+    },
+    "nSections": 7,
+    "firstCta": {
+     "y": 5034,
+     "yPctVh": 596,
+     "t": "お問い合わせフォーム",
+     "inHero": false
+    },
+    "imgCount": 1,
+    "footer": {
+     "y": 5226,
+     "h": 1196
+    },
+    "header": {
+     "h": 60,
+     "w": 390,
+     "pos": "fixed",
+     "top": 0,
+     "hasNav": true,
+     "hasContactBtn": false,
+     "hasTel": false
+    }
+   }
+  }
+ },
+ "receiving": {
+  "pc": {
+   "own": {
+    "docH": 4325,
+    "headerH": 88,
+    "blocks": [
+     {
+      "k": "page-head",
+      "y": 88,
+      "h": 280,
+      "pctVh": 41,
+      "h1": "入庫のご案内"
+     },
+     {
+      "k": "status",
+      "cls": "section",
+      "y": 476,
+      "h": 706,
+      "pt": 96,
+      "pb": 96,
+      "bg": "rgba(0, 0, 0, 0)",
+      "h2": "受付時間の確認",
+      "innerW": 1248,
+      "imgs": []
+     },
+     {
+      "k": "place",
+      "cls": "section band",
+      "y": 1182,
+      "h": 698,
+      "pt": 96,
+      "pb": 96,
+      "bg": "rgb(238, 242, 244)",
+      "h2": "所在地・お問い合わせ",
+      "innerW": 1248,
+      "imgs": [
+       {
+        "tag": "img",
+        "src": "route254-kamimuneoka-960.jpg",
+        "x": 834,
+        "y": 198,
+        "w": 486,
+        "h": 324,
+        "pl": "right"
+       }
+      ]
+     },
+     {
+      "k": "reserve",
+      "cls": "section",
+      "y": 1880,
+      "h": 727,
+      "pt": 96,
+      "pb": 96,
+      "bg": "rgba(0, 0, 0, 0)",
+      "h2": "入出庫の予約と受付時間",
+      "innerW": 1248,
+      "imgs": []
+     },
+     {
+      "k": "rules",
+      "cls": "section band",
+      "y": 2607,
+      "h": 607,
+      "pt": 96,
+      "pb": 96,
+      "bg": "rgb(238, 242, 244)",
+      "h2": "ご来場時のお願い",
+      "innerW": 1248,
+      "imgs": []
+     },
+     {
+      "k": "cta-band",
+      "cls": "cta-band",
+      "y": 3214,
+      "h": 510,
+      "pt": 80,
+      "pb": 80,
+      "bg": "rgb(10, 20, 36)",
+      "h2": "お問い合わせ・お見積もり",
+      "innerW": 1248,
+      "imgs": []
+     }
+    ],
+    "footer": {
+     "y": 3725,
+     "h": 601
+    },
+    "firstCta": {
+     "y": 428,
+     "t": "所在地・お問い合わせ",
+     "screens": 0.48,
+     "pctDoc": 10
+    },
+    "ctaPctDoc": [
+     10,
+     81
+    ],
+    "fixed": [
+     {
+      "cls": "skip-link",
+      "top": -100,
+      "h": 54,
+      "w": 154
+     },
+     {
+      "cls": "site-header",
+      "top": 0,
+      "h": 88,
+      "w": 1440
+     }
+    ]
+   },
+   "crawl": {
+    "hero": {
+     "y": 476,
+     "h": 706,
+     "bottom": 1182,
+     "hPctVh": 131,
+     "type": "still",
+     "cls": "section",
+     "hasCtaBtn": true
+    },
+    "nSections": 6,
+    "firstCta": {
+     "y": 3493,
+     "yPctVh": 388,
+     "t": "お問い合わせフォーム",
+     "inHero": false
+    },
+    "imgCount": 2,
+    "footer": {
+     "y": 3725,
+     "h": 601
+    },
+    "header": {
+     "h": 88,
+     "w": 1440,
+     "pos": "fixed",
+     "top": 0,
+     "hasNav": true,
+     "hasContactBtn": true,
+     "hasTel": true
+    }
+   }
+  },
+  "sp": {
+   "own": {
+    "docH": 6081,
+    "headerH": 60,
+    "blocks": [
+     {
+      "k": "page-head",
+      "y": 60,
+      "h": 180,
+      "pctVh": 28,
+      "h1": "入庫のご案内"
+     },
+     {
+      "k": "status",
+      "cls": "section",
+      "y": 404,
+      "h": 1137,
+      "pt": 64,
+      "pb": 64,
+      "bg": "rgba(0, 0, 0, 0)",
+      "h2": "受付時間の確認",
+      "innerW": 390,
+      "imgs": []
+     },
+     {
+      "k": "place",
+      "cls": "section band",
+      "y": 1541,
+      "h": 923,
+      "pt": 64,
+      "pb": 64,
+      "bg": "rgb(238, 242, 244)",
+      "h2": "所在地・お問い合わせ",
+      "innerW": 390,
+      "imgs": [
+       {
+        "tag": "img",
+        "src": "route254-kamimuneoka-960.jpg",
+        "x": 16,
+        "y": 542,
+        "w": 358,
+        "h": 239,
+        "pl": "full"
+       }
+      ]
+     },
+     {
+      "k": "reserve",
+      "cls": "section",
+      "y": 2464,
+      "h": 879,
+      "pt": 64,
+      "pb": 64,
+      "bg": "rgba(0, 0, 0, 0)",
+      "h2": "入出庫の予約と受付時間",
+      "innerW": 390,
+      "imgs": []
+     },
+     {
+      "k": "rules",
+      "cls": "section band",
+      "y": 3343,
+      "h": 853,
+      "pt": 64,
+      "pb": 64,
+      "bg": "rgb(238, 242, 244)",
+      "h2": "ご来場時のお願い",
+      "innerW": 390,
+      "imgs": []
+     },
+     {
+      "k": "cta-band",
+      "cls": "cta-band",
+      "y": 4195,
+      "h": 634,
+      "pt": 56,
+      "pb": 56,
+      "bg": "rgb(10, 20, 36)",
+      "h2": "お問い合わせ・お見積もり",
+      "innerW": 390,
+      "imgs": []
+     }
+    ],
+    "footer": {
+     "y": 4830,
+     "h": 1196
+    },
+    "firstCta": {
+     "y": 300,
+     "t": "所在地・お問い合わせ",
+     "screens": 0.36,
+     "pctDoc": 5
+    },
+    "ctaPctDoc": [
+     5,
+     76
+    ],
+    "fixed": [
+     {
+      "cls": "skip-link",
+      "top": -100,
+      "h": 54,
+      "w": 154
+     },
+     {
+      "cls": "site-header",
+      "top": 0,
+      "h": 60,
+      "w": 390
+     }
+    ]
+   },
+   "crawl": {
+    "hero": {
+     "y": 404,
+     "h": 1137,
+     "bottom": 1541,
+     "hPctVh": 183,
+     "type": "still",
+     "cls": "section",
+     "hasCtaBtn": true
+    },
+    "nSections": 6,
+    "firstCta": {
+     "y": 4638,
+     "yPctVh": 550,
+     "t": "お問い合わせフォーム",
+     "inHero": false
+    },
+    "imgCount": 2,
+    "footer": {
+     "y": 4830,
+     "h": 1196
+    },
+    "header": {
+     "h": 60,
+     "w": 390,
+     "pos": "fixed",
+     "top": 0,
+     "hasNav": true,
+     "hasContactBtn": false,
+     "hasTel": false
+    }
+   }
+  }
+ }
+}

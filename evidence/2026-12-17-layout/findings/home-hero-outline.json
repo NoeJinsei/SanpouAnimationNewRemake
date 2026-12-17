@@ -1,0 +1,1178 @@
+{
+ "pc": {
+  "docH": 6775,
+  "bodyPT": "88px",
+  "header": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 88,
+   "pos": "fixed"
+  },
+  "hero": {
+   "x": 0,
+   "y": 88,
+   "w": 1440,
+   "h": 720,
+   "bottomPctVh": 90
+  },
+  "heroParts": {
+   "content": {
+    "x": 120,
+    "y": 231,
+    "w": 720,
+    "h": 361
+   },
+   "title": {
+    "x": 120,
+    "y": 231,
+    "w": 720,
+    "h": 151
+   },
+   "tag": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "sub": {
+    "x": 120,
+    "y": 406,
+    "w": 540,
+    "h": 103
+   },
+   "cta": {
+    "x": 120,
+    "y": 545,
+    "w": 720,
+    "h": 48
+   },
+   "bottom": {
+    "x": 120,
+    "y": 737,
+    "w": 1200,
+    "h": 51
+   },
+   "stage": {
+    "x": 0,
+    "y": 88,
+    "w": 1440,
+    "h": 720
+   },
+   "titleFs": "52px",
+   "subVisible": "block"
+  },
+  "sections": [
+   {
+    "id": "sanpou-journey",
+    "t": "関東1都6県と新潟市方面へ、板橋からお届",
+    "y": 88,
+    "h": 720,
+    "pt": "0px",
+    "pb": "0px",
+    "bg": "rgb(207, 230, 245)",
+    "pctDoc": 1
+   },
+   {
+    "id": "service",
+    "t": "事業内容",
+    "y": 808,
+    "h": 854,
+    "pt": "96px",
+    "pb": "96px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "pctDoc": 12
+   },
+   {
+    "id": "reasons",
+    "t": "三豊運輸が選ばれる理由",
+    "y": 1662,
+    "h": 820,
+    "pt": "96px",
+    "pb": "96px",
+    "bg": "rgb(238, 242, 244)",
+    "pctDoc": 25
+   },
+   {
+    "id": "network",
+    "t": "拠点・配送エリア",
+    "y": 2482,
+    "h": 869,
+    "pt": "96px",
+    "pb": "96px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "pctDoc": 37
+   },
+   {
+    "id": "fleet",
+    "t": "車両・設備",
+    "y": 3352,
+    "h": 453,
+    "pt": "96px",
+    "pb": "96px",
+    "bg": "rgb(238, 242, 244)",
+    "pctDoc": 49
+   },
+   {
+    "id": "recruit",
+    "t": "ドライバーと倉庫スタッフを募集しています",
+    "y": 3805,
+    "h": 635,
+    "pt": "96px",
+    "pb": "96px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "pctDoc": 56
+   },
+   {
+    "id": "company",
+    "t": "会社案内",
+    "y": 4440,
+    "h": 833,
+    "pt": "96px",
+    "pb": "96px",
+    "bg": "rgb(238, 242, 244)",
+    "pctDoc": 66
+   },
+   {
+    "id": "section home-news",
+    "t": "お知らせ",
+    "y": 5273,
+    "h": 391,
+    "pt": "96px",
+    "pb": "96px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "pctDoc": 78
+   }
+  ],
+  "footer": {
+   "x": 0,
+   "y": 6175,
+   "w": 1440,
+   "h": 601
+  },
+  "ctas": [
+   {
+    "t": "お問い合わせ",
+    "y": 545,
+    "pctDoc": 8,
+    "screens": 0.61
+   }
+  ],
+  "images": [
+   {
+    "sec": "service",
+    "tag": "FIGURE",
+    "cls": "svc-pic",
+    "x": 120,
+    "y": 1112,
+    "w": 282,
+    "h": 141,
+    "pl": "left"
+   },
+   {
+    "sec": "service",
+    "tag": "IMG",
+    "cls": "",
+    "x": 120,
+    "y": 1112,
+    "w": 282,
+    "h": 141,
+    "pl": "left"
+   },
+   {
+    "sec": "service",
+    "tag": "FIGURE",
+    "cls": "svc-pic",
+    "x": 426,
+    "y": 1112,
+    "w": 282,
+    "h": 141,
+    "pl": "left"
+   },
+   {
+    "sec": "service",
+    "tag": "IMG",
+    "cls": "",
+    "x": 426,
+    "y": 1112,
+    "w": 282,
+    "h": 141,
+    "pl": "left"
+   },
+   {
+    "sec": "service",
+    "tag": "FIGURE",
+    "cls": "svc-pic",
+    "x": 732,
+    "y": 1112,
+    "w": 282,
+    "h": 141,
+    "pl": "right"
+   },
+   {
+    "sec": "service",
+    "tag": "IMG",
+    "cls": "",
+    "x": 732,
+    "y": 1112,
+    "w": 282,
+    "h": 141,
+    "pl": "right"
+   },
+   {
+    "sec": "service",
+    "tag": "FIGURE",
+    "cls": "svc-pic crop-bay",
+    "x": 1038,
+    "y": 1112,
+    "w": 282,
+    "h": 141,
+    "pl": "right"
+   },
+   {
+    "sec": "service",
+    "tag": "IMG",
+    "cls": "",
+    "x": 1038,
+    "y": 1112,
+    "w": 282,
+    "h": 141,
+    "pl": "right"
+   },
+   {
+    "sec": "network",
+    "tag": "FIGURE",
+    "cls": "covmap-fig",
+    "x": 120,
+    "y": 2578,
+    "w": 588,
+    "h": 677,
+    "pl": "left"
+   },
+   {
+    "sec": "recruit",
+    "tag": "FIGURE",
+    "cls": "fig fig-3x2",
+    "x": 120,
+    "y": 3910,
+    "w": 588,
+    "h": 426,
+    "pl": "left"
+   },
+   {
+    "sec": "recruit",
+    "tag": "IMG",
+    "cls": "",
+    "x": 120,
+    "y": 3910,
+    "w": 588,
+    "h": 392,
+    "pl": "left"
+   },
+   {
+    "sec": "company",
+    "tag": "FIGURE",
+    "cls": "fig fig-4x5 home-company-fig",
+    "x": 120,
+    "y": 4777,
+    "w": 320,
+    "h": 400,
+    "pl": "left"
+   },
+   {
+    "sec": "company",
+    "tag": "IMG",
+    "cls": "",
+    "x": 120,
+    "y": 4777,
+    "w": 320,
+    "h": 400,
+    "pl": "left"
+   }
+  ],
+  "mobileBar": {
+   "disp": "none",
+   "x": 0,
+   "y": 0,
+   "width": 0,
+   "height": 0,
+   "top": 0,
+   "right": 0,
+   "bottom": 0,
+   "left": 0
+  },
+  "errs": []
+ },
+ "sp": {
+  "docH": 10208,
+  "bodyPT": "60px",
+  "header": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 60,
+   "pos": "fixed"
+  },
+  "hero": {
+   "x": 0,
+   "y": 60,
+   "w": 390,
+   "h": 680,
+   "bottomPctVh": 88
+  },
+  "heroParts": {
+   "content": {
+    "x": 16,
+    "y": 92,
+    "w": 358,
+    "h": 177
+   },
+   "title": {
+    "x": 16,
+    "y": 92,
+    "w": 358,
+    "h": 75
+   },
+   "tag": {
+    "x": 16,
+    "y": 179,
+    "w": 358,
+    "h": 22
+   },
+   "sub": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "cta": {
+    "x": 16,
+    "y": 221,
+    "w": 358,
+    "h": 48
+   },
+   "bottom": {
+    "x": 16,
+    "y": 644,
+    "w": 358,
+    "h": 88
+   },
+   "stage": {
+    "x": 0,
+    "y": 60,
+    "w": 390,
+    "h": 680
+   },
+   "titleFs": "25.74px",
+   "subVisible": "none"
+  },
+  "sections": [
+   {
+    "id": "sanpou-journey",
+    "t": "関東1都6県と新潟市方面へ、板橋からお届",
+    "y": 60,
+    "h": 680,
+    "pt": "0px",
+    "pb": "0px",
+    "bg": "rgb(207, 230, 245)",
+    "pctDoc": 1
+   },
+   {
+    "id": "service",
+    "t": "事業内容",
+    "y": 740,
+    "h": 1885,
+    "pt": "64px",
+    "pb": "64px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "pctDoc": 7
+   },
+   {
+    "id": "reasons",
+    "t": "三豊運輸が選ばれる理由",
+    "y": 2625,
+    "h": 1420,
+    "pt": "64px",
+    "pb": "64px",
+    "bg": "rgb(238, 242, 244)",
+    "pctDoc": 26
+   },
+   {
+    "id": "network",
+    "t": "拠点・配送エリア",
+    "y": 4045,
+    "h": 1333,
+    "pt": "64px",
+    "pb": "64px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "pctDoc": 40
+   },
+   {
+    "id": "fleet",
+    "t": "車両・設備",
+    "y": 5377,
+    "h": 475,
+    "pt": "64px",
+    "pb": "64px",
+    "bg": "rgb(238, 242, 244)",
+    "pctDoc": 53
+   },
+   {
+    "id": "recruit",
+    "t": "ドライバーと倉庫スタッフを募集しています",
+    "y": 5852,
+    "h": 934,
+    "pt": "64px",
+    "pb": "64px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "pctDoc": 57
+   },
+   {
+    "id": "company",
+    "t": "会社案内",
+    "y": 6787,
+    "h": 1006,
+    "pt": "64px",
+    "pb": "64px",
+    "bg": "rgb(238, 242, 244)",
+    "pctDoc": 66
+   },
+   {
+    "id": "section home-news",
+    "t": "お知らせ",
+    "y": 7792,
+    "h": 530,
+    "pt": "64px",
+    "pb": "64px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "pctDoc": 76
+   }
+  ],
+  "footer": {
+   "x": 0,
+   "y": 8957,
+   "w": 390,
+   "h": 1196
+  },
+  "ctas": [
+   {
+    "t": "お問い合わせ",
+    "y": 221,
+    "pctDoc": 2,
+    "screens": 0.26
+   }
+  ],
+  "images": [
+   {
+    "sec": "service",
+    "tag": "FIGURE",
+    "cls": "svc-pic",
+    "x": 16,
+    "y": 1001,
+    "w": 358,
+    "h": 179,
+    "pl": "full"
+   },
+   {
+    "sec": "service",
+    "tag": "IMG",
+    "cls": "",
+    "x": 16,
+    "y": 1001,
+    "w": 358,
+    "h": 179,
+    "pl": "full"
+   },
+   {
+    "sec": "service",
+    "tag": "FIGURE",
+    "cls": "svc-pic",
+    "x": 16,
+    "y": 1366,
+    "w": 358,
+    "h": 179,
+    "pl": "full"
+   },
+   {
+    "sec": "service",
+    "tag": "IMG",
+    "cls": "",
+    "x": 16,
+    "y": 1366,
+    "w": 358,
+    "h": 179,
+    "pl": "full"
+   },
+   {
+    "sec": "service",
+    "tag": "FIGURE",
+    "cls": "svc-pic",
+    "x": 16,
+    "y": 1731,
+    "w": 358,
+    "h": 179,
+    "pl": "full"
+   },
+   {
+    "sec": "service",
+    "tag": "IMG",
+    "cls": "",
+    "x": 16,
+    "y": 1731,
+    "w": 358,
+    "h": 179,
+    "pl": "full"
+   },
+   {
+    "sec": "service",
+    "tag": "FIGURE",
+    "cls": "svc-pic crop-bay",
+    "x": 16,
+    "y": 2096,
+    "w": 358,
+    "h": 179,
+    "pl": "full"
+   },
+   {
+    "sec": "service",
+    "tag": "IMG",
+    "cls": "",
+    "x": 16,
+    "y": 2096,
+    "w": 358,
+    "h": 179,
+    "pl": "full"
+   },
+   {
+    "sec": "network",
+    "tag": "FIGURE",
+    "cls": "covmap-fig",
+    "x": 16,
+    "y": 4846,
+    "w": 358,
+    "h": 468,
+    "pl": "full"
+   },
+   {
+    "sec": "recruit",
+    "tag": "FIGURE",
+    "cls": "fig fig-3x2",
+    "x": 16,
+    "y": 6452,
+    "w": 358,
+    "h": 271,
+    "pl": "full"
+   },
+   {
+    "sec": "recruit",
+    "tag": "IMG",
+    "cls": "",
+    "x": 16,
+    "y": 6452,
+    "w": 358,
+    "h": 239,
+    "pl": "full"
+   }
+  ],
+  "mobileBar": {
+   "disp": "grid",
+   "x": 0,
+   "y": 788,
+   "width": 390,
+   "height": 56,
+   "top": 788,
+   "right": 390,
+   "bottom": 844,
+   "left": 0
+  },
+  "errs": []
+ },
+ "tab": {
+  "docH": 6944,
+  "bodyPT": "64px",
+  "header": {
+   "x": 0,
+   "y": 0,
+   "w": 1024,
+   "h": 64,
+   "pos": "fixed"
+  },
+  "hero": {
+   "x": 0,
+   "y": 64,
+   "w": 1024,
+   "h": 614,
+   "bottomPctVh": 88
+  },
+  "heroParts": {
+   "content": {
+    "x": 24,
+    "y": 160,
+    "w": 720,
+    "h": 361
+   },
+   "title": {
+    "x": 24,
+    "y": 160,
+    "w": 720,
+    "h": 151
+   },
+   "tag": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "sub": {
+    "x": 24,
+    "y": 335,
+    "w": 468,
+    "h": 103
+   },
+   "cta": {
+    "x": 24,
+    "y": 473,
+    "w": 720,
+    "h": 48
+   },
+   "bottom": {
+    "x": 24,
+    "y": 614,
+    "w": 976,
+    "h": 44
+   },
+   "stage": {
+    "x": 0,
+    "y": 64,
+    "w": 1024,
+    "h": 614
+   },
+   "titleFs": "52px",
+   "subVisible": "block"
+  },
+  "sections": [
+   {
+    "id": "sanpou-journey",
+    "t": "関東1都6県と新潟市方面へ、板橋からお届",
+    "y": 64,
+    "h": 614,
+    "pt": "0px",
+    "pb": "0px",
+    "bg": "rgb(207, 230, 245)",
+    "pctDoc": 1
+   },
+   {
+    "id": "service",
+    "t": "事業内容",
+    "y": 678,
+    "h": 856,
+    "pt": "96px",
+    "pb": "96px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "pctDoc": 10
+   },
+   {
+    "id": "reasons",
+    "t": "三豊運輸が選ばれる理由",
+    "y": 1535,
+    "h": 910,
+    "pt": "96px",
+    "pb": "96px",
+    "bg": "rgb(238, 242, 244)",
+    "pctDoc": 22
+   },
+   {
+    "id": "network",
+    "t": "拠点・配送エリア",
+    "y": 2444,
+    "h": 848,
+    "pt": "96px",
+    "pb": "96px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "pctDoc": 35
+   },
+   {
+    "id": "fleet",
+    "t": "車両・設備",
+    "y": 3292,
+    "h": 483,
+    "pt": "96px",
+    "pb": "96px",
+    "bg": "rgb(238, 242, 244)",
+    "pctDoc": 47
+   },
+   {
+    "id": "recruit",
+    "t": "ドライバーと倉庫スタッフを募集しています",
+    "y": 3775,
+    "h": 722,
+    "pt": "96px",
+    "pb": "96px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "pctDoc": 54
+   },
+   {
+    "id": "company",
+    "t": "会社案内",
+    "y": 4497,
+    "h": 789,
+    "pt": "96px",
+    "pb": "96px",
+    "bg": "rgb(238, 242, 244)",
+    "pctDoc": 65
+   },
+   {
+    "id": "section home-news",
+    "t": "お知らせ",
+    "y": 5286,
+    "h": 391,
+    "pt": "96px",
+    "pb": "96px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "pctDoc": 76
+   }
+  ],
+  "footer": {
+   "x": 0,
+   "y": 6188,
+   "w": 1024,
+   "h": 756
+  },
+  "ctas": [
+   {
+    "t": "お問い合わせ",
+    "y": 473,
+    "pctDoc": 7,
+    "screens": 0.62
+   }
+  ],
+  "images": [
+   {
+    "sec": "service",
+    "tag": "FIGURE",
+    "cls": "svc-pic",
+    "x": 24,
+    "y": 983,
+    "w": 226,
+    "h": 113,
+    "pl": "left"
+   },
+   {
+    "sec": "service",
+    "tag": "IMG",
+    "cls": "",
+    "x": 24,
+    "y": 983,
+    "w": 226,
+    "h": 113,
+    "pl": "left"
+   },
+   {
+    "sec": "service",
+    "tag": "FIGURE",
+    "cls": "svc-pic",
+    "x": 274,
+    "y": 983,
+    "w": 226,
+    "h": 113,
+    "pl": "left"
+   },
+   {
+    "sec": "service",
+    "tag": "IMG",
+    "cls": "",
+    "x": 274,
+    "y": 983,
+    "w": 226,
+    "h": 113,
+    "pl": "left"
+   },
+   {
+    "sec": "service",
+    "tag": "FIGURE",
+    "cls": "svc-pic",
+    "x": 524,
+    "y": 983,
+    "w": 226,
+    "h": 113,
+    "pl": "right"
+   },
+   {
+    "sec": "service",
+    "tag": "IMG",
+    "cls": "",
+    "x": 524,
+    "y": 983,
+    "w": 226,
+    "h": 113,
+    "pl": "right"
+   },
+   {
+    "sec": "service",
+    "tag": "FIGURE",
+    "cls": "svc-pic crop-bay",
+    "x": 774,
+    "y": 983,
+    "w": 226,
+    "h": 113,
+    "pl": "right"
+   },
+   {
+    "sec": "service",
+    "tag": "IMG",
+    "cls": "",
+    "x": 774,
+    "y": 983,
+    "w": 226,
+    "h": 113,
+    "pl": "right"
+   },
+   {
+    "sec": "network",
+    "tag": "FIGURE",
+    "cls": "covmap-fig",
+    "x": 24,
+    "y": 2588,
+    "w": 476,
+    "h": 561,
+    "pl": "left"
+   },
+   {
+    "sec": "recruit",
+    "tag": "FIGURE",
+    "cls": "fig fig-3x2",
+    "x": 24,
+    "y": 3960,
+    "w": 476,
+    "h": 351,
+    "pl": "left"
+   },
+   {
+    "sec": "recruit",
+    "tag": "IMG",
+    "cls": "",
+    "x": 24,
+    "y": 3960,
+    "w": 476,
+    "h": 317,
+    "pl": "left"
+   },
+   {
+    "sec": "company",
+    "tag": "FIGURE",
+    "cls": "fig fig-4x5 home-company-fig",
+    "x": 24,
+    "y": 4834,
+    "w": 285,
+    "h": 357,
+    "pl": "left"
+   },
+   {
+    "sec": "company",
+    "tag": "IMG",
+    "cls": "",
+    "x": 24,
+    "y": 4834,
+    "w": 285,
+    "h": 357,
+    "pl": "left"
+   }
+  ],
+  "mobileBar": {
+   "disp": "none",
+   "x": 0,
+   "y": 0,
+   "width": 0,
+   "height": 0,
+   "top": 0,
+   "right": 0,
+   "bottom": 0,
+   "left": 0
+  },
+  "errs": []
+ },
+ "tabp": {
+  "docH": 9200,
+  "bodyPT": "64px",
+  "header": {
+   "x": 0,
+   "y": 0,
+   "w": 768,
+   "h": 64,
+   "pos": "fixed"
+  },
+  "hero": {
+   "x": 0,
+   "y": 64,
+   "w": 768,
+   "h": 819,
+   "bottomPctVh": 86
+  },
+  "heroParts": {
+   "content": {
+    "x": 24,
+    "y": 120,
+    "w": 720,
+    "h": 361
+   },
+   "title": {
+    "x": 24,
+    "y": 120,
+    "w": 720,
+    "h": 151
+   },
+   "tag": {
+    "x": 0,
+    "y": 0,
+    "w": 0,
+    "h": 0
+   },
+   "sub": {
+    "x": 24,
+    "y": 295,
+    "w": 468,
+    "h": 103
+   },
+   "cta": {
+    "x": 24,
+    "y": 433,
+    "w": 720,
+    "h": 48
+   },
+   "bottom": {
+    "x": 24,
+    "y": 819,
+    "w": 720,
+    "h": 44
+   },
+   "stage": {
+    "x": 0,
+    "y": 64,
+    "w": 768,
+    "h": 819
+   },
+   "titleFs": "52px",
+   "subVisible": "block"
+  },
+  "sections": [
+   {
+    "id": "sanpou-journey",
+    "t": "関東1都6県と新潟市方面へ、板橋からお届",
+    "y": 64,
+    "h": 819,
+    "pt": "0px",
+    "pb": "0px",
+    "bg": "rgb(207, 230, 245)",
+    "pctDoc": 1
+   },
+   {
+    "id": "service",
+    "t": "事業内容",
+    "y": 883,
+    "h": 1228,
+    "pt": "96px",
+    "pb": "96px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "pctDoc": 10
+   },
+   {
+    "id": "reasons",
+    "t": "三豊運輸が選ばれる理由",
+    "y": 2111,
+    "h": 1051,
+    "pt": "96px",
+    "pb": "96px",
+    "bg": "rgb(238, 242, 244)",
+    "pctDoc": 23
+   },
+   {
+    "id": "network",
+    "t": "拠点・配送エリア",
+    "y": 3162,
+    "h": 1551,
+    "pt": "96px",
+    "pb": "96px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "pctDoc": 34
+   },
+   {
+    "id": "fleet",
+    "t": "車両・設備",
+    "y": 4713,
+    "h": 554,
+    "pt": "96px",
+    "pb": "96px",
+    "bg": "rgb(238, 242, 244)",
+    "pctDoc": 51
+   },
+   {
+    "id": "recruit",
+    "t": "ドライバーと倉庫スタッフを募集しています",
+    "y": 5267,
+    "h": 1157,
+    "pt": "96px",
+    "pb": "96px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "pctDoc": 57
+   },
+   {
+    "id": "company",
+    "t": "会社案内",
+    "y": 6424,
+    "h": 885,
+    "pt": "96px",
+    "pb": "96px",
+    "bg": "rgb(238, 242, 244)",
+    "pctDoc": 70
+   },
+   {
+    "id": "section home-news",
+    "t": "お知らせ",
+    "y": 7309,
+    "h": 513,
+    "pt": "96px",
+    "pb": "96px",
+    "bg": "rgba(0, 0, 0, 0)",
+    "pctDoc": 79
+   }
+  ],
+  "footer": {
+   "x": 0,
+   "y": 8356,
+   "w": 768,
+   "h": 844
+  },
+  "ctas": [
+   {
+    "t": "お問い合わせ",
+    "y": 433,
+    "pctDoc": 5,
+    "screens": 0.42
+   }
+  ],
+  "images": [
+   {
+    "sec": "service",
+    "tag": "FIGURE",
+    "cls": "svc-pic",
+    "x": 24,
+    "y": 1187,
+    "w": 348,
+    "h": 174,
+    "pl": "left"
+   },
+   {
+    "sec": "service",
+    "tag": "IMG",
+    "cls": "",
+    "x": 24,
+    "y": 1187,
+    "w": 348,
+    "h": 174,
+    "pl": "left"
+   },
+   {
+    "sec": "service",
+    "tag": "FIGURE",
+    "cls": "svc-pic",
+    "x": 396,
+    "y": 1187,
+    "w": 348,
+    "h": 174,
+    "pl": "right"
+   },
+   {
+    "sec": "service",
+    "tag": "IMG",
+    "cls": "",
+    "x": 396,
+    "y": 1187,
+    "w": 348,
+    "h": 174,
+    "pl": "right"
+   },
+   {
+    "sec": "service",
+    "tag": "FIGURE",
+    "cls": "svc-pic",
+    "x": 24,
+    "y": 1555,
+    "w": 348,
+    "h": 174,
+    "pl": "left"
+   },
+   {
+    "sec": "service",
+    "tag": "IMG",
+    "cls": "",
+    "x": 24,
+    "y": 1555,
+    "w": 348,
+    "h": 174,
+    "pl": "left"
+   },
+   {
+    "sec": "service",
+    "tag": "FIGURE",
+    "cls": "svc-pic crop-bay",
+    "x": 396,
+    "y": 1555,
+    "w": 348,
+    "h": 174,
+    "pl": "right"
+   },
+   {
+    "sec": "service",
+    "tag": "IMG",
+    "cls": "",
+    "x": 396,
+    "y": 1555,
+    "w": 348,
+    "h": 174,
+    "pl": "right"
+   },
+   {
+    "sec": "network",
+    "tag": "FIGURE",
+    "cls": "covmap-fig",
+    "x": 84,
+    "y": 3927,
+    "w": 600,
+    "h": 690,
+    "pl": "center"
+   },
+   {
+    "sec": "recruit",
+    "tag": "FIGURE",
+    "cls": "fig fig-3x2",
+    "x": 24,
+    "y": 5814,
+    "w": 720,
+    "h": 514,
+    "pl": "full"
+   },
+   {
+    "sec": "recruit",
+    "tag": "IMG",
+    "cls": "",
+    "x": 24,
+    "y": 5814,
+    "w": 720,
+    "h": 480,
+    "pl": "full"
+   }
+  ],
+  "mobileBar": {
+   "disp": "none",
+   "x": 0,
+   "y": 0,
+   "width": 0,
+   "height": 0,
+   "top": 0,
+   "right": 0,
+   "bottom": 0,
+   "left": 0
+  },
+  "errs": []
+ }
+}

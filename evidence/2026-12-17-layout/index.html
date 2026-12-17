@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layout check against Japanese corporate sites (draft 7), 2026-12-17</title>
+<style>
+  body { margin: 0; font: 16px/1.65 system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif; color: #1b2433; background: #f6f7f9; }
+  main { max-width: 1080px; margin: 0 auto; padding: 32px 24px 80px; }
+  h1 { font-size: 28px; margin: 0 0 4px; }
+  h2 { font-size: 22px; margin: 48px 0 12px; padding-top: 16px; border-top: 2px solid #d9dee6; }
+  h3 { font-size: 18px; margin: 28px 0 8px; }
+  p, li { max-width: 78ch; }
+  .sub { color: #5a6577; margin: 0 0 24px; }
+  .box { background: #fff; border-radius: 8px; padding: 16px 20px; margin: 16px 0; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+  .answer { border-left: 5px solid #1f6f78; }
+  table { border-collapse: collapse; width: 100%; background: #fff; margin: 12px 0; font-size: 15px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid #e3e7ee; }
+  th { background: #eef1f5; font-weight: 600; }
+  .ok { color: #1f6f78; font-weight: 600; }
+  .chg { color: #b4471f; font-weight: 600; }
+  .own { color: #6b4fa0; font-weight: 600; }
+  .muted { color: #5a6577; font-size: 14px; }
+  code { font-size: 13px; background: #eef1f5; padding: 1px 4px; border-radius: 3px; }
+  a { color: #1f5f9e; }
+  .shots a { display: inline-block; margin: 0 6px 2px 0; }
+  .ja { font-family: "Hiragino Sans", "Noto Sans JP", Meiryo, sans-serif; }
+</style>
+</head>
+<body>
+<main>
+<h1>Is each page laid out the way Japanese company sites are today?</h1>
+<p class="sub">Layout, section order, sizes, pictures and the hero, checked against real Japanese corporate sites. Draft 7, 17 December 2026.
+The real website was not touched: every change is in the mock copy <code>shots/site-mock/draft7</code>.</p>
+
+<div class="box answer">
+<p><b>Short answer: yes, the site is within the standard.</b> Every page has the same frame as real Japanese company sites:
+the header, the hero's height and where its words sit, the title band on each inner page, the breadcrumb, the rhythm of the sections,
+the contact band before the footer, and the footer. The order of the sections on each page is within it too.</p>
+<p>Eleven small things were outside the usual pattern and are fixed in draft 7, on seven pages (list below). No wording was changed, and no fact was
+added or removed: blocks were moved and the CSS was adjusted.</p>
+<p><b>The one real gap is photos.</b> Real company sites show their own trucks, depots and people. This site shows drawings, and the safety page has no
+picture at all. Layout cannot fix that. It needs the company's own photos (decision 3 below).</p>
+</div>
+
+<h2>1. What was measured</h2>
+<p><b>38 company websites were read</b> by a script at PC size (1440 x 900) and phone size (390 x 844). For each site the script captured the top page
+plus its company, services and recruit pages where it could find them: 38 top pages, 35 company, 34 services and 33 recruit pages.
+4 more sites could not be read (kantou-yusou, kurume-unso, senko, tkc).</p>
+<table>
+<tr><th>group</th><th>sites</th></tr>
+<tr><td>Small and mid-size carriers (22)</td><td>yutaka-unyu, yasuda-soko, yamate-unsou, yatagawa-logi, yachiyo-exp, yoshikawa-trans, towa-unyu, tsukidate-unyu,
+touri-unyu, nishitama-unsou, nomura-unso, yahagi-unyu, marushou-unyu, meisho-unyu, kanagawa-unyu, kokyo-logi, kensei-unyu, mwk, sankyo-unyu,
+niigata-unyu, s-asahi-unyu, hamasho</td></tr>
+<tr><td>Large logistics groups (9)</td><td>yamato, sagawa, nittsu, nikkon, fukutsu, seino, tonami, sbs-group, mitsui-soko</td></tr>
+<tr><td>Mid-size B2B makers and traders (7)</td><td>nichias, mitutoyo, nagase, hosokawa-micron, okamura, kawada, yamazen</td></tr>
+</table>
+<p>For the page types that capture did not cover, the same script read the same sites again: <b>32 contact pages, 24 news pages, 27 privacy pages
+and 14 sitemaps</b>. Five carriers' safety pages were read by hand: nishitama-unsou, meisho-unyu, marushou-unyu, yachiyo-exp and sankyo-unyu.</p>
+<p class="muted">Data: <a href="refs/summary.md">refs/summary.md</a>, <code>refs/outlines.json</code>, <a href="findings/rest-ref-stats.txt">findings/rest-ref-stats.txt</a>.
+The screenshots of other companies' pages (<code>refs/&lt;site&gt;/</code>, about 1,160 pictures) are kept on this computer for review only and are
+left out of the public repository.</p>
+
+<h3>The common patterns (with counts)</h3>
+<table>
+<tr><th>item</th><th>what real sites do</th><th>this site</th></tr>
+<tr><td>Hero height</td><td>The bottom edge sits at 70 to 95 % of the first screen on 17 of 34 PC heroes. The median is 90 % on PC and 83 % on phones. Only 5 of 34 are taller than the screen.</td><td class="ok">84 to 92 % at every size measured, from 320 to 1920 px wide.</td></tr>
+<tr><td>Hero type</td><td>Slideshow 16, video 10, still photo 8. None is a drawn animation. Text sits over the picture: usually a headline and one sentence. A button inside the hero on 10 of 34.</td><td class="ok">The film is the one thing no reference has: different content in a standard frame. Two buttons inside the hero.</td></tr>
+<tr><td>Header</td><td>Median 100 px on PC and 60 px on phones. It stays at the top on 21 of 38. A contact button in it on 25 of 38.</td><td class="ok">88 px / 60 px, stays at the top, contact button.</td></tr>
+<tr><td>Top page order</td><td>Hero, then news or services, then strengths, then company or access, then recruit, then contact, then footer. The first section after the hero is news on 14 of 38 and services on 12. Of 12 tops that show both company and recruit, 9 put company first.</td><td class="ok">Services first, then reasons, network, fleet, company, recruit (company before recruit since draft 7), news, contact.</td></tr>
+<tr><td>Pictures beside text</td><td>On PC they alternate sides: 33 of 38 top pages have pictures on both sides below the hero, and none has them on the left only. On phones they stack full width in the reading flow (167 full-width and 95 wide-centred placements).</td><td class="chg">Draft 6 had every PC picture on the left. Fixed in draft 7.</td></tr>
+<tr><td>Contact</td><td>A full-width contact band just above the footer on 27 of 38. The first contact call in the body sits about 3 screens down; inside the hero on 6 of 26.</td><td class="ok">A contact band on every page that needs one, plus the header button and the phone bar.</td></tr>
+<tr><td>Inner pages</td><td>A title band (still picture), a breadcrumb, sections of 400 to 900 px, then a contact or entry band, then the footer. Section spacing median 80 px on PC and 50 px on phones.</td><td class="ok">Title band 280 px, breadcrumb, page-index chips, spacing 96 / 64 px. A little airier than the median, but inside the usual range.</td></tr>
+<tr><td>Contact page</td><td>The form starts at a median of 0.59 screens on PC and 0.55 on phones. Only 5 of 21 PC pages (8 of 22 phone) put phone numbers above the form.</td><td class="chg">Draft 6: the form started 1.5 screens down on PC and 2.0 on a phone. Fixed.</td></tr>
+<tr><td>Recruit page</td><td>The last entry button is at 92 to 99 % of the page: the page ends on 応募 / エントリー.</td><td class="chg">Draft 6 ended on 関連ページ, with the entry block at 74 %. Fixed.</td></tr>
+<tr><td>Sitemap</td><td>Median 3,800 px on PC (upper quartile 4,799), 4,662 on phones (upper quartile 5,780).</td><td class="chg">Draft 6: 5,746 / 7,697. Draft 7: 4,739 / 6,593.</td></tr>
+<tr><td>Pictures per page</td><td>Company pages: median 6. Services pages: median 9. Safety pages: 2 to 20.</td><td class="own">Company, fleet, safety and receiving are below the lower quarter. The safety page has none. Photos are needed (decision 3).</td></tr>
+<tr><td>Footer</td><td>Median 582 px on PC. On phones the median is 699 and the upper quartile 1,086 to 1,202, depending on the page type.</td><td class="ok">601 px on PC. 1,196 px on a phone: at the upper edge, but inside the range.</td></tr>
+</table>
+
+<h2>2. Verdict per page</h2>
+<table>
+<tr><th>page</th><th>verdict</th><th>notes</th></tr>
+<tr><td>トップ (index)</td><td class="chg">changed</td><td>Within the standard on PC. Fixed: on phones the map now comes before the button, the recruit picture comes before its buttons, and the 選ばれる理由 button sits under the four cards. Company now comes before recruit, and on PC the pictures alternate. Two choices are left to the owner: the fleet band, and where the news goes (decisions 1 and 2).</td></tr>
+<tr><td>事業内容 (business)</td><td class="ok">within</td><td>The order matches the references exactly: intro, then services as a zigzag, then flow, then FAQ, then contact. It is left as it is. Only its pictures fall short.</td></tr>
+<tr><td>選ばれる理由 (reasons)</td><td class="ok">within</td><td>Figures, then four reasons with pictures alternating sides, then the quality links. Left as it is.</td></tr>
+<tr><td>車両・設備 (fleet)</td><td class="ok">within</td><td>The truck line-up is the best graphic on these pages. Left as it is. It needs photos of the real trucks.</td></tr>
+<tr><td>拠点・配送エリア (network)</td><td class="ok">within</td><td>The map, then one repeated card per base. A repeated card is right for a list of bases. Left as it is.</td></tr>
+<tr><td>入庫のご案内 (receiving)</td><td class="ok">within</td><td>Task first, for a driver. The closing band waits for the company's answer to P-17.</td></tr>
+<tr><td>安全への取り組み (safety)</td><td class="chg">changed</td><td>The order is standard. Fixed: 車両の点検・整備 now uses the same cards as the sections next to it. The page still has no pictures (decision 3).</td></tr>
+<tr><td>会社案内 (company)</td><td class="chg">changed</td><td>The order is standard. Fixed: the map of the three bases moved to 拠点一覧, and 本社へのアクセス now holds only what it says. The greeting's picture slot holds a building, not a portrait (decision 3).</td></tr>
+<tr><td>運送約款・掲示事項 (terms)</td><td class="ok">within</td><td>Short sections with a table. Left as it is.</td></tr>
+<tr><td>採用情報 (recruit)</td><td class="chg">changed</td><td>The page now ends on 応募方法. It has no photos of people or depots (decision 3).</td></tr>
+<tr><td>募集要項 (recruit-requirements)</td><td class="ok">within</td><td>Table first, an entry button per job, and the page ends on 応募方法. It uses the same 練馬 IC photo as recruit.</td></tr>
+<tr><td>採用エントリー (recruit-entry)</td><td class="ok">within</td><td>Step bar, required tags, consent box, phone card. This is the usual Japanese entry form.</td></tr>
+<tr><td>お知らせ (news) and the 3 articles</td><td class="ok">within</td><td>The list is shorter than the median. The articles are a 720 px column with a recent-news side column. Left as they are.</td></tr>
+<tr><td>お問い合わせ (contact)</td><td class="chg">changed</td><td>The form now comes first, and the three depot phone cards follow it.</td></tr>
+<tr><td>個人情報保護方針 (privacy)</td><td class="chg">changed</td><td>The length comes from the policy text and stays. Fixed: on PC the heading of the four-screen section now stays in view.</td></tr>
+<tr><td>サイトポリシー (sitepolicy)</td><td class="ok">within</td><td>Left as it is.</td></tr>
+<tr><td>サイトマップ (sitemap)</td><td class="chg">changed</td><td>Now shorter. The groups run full width, with three cards a row on PC.</td></tr>
+<tr><td>404</td><td class="ok">within</td><td>Apology, likely causes, two buttons, phone box, main pages. That is the full usual set.</td></tr>
+<tr><td>Shared frame (header, footer, contact band, phone bar)</td><td class="ok">within</td><td>Left as it is. The phone footer is at the upper edge of the range. A fold-up phone footer is optional (decision 4).</td></tr>
+</table>
+
+<h2>3. The changes in draft 7</h2>
+<p>Each change was found by one reviewer, then checked again by a second one. That second check re-measured every number, re-counted the patterns
+and tried each fix in a browser before it was built: see <a href="verify.md">verify.md</a>. 35 findings went in: 11 were built (below), 10 are for the owner,
+the company or the hero, and 14 were rejected with reasons (section 7). Pictures below: before = draft 6, after = draft 7, cut into pieces from
+the top of the page; desktop shots are 1440 wide shown at 960.</p>
+
+<table>
+<tr><th>#</th><th>page</th><th>what changed</th><th>measured (before → after)</th><th>why (evidence)</th></tr>
+<tr><td>home-hero-02</td><td>index, phone and tablet</td><td>拠点・配送エリア reads heading, map, area list, bases, then the button. Before, the map came after the section's own exit button.</td><td>390: map y 4,846 (after the button at 4,774) → 4,293, button 5,297</td><td>On phones, references stack pictures full width in the reading flow (167 full-width placements), not after the section's link.</td></tr>
+<tr><td>home-hero-05</td><td>index, phone and tablet</td><td>The recruit picture comes first and the section ends on its buttons.</td><td>390: picture 6,452 (after the buttons) → 6,954, before the heading at 7,249</td><td>The same phone pattern.</td></tr>
+<tr><td>home-hero-06</td><td>index</td><td>The 「選ばれる理由を見る」 button moved from above the four POINT cards to under them. On PC it sits under the cards in the right column.</td><td>390: button 2,784 (above the cards) → 3,925 (after them)</td><td>A "see more" button closes its content. The network and recruit sections already ended on theirs.</td></tr>
+<tr><td>home-hero-08</td><td>index</td><td>会社案内 now comes before 採用情報. The background bands were swapped so they still alternate.</td><td>1440: company 4,440 → 3,893; recruit 3,805 → 4,726</td><td>9 of 12 reference tops that show both put company first. The order is now services, reasons, network, fleet, company, recruit, news, contact.</td></tr>
+<tr><td>home-hero-04</td><td>index, PC</td><td>The recruit picture stands on the right, so the PC pictures go map left, line-up full width, company left, recruit right.</td><td>1440: recruit picture x 120 → 732</td><td>33 of 38 reference tops have pictures on both sides. None has them on the left only.</td></tr>
+<tr><td>service-03</td><td>safety</td><td>車両の点検・整備 uses the same two cards (日常点検 / 定期点検) as 点呼・健康管理 next to it. Before, it used a two-row table. Same words, same break guards.</td><td>Section 333 → 345 px on PC, 331 → 442 on a phone</td><td>Live safety pages give each practice the same card form. Three neighbouring sections in three different styles read as unfinished.</td></tr>
+<tr><td>service-10</td><td>company</td><td>The map of the three bases moved from 本社へのアクセス to 拠点一覧. There it is centred, at most 720 px wide, on a white well. アクセス is now heading left, then the table and the Google Maps link.</td><td>1440: #bases 660 → 1,193 px, #access 709 → 450</td><td>The map shows all three bases at regional scale, so it answers 拠点一覧, not "how do I reach 本社". On reference company pages the access block holds the address, directions and a map link.</td></tr>
+<tr><td>rest-01</td><td>contact</td><td>The form section comes first, and the three depot phone cards follow it. The page-index chips are in the same order. On PC the 本社 number stays beside the form, in its side column.</td><td>Form heading y 1,365 → 628 on PC, 1,742 → 550 on a phone</td><td>References: the form starts at 0.59 / 0.55 screens (median). Only 5 of 21 PC and 8 of 22 phone pages put phone numbers first.</td></tr>
+<tr><td>rest-02</td><td>recruit</td><td>関連ページ moved above 応募方法, so the page ends on the entry block. The bands were swapped so they still alternate.</td><td>Entry block at 74 % of the page → the last section</td><td>Reference recruit pages put the last entry button at 92 to 99 % of the page. recruit-requirements already ended this way.</td></tr>
+<tr><td>rest-03</td><td>sitemap</td><td>From 1100 px up, each group's heading sits above its cards, with three cards a row and tighter spacing. On phones the spacing is tighter and the small link lists run in two columns. Nothing was removed.</td><td>1440: 5,746 → 4,739 px; 390: 7,697 → 6,593 (1024: 5,936, unchanged)</td><td>Reference sitemaps: median 3,800 / 4,662, upper quartile 4,799 / 5,780. PC is now inside the range. The phone page is still above it; a further cut would hide the link lists, which is the owner's call and was not done.</td></tr>
+<tr><td>rest-05</td><td>privacy, PC</td><td>A section heading stays in view while its long text scrolls past (from 1024 px wide and 760 px tall). The site already does this on the news, recruit and contact side columns.</td><td>At scroll 3,200: heading top −1,333 px (gone) → 96 px (in view). Page height unchanged.</td><td>Reference privacy pages read as one column with each heading above its text. Ours left the left third empty for about 4,400 px.</td></tr>
+</table>
+
+<h3>Before and after pictures</h3>
+<table class="shots">
+<tr><th>page</th><th>before (draft 6)</th><th>after (draft 7)</th></tr>
+<tr><td>index</td><td>desktop <a href="before/index-draft6-desktop-01.jpg">1</a><a href="before/index-draft6-desktop-02.jpg">2</a><a href="before/index-draft6-desktop-03.jpg">3</a><a href="before/index-draft6-desktop-04.jpg">4</a><br>phone <a href="before/index-draft6-phone-01.jpg">1</a><a href="before/index-draft6-phone-02.jpg">2</a><a href="before/index-draft6-phone-03.jpg">3</a><a href="before/index-draft6-phone-04.jpg">4</a><a href="before/index-draft6-phone-05.jpg">5</a><a href="before/index-draft6-phone-06.jpg">6</a></td>
+<td>desktop <a href="after/index-draft7-desktop-01.jpg">1</a><a href="after/index-draft7-desktop-02.jpg">2</a><a href="after/index-draft7-desktop-03.jpg">3</a><a href="after/index-draft7-desktop-04.jpg">4</a><br>phone <a href="after/index-draft7-phone-01.jpg">1</a><a href="after/index-draft7-phone-02.jpg">2</a><a href="after/index-draft7-phone-03.jpg">3</a><a href="after/index-draft7-phone-04.jpg">4</a><a href="after/index-draft7-phone-05.jpg">5</a><a href="after/index-draft7-phone-06.jpg">6</a></td></tr>
+<tr><td>safety</td><td>desktop <a href="before/safety-draft6-desktop-01.jpg">1</a><a href="before/safety-draft6-desktop-02.jpg">2</a><a href="before/safety-draft6-desktop-03.jpg">3</a><br>phone <a href="before/safety-draft6-phone-01.jpg">1</a><a href="before/safety-draft6-phone-02.jpg">2</a><a href="before/safety-draft6-phone-03.jpg">3</a><a href="before/safety-draft6-phone-04.jpg">4</a></td>
+<td>desktop <a href="after/safety-draft7-desktop-01.jpg">1</a><a href="after/safety-draft7-desktop-02.jpg">2</a><a href="after/safety-draft7-desktop-03.jpg">3</a><br>phone <a href="after/safety-draft7-phone-01.jpg">1</a><a href="after/safety-draft7-phone-02.jpg">2</a><a href="after/safety-draft7-phone-03.jpg">3</a><a href="after/safety-draft7-phone-04.jpg">4</a></td></tr>
+<tr><td>company</td><td>desktop <a href="before/company-draft6-desktop-01.jpg">1</a><a href="before/company-draft6-desktop-02.jpg">2</a><a href="before/company-draft6-desktop-03.jpg">3</a><a href="before/company-draft6-desktop-04.jpg">4</a><br>phone <a href="before/company-draft6-phone-01.jpg">1</a><a href="before/company-draft6-phone-02.jpg">2</a><a href="before/company-draft6-phone-03.jpg">3</a><a href="before/company-draft6-phone-04.jpg">4</a><a href="before/company-draft6-phone-05.jpg">5</a><a href="before/company-draft6-phone-06.jpg">6</a></td>
+<td>desktop <a href="after/company-draft7-desktop-01.jpg">1</a><a href="after/company-draft7-desktop-02.jpg">2</a><a href="after/company-draft7-desktop-03.jpg">3</a><a href="after/company-draft7-desktop-04.jpg">4</a><br>phone <a href="after/company-draft7-phone-01.jpg">1</a><a href="after/company-draft7-phone-02.jpg">2</a><a href="after/company-draft7-phone-03.jpg">3</a><a href="after/company-draft7-phone-04.jpg">4</a><a href="after/company-draft7-phone-05.jpg">5</a><a href="after/company-draft7-phone-06.jpg">6</a></td></tr>
+<tr><td>contact</td><td>desktop <a href="before/contact-draft6-desktop-01.jpg">1</a><a href="before/contact-draft6-desktop-02.jpg">2</a><br>phone <a href="before/contact-draft6-phone-01.jpg">1</a><a href="before/contact-draft6-phone-02.jpg">2</a><a href="before/contact-draft6-phone-03.jpg">3</a><a href="before/contact-draft6-phone-04.jpg">4</a></td>
+<td>desktop <a href="after/contact-draft7-desktop-01.jpg">1</a><a href="after/contact-draft7-desktop-02.jpg">2</a><br>phone <a href="after/contact-draft7-phone-01.jpg">1</a><a href="after/contact-draft7-phone-02.jpg">2</a><a href="after/contact-draft7-phone-03.jpg">3</a><a href="after/contact-draft7-phone-04.jpg">4</a></td></tr>
+<tr><td>recruit</td><td>desktop <a href="before/recruit-draft6-desktop-01.jpg">1</a><a href="before/recruit-draft6-desktop-02.jpg">2</a><a href="before/recruit-draft6-desktop-03.jpg">3</a><br>phone <a href="before/recruit-draft6-phone-01.jpg">1</a><a href="before/recruit-draft6-phone-02.jpg">2</a><a href="before/recruit-draft6-phone-03.jpg">3</a><a href="before/recruit-draft6-phone-04.jpg">4</a><a href="before/recruit-draft6-phone-05.jpg">5</a></td>
+<td>desktop <a href="after/recruit-draft7-desktop-01.jpg">1</a><a href="after/recruit-draft7-desktop-02.jpg">2</a><a href="after/recruit-draft7-desktop-03.jpg">3</a><br>phone <a href="after/recruit-draft7-phone-01.jpg">1</a><a href="after/recruit-draft7-phone-02.jpg">2</a><a href="after/recruit-draft7-phone-03.jpg">3</a><a href="after/recruit-draft7-phone-04.jpg">4</a><a href="after/recruit-draft7-phone-05.jpg">5</a></td></tr>
+<tr><td>sitemap</td><td>desktop <a href="before/sitemap-draft6-desktop-01.jpg">1</a><a href="before/sitemap-draft6-desktop-02.jpg">2</a><a href="before/sitemap-draft6-desktop-03.jpg">3</a><br>phone <a href="before/sitemap-draft6-phone-01.jpg">1</a><a href="before/sitemap-draft6-phone-02.jpg">2</a><a href="before/sitemap-draft6-phone-03.jpg">3</a><a href="before/sitemap-draft6-phone-04.jpg">4</a><a href="before/sitemap-draft6-phone-05.jpg">5</a></td>
+<td>desktop <a href="after/sitemap-draft7-desktop-01.jpg">1</a><a href="after/sitemap-draft7-desktop-02.jpg">2</a><a href="after/sitemap-draft7-desktop-03.jpg">3</a><br>phone <a href="after/sitemap-draft7-phone-01.jpg">1</a><a href="after/sitemap-draft7-phone-02.jpg">2</a><a href="after/sitemap-draft7-phone-03.jpg">3</a><a href="after/sitemap-draft7-phone-04.jpg">4</a></td></tr>
+<tr><td>privacy</td><td><a href="before/privacy-draft6-viewport-1440-at3200.jpg">screen at scroll 3,200 (1440)</a></td>
+<td><a href="after/privacy-draft7-viewport-1440-at3200.jpg">screen at scroll 3,200 (1440)</a>; full page: desktop <a href="after/privacy-draft7-desktop-01.jpg">1</a><a href="after/privacy-draft7-desktop-02.jpg">2</a><a href="after/privacy-draft7-desktop-03.jpg">3</a><a href="after/privacy-draft7-desktop-04.jpg">4</a><a href="after/privacy-draft7-desktop-05.jpg">5</a></td></tr>
+</table>
+<p class="muted">Live pages: <a href="../../shots/site-mock/draft7/index.html">draft 7</a> and <a href="../../shots/site-mock/draft6/index.html">draft 6</a>.
+In the shots the header is drawn in place rather than fixed, so the white strip at the top and bottom of each shot comes from the shot, not from the page.
+The browser trials the second reviewer ran before the build are in <code>verify-tools/shots/</code> and <code>after-proposals/</code>. Note that <code>contact-proposal-*.jpg</code>
+there swaps the background bands as well. What was built keeps the grey band on the form, so the white form panel stays on grey.</p>
+
+<h2>4. Checks on all 21 pages of draft 7</h2>
+<table>
+<tr><th>check</th><th>result</th></tr>
+<tr><td>Page wider than the screen, at 320, 390, 768, 1024 and 1440 px</td><td class="ok">0 on every page at every width (<code>qa/browser-draft7.json</code>)</td></tr>
+<tr><td>Console errors and failed requests</td><td class="ok">0. The first full runs hit three "no buffer space" / "network changed" socket errors from the local test server, on reasons, terms and safety. That page was different each run; all three re-run clean (<code>qa/retry-draft7.json</code>).</td></tr>
+<tr><td>Links</td><td class="ok">0 broken. All internal links, including <code>?type=…#form</code>, resolve to a file and to an id. In-page # links: 0 missing.</td></tr>
+<tr><td>Words, draft 7 against draft 6</td><td class="ok">Same visible text on all 21 pages. One invisible text is gone: the screen-reader caption of the old safety table, 「車両の日常点検・定期点検」. A card list does not need one, and the section heading 車両の点検・整備 names it.</td></tr>
+<tr><td>The fixed texts, against the untouched site copy (current)</td><td class="ok">The privacy policy body and both forms' consent boxes are identical. The 代表挨拶 is identical except one sentence, 「…点検を<span class="ja">確実に行い</span>、…」, which draft 4 already changed and the company proposal already lists (No.29). This round did not touch it.</td></tr>
+<tr><td>Company proposal</td><td>No change needed: no wording of the company's was changed in this round. The proposal file is still outside git.</td></tr>
+</table>
+<p class="muted">Scripts: <code>qa/browser.mjs</code>, <code>qa/static.cjs</code>, <code>qa/verbatim.py</code>, <code>qa/built.mjs</code> (before/after positions in <code>qa/built.json</code>).
+The 404 page is checked from a copy in <code>qa/404rel/</code>, because its <code>/assets</code> paths only resolve at the site root.</p>
+
+<h2>5. The hero section (recommendations for when the film goes into the site; nothing was edited)</h2>
+<div class="box">
+<p><b>Keep its size and place.</b> Its bottom edge is at 84 to 92 % of the screen at every size measured. Real sites: median 90 % on PC and 83 % on phones,
+and only 5 of 34 go taller than the screen. On phones it ends exactly where the bottom bar starts, so the scene caption is never covered. When the film goes in,
+keep the bottom between about 80 and 95 % of the screen.</p>
+<p><b>Keep the words on the left with two buttons, and the caption and progress bar along the bottom.</b> These are the standard layout. A button inside the hero appears
+on 10 of 34 PC heroes.</p>
+<p><b>The film itself.</b> No reference uses a drawn animation (16 slideshows, 10 videos, 8 photos). It sets the site apart, inside a standard frame, so the frame should stay standard.</p>
+<p><b>Bring in the overlay he already chose.</b> The mock still shows the site's old overlay: a 720 x 361 block of words over a wash, left up for the whole film. Real heroes
+carry a headline and one sentence. The owner already picked the replacement in the film project: the faint patch, with the words clearing after the opening scene
+(<code>round2/css/hero-copy.css</code>, then <code>round2/css/light/patch-faint.css</code>, with <code>COPY_UNTIL = 0</code>). Carry both in when the film goes into the site.
+The headline wording is still his open question, and it is wording, not layout.</p>
+<p><b>Below the hero.</b> Services come right after it, as on 12 of 38 references (news comes first on 14). At 1440 x 900 the services section starts just under the fold,
+with a 92 px light strip showing. yahagi-unyu does the same, so it is within the standard.</p>
+</div>
+
+<h2>6. Decisions for the owner</h2>
+<ol>
+<li><b>The 車両・設備 band on the top page (the most useful decision).</b> It repeats POINT 02 (軽1BOX〜13t, 32台) about 1,700 px further down. It is why the phone page is
+10,240 px long (the references' upper quartile is 9,044). Only 2 of 38 reference top pages have a fleet section. Options: take it off the top page (fleet.html stays linked
+from POINT 02 and the footer), or keep it. He rebuilt it in draft 5 himself, so it is his call.</li>
+<li><b>News under the hero?</b> News is the most common first section after the hero (14 of 38). Here it is near the end, so the 重要 holiday notice is about 6 screens down
+on PC. It was moved there on purpose on 2026-11-19, and 7 of 24 reference sites also put it in the lower half, so the current place is within the standard. Optional.</li>
+<li><b>Photos (the one real gap).</b> One shoot would cover it: 本社, 志木 and 入間, one photo per truck size, the roll clamp, 点呼 at the desk, a daily inspection,
+the 流通加工 table, and people for the recruit pages (no stock people). The 3:2 slots are already in place. For the greeting: a portrait of the president in the existing
+slot (also shown on phones), or no picture there at all.</li>
+<li><b>Phone footer (optional).</b> It is 1,196 px, at the upper edge of the range. It could fold its four link columns into an accordion (about 750 px).</li>
+<li><b>Contact page on a phone, found in this final check.</b> With the form first, a phone visitor who wants to call reaches the numbers by the second chip at the top
+(お電話でのお問い合わせ, one tap) or after the form. The contact page has no bottom call bar, and under 1024 px the 本社 card beside the form is hidden, because the
+site hid it when the phone cards stood above the form. That is still within the standard (14 of 22 phone contact pages put the form first). If he wants a number above
+the form on phones as well, the small option is to show the 本社 card above the form under 1024 px. The page's opening line still says
+「<span class="ja">お電話またはフォームから</span>」 (phone first). That is wording, so it was left alone.</li>
+<li><b>Waiting for the company:</b> the receiving page's closing band waits for P-17 (whether 志木's number may be the receiving contact).</li>
+</ol>
+
+<h2>7. Looked at and not changed</h2>
+<table>
+<tr><th>#</th><th>suggestion</th><th>why not</th></tr>
+<tr><td>home-hero-07</td><td>Put the two links under the service cards side by side</td><td>Taste, with no count behind it. They were stacked on purpose.</td></tr>
+<tr><td>home-hero-09</td><td>The 92 px strip under the hero</td><td>Within the standard (yahagi-unyu has the same).</td></tr>
+<tr><td>home-hero-12</td><td>Set the contact band apart from the footer by colour</td><td>A colour judgement with no reference count.</td></tr>
+<tr><td>home-hero-13</td><td>The company picture is a night scene, 14 px out of line</td><td>Too small to matter. The picture is covered by the photo decision.</td></tr>
+<tr><td>service-05</td><td>Make every side heading stay in view</td><td>Heading-left over a long column is a standard Japanese form. Done only where the column is four screens long (privacy).</td></tr>
+<tr><td>service-06</td><td>Hide the link-card descriptions on phones</td><td>Each block is within the standard. Hiding them would be an editing cut, not a layout fix.</td></tr>
+<tr><td>service-07</td><td>Remove the highway drawing on fleet</td><td>The page is already short of pictures. Replace it with a truck photo instead.</td></tr>
+<tr><td>service-08</td><td>Make the 2:1 pictures 3:2</td><td>The 2:1 crop hides the drawn Tokyo Tower on purpose.</td></tr>
+<tr><td>service-09</td><td>Make a picture stay in view on business</td><td>Uneven zigzag lengths are normal.</td></tr>
+<tr><td>service-11</td><td>The title sits at different heights in the title band</td><td>A title centred in a fixed band is the common build.</td></tr>
+<tr><td>rest-06</td><td>Fewer background changes on sitepolicy</td><td>The evidence covered only first screens.</td></tr>
+<tr><td>rest-07, rest-08</td><td>Recruit: widen the step-up panel; split 7-5</td><td>Taste. Only one site behind the second.</td></tr>
+<tr><td>rest-09</td><td>Drop the ご案内 cards from news articles</td><td>Within the standard by its own numbers.</td></tr>
+</table>
+
+<h2>8. For the integration (the real site's source files that need the same change)</h2>
+<p>The mock edits the built <code>site.css</code>. In <code>sanpou-site-v2</code> the same changes go into the source files. Then <code>tools/sync.py</code> rebuilds
+<code>site.css</code> and the shared blocks.</p>
+<table>
+<tr><th>file</th><th>change</th></tr>
+<tr><td><code>css-src/45-home.css</code></td><td>home-hero-06 (POINT list and button columns, next to the 選ばれる理由 FAQ rule). home-hero-02 and -05: replace the whole rule <code>.home-net &gt; .home-net-body, .home-recruit &gt; :last-child { order: -1 }</code> (line 85) and its comment. home-hero-04 (recruit picture on the right from 1024 px).</td></tr>
+<tr><td><code>css-src/60-company.css</code></td><td>service-10: <code>.page-company #bases .co-map</code> and <code>.co-map-well</code>, after the <code>.co-map-credit</code> rule.</td></tr>
+<tr><td><code>css-src/62-legal.css</code></td><td>rest-05: the heading that stays in view (<code>.lg-sec</code>). rest-03: the sitemap block at the end of the file.</td></tr>
+<tr><td><code>public_html/index.html</code></td><td>Move the 選ばれる理由 button after <code>&lt;/ol&gt;</code>. Move #company before #recruit and swap their <code>band</code> classes.</td></tr>
+<tr><td><code>public_html/safety.html</code></td><td>#maintenance: the table becomes the <code>sf-items</code> list.</td></tr>
+<tr><td><code>public_html/company.html</code></td><td>Move <code>figure.co-map</code> into #bases. #access becomes <code>split split-4-8</code>, and the inner split is removed.</td></tr>
+<tr><td><code>public_html/contact.html</code></td><td>Move #tel after #form and swap the first two page-index items. The shared form block moves whole; <code>partials/form-contact.html</code> does not change.</td></tr>
+<tr><td><code>public_html/recruit.html</code></td><td>Move #related before #apply and swap their <code>band</code> classes.</td></tr>
+<tr><td><code>partials/*</code></td><td>None. No change touches the header, drawer, footer, contact band, phone bar or form partials.</td></tr>
+<tr><td><code>docs/FORMS.md</code> (§1) and the comment on <code>.ct-aside-tel</code> in <code>css-src/70-news-contact.css</code></td><td>Both say the #tel section stands "above the form". Update them to the new order (and see decision 5).</td></tr>
+</table>
+<p class="muted">The exact diffs are in <a href="build-A.md">build-A.md</a> (index, safety, company), <a href="build-B.md">build-B.md</a> (contact, recruit) and
+<code>build-X.py</code> (site.css). The findings with their full evidence are in <code>findings/*.json</code> and <code>findings/*.md</code>, and the second
+reviewer's check is in <a href="verify.md">verify.md</a>. Every confirmed entry is in <code>confirmed.json</code>.</p>
+</main>
+</body>
+</html>

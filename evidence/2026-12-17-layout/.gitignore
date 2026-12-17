@@ -1,0 +1,10 @@
+# full copies of the (unpublished) site pages used by the build scripts: kept on disk, not in the public repo
+base/
+*/base/
+*/check/base/
+proposal/
+
+# screenshots of other companies' pages (the reference study): kept locally for review, never in the public repo
+refs/*/*.jpg
+refs/
+*/refs/

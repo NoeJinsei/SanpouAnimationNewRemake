@@ -1,0 +1,159 @@
+{
+ "links": [],
+ "text": {
+  "404.html": {
+   "blocks": 117,
+   "added": [],
+   "removed": [],
+   "sharedWithCurrent": 74,
+   "lostFromCurrent": []
+  },
+  "business.html": {
+   "blocks": 238,
+   "added": [],
+   "removed": [],
+   "sharedWithCurrent": 162,
+   "lostFromCurrent": []
+  },
+  "company.html": {
+   "blocks": 221,
+   "added": [],
+   "removed": [],
+   "sharedWithCurrent": 138,
+   "lostFromCurrent": []
+  },
+  "contact.html": {
+   "blocks": 202,
+   "added": [],
+   "removed": [],
+   "sharedWithCurrent": 142,
+   "lostFromCurrent": []
+  },
+  "fleet.html": {
+   "blocks": 183,
+   "added": [],
+   "removed": [],
+   "sharedWithCurrent": 121,
+   "lostFromCurrent": []
+  },
+  "index.html": {
+   "blocks": 185,
+   "added": [],
+   "removed": [],
+   "sharedWithCurrent": 116,
+   "lostFromCurrent": []
+  },
+  "network.html": {
+   "blocks": 212,
+   "added": [],
+   "removed": [],
+   "sharedWithCurrent": 131,
+   "lostFromCurrent": []
+  },
+  "news-20260401.html": {
+   "blocks": 118,
+   "added": [],
+   "removed": [],
+   "sharedWithCurrent": 74,
+   "lostFromCurrent": []
+  },
+  "news-20260515.html": {
+   "blocks": 117,
+   "added": [],
+   "removed": [],
+   "sharedWithCurrent": 73,
+   "lostFromCurrent": []
+  },
+  "news-20260620.html": {
+   "blocks": 117,
+   "added": [],
+   "removed": [],
+   "sharedWithCurrent": 72,
+   "lostFromCurrent": []
+  },
+  "news.html": {
+   "blocks": 110,
+   "added": [],
+   "removed": [],
+   "sharedWithCurrent": 68,
+   "lostFromCurrent": []
+  },
+  "privacy.html": {
+   "blocks": 252,
+   "added": [],
+   "removed": [],
+   "sharedWithCurrent": 191,
+   "lostFromCurrent": []
+  },
+  "reasons.html": {
+   "blocks": 153,
+   "added": [],
+   "removed": [],
+   "sharedWithCurrent": 94,
+   "lostFromCurrent": []
+  },
+  "receiving.html": {
+   "blocks": 170,
+   "added": [],
+   "removed": [],
+   "sharedWithCurrent": 118,
+   "lostFromCurrent": []
+  },
+  "recruit-entry.html": {
+   "blocks": 185,
+   "added": [],
+   "removed": [],
+   "sharedWithCurrent": 138,
+   "lostFromCurrent": []
+  },
+  "recruit-requirements.html": {
+   "blocks": 194,
+   "added": [],
+   "removed": [],
+   "sharedWithCurrent": 113,
+   "lostFromCurrent": []
+  },
+  "recruit.html": {
+   "blocks": 181,
+   "added": [],
+   "removed": [],
+   "sharedWithCurrent": 109,
+   "lostFromCurrent": []
+  },
+  "safety.html": {
+   "blocks": 208,
+   "added": [],
+   "removed": [
+    "車両の日常点検・定期点検"
+   ],
+   "sharedWithCurrent": 132,
+   "lostFromCurrent": []
+  },
+  "sitemap.html": {
+   "blocks": 198,
+   "added": [],
+   "removed": [],
+   "sharedWithCurrent": 117,
+   "lostFromCurrent": []
+  },
+  "sitepolicy.html": {
+   "blocks": 175,
+   "added": [],
+   "removed": [],
+   "sharedWithCurrent": 119,
+   "lostFromCurrent": []
+  },
+  "terms.html": {
+   "blocks": 140,
+   "added": [],
+   "removed": [],
+   "sharedWithCurrent": 88,
+   "lostFromCurrent": []
+  }
+ },
+ "greeting": {
+  "found": true,
+  "sameAsCurrent": false,
+  "chars": 622
+ }
+}

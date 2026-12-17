@@ -1,0 +1,8 @@
+contact pc n=32 docH(med,q1,q3,n)=(2933, 2355, 3793, 32) screens=3.3 band=(280, 222, 400, 13) pW=(838, 400, 1050, 30) ctaBeforeFooter=13/32 pagetop=4/32 formY=(527, 334, 1111, 25) formY/vh=0.59 inputs=(12, 6, 19, 25) telBeforeForm=5/21
+contact sp n=32 docH(med,q1,q3,n)=(3108, 2420, 4613, 32) screens=3.7 band=(132, 117, 225, 16) pW=(345, 308, 351, 30) ctaBeforeFooter=13/32 pagetop=4/32 formY=(461, 274, 796, 25) formY/vh=0.55 inputs=(12, 6, 19, 25) telBeforeForm=8/22
+news pc n=24 docH(med,q1,q3,n)=(2591, 2124, 4176, 24) screens=2.9 band=(306, 222, 400, 10) pW=(904, 340, 1150, 20) ctaBeforeFooter=7/24 pagetop=3/24
+news sp n=24 docH(med,q1,q3,n)=(3494, 2289, 4610, 24) screens=4.1 band=(212, 129, 544, 14) pW=(346, 306, 360, 20) ctaBeforeFooter=8/24 pagetop=3/24
+privacy pc n=27 docH(med,q1,q3,n)=(3930, 2909, 5536, 27) screens=4.4 band=(250, 179, 300, 11) pW=(1000, 760, 1152, 27) ctaBeforeFooter=4/27 pagetop=4/27
+privacy sp n=27 docH(med,q1,q3,n)=(5136, 3230, 7894, 27) screens=6.1 band=(154, 114, 281, 14) pW=(348, 322, 358, 27) ctaBeforeFooter=4/27 pagetop=4/27
+sitemap pc n=14 docH(med,q1,q3,n)=(3800, 2624, 4799, 14) screens=4.2 band=(154, 128, 179, 2) pW=(362, 259, 760, 11) ctaBeforeFooter=12/14 pagetop=2/14
+sitemap sp n=14 docH(med,q1,q3,n)=(4662, 3038, 5780, 14) screens=5.5 band=(114, 113, 281, 4) pW=(345, 105, 350, 11) ctaBeforeFooter=11/14 pagetop=2/14

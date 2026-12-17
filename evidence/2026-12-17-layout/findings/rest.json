@@ -1,0 +1,122 @@
+[
+ {
+  "id": "rest-01",
+  "page": "contact",
+  "section": "ct-tel-sec (お電話でのお問い合わせ) before ct-form-sec (フォームでのお問い合わせ)",
+  "kind": "order",
+  "severity": "medium",
+  "issue": "The form starts too far down, mainly on a phone. The three depot phone cards come first and fill 1,191 px on a phone (737 px at 1440), so the form heading is at y 1,662 on a 390 phone (2.0 screens) and y 1,365 at 1440 (1.5 screens). Real Japanese contact pages start the form within the first screen. The phone section is useful, but putting it first is a minority choice.",
+  "evidence": "Reference contact pages (my capture of 32 sites from the refs list, refs/_rest/rest-outlines.json; stats in findings/rest-ref-stats.txt): form top median 527 px at 1440 (q1 334, q3 1,111) and 461 px at 390 (q1 274, q3 796). Phone numbers in the body above the form: 5 of 21 at 1440, 8 of 22 at 390. Examples with the form first: nomura-unso /contact/ (form at 334), kensei-unyu (512), sankyo-unyu (527), niigata-unyu (838). Ours (draft6): form at 1,365 px at 1440 and 1,742 px at 390, past q3 on both, far past it on a phone.",
+  "fix": "Move the form section above the phone section. No wording changes and no facts move. In contact.html, cut the whole <section class=\"section ct-tel-sec\" id=\"tel\" ...>...</section> and paste it right after the closing </section> of <section class=\"section band form-section ct-form-sec\" id=\"form\">. Keep the band on the form section, so the white form card still sits on grey, and leave the phone section white. In the page index, put the フォームでのお問い合わせ chip first and お電話でのお問い合わせ second. The form aside still shows the 本社 number beside the form (お急ぎの場合はお電話で 03-3935-7741), so a caller loses nothing. Checked in the browser: form top 1,365 -> 628 px at 1440 and 1,742 -> 550 px at 390, page height unchanged, no overflow (after-proposals/contact-proposal-1440.jpg / -390.jpg). Fallback if the owner wants phone first because 志木 drivers call for 入出庫: keep the order, but on <768 px show each depot card as a compact row (name + number + one line). That only brings the form to about 1,000 px on a phone, still above q3.",
+  "hero": false,
+  "needs_owner": true
+ },
+ {
+  "id": "rest-02",
+  "page": "recruit",
+  "section": "#related (関連ページ) after #apply (応募方法)",
+  "kind": "flow",
+  "severity": "medium",
+  "issue": "The recruit page does not end on its entry block. 応募方法 (the two エントリー buttons and the phone number) is followed by a 491 px 関連ページ section, so the last thing above the footer is fleet/network/safety/company link cards. The owner's own decision assumes the recruit pages already end on 応募方法: CLAUDE.md says the recruiting contact band went only on news-20260401 because the recruit pages already do this. recruit-requirements.html does end on 応募方法. recruit.html does not.",
+  "evidence": "Reference recruit pages put the last entry call at the very end: last CTA at 92 % of the page on nomura-unso, 93 % tsukidate-unyu, 97 % hamasho, 99 % yahagi-unyu (outlines.json ctaPctOfDoc). niigata-unyu recruit ends on a full-width エントリー band right above the footer (refs/niigata-unyu/recruit-pc-06.jpg). The summary's sub-page rule: 'requirements and entry last'. Ours: last entry button at 74 % (y 4,286 of 5,763 at 1440), then 関連ページ, then the footer.",
+  "fix": "In recruit.html, move <section class=\"section\" id=\"related\" ...> so it sits just before <section class=\"section band rec-apply\" id=\"apply\" ...>. Swap the band class so the white/grey rhythm keeps alternating: related becomes class=\"section band\", and #apply becomes class=\"section rec-apply\". .rec-apply-panel already switches to the grey fill when it is not inside .band. Same height. The page now ends on エントリー like recruit-requirements.html. Shot: after-proposals/recruit-proposal-1440.jpg.",
+  "hero": false,
+  "needs_owner": false
+ },
+ {
+  "id": "rest-03",
+  "page": "sitemap",
+  "section": "all four group sections (sm-business, company, recruit, info)",
+  "kind": "size",
+  "severity": "medium",
+  "issue": "The sitemap is long for a sitemap: 5,746 px at 1440 (6.4 screens) and 7,697 px at 390 (9.1 screens). Each group is a split-4-8, with the heading alone in the left third and two cards per row in the right two thirds, and every group alternates bands with 96 px padding. The left third sits empty for most of the page.",
+  "evidence": "Reference sitemap pages (14 sites: nittsu, fukutsu, tonami, nikkon, sbs-group, mitsui-soko, nichias, nagase, hosokawa-micron, kawada, yamazen and others; refs/_rest): height median 3,800 px at 1440 (q3 4,799) and 4,662 at 390 (q3 5,780). Ours is above q3 on both.",
+  "fix": "CSS only, no markup or wording change: @media (min-width:1100px){ .page-sitemap main .section:not(.sm-home){padding-block:56px} .page-sitemap main .section>.split-4-8{display:block} .page-sitemap main .section>.split-4-8>.sec-head{margin-bottom:24px} .page-sitemap main .section>.split-4-8>.sec-head h2{font-size:28px} .page-sitemap .lg-sm-pages{grid-template-columns:repeat(3,minmax(0,1fr))} .page-sitemap .lg-sm-page.is-wide{grid-column:auto} .page-sitemap .sm-home .lg-sm-pages{grid-template-columns:1fr} .page-sitemap .sm-home .lg-sm-page.is-wide{grid-column:1/-1} } @media (max-width:767.98px){ .page-sitemap main .section:not(.sm-home){padding-block:40px} .page-sitemap .lg-sm-sub{grid-template-columns:repeat(2,minmax(0,1fr))} }. Measured: 5,746 -> 4,739 px at 1440 (inside q3) and 7,697 -> 6,593 px at 390, no overflow (after-proposals/sitemap-proposal-1440.jpg). A phone is still about 800 px over q3. Getting all the way there would mean hiding the .lg-sm-sub anchor lists below 768 px, which is the owner's call.",
+  "hero": false,
+  "needs_owner": false
+ },
+ {
+  "id": "rest-04",
+  "page": "recruit",
+  "section": "rec-why-fig, rec-job-fig (driver, warehouse), rec-rq-fig on recruit-requirements",
+  "kind": "image",
+  "severity": "medium",
+  "issue": "The recruit pages have no pictures of people or of the real workplace. The four image slots hold an illustration of trucks under expressway signs, a Wikimedia photo of the 練馬 IC road (also used on recruit-requirements), a warehouse illustration and the step-up diagram. Job seekers judge a carrier by its people, trucks and depot, and that is what real recruit pages show first. This is the site-wide 'no own photos' gap, and it shows most on this page.",
+  "evidence": "Reference recruit pages: 'interview' (社員インタビュー) is the second most common detected section (5 of 33), and photos of staff with their own trucks or forklifts open niigata-unyu (refs/niigata-unyu/recruit-pc-01.jpg), nomura-unso (recruit-pc-03.jpg, a driver beside the company truck) and tsukidate-unyu (STAFF 社員紹介). Recruit page-top bands: still photo on 9 of 13. Ours: 0 photos of staff, depots or own trucks across recruit, recruit-requirements and recruit-entry.",
+  "fix": "No layout change is needed: the slots are already the right size (3:2, 588x392 at 1440 on recruit, 453x302 per job card, 384x256 on requirements). When the company has photos, put them in the existing <figure class=\"fig fig-3x2\"> slots: rec-why-fig = the team or a depot yard with company trucks; driver card = a driver beside a 三豊運輸 truck (replaces the 練馬 IC photo); warehouse card = staff at work inside 志木 or 入間. Keep the step-up diagram. Until then the current placement is fine. Do not add stock photos of people: they would suggest facts the site does not state.",
+  "hero": false,
+  "needs_owner": true
+ },
+ {
+  "id": "rest-05",
+  "page": "privacy",
+  "section": "lg-sec split-4-8 (all three sections); also sitepolicy, terms",
+  "kind": "position",
+  "severity": "low",
+  "issue": "Legal sections use heading-left/text-right (split-4-8), and the heading does not stay in view. On privacy the 個人情報の取扱いについて section is 4,536 px tall at 1440, but its h2 shows only at the top, so a reader 2,000 px down sees an empty left third and no section name.",
+  "evidence": "Reference privacy pages (27 sites; refs/_rest/rest-outlines.json): on about 20 of 27 every h2/h3 starts at the same left edge (tonami 195, fukutsu 120, nagase 120, niigata-unyu 240, sankyo-unyu 220, yamazen 220), and the first-screen shots of tonami, niigata-unyu, sankyo-unyu and mitutoyo (refs/_rest/*-privacy-pc-first.jpg) show one centred column with each heading above its text. Content width median 1,000 px. A separate heading column appears only next to a side nav (nittsu 976 vs 352). The text line itself is fine: ours is 792 px, about 50 characters, better for reading than the 1,000 px median. Keep the measure and fix only the empty column.",
+  "fix": "Pin the left heading while its section scrolls, the same way the site already pins .nb-side, .ns-recent and .rec-rq-side: @media (min-width:1024px){ .lg-sec .split-4-8>.sec-head{ position:sticky; top:calc(var(--hd-h-compact) + 32px); } }. .split already sets align-items:start, so this works with no markup change. Checked: no change to page height and no overflow; shot after-proposals/privacy-sticky-1440-at3200.jpg. Use the same rule on sitepolicy and terms, where sections are short and it does no harm.",
+  "hero": false,
+  "needs_owner": false
+ },
+ {
+  "id": "rest-06",
+  "page": "sitepolicy",
+  "section": "seven sections alternating white / band",
+  "kind": "spacing",
+  "severity": "low",
+  "issue": "Seven short policy sections alternate full-width grey and white bands, each with 96 px padding top and bottom. 免責事項 is 297 px tall with about 105 px of text. Six background changes in 4,900 px make a legal document look like a marketing page and add about 580 px.",
+  "evidence": "Reference policy pages read as one plain document on a single background: the first-screen shots of tonami /privacy/, niigata-unyu /privacy-policy/, sankyo-unyu /privacy-policy/ and mitutoyo /privacy (refs/_rest/*-privacy-pc-first.jpg) show white pages with headings in the flow. Alternation further down was not measured. Ours: 5,453 px at 1440, 8,189 at 390, with 6 background changes.",
+  "fix": ".page-sitepolicy main .section.band{background:none} .page-sitepolicy main .section + .section{padding-top:0}. The 96 px bottom padding then acts as the gap between sections. Do not add rules between sections: COMPONENTS.md 'Lines' forbids 1 px rules outside tables. Measured: 5,453 -> 4,877 px at 1440 and 8,189 -> 7,805 at 390. Leave privacy (3 sections) and terms (3 sections) as they are: there the alternation marks the three legal blocks and reads well.",
+  "hero": false,
+  "needs_owner": false
+ },
+ {
+  "id": "rest-07",
+  "page": "recruit",
+  "section": "rec-job > rec-up (ドライバー職のステップアップ) at <768 px",
+  "kind": "responsive",
+  "severity": "low",
+  "issue": "Three boxes nest on a phone: the grey band, a white job card (20 px padding), then the grey step-up panel (16 px padding). The step-up text is 286 px wide at 390 and 256 px at 360, about 17 characters a line, and the diagram's bars get cramped.",
+  "evidence": "Measured on draft6: .rec-job x16 w358 pad 24/20/28; .rec-up x36 w318 pad 24/16/20; text w286 at 390, w256 at 360. Reference phone layouts stack images and blocks full-width (summary: 167 full-width vs 74/142 inline on SP), and there is rarely more than one card inside a band.",
+  "fix": "@media (max-width:767.98px){ .rec-job .rec-up{ margin-inline:-20px; border-radius:0; padding-inline:20px; } }. The panel then spans the whole card and its text gets 318 px at 390.",
+  "hero": false,
+  "needs_owner": false
+ },
+ {
+  "id": "rest-08",
+  "page": "recruit",
+  "section": "rec-why-head (三豊運輸で働く理由: lead + figure)",
+  "kind": "size",
+  "severity": "low",
+  "issue": "At 1440 the left column holds the h2 and a two-line lead, 135 px tall, centred against a 426 px illustration in a 6/6 split. About 290 px of empty space sits beside the picture, so the opening of the page looks thin.",
+  "evidence": "Measured: .rec-why-head .sec-head 135 px tall, .rec-why-fig 426 px (588 px wide). Reference recruit pages that pair a lead with an image give the text the larger column or the full width (niigata-unyu MESSAGE is centred full width; refs/niigata-unyu/recruit-pc-01.jpg).",
+  "fix": "Give the text more room and the picture less: in recruit.html change <div class=\"split split-6-6 is-middle rec-why-head\"> to class=\"split split-7-5 is-middle rec-why-head\". The figure becomes about 488x325 at 1440, so the gap shrinks to about 190 px. Phones are unchanged, since split stacks below 1024. No wording change.",
+  "hero": false,
+  "needs_owner": false
+ },
+ {
+  "id": "rest-09",
+  "page": "news-20260401, news-20260515, news-20260620",
+  "section": "ns-contents (三豊運輸のご案内) band after the article",
+  "kind": "flow",
+  "severity": "low",
+  "issue": "After a short article (about 400 to 650 px of text) the page stacks three navigation blocks: the 三豊運輸のご案内 cards (438 px at 1440 / 600 at 390), the dark contact or 応募方法 band (510 / about 690) and the footer (601 / 1,196). On a phone the article is about 15 % of the page. The article itself already has 最近のお知らせ, a 関連ページ box and お知らせ一覧へ戻る.",
+  "evidence": "Reference news pages (24 sites, refs/_rest): a contact band before the footer on only 7 of 24. Page height median 2,591 px at 1440 and 3,494 at 390. Ours: 2,671 to 2,772 at 1440 (within) and 3,898 to 4,007 at 390 (above the median, below q3 4,610).",
+  "fix": "Within the standard, so optional. To make the articles lighter, drop <section class=\"section band ns-contents\"> from the three article pages only and keep it on news.html, where the list is short and the cards help. That saves 438 px at 1440 and 600 px at 390. Removing a block is the owner's call.",
+  "hero": false,
+  "needs_owner": true
+ },
+ {
+  "id": "rest-10",
+  "page": "all 13 pages in this group",
+  "section": "page-head (下層 title band), breadcrumb, page-index, section padding, footer",
+  "kind": "size",
+  "severity": "low",
+  "issue": "No fault. This entry records what was checked and stays. The title band is 280 px at 1440 and 180 to 246 px at 390 on every page. A breadcrumb sits under it, then the page-index chips. Sections have 96 px padding at 1440 and 64 px at 390. The footer is 601 px at 1440 and 1,196 px at 390.",
+  "evidence": "Title band: refs utility pages median 280 (contact), 306 (news) and 250 (privacy) at 1440; 132 to 212 at 390 (refs/_rest). Company pages median 430, q1 312, min 160 (outlines.json). Ours, 280 / 180 to 246, matches the utility-page norm and sits in the lower quartile for company/recruit. Section padding: refs median 80 / 50, ours 96 / 64, slightly airy but within the IQR. Footer: refs median 582 at 1440 (ours 601); at 390 the refs median is 737 and q3 is 1,196, ours is 1,196, at the upper edge. Breadcrumb below the band and in-page anchor chips are common on JP sub-pages.",
+  "fix": "Keep all of these. If the owner later wants a lighter phone footer: collapse the four .ft-nav columns into one accordion below 768 px, since the drawer menu already lists every page. That would bring the footer to about 750 px, near the median. Optional, shared block, the owner's call.",
+  "hero": false,
+  "needs_owner": false
+ }
+]
