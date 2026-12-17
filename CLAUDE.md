@@ -773,7 +773,7 @@ and asked for it to be checked against real Japanese corporate sites, with sever
   MATERIAL, kept out of git), three layout reviewers, a verifier (35 findings -> 11 built, 10 owner/hero items).
   Built: home order and phone order fixes, safety cards, company map, contact form first, recruit ends on 応募方法,
   7 CSS fixes. Hero: keep its size (bottom at 80-95 % of the screen) and frame. Open for him: the home 車両・設備
-  band (repeats POINT 02), news position, a photo shoot (the one real gap), the phone footer, a number above the
+  band was REMOVED on his yes (2026-12-17, `fleet-removed/`); still open: news position, a photo shoot (the one real gap), the phone footer, a number above the
   contact form on phones. Review page `evidence/2026-12-17-layout/index.html`.
 - **Next (older line, kept):** his answers to the decisions on that page (English label rule, よくあるご質問 in the phone menu, the
   spec rows moved to fleet, removed drawings, the recruit contact band, the font block), then one proposal to the
