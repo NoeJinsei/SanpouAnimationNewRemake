@@ -1,0 +1,12 @@
+import { createRequire } from 'module';
+const require = createRequire('C:/Users/RTX4070TI/Desktop/Logistics-Website-Animation/journey/verify/package.json');
+const { chromium } = require('playwright');
+const b = await chromium.launch().catch(() => chromium.launch({ channel: 'chrome' }));
+const p = await (await b.newContext({ viewport: { width: 1200, height: 900 } })).newPage();
+const errs = []; p.on('console', m => m.type() === 'error' && errs.push(m.text())); p.on('requestfailed', r => errs.push(r.url()));
+await p.goto('http://127.0.0.1:8791/evidence/2026-12-17-triple-check/index.html', { waitUntil: 'networkidle' });
+await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 800) { scrollTo(0, y); await new Promise(r => setTimeout(r, 30)); } });
+console.log('errors', errs, 'broken imgs', await p.evaluate(() => [...document.images].filter(i => !i.naturalWidth).length), 'height', await p.evaluate(() => document.body.scrollHeight));
+await p.evaluate(() => scrollTo(0, 0));
+await p.screenshot({ path: 'idx-top.png' });
+await b.close();

@@ -1,0 +1,8 @@
+[
+ {
+  "files": [
+   "receiving.html"
+  ],
+  "b": "<nav class=\"mobile-bar\" id=\"mobileBar\" aria-label=\"電話・お問い合わせ\"> <a class=\"mb-tel\" href=\"tel:+81-48-487-6181\" aria-label=\"志木営業所に電話する\"><svg class=\"ico\" viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8.6 3.75 4.75 4.6C4.75 12.6 11.4 19.25 19.4 19.25l.85-3.85-4.1-1.8-2.05 2.05c-2.6-1.15-4.6-3.15-5.75-5.75L10.4 7.85Z\"/></svg><span>電話する</span></a> <a class=\"mb-form\" href=\"contact.html#form\"><svg class=\"ico\" viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3.75 5.75h16.5v12.5H3.75Z\"/><path d=\"m3.75 6.5 8.25 6.75 8.25-6.75\"/></svg><span>お問い合わせ</span></a> </nav>"
+ }
+]

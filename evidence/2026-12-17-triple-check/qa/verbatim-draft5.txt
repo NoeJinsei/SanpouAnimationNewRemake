@@ -1,0 +1,12 @@
+DIFF  代表挨拶:
+--- current
++++ draft5
+@@ -4 +4 @@
+-輸送の安全は、すべての業務の基本です。法令を守り、乗務前後の点呼と車両の点検を欠かさず続けることで、安全で確かな輸送に努めてまいります。
++輸送の安全は、すべての業務の基本です。法令を守り、乗務前後の点呼と車両の点検を確実に行い、安全で確かな輸送に努めてまいります。
+same  個人情報保護方針: 144 blocks, 4529 chars
+same  同意文 contact: 17 blocks, 541 chars
+same  同意ラベル contact: 1 blocks, 16 chars
+same  同意文 entry: 17 blocks, 495 chars
+same  同意ラベル entry: 1 blocks, 16 chars
+differences: 1

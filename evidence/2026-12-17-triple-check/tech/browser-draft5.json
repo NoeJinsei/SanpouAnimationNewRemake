@@ -1,0 +1,3711 @@
+{
+ "404": {
+  "overflow": {
+   "320": {
+    "sw": 1928,
+    "cw": 320,
+    "bsw": 1920,
+    "wide": [
+     "IMG.page-head-art r=1928 "
+    ]
+   },
+   "390": {
+    "sw": 1928,
+    "cw": 390,
+    "bsw": 1920,
+    "wide": [
+     "IMG.page-head-art r=1928 "
+    ]
+   },
+   "768": {
+    "sw": 1928,
+    "cw": 768,
+    "bsw": 1920,
+    "wide": [
+     "IMG.page-head-art r=1928 "
+    ]
+   },
+   "1024": {
+    "sw": 1928,
+    "cw": 1024,
+    "bsw": 1920,
+    "wide": [
+     "IMG.page-head-art r=1928 "
+    ]
+   },
+   "1440": {
+    "sw": 1928,
+    "cw": 1440,
+    "bsw": 1920,
+    "wide": [
+     "IMG.page-head-art r=1928 "
+    ]
+   }
+  },
+  "console": [
+   "320 error Failed to load resource: the server responded with a status of 404 (File not found)",
+   "320 error Failed to load resource: the server responded with a status of 404 (File not found)",
+   "320 error Failed to load resource: the server responded with a status of 404 (File not found)",
+   "320 error Failed to load resource: the server responded with a status of 404 (File not found)",
+   "320 error Failed to load resource: the server responded with a status of 404 (File not found)",
+   "320 error Failed to load resource: the server responded with a status of 404 (File not found)",
+   "390 error Failed to load resource: the server responded with a status of 404 (File not found)",
+   "390 error Failed to load resource: the server responded with a status of 404 (File not found)",
+   "390 error Failed to load resource: the server responded with a status of 404 (File not found)",
+   "390 error Failed to load resource: the server responded with a status of 404 (File not found)",
+   "390 error Failed to load resource: the server responded with a status of 404 (File not found)",
+   "390 error Failed to load resource: the server responded with a status of 404 (File not found)",
+   "768 error Failed to load resource: the server responded with a status of 404 (File not found)",
+   "768 error Failed to load resource: the server responded with a status of 404 (File not found)",
+   "768 error Failed to load resource: the server responded with a status of 404 (File not found)",
+   "768 error Failed to load resource: the server responded with a status of 404 (File not found)",
+   "768 error Failed to load resource: the server responded with a status of 404 (File not found)",
+   "768 error Failed to load resource: the server responded with a status of 404 (File not found)",
+   "1024 error Failed to load resource: the server responded with a status of 404 (File not found)",
+   "1024 error Failed to load resource: the server responded with a status of 404 (File not found)",
+   "1024 error Failed to load resource: the server responded with a status of 404 (File not found)",
+   "1024 error Failed to load resource: the server responded with a status of 404 (File not found)",
+   "1024 error Failed to load resource: the server responded with a status of 404 (File not found)",
+   "1024 error Failed to load resource: the server responded with a status of 404 (File not found)",
+   "1440 error Failed to load resource: the server responded with a status of 404 (File not found)",
+   "1440 error Failed to load resource: the server responded with a status of 404 (File not found)",
+   "1440 error Failed to load resource: the server responded with a status of 404 (File not found)",
+   "1440 error Failed to load resource: the server responded with a status of 404 (File not found)",
+   "1440 error Failed to load resource: the server responded with a status of 404 (File not found)",
+   "1440 error Failed to load resource: the server responded with a status of 404 (File not found)"
+  ],
+  "failed": [
+   "404 http://127.0.0.1:8791/assets/fonts/fonts.css",
+   "http://127.0.0.1:8791/assets/fonts/fonts.css",
+   "404 http://127.0.0.1:8791/assets/css/site.css",
+   "http://127.0.0.1:8791/assets/css/site.css",
+   "404 http://127.0.0.1:8791/assets/img/head-skyline-1920.jpg",
+   "404 http://127.0.0.1:8791/assets/brand/logo-96.png",
+   "404 http://127.0.0.1:8791/assets/brand/pmark-white.png",
+   "404 http://127.0.0.1:8791/assets/js/site.js",
+   "http://127.0.0.1:8791/assets/js/site.js",
+   "404 http://127.0.0.1:8791/assets/fonts/fonts.css",
+   "http://127.0.0.1:8791/assets/fonts/fonts.css",
+   "404 http://127.0.0.1:8791/assets/css/site.css",
+   "http://127.0.0.1:8791/assets/css/site.css",
+   "404 http://127.0.0.1:8791/assets/img/head-skyline-1920.jpg",
+   "404 http://127.0.0.1:8791/assets/brand/pmark-white.png",
+   "404 http://127.0.0.1:8791/assets/brand/logo-96.png",
+   "404 http://127.0.0.1:8791/assets/js/site.js",
+   "http://127.0.0.1:8791/assets/js/site.js",
+   "404 http://127.0.0.1:8791/assets/fonts/fonts.css",
+   "http://127.0.0.1:8791/assets/fonts/fonts.css",
+   "404 http://127.0.0.1:8791/assets/css/site.css",
+   "http://127.0.0.1:8791/assets/css/site.css",
+   "404 http://127.0.0.1:8791/assets/img/head-skyline-1920.jpg",
+   "404 http://127.0.0.1:8791/assets/brand/logo-96.png",
+   "404 http://127.0.0.1:8791/assets/brand/pmark-white.png",
+   "404 http://127.0.0.1:8791/assets/js/site.js",
+   "http://127.0.0.1:8791/assets/js/site.js",
+   "404 http://127.0.0.1:8791/assets/fonts/fonts.css",
+   "http://127.0.0.1:8791/assets/fonts/fonts.css",
+   "404 http://127.0.0.1:8791/assets/css/site.css",
+   "http://127.0.0.1:8791/assets/css/site.css",
+   "404 http://127.0.0.1:8791/assets/img/head-skyline-1920.jpg",
+   "404 http://127.0.0.1:8791/assets/brand/pmark-white.png",
+   "404 http://127.0.0.1:8791/assets/brand/logo-96.png",
+   "404 http://127.0.0.1:8791/assets/js/site.js",
+   "http://127.0.0.1:8791/assets/js/site.js",
+   "404 http://127.0.0.1:8791/assets/fonts/fonts.css",
+   "http://127.0.0.1:8791/assets/fonts/fonts.css",
+   "404 http://127.0.0.1:8791/assets/brand/logo-96.png",
+   "404 http://127.0.0.1:8791/assets/css/site.css",
+   "http://127.0.0.1:8791/assets/css/site.css",
+   "404 http://127.0.0.1:8791/assets/brand/pmark-white.png",
+   "404 http://127.0.0.1:8791/assets/img/head-skyline-1920.jpg",
+   "404 http://127.0.0.1:8791/assets/js/site.js",
+   "http://127.0.0.1:8791/assets/js/site.js"
+  ],
+  "dom": {
+   "bc": [
+    "ホーム",
+    "ページが見つかりません"
+   ],
+   "bch": [
+    "/"
+   ],
+   "ld": [],
+   "lang": "ja",
+   "imgs": [
+    {
+     "src": "/assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 0,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "/assets/img/head-skyline-1920.jpg",
+     "alt": "",
+     "nat": 0,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "/assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 0,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "/assets/brand/pmark-white.png",
+     "alt": "",
+     "nat": 0,
+     "role": null,
+     "hid": null
+    }
+   ],
+   "brokenImg": [
+    {
+     "src": "/assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 0,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "/assets/img/head-skyline-1920.jpg",
+     "alt": "",
+     "nat": 0,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "/assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 0,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "/assets/brand/pmark-white.png",
+     "alt": "",
+     "nat": 0,
+     "role": null,
+     "hid": null
+    }
+   ],
+   "title": "ページが見つかりません｜有限会社三豊運輸",
+   "desc": "お探しのページは見つかりませんでした。有限会社三豊運輸のトップページ、サイトマップ、主なページへのリンクと、お電話でのお問い合わせ先をご案内します。",
+   "robots": "noindex",
+   "h1": [
+    "ページが見つかりません"
+   ],
+   "skip": "<a class=\"skip-link\" href=\"#main\">本文へスキップ</a>",
+   "main": 1,
+   "mainId": "main",
+   "anchors": [],
+   "ext": [],
+   "emptyLinks": [],
+   "emptyBtn": [],
+   "dupLandmarks": [
+    "グローバルナビゲーション",
+    "サイト内のページ",
+    "パンくずリスト",
+    "フッターメニュー",
+    "電話・お問い合わせ"
+   ],
+   "tel": [
+    "tel:+81-3-3935-7741 | 電話 03-3935-7741",
+    "tel:+81-3-3935-7741 | 電話をかける（03-3935-7741）",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-48-487-6181 | 048-487-6181",
+    "tel:+81-4-2968-4488 | 04-2968-4488",
+    "tel:+81-3-3935-7741 | 電話する"
+   ],
+   "hidden": [
+    "BUTTON.hd-menu disp=none"
+   ],
+   "tables": [],
+   "vp": "width=device-width, initial-scale=1",
+   "tc": "#101f36"
+  }
+ },
+ "index": {
+  "overflow": {
+   "320": {
+    "sw": 320,
+    "cw": 320,
+    "bsw": 320,
+    "wide": [
+     "DIV.sjx-stage r=906 Sanpou物流センター010203Sanpou三豊運輸Sa",
+     "DIV. r=906 Sanpou物流センター010203Sanpou三豊運輸Sa",
+     "DIV. r=906 Sanpou物流センター010203Sanpou三豊運輸Sa",
+     "DIV. r=906 ",
+     "DIV. r=906 "
+    ]
+   },
+   "390": {
+    "sw": 390,
+    "cw": 390,
+    "bsw": 390,
+    "wide": [
+     "DIV.sjx-stage r=941 Sanpou物流センター010203Sanpou三豊運輸Sa",
+     "DIV. r=941 Sanpou物流センター010203Sanpou三豊運輸Sa",
+     "DIV. r=941 Sanpou物流センター010203Sanpou三豊運輸Sa",
+     "DIV. r=941 ",
+     "DIV. r=941 "
+    ]
+   },
+   "768": {
+    "sw": 768,
+    "cw": 768,
+    "bsw": 768,
+    "wide": [
+     "DIV.sjx-stage r=1157 Sanpou物流センター010203Sanpou三豊運輸Sa",
+     "DIV. r=1157 Sanpou物流センター010203Sanpou三豊運輸Sa",
+     "DIV. r=1157 Sanpou物流センター010203Sanpou三豊運輸Sa",
+     "DIV. r=1157 ",
+     "DIV. r=1157 "
+    ]
+   },
+   "1024": {
+    "sw": 1024,
+    "cw": 1024,
+    "bsw": 1024,
+    "wide": [
+     "DIV.sjx-stage r=1272 Sanpou物流センター010203Sanpou三豊運輸Sa",
+     "DIV. r=1272 Sanpou物流センター010203Sanpou三豊運輸Sa",
+     "DIV. r=1272 Sanpou物流センター010203Sanpou三豊運輸Sa",
+     "DIV. r=1272 ",
+     "DIV. r=1272 "
+    ]
+   },
+   "1440": {
+    "sw": 1440,
+    "cw": 1440,
+    "bsw": 1440,
+    "wide": [
+     "g.[object SVGAnimatedString] r=1513 ",
+     "circle.[object SVGAnimatedString] r=1513 ",
+     "g.[object SVGAnimatedString] r=3918 ",
+     "path.[object SVGAnimatedString] r=3918 ",
+     "g.[object SVGAnimatedString] r=1677 "
+    ]
+   }
+  },
+  "console": [],
+  "failed": [],
+  "dom": {
+   "bc": [],
+   "bch": [],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@graph": [
+      {
+       "@type": "WebSite",
+       "@id": "https://{{DOMAIN}}/#website",
+       "url": "https://{{DOMAIN}}/",
+       "name": "有限会社三豊運輸",
+       "alternateName": "三豊運輸",
+       "inLanguage": "ja",
+       "publisher": {
+        "@id": "https://{{DOMAIN}}/#org"
+       }
+      },
+      {
+       "@type": "Organization",
+       "@id": "https://{{DOMAIN}}/#org",
+       "name": "有限会社三豊運輸",
+       "alternateName": "三豊運輸",
+       "url": "https://{{DOMAIN}}/",
+       "logo": "https://{{DOMAIN}}/assets/brand/logo.png",
+       "telephone": "+81-3-3935-7741",
+       "faxNumber": "+81-3-3935-7544",
+       "address": {
+        "@type": "PostalAddress",
+        "postalCode": "175-0083",
+        "addressRegion": "東京都",
+        "addressLocality": "板橋区",
+        "streetAddress": "徳丸3-35-9",
+        "addressCountry": "JP"
+       },
+       "location": [
+        {
+         "@type": "Place",
+         "name": "志木営業所",
+         "telephone": "+81-48-487-6181",
+         "address": {
+          "@type": "PostalAddress",
+          "postalCode": "353-0001",
+          "addressRegion": "埼玉県",
+          "addressLocality": "志木市",
+          "streetAddress": "上宗岡2-11-30",
+          "addressCountry": "JP"
+         }
+        },
+        {
+         "@type": "Place",
+         "name": "入間営業所",
+         "telephone": "+81-4-2968-4488",
+         "address": {
+          "@type": "PostalAddress",
+          "postalCode": "358-0045",
+          "addressRegion": "埼玉県",
+          "addressLocality": "入間市",
+          "streetAddress": "寺竹1192-1",
+          "addressCountry": "JP"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "lang": "ja",
+   "imgs": [
+    {
+     "src": "assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 96,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/art-transport-960.jpg",
+     "alt": "高速道路の案内標識の下を走る三豊運輸のトラック（イラスト）",
+     "nat": 282,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/art-warehouse-960.jpg",
+     "alt": "倉庫の搬入口に着いたトラック（イラスト）",
+     "nat": 282,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/art-processing-960.jpg",
+     "alt": "倉庫の前に止まるトラックと荷物（イラスト）",
+     "nat": 282,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/art-loading-bay-960.jpg",
+     "alt": "倉庫の荷捌き場に並ぶトラック（イラスト）",
+     "nat": 282,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/art-itabashi-exit-960.jpg",
+     "alt": "",
+     "nat": 0,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/art-office-800.jpg",
+     "alt": "",
+     "nat": 0,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 96,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/brand/pmark-white.png",
+     "alt": "",
+     "nat": 200,
+     "role": null,
+     "hid": null
+    }
+   ],
+   "brokenImg": [
+    {
+     "src": "assets/img/art-itabashi-exit-960.jpg",
+     "alt": "",
+     "nat": 0,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/art-office-800.jpg",
+     "alt": "",
+     "nat": 0,
+     "role": null,
+     "hid": null
+    }
+   ],
+   "title": "有限会社三豊運輸｜東京・板橋の運送・倉庫保管",
+   "desc": "有限会社三豊運輸は、輸送と倉庫保管をお引き受けする運送会社です。本社（板橋）・志木営業所・入間営業所の3拠点と32台の自社車両で、関東1都6県と新潟県新潟市方面に対応しています。",
+   "ogt": "有限会社三豊運輸｜東京・板橋の運送・倉庫保管",
+   "ogd": "輸送と倉庫保管をお引き受けする運送会社です。本社（板橋）・志木営業所・入間営業所の3拠点と32台の自社車両で、関東1都6県と新潟県新潟市方面に対応しています。",
+   "ogu": "https://{{DOMAIN}}/",
+   "ogi": "https://{{DOMAIN}}/assets/img/og-image.jpg",
+   "ogia": "高速道路の案内標識の下を走る三豊運輸のトラック（イラスト）",
+   "robots": "noindex",
+   "canon": "https://{{domain}}/",
+   "h1": [
+    "関東1都6県と新潟市方面へ、板橋からお届けします。"
+   ],
+   "skip": "<a class=\"skip-link\" href=\"#main\">本文へスキップ</a>",
+   "main": 1,
+   "mainId": "main",
+   "anchors": [],
+   "ext": [],
+   "emptyLinks": [],
+   "emptyBtn": [],
+   "dupLandmarks": [
+    "グローバルナビゲーション",
+    "サイト内のページ",
+    "フッターメニュー",
+    "電話・お問い合わせ"
+   ],
+   "tel": [
+    "tel:+81-3-3935-7741 | 電話 03-3935-7741",
+    "tel:+81-3-3935-7741 | 電話をかける（03-3935-7741）",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-48-487-6181 | 048-487-6181",
+    "tel:+81-4-2968-4488 | 04-2968-4488",
+    "tel:+81-3-3935-7741 | 電話する"
+   ],
+   "hidden": [
+    "A.hd-menu disp=none"
+   ],
+   "tables": [],
+   "vp": "width=device-width, initial-scale=1",
+   "tc": "#101f36"
+  }
+ },
+ "business": {
+  "overflow": {
+   "320": {
+    "sw": 320,
+    "cw": 320,
+    "bsw": 320,
+    "wide": []
+   },
+   "390": {
+    "sw": 390,
+    "cw": 390,
+    "bsw": 390,
+    "wide": []
+   },
+   "768": {
+    "sw": 768,
+    "cw": 768,
+    "bsw": 768,
+    "wide": []
+   },
+   "1024": {
+    "sw": 1024,
+    "cw": 1024,
+    "bsw": 1024,
+    "wide": []
+   },
+   "1440": {
+    "sw": 1440,
+    "cw": 1440,
+    "bsw": 1440,
+    "wide": []
+   }
+  },
+  "console": [],
+  "failed": [],
+  "dom": {
+   "bc": [
+    "ホーム",
+    "事業内容"
+   ],
+   "bch": [
+    "index.html"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "ホーム",
+       "item": "https://{{DOMAIN}}/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "事業内容",
+       "item": "https://{{DOMAIN}}/business.html"
+      }
+     ]
+    }
+   ],
+   "lang": "ja",
+   "imgs": [
+    {
+     "src": "assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 96,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/head-skyline-1920.jpg",
+     "alt": "",
+     "nat": 1920,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/art-transport-960.jpg",
+     "alt": "",
+     "nat": 587,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/art-warehouse-960.jpg",
+     "alt": "",
+     "nat": 587,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/art-processing-960.jpg",
+     "alt": "",
+     "nat": 587,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/art-loading-bay-960.jpg",
+     "alt": "",
+     "nat": 587,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 96,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/brand/pmark-white.png",
+     "alt": "",
+     "nat": 200,
+     "role": null,
+     "hid": null
+    }
+   ],
+   "brokenImg": [],
+   "title": "事業内容｜輸送・倉庫保管・流通加工・3PL｜有限会社三豊運輸",
+   "desc": "有限会社三豊運輸の事業内容です。関東1都6県と新潟県新潟市方面への輸送・配送のほか、倉庫保管、流通加工、3PL（物流業務の一括受託）をお引き受けしています。ご依頼の流れと、よくあるご質問も掲載しています。",
+   "ogt": "事業内容｜輸送・倉庫保管・流通加工・3PL｜有限会社三豊運輸",
+   "ogd": "輸送・配送、倉庫保管、流通加工、3PL（物流業務の一括受託）をご案内します。",
+   "ogu": "https://{{DOMAIN}}/business.html",
+   "ogi": "https://{{DOMAIN}}/assets/img/og-image.jpg",
+   "ogia": "高速道路の案内標識の下を走る三豊運輸のトラック（イラスト）",
+   "robots": "noindex",
+   "canon": "https://{{domain}}/business.html",
+   "h1": [
+    "事業内容"
+   ],
+   "skip": "<a class=\"skip-link\" href=\"#main\">本文へスキップ</a>",
+   "main": 1,
+   "mainId": "main",
+   "anchors": [],
+   "ext": [],
+   "emptyLinks": [],
+   "emptyBtn": [],
+   "dupLandmarks": [
+    "グローバルナビゲーション",
+    "サイト内のページ",
+    "パンくずリスト",
+    "このページの内容",
+    "フッターメニュー",
+    "電話・お問い合わせ"
+   ],
+   "tel": [
+    "tel:+81-3-3935-7741 | 電話 03-3935-7741",
+    "tel:+81-3-3935-7741 | 電話をかける（03-3935-7741）",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-48-487-6181 | 048-487-6181",
+    "tel:+81-4-2968-4488 | 04-2968-4488",
+    "tel:+81-3-3935-7741 | 電話する"
+   ],
+   "hidden": [
+    "A.hd-menu disp=none"
+   ],
+   "tables": [],
+   "vp": "width=device-width, initial-scale=1",
+   "tc": "#101f36"
+  }
+ },
+ "reasons": {
+  "overflow": {
+   "320": {
+    "sw": 320,
+    "cw": 320,
+    "bsw": 320,
+    "wide": []
+   },
+   "390": {
+    "sw": 390,
+    "cw": 390,
+    "bsw": 390,
+    "wide": []
+   },
+   "768": {
+    "sw": 768,
+    "cw": 768,
+    "bsw": 768,
+    "wide": []
+   },
+   "1024": {
+    "sw": 1024,
+    "cw": 1024,
+    "bsw": 1024,
+    "wide": []
+   },
+   "1440": {
+    "sw": 1440,
+    "cw": 1440,
+    "bsw": 1440,
+    "wide": []
+   }
+  },
+  "console": [],
+  "failed": [],
+  "dom": {
+   "bc": [
+    "ホーム",
+    "選ばれる理由"
+   ],
+   "bch": [
+    "index.html"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "ホーム",
+       "item": "https://{{DOMAIN}}/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "選ばれる理由",
+       "item": "https://{{DOMAIN}}/reasons.html"
+      }
+     ]
+    }
+   ],
+   "lang": "ja",
+   "imgs": [
+    {
+     "src": "assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 96,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/head-skyline-1920.jpg",
+     "alt": "",
+     "nat": 1920,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/kanetsu-higashimatsuyama-960.jpg",
+     "alt": "",
+     "nat": 587,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/art-warehouse-960.jpg",
+     "alt": "倉庫の搬入口に着いたトラック（イラスト）",
+     "nat": 352,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/art-transport-960.jpg",
+     "alt": "高速道路の案内標識の下を走る三豊運輸のトラック（イラスト）",
+     "nat": 352,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/art-itabashi-exit-960.jpg",
+     "alt": "「板橋 出口」の標識と三豊運輸のトラック（イラスト）",
+     "nat": 352,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/art-loading-bay-960.jpg",
+     "alt": "倉庫の荷捌き場に並ぶトラック（イラスト）",
+     "nat": 352,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 96,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/brand/pmark-white.png",
+     "alt": "",
+     "nat": 200,
+     "role": null,
+     "hid": null
+    }
+   ],
+   "brokenImg": [],
+   "title": "選ばれる理由｜有限会社三豊運輸",
+   "desc": "有限会社三豊運輸が選ばれる理由として、印刷物・原紙の輸送と保管、32台すべてが自社車両であること、乗務前後の点呼と車両の定期点検による安全管理、保管から配送までをひとつの窓口でお引き受けする体制をご紹介します。",
+   "ogt": "選ばれる理由｜有限会社三豊運輸",
+   "ogd": "三豊運輸が選ばれる理由として、印刷物・原紙の輸送と保管、32台すべてが自社車両であること、点呼と定期点検による安全管理、保管から配送までをひとつの窓口でお引き受けする体制をご紹介します。",
+   "ogu": "https://{{DOMAIN}}/reasons.html",
+   "ogi": "https://{{DOMAIN}}/assets/img/og-image.jpg",
+   "ogia": "高速道路の案内標識の下を走る三豊運輸のトラック（イラスト）",
+   "robots": "noindex",
+   "canon": "https://{{domain}}/reasons.html",
+   "h1": [
+    "選ばれる理由"
+   ],
+   "skip": "<a class=\"skip-link\" href=\"#main\">本文へスキップ</a>",
+   "main": 1,
+   "mainId": "main",
+   "anchors": [],
+   "ext": [],
+   "emptyLinks": [],
+   "emptyBtn": [],
+   "dupLandmarks": [
+    "グローバルナビゲーション",
+    "サイト内のページ",
+    "パンくずリスト",
+    "このページの内容",
+    "フッターメニュー",
+    "電話・お問い合わせ"
+   ],
+   "tel": [
+    "tel:+81-3-3935-7741 | 電話 03-3935-7741",
+    "tel:+81-3-3935-7741 | 電話をかける（03-3935-7741）",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-48-487-6181 | 048-487-6181",
+    "tel:+81-4-2968-4488 | 04-2968-4488",
+    "tel:+81-3-3935-7741 | 電話する"
+   ],
+   "hidden": [
+    "A.hd-menu disp=none"
+   ],
+   "tables": [],
+   "vp": "width=device-width, initial-scale=1",
+   "tc": "#101f36"
+  }
+ },
+ "fleet": {
+  "overflow": {
+   "320": {
+    "sw": 320,
+    "cw": 320,
+    "bsw": 320,
+    "wide": []
+   },
+   "390": {
+    "sw": 390,
+    "cw": 390,
+    "bsw": 390,
+    "wide": []
+   },
+   "768": {
+    "sw": 768,
+    "cw": 768,
+    "bsw": 768,
+    "wide": []
+   },
+   "1024": {
+    "sw": 1024,
+    "cw": 1024,
+    "bsw": 1024,
+    "wide": []
+   },
+   "1440": {
+    "sw": 1440,
+    "cw": 1440,
+    "bsw": 1440,
+    "wide": []
+   }
+  },
+  "console": [],
+  "failed": [],
+  "dom": {
+   "bc": [
+    "ホーム",
+    "事業内容",
+    "車両・設備"
+   ],
+   "bch": [
+    "index.html",
+    "business.html"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "ホーム",
+       "item": "https://{{DOMAIN}}/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "事業内容",
+       "item": "https://{{DOMAIN}}/business.html"
+      },
+      {
+       "@type": "ListItem",
+       "position": 3,
+       "name": "車両・設備",
+       "item": "https://{{DOMAIN}}/fleet.html"
+      }
+     ]
+    }
+   ],
+   "lang": "ja",
+   "imgs": [
+    {
+     "src": "assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 96,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/head-skyline-1920.jpg",
+     "alt": "",
+     "nat": 1920,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/art-transport-960.jpg",
+     "alt": "",
+     "nat": 587,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/art-loading-bay-960.jpg",
+     "alt": "",
+     "nat": 587,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 96,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/brand/pmark-white.png",
+     "alt": "",
+     "nat": 200,
+     "role": null,
+     "hid": null
+    }
+   ],
+   "brokenImg": [],
+   "title": "車両・設備｜32台の自社車両と倉庫設備｜有限会社三豊運輸",
+   "desc": "有限会社三豊運輸の保有車両と倉庫設備のご案内です。軽1BOXから13tの大型ウイング車まで32台を自社で保有し、荷物の量や納品先の条件に合わせて車両を手配します。本社（板橋）と志木営業所の倉庫設備・荷役機器もご紹介します。",
+   "ogt": "車両・設備｜32台の自社車両と倉庫設備｜有限会社三豊運輸",
+   "ogd": "軽1BOXから13tの大型ウイング車まで32台の自社車両と、倉庫設備・荷役機器のご案内です。",
+   "ogu": "https://{{DOMAIN}}/fleet.html",
+   "ogi": "https://{{DOMAIN}}/assets/img/og-image.jpg",
+   "ogia": "高速道路の案内標識の下を走る三豊運輸のトラック（イラスト）",
+   "robots": "noindex",
+   "canon": "https://{{domain}}/fleet.html",
+   "h1": [
+    "車両・設備"
+   ],
+   "skip": "<a class=\"skip-link\" href=\"#main\">本文へスキップ</a>",
+   "main": 1,
+   "mainId": "main",
+   "anchors": [],
+   "ext": [],
+   "emptyLinks": [],
+   "emptyBtn": [],
+   "dupLandmarks": [
+    "グローバルナビゲーション",
+    "サイト内のページ",
+    "パンくずリスト",
+    "このページの内容",
+    "フッターメニュー",
+    "電話・お問い合わせ"
+   ],
+   "tel": [
+    "tel:+81-3-3935-7741 | 電話 03-3935-7741",
+    "tel:+81-3-3935-7741 | 電話をかける（03-3935-7741）",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-48-487-6181 | 048-487-6181",
+    "tel:+81-4-2968-4488 | 04-2968-4488",
+    "tel:+81-3-3935-7741 | 電話する"
+   ],
+   "hidden": [
+    "A.hd-menu disp=none",
+    "SPAN. disp=none"
+   ],
+   "tables": [
+    {
+     "cap": true,
+     "th": 5,
+     "scope": 5
+    },
+    {
+     "cap": true,
+     "th": 5,
+     "scope": 5
+    },
+    {
+     "cap": true,
+     "th": 7,
+     "scope": 7
+    }
+   ],
+   "vp": "width=device-width, initial-scale=1",
+   "tc": "#101f36"
+  }
+ },
+ "network": {
+  "overflow": {
+   "320": {
+    "sw": 320,
+    "cw": 320,
+    "bsw": 320,
+    "wide": [
+     "g.[object SVGAnimatedString] r=316 ",
+     "path.[object SVGAnimatedString] r=316 ",
+     "g.[object SVGAnimatedString] r=316 ",
+     "path.[object SVGAnimatedString] r=56 ",
+     "path.[object SVGAnimatedString] r=28 "
+    ]
+   },
+   "390": {
+    "sw": 390,
+    "cw": 390,
+    "bsw": 390,
+    "wide": [
+     "g.[object SVGAnimatedString] r=392 ",
+     "path.[object SVGAnimatedString] r=392 ",
+     "g.[object SVGAnimatedString] r=392 ",
+     "path.[object SVGAnimatedString] r=392 ",
+     "path.[object SVGAnimatedString] r=63 "
+    ]
+   },
+   "768": {
+    "sw": 768,
+    "cw": 768,
+    "bsw": 768,
+    "wide": [
+     "g.[object SVGAnimatedString] r=769 ",
+     "path.[object SVGAnimatedString] r=769 ",
+     "g.[object SVGAnimatedString] r=769 ",
+     "path.[object SVGAnimatedString] r=126 ",
+     "path.[object SVGAnimatedString] r=59 "
+    ]
+   },
+   "1024": {
+    "sw": 1024,
+    "cw": 1024,
+    "bsw": 1024,
+    "wide": [
+     "g.[object SVGAnimatedString] r=620 ",
+     "path.[object SVGAnimatedString] r=620 ",
+     "g.[object SVGAnimatedString] r=619 ",
+     "path.[object SVGAnimatedString] r=92 ",
+     "path.[object SVGAnimatedString] r=37 "
+    ]
+   },
+   "1440": {
+    "sw": 1440,
+    "cw": 1440,
+    "bsw": 1440,
+    "wide": []
+   }
+  },
+  "console": [],
+  "failed": [],
+  "dom": {
+   "bc": [
+    "ホーム",
+    "拠点・配送エリア"
+   ],
+   "bch": [
+    "index.html"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "ホーム",
+       "item": "https://{{DOMAIN}}/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "拠点・配送エリア",
+       "item": "https://{{DOMAIN}}/network.html"
+      }
+     ]
+    }
+   ],
+   "lang": "ja",
+   "imgs": [
+    {
+     "src": "assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 96,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/head-skyline-1920.jpg",
+     "alt": "",
+     "nat": 1920,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/art-itabashi-exit-960.jpg",
+     "alt": "",
+     "nat": 452,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/art-warehouse-960.jpg",
+     "alt": "",
+     "nat": 452,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/art-processing-960.jpg",
+     "alt": "",
+     "nat": 452,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 96,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/brand/pmark-white.png",
+     "alt": "",
+     "nat": 200,
+     "role": null,
+     "hid": null
+    }
+   ],
+   "brokenImg": [],
+   "title": "拠点・配送エリア｜板橋・志木・入間の3拠点｜有限会社三豊運輸",
+   "desc": "有限会社三豊運輸の拠点と配送対応エリアです。本社（板橋）・志木営業所・入間営業所の3拠点から、関東1都6県と新潟県新潟市方面への輸送を行っています。各拠点の所在地・設備・営業時間をご案内します。",
+   "ogt": "拠点・配送エリア｜板橋・志木・入間の3拠点｜有限会社三豊運輸",
+   "ogd": "板橋・志木・入間の3拠点から、関東1都6県と新潟県新潟市方面への輸送を行っています。配送対応エリアの地図と、各拠点の設備をご案内します。",
+   "ogu": "https://{{DOMAIN}}/network.html",
+   "ogi": "https://{{DOMAIN}}/assets/img/og-image.jpg",
+   "ogia": "高速道路の案内標識の下を走る三豊運輸のトラック（イラスト）",
+   "robots": "noindex",
+   "canon": "https://{{domain}}/network.html",
+   "h1": [
+    "拠点・配送エリア"
+   ],
+   "skip": "<a class=\"skip-link\" href=\"#main\">本文へスキップ</a>",
+   "main": 1,
+   "mainId": "main",
+   "anchors": [],
+   "ext": [],
+   "emptyLinks": [],
+   "emptyBtn": [],
+   "dupLandmarks": [
+    "グローバルナビゲーション",
+    "サイト内のページ",
+    "パンくずリスト",
+    "このページの内容",
+    "フッターメニュー",
+    "電話・お問い合わせ"
+   ],
+   "tel": [
+    "tel:+81-3-3935-7741 | 電話 03-3935-7741",
+    "tel:+81-3-3935-7741 | 電話をかける（03-3935-7741）",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-48-487-6181 | 048-487-6181",
+    "tel:+81-4-2968-4488 | 04-2968-4488",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-48-487-6181 | 048-487-6181",
+    "tel:+81-4-2968-4488 | 04-2968-4488",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-48-487-6181 | 048-487-6181",
+    "tel:+81-4-2968-4488 | 04-2968-4488",
+    "tel:+81-3-3935-7741 | 電話する"
+   ],
+   "hidden": [
+    "A.hd-menu disp=none",
+    "P.ai-note disp=none",
+    "BUTTON.ai-reset disp=none",
+    "DIV.cov-tab-body disp=none",
+    "DIV.cov-tab-body disp=none",
+    "DIV.cov-tab-body disp=none"
+   ],
+   "tables": [
+    {
+     "cap": true,
+     "th": 6,
+     "scope": 6
+    },
+    {
+     "cap": true,
+     "th": 9,
+     "scope": 9
+    },
+    {
+     "cap": true,
+     "th": 5,
+     "scope": 5
+    }
+   ],
+   "vp": "width=device-width, initial-scale=1",
+   "tc": "#101f36"
+  }
+ },
+ "receiving": {
+  "overflow": {
+   "320": {
+    "sw": 320,
+    "cw": 320,
+    "bsw": 320,
+    "wide": []
+   },
+   "390": {
+    "sw": 390,
+    "cw": 390,
+    "bsw": 390,
+    "wide": []
+   },
+   "768": {
+    "sw": 768,
+    "cw": 768,
+    "bsw": 768,
+    "wide": []
+   },
+   "1024": {
+    "sw": 1024,
+    "cw": 1024,
+    "bsw": 1024,
+    "wide": []
+   },
+   "1440": {
+    "sw": 1440,
+    "cw": 1440,
+    "bsw": 1440,
+    "wide": []
+   }
+  },
+  "console": [],
+  "failed": [],
+  "dom": {
+   "bc": [
+    "ホーム",
+    "拠点・配送エリア",
+    "入庫のご案内"
+   ],
+   "bch": [
+    "index.html",
+    "network.html"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "ホーム",
+       "item": "https://{{DOMAIN}}/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "拠点・配送エリア",
+       "item": "https://{{DOMAIN}}/network.html"
+      },
+      {
+       "@type": "ListItem",
+       "position": 3,
+       "name": "入庫のご案内",
+       "item": "https://{{DOMAIN}}/receiving.html"
+      }
+     ]
+    }
+   ],
+   "lang": "ja",
+   "imgs": [
+    {
+     "src": "assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 96,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/head-skyline-1920.jpg",
+     "alt": "",
+     "nat": 1920,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/route254-kamimuneoka-960.jpg",
+     "alt": "",
+     "nat": 486,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 96,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/brand/pmark-white.png",
+     "alt": "",
+     "nat": 200,
+     "role": null,
+     "hid": null
+    }
+   ],
+   "brokenImg": [],
+   "title": "入庫のご案内（志木営業所）｜有限会社三豊運輸",
+   "desc": "有限会社三豊運輸 志木営業所での入出庫のご案内です。予約枠と受付時間、昼休憩のある曜日、ご来場時のお願い、営業時間・休業日、所在地を掲載しています。ご予約は前日までに志木営業所（048-487-6181）へお電話ください。",
+   "ogt": "入庫のご案内（志木営業所）｜有限会社三豊運輸",
+   "ogd": "志木営業所での入出庫の予約と受付時間、ご来場時のお願いをご案内します。",
+   "ogu": "https://{{DOMAIN}}/receiving.html",
+   "ogi": "https://{{DOMAIN}}/assets/img/og-image.jpg",
+   "ogia": "高速道路の案内標識の下を走る三豊運輸のトラック（イラスト）",
+   "robots": "noindex",
+   "canon": "https://{{domain}}/receiving.html",
+   "h1": [
+    "入庫のご案内"
+   ],
+   "skip": "<a class=\"skip-link\" href=\"#main\">本文へスキップ</a>",
+   "main": 1,
+   "mainId": "main",
+   "anchors": [],
+   "ext": [],
+   "emptyLinks": [],
+   "emptyBtn": [],
+   "dupLandmarks": [
+    "グローバルナビゲーション",
+    "サイト内のページ",
+    "パンくずリスト",
+    "このページの内容",
+    "フッターメニュー",
+    "電話・お問い合わせ"
+   ],
+   "tel": [
+    "tel:+81-3-3935-7741 | 電話 03-3935-7741",
+    "tel:+81-3-3935-7741 | 電話をかける（03-3935-7741）",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-48-487-6181 | 電話 048-487-6181",
+    "tel:+81-48-487-6181 | 048-487-6181",
+    "tel:+81-48-487-6181 | 048-487-6181",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-48-487-6181 | 048-487-6181",
+    "tel:+81-4-2968-4488 | 04-2968-4488",
+    "tel:+81-48-487-6181 | 電話する"
+   ],
+   "hidden": [
+    "A.hd-menu disp=none",
+    "SPAN.rc-now disp=none",
+    "TABLE.ledger rc-plain disp=none"
+   ],
+   "tables": [
+    {
+     "cap": true,
+     "th": 3,
+     "scope": 3
+    },
+    {
+     "cap": true,
+     "th": 4,
+     "scope": 4
+    },
+    {
+     "cap": true,
+     "th": 6,
+     "scope": 6
+    }
+   ],
+   "vp": "width=device-width, initial-scale=1",
+   "tc": "#101f36"
+  }
+ },
+ "safety": {
+  "overflow": {
+   "320": {
+    "sw": 320,
+    "cw": 320,
+    "bsw": 320,
+    "wide": []
+   },
+   "390": {
+    "sw": 390,
+    "cw": 390,
+    "bsw": 390,
+    "wide": []
+   },
+   "768": {
+    "sw": 768,
+    "cw": 768,
+    "bsw": 768,
+    "wide": []
+   },
+   "1024": {
+    "sw": 1024,
+    "cw": 1024,
+    "bsw": 1024,
+    "wide": []
+   },
+   "1440": {
+    "sw": 1440,
+    "cw": 1440,
+    "bsw": 1440,
+    "wide": []
+   }
+  },
+  "console": [],
+  "failed": [],
+  "dom": {
+   "bc": [
+    "ホーム",
+    "会社案内",
+    "安全への取り組み"
+   ],
+   "bch": [
+    "index.html",
+    "company.html"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "ホーム",
+       "item": "https://{{DOMAIN}}/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "会社案内",
+       "item": "https://{{DOMAIN}}/company.html"
+      },
+      {
+       "@type": "ListItem",
+       "position": 3,
+       "name": "安全への取り組み",
+       "item": "https://{{DOMAIN}}/safety.html"
+      }
+     ]
+    }
+   ],
+   "lang": "ja",
+   "imgs": [
+    {
+     "src": "assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 96,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/head-skyline-1920.jpg",
+     "alt": "",
+     "nat": 1920,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 96,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/brand/pmark-white.png",
+     "alt": "",
+     "nat": 200,
+     "role": null,
+     "hid": null
+    }
+   ],
+   "brokenImg": [],
+   "title": "安全への取り組み｜点呼・点検・研修｜有限会社三豊運輸",
+   "desc": "有限会社三豊運輸の安全への取り組みです。乗務前後の対面点呼とアルコールチェック、始業前の日常点検と3か月ごとの定期点検、安全運転講習と荷扱いの社内研修、輸送の安全に関する基本的な方針をご案内します。",
+   "ogt": "安全への取り組み｜点呼・点検・研修｜有限会社三豊運輸",
+   "ogd": "点呼・健康管理、車両の点検・整備、安全教育・研修と、輸送の安全に関する基本的な方針をご案内します。",
+   "ogu": "https://{{DOMAIN}}/safety.html",
+   "ogi": "https://{{DOMAIN}}/assets/img/og-image.jpg",
+   "ogia": "高速道路の案内標識の下を走る三豊運輸のトラック（イラスト）",
+   "robots": "noindex",
+   "canon": "https://{{domain}}/safety.html",
+   "h1": [
+    "安全への取り組み"
+   ],
+   "skip": "<a class=\"skip-link\" href=\"#main\">本文へスキップ</a>",
+   "main": 1,
+   "mainId": "main",
+   "anchors": [],
+   "ext": [],
+   "emptyLinks": [],
+   "emptyBtn": [],
+   "dupLandmarks": [
+    "グローバルナビゲーション",
+    "サイト内のページ",
+    "パンくずリスト",
+    "このページの内容",
+    "フッターメニュー",
+    "電話・お問い合わせ"
+   ],
+   "tel": [
+    "tel:+81-3-3935-7741 | 電話 03-3935-7741",
+    "tel:+81-3-3935-7741 | 電話をかける（03-3935-7741）",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-48-487-6181 | 048-487-6181",
+    "tel:+81-4-2968-4488 | 04-2968-4488",
+    "tel:+81-3-3935-7741 | 電話する"
+   ],
+   "hidden": [
+    "A.hd-menu disp=none",
+    "SPAN. disp=none",
+    "DIV.sf-box sf-goals disp=none",
+    "SPAN. disp=none",
+    "DIV.sf-box sf-stats disp=none",
+    "DIV.sf-box sf-shobun disp=none",
+    "P.note sf-pub disp=none"
+   ],
+   "tables": [
+    {
+     "cap": true,
+     "th": 2,
+     "scope": 2
+    },
+    {
+     "cap": true,
+     "th": 6,
+     "scope": 6
+    },
+    {
+     "cap": true,
+     "th": 8,
+     "scope": 8
+    },
+    {
+     "cap": true,
+     "th": 5,
+     "scope": 5
+    },
+    {
+     "cap": true,
+     "th": 6,
+     "scope": 6
+    }
+   ],
+   "vp": "width=device-width, initial-scale=1",
+   "tc": "#101f36"
+  }
+ },
+ "company": {
+  "overflow": {
+   "320": {
+    "sw": 320,
+    "cw": 320,
+    "bsw": 320,
+    "wide": [
+     "g.[object SVGAnimatedString] r=482 ",
+     "path.[object SVGAnimatedString] r=482 ",
+     "g.[object SVGAnimatedString] r=481 ",
+     "path.[object SVGAnimatedString] r=481 ",
+     "path.[object SVGAnimatedString] r=385 "
+    ]
+   },
+   "390": {
+    "sw": 390,
+    "cw": 390,
+    "bsw": 390,
+    "wide": [
+     "g.[object SVGAnimatedString] r=599 ",
+     "path.[object SVGAnimatedString] r=599 ",
+     "g.[object SVGAnimatedString] r=599 ",
+     "path.[object SVGAnimatedString] r=599 ",
+     "path.[object SVGAnimatedString] r=395 "
+    ]
+   },
+   "768": {
+    "sw": 768,
+    "cw": 768,
+    "bsw": 768,
+    "wide": [
+     "g.[object SVGAnimatedString] r=1217 ",
+     "path.[object SVGAnimatedString] r=1217 ",
+     "g.[object SVGAnimatedString] r=1215 ",
+     "path.[object SVGAnimatedString] r=1215 ",
+     "path.[object SVGAnimatedString] r=795 "
+    ]
+   },
+   "1024": {
+    "sw": 1024,
+    "cw": 1024,
+    "bsw": 1024,
+    "wide": [
+     "g.[object SVGAnimatedString] r=1306 ",
+     "path.[object SVGAnimatedString] r=1306 ",
+     "g.[object SVGAnimatedString] r=1305 ",
+     "path.[object SVGAnimatedString] r=1305 ",
+     "path.[object SVGAnimatedString] r=1031 "
+    ]
+   },
+   "1440": {
+    "sw": 1440,
+    "cw": 1440,
+    "bsw": 1440,
+    "wide": [
+     "g.[object SVGAnimatedString] r=1702 ",
+     "path.[object SVGAnimatedString] r=1702 ",
+     "g.[object SVGAnimatedString] r=1701 ",
+     "path.[object SVGAnimatedString] r=1701 ",
+     "path.[object SVGAnimatedString] r=1499 "
+    ]
+   }
+  },
+  "console": [],
+  "failed": [],
+  "dom": {
+   "bc": [
+    "ホーム",
+    "会社案内"
+   ],
+   "bch": [
+    "index.html"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "ホーム",
+       "item": "https://{{DOMAIN}}/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "会社案内",
+       "item": "https://{{DOMAIN}}/company.html"
+      }
+     ]
+    }
+   ],
+   "lang": "ja",
+   "imgs": [
+    {
+     "src": "assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 96,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/head-skyline-1920.jpg",
+     "alt": "",
+     "nat": 1920,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/art-office-800.jpg",
+     "alt": "",
+     "nat": 360,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/brand/pmark.png",
+     "alt": "プライバシーマーク",
+     "nat": 200,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 96,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/brand/pmark-white.png",
+     "alt": "",
+     "nat": 200,
+     "role": null,
+     "hid": null
+    }
+   ],
+   "brokenImg": [],
+   "title": "会社案内｜東京都板橋区の運送会社｜有限会社三豊運輸",
+   "desc": "有限会社三豊運輸の会社案内です。東京都板橋区に本社を置き、関東1都6県と新潟県新潟市方面への輸送と倉庫保管を行っています。代表挨拶、会社概要、沿革、拠点一覧、本社へのアクセスをご案内します。",
+   "ogt": "会社案内｜東京都板橋区の運送会社｜有限会社三豊運輸",
+   "ogd": "代表挨拶、会社概要、沿革、拠点一覧、本社へのアクセスをご案内します。",
+   "ogu": "https://{{DOMAIN}}/company.html",
+   "ogi": "https://{{DOMAIN}}/assets/img/og-image.jpg",
+   "ogia": "高速道路の案内標識の下を走る三豊運輸のトラック（イラスト）",
+   "robots": "noindex",
+   "canon": "https://{{domain}}/company.html",
+   "h1": [
+    "会社案内"
+   ],
+   "skip": "<a class=\"skip-link\" href=\"#main\">本文へスキップ</a>",
+   "main": 1,
+   "mainId": "main",
+   "anchors": [],
+   "ext": [],
+   "emptyLinks": [],
+   "emptyBtn": [],
+   "dupLandmarks": [
+    "グローバルナビゲーション",
+    "サイト内のページ",
+    "パンくずリスト",
+    "このページの内容",
+    "フッターメニュー",
+    "電話・お問い合わせ"
+   ],
+   "tel": [
+    "tel:+81-3-3935-7741 | 電話 03-3935-7741",
+    "tel:+81-3-3935-7741 | 電話をかける（03-3935-7741）",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-48-487-6181 | 048-487-6181",
+    "tel:+81-4-2968-4488 | 04-2968-4488",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-48-487-6181 | 048-487-6181",
+    "tel:+81-4-2968-4488 | 04-2968-4488",
+    "tel:+81-3-3935-7741 | 電話する"
+   ],
+   "hidden": [
+    "A.hd-menu disp=none"
+   ],
+   "tables": [
+    {
+     "cap": true,
+     "th": 15,
+     "scope": 15
+    },
+    {
+     "cap": true,
+     "th": 7,
+     "scope": 7
+    },
+    {
+     "cap": true,
+     "th": 2,
+     "scope": 2
+    }
+   ],
+   "vp": "width=device-width, initial-scale=1",
+   "tc": "#101f36"
+  }
+ },
+ "terms": {
+  "overflow": {
+   "320": {
+    "sw": 320,
+    "cw": 320,
+    "bsw": 320,
+    "wide": []
+   },
+   "390": {
+    "sw": 390,
+    "cw": 390,
+    "bsw": 390,
+    "wide": []
+   },
+   "768": {
+    "sw": 768,
+    "cw": 768,
+    "bsw": 768,
+    "wide": []
+   },
+   "1024": {
+    "sw": 1024,
+    "cw": 1024,
+    "bsw": 1024,
+    "wide": []
+   },
+   "1440": {
+    "sw": 1440,
+    "cw": 1440,
+    "bsw": 1440,
+    "wide": []
+   }
+  },
+  "console": [],
+  "failed": [],
+  "dom": {
+   "bc": [
+    "ホーム",
+    "会社案内",
+    "運送約款・掲示事項"
+   ],
+   "bch": [
+    "index.html",
+    "company.html"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "ホーム",
+       "item": "https://{{DOMAIN}}/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "会社案内",
+       "item": "https://{{DOMAIN}}/company.html"
+      },
+      {
+       "@type": "ListItem",
+       "position": 3,
+       "name": "運送約款・掲示事項",
+       "item": "https://{{DOMAIN}}/terms.html"
+      }
+     ]
+    }
+   ],
+   "lang": "ja",
+   "imgs": [
+    {
+     "src": "assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 96,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/head-skyline-1920.jpg",
+     "alt": "",
+     "nat": 1920,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 96,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/brand/pmark-white.png",
+     "alt": "",
+     "nat": 200,
+     "role": null,
+     "hid": null
+    }
+   ],
+   "brokenImg": [],
+   "title": "運送約款・掲示事項｜有限会社三豊運輸",
+   "desc": "有限会社三豊運輸の運送約款・掲示事項です。貨物自動車運送事業法および倉庫業法に基づき、使用している約款、受付日時、倉庫の営業時間・休業日などを掲載しています。",
+   "ogt": "運送約款・掲示事項｜有限会社三豊運輸",
+   "ogd": "貨物自動車運送事業法および倉庫業法に基づく掲示事項を掲載しています。",
+   "ogu": "https://{{DOMAIN}}/terms.html",
+   "ogi": "https://{{DOMAIN}}/assets/img/og-image.jpg",
+   "ogia": "高速道路の案内標識の下を走る三豊運輸のトラック（イラスト）",
+   "robots": "noindex",
+   "canon": "https://{{domain}}/terms.html",
+   "h1": [
+    "運送約款・掲示事項"
+   ],
+   "skip": "<a class=\"skip-link\" href=\"#main\">本文へスキップ</a>",
+   "main": 1,
+   "mainId": "main",
+   "anchors": [],
+   "ext": [],
+   "emptyLinks": [],
+   "emptyBtn": [],
+   "dupLandmarks": [
+    "グローバルナビゲーション",
+    "サイト内のページ",
+    "パンくずリスト",
+    "このページの内容",
+    "フッターメニュー",
+    "電話・お問い合わせ"
+   ],
+   "tel": [
+    "tel:+81-3-3935-7741 | 電話 03-3935-7741",
+    "tel:+81-3-3935-7741 | 電話をかける（03-3935-7741）",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-48-487-6181 | 048-487-6181",
+    "tel:+81-4-2968-4488 | 04-2968-4488",
+    "tel:+81-3-3935-7741 | 電話する"
+   ],
+   "hidden": [
+    "A.hd-menu disp=none"
+   ],
+   "tables": [
+    {
+     "cap": true,
+     "th": 3,
+     "scope": 3
+    },
+    {
+     "cap": true,
+     "th": 4,
+     "scope": 4
+    }
+   ],
+   "vp": "width=device-width, initial-scale=1",
+   "tc": "#101f36"
+  }
+ },
+ "recruit": {
+  "overflow": {
+   "320": {
+    "sw": 320,
+    "cw": 320,
+    "bsw": 320,
+    "wide": []
+   },
+   "390": {
+    "sw": 390,
+    "cw": 390,
+    "bsw": 390,
+    "wide": []
+   },
+   "768": {
+    "sw": 768,
+    "cw": 768,
+    "bsw": 768,
+    "wide": []
+   },
+   "1024": {
+    "sw": 1024,
+    "cw": 1024,
+    "bsw": 1024,
+    "wide": []
+   },
+   "1440": {
+    "sw": 1440,
+    "cw": 1440,
+    "bsw": 1440,
+    "wide": []
+   }
+  },
+  "console": [],
+  "failed": [],
+  "dom": {
+   "bc": [
+    "ホーム",
+    "採用情報"
+   ],
+   "bch": [
+    "index.html"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "ホーム",
+       "item": "https://{{DOMAIN}}/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "採用情報",
+       "item": "https://{{DOMAIN}}/recruit.html"
+      }
+     ]
+    }
+   ],
+   "lang": "ja",
+   "imgs": [
+    {
+     "src": "assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 96,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/head-skyline-1920.jpg",
+     "alt": "",
+     "nat": 1920,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/art-transport-960.jpg",
+     "alt": "",
+     "nat": 587,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/nerima-ic-960.jpg",
+     "alt": "",
+     "nat": 452,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/art-processing-960.jpg",
+     "alt": "",
+     "nat": 452,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 96,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/brand/pmark-white.png",
+     "alt": "",
+     "nat": 200,
+     "role": null,
+     "hid": null
+    }
+   ],
+   "brokenImg": [],
+   "title": "採用情報｜ドライバー・倉庫スタッフの求人｜有限会社三豊運輸",
+   "desc": "有限会社三豊運輸のドライバー職（軽1BOX〜大型ウイング）と倉庫スタッフの求人・採用情報です。未経験の方・中途入社の方も歓迎します。当社で働く理由、募集職種、選考の流れをご案内します。",
+   "ogt": "採用情報｜ドライバー・倉庫スタッフの求人｜有限会社三豊運輸",
+   "ogd": "ドライバー職と倉庫スタッフの求人です。未経験の方・中途入社の方も歓迎します。",
+   "ogu": "https://{{DOMAIN}}/recruit.html",
+   "ogi": "https://{{DOMAIN}}/assets/img/og-image.jpg",
+   "ogia": "高速道路の案内標識の下を走る三豊運輸のトラック（イラスト）",
+   "robots": "noindex",
+   "canon": "https://{{domain}}/recruit.html",
+   "h1": [
+    "採用情報"
+   ],
+   "skip": "<a class=\"skip-link\" href=\"#main\">本文へスキップ</a>",
+   "main": 1,
+   "mainId": "main",
+   "anchors": [],
+   "ext": [],
+   "emptyLinks": [],
+   "emptyBtn": [],
+   "dupLandmarks": [
+    "グローバルナビゲーション",
+    "サイト内のページ",
+    "パンくずリスト",
+    "このページの内容",
+    "フッターメニュー",
+    "電話・採用エントリー"
+   ],
+   "tel": [
+    "tel:+81-3-3935-7741 | 電話 03-3935-7741",
+    "tel:+81-3-3935-7741 | 電話をかける（03-3935-7741）",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 電話 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-48-487-6181 | 048-487-6181",
+    "tel:+81-4-2968-4488 | 04-2968-4488",
+    "tel:+81-3-3935-7741 | 電話する"
+   ],
+   "hidden": [
+    "A.hd-menu disp=none",
+    "DIV. disp=none",
+    "DIV. disp=none",
+    "DIV. disp=none",
+    "DIV. disp=none",
+    "DIV.note-box rec-flow-note disp=none"
+   ],
+   "tables": [],
+   "vp": "width=device-width, initial-scale=1",
+   "tc": "#101f36"
+  }
+ },
+ "recruit-requirements": {
+  "overflow": {
+   "320": {
+    "sw": 320,
+    "cw": 320,
+    "bsw": 320,
+    "wide": []
+   },
+   "390": {
+    "sw": 390,
+    "cw": 390,
+    "bsw": 390,
+    "wide": []
+   },
+   "768": {
+    "sw": 768,
+    "cw": 768,
+    "bsw": 768,
+    "wide": []
+   },
+   "1024": {
+    "sw": 1024,
+    "cw": 1024,
+    "bsw": 1024,
+    "wide": []
+   },
+   "1440": {
+    "sw": 1440,
+    "cw": 1440,
+    "bsw": 1440,
+    "wide": []
+   }
+  },
+  "console": [],
+  "failed": [],
+  "dom": {
+   "bc": [
+    "ホーム",
+    "採用情報",
+    "募集要項"
+   ],
+   "bch": [
+    "index.html",
+    "recruit.html"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "ホーム",
+       "item": "https://{{DOMAIN}}/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "採用情報",
+       "item": "https://{{DOMAIN}}/recruit.html"
+      },
+      {
+       "@type": "ListItem",
+       "position": 3,
+       "name": "募集要項",
+       "item": "https://{{DOMAIN}}/recruit-requirements.html"
+      }
+     ]
+    }
+   ],
+   "lang": "ja",
+   "imgs": [
+    {
+     "src": "assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 96,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/head-skyline-1920.jpg",
+     "alt": "",
+     "nat": 1920,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/nerima-ic-960.jpg",
+     "alt": "",
+     "nat": 384,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/art-processing-960.jpg",
+     "alt": "",
+     "nat": 384,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 96,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/brand/pmark-white.png",
+     "alt": "",
+     "nat": 200,
+     "role": null,
+     "hid": null
+    }
+   ],
+   "brokenImg": [],
+   "title": "募集要項｜ドライバー・倉庫スタッフの求人｜有限会社三豊運輸",
+   "desc": "有限会社三豊運輸の求人（ドライバー職・倉庫スタッフ）の募集要項です。それぞれの仕事内容、給与・勤務時間・休日などの条件と、応募方法をご案内します。",
+   "ogt": "募集要項｜ドライバー・倉庫スタッフの求人｜有限会社三豊運輸",
+   "ogd": "ドライバー職・倉庫スタッフの求人の条件と応募方法です。",
+   "ogu": "https://{{DOMAIN}}/recruit-requirements.html",
+   "ogi": "https://{{DOMAIN}}/assets/img/og-image.jpg",
+   "ogia": "高速道路の案内標識の下を走る三豊運輸のトラック（イラスト）",
+   "robots": "noindex",
+   "canon": "https://{{domain}}/recruit-requirements.html",
+   "h1": [
+    "募集要項"
+   ],
+   "skip": "<a class=\"skip-link\" href=\"#main\">本文へスキップ</a>",
+   "main": 1,
+   "mainId": "main",
+   "anchors": [],
+   "ext": [],
+   "emptyLinks": [],
+   "emptyBtn": [],
+   "dupLandmarks": [
+    "グローバルナビゲーション",
+    "サイト内のページ",
+    "パンくずリスト",
+    "このページの内容",
+    "フッターメニュー",
+    "電話・採用エントリー"
+   ],
+   "tel": [
+    "tel:+81-3-3935-7741 | 電話 03-3935-7741",
+    "tel:+81-3-3935-7741 | 電話をかける（03-3935-7741）",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 電話 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-48-487-6181 | 048-487-6181",
+    "tel:+81-4-2968-4488 | 04-2968-4488",
+    "tel:+81-3-3935-7741 | 電話する"
+   ],
+   "hidden": [
+    "A.hd-menu disp=none",
+    "SPAN. disp=none",
+    "TR. disp=none",
+    "TR. disp=none"
+   ],
+   "tables": [
+    {
+     "cap": true,
+     "th": 14,
+     "scope": 14
+    },
+    {
+     "cap": true,
+     "th": 14,
+     "scope": 14
+    }
+   ],
+   "vp": "width=device-width, initial-scale=1",
+   "tc": "#101f36"
+  }
+ },
+ "recruit-entry": {
+  "overflow": {
+   "320": {
+    "sw": 320,
+    "cw": 320,
+    "bsw": 320,
+    "wide": [
+     "DIV.form-hp r=-9999 この欄は空欄のままにしてください",
+     "LABEL. r=-9984 この欄は空欄のままにしてください",
+     "INPUT. r=-9791 "
+    ]
+   },
+   "390": {
+    "sw": 390,
+    "cw": 390,
+    "bsw": 390,
+    "wide": [
+     "DIV.form-hp r=-9999 この欄は空欄のままにしてください",
+     "LABEL. r=-9984 この欄は空欄のままにしてください",
+     "INPUT. r=-9791 "
+    ]
+   },
+   "768": {
+    "sw": 768,
+    "cw": 768,
+    "bsw": 768,
+    "wide": [
+     "DIV.form-hp r=-9999 この欄は空欄のままにしてください",
+     "LABEL. r=-9984 この欄は空欄のままにしてください",
+     "INPUT. r=-9791 "
+    ]
+   },
+   "1024": {
+    "sw": 1024,
+    "cw": 1024,
+    "bsw": 1024,
+    "wide": [
+     "DIV.form-hp r=-9999 この欄は空欄のままにしてください",
+     "LABEL. r=-9984 この欄は空欄のままにしてください",
+     "INPUT. r=-9791 "
+    ]
+   },
+   "1440": {
+    "sw": 1440,
+    "cw": 1440,
+    "bsw": 1440,
+    "wide": [
+     "DIV.form-hp r=-9999 この欄は空欄のままにしてください",
+     "LABEL. r=-9984 この欄は空欄のままにしてください",
+     "INPUT. r=-9791 "
+    ]
+   }
+  },
+  "console": [],
+  "failed": [],
+  "dom": {
+   "bc": [
+    "ホーム",
+    "採用情報",
+    "採用エントリー"
+   ],
+   "bch": [
+    "index.html",
+    "recruit.html"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "ホーム",
+       "item": "https://{{DOMAIN}}/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "採用情報",
+       "item": "https://{{DOMAIN}}/recruit.html"
+      },
+      {
+       "@type": "ListItem",
+       "position": 3,
+       "name": "採用エントリー",
+       "item": "https://{{DOMAIN}}/recruit-entry.html"
+      }
+     ]
+    }
+   ],
+   "lang": "ja",
+   "imgs": [
+    {
+     "src": "assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 96,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/head-skyline-1920.jpg",
+     "alt": "",
+     "nat": 1920,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 96,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/brand/pmark-white.png",
+     "alt": "",
+     "nat": 200,
+     "role": null,
+     "hid": null
+    }
+   ],
+   "brokenImg": [],
+   "title": "採用エントリー｜有限会社三豊運輸",
+   "desc": "有限会社三豊運輸の採用エントリーフォームです。ドライバー職・倉庫スタッフへのご応募を受け付けています。お電話（03-3935-7741／平日 9:00〜17:00）でもご応募いただけます。",
+   "ogt": "採用エントリー｜有限会社三豊運輸",
+   "ogd": "ドライバー職・倉庫スタッフへのご応募を受け付けています。",
+   "ogu": "https://{{DOMAIN}}/recruit-entry.html",
+   "ogi": "https://{{DOMAIN}}/assets/img/og-image.jpg",
+   "ogia": "高速道路の案内標識の下を走る三豊運輸のトラック（イラスト）",
+   "robots": "noindex",
+   "canon": "https://{{domain}}/recruit-entry.html",
+   "h1": [
+    "採用エントリー"
+   ],
+   "skip": "<a class=\"skip-link\" href=\"#main\">本文へスキップ</a>",
+   "main": 1,
+   "mainId": "main",
+   "anchors": [],
+   "ext": [],
+   "emptyLinks": [],
+   "emptyBtn": [],
+   "dupLandmarks": [
+    "グローバルナビゲーション",
+    "サイト内のページ",
+    "パンくずリスト",
+    "フッターメニュー",
+    "電話・お問い合わせ"
+   ],
+   "tel": [
+    "tel:+81-3-3935-7741 | 電話 03-3935-7741",
+    "tel:+81-3-3935-7741 | 電話をかける（03-3935-7741）",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 電話 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-48-487-6181 | 048-487-6181",
+    "tel:+81-4-2968-4488 | 04-2968-4488",
+    "tel:+81-3-3935-7741 | 電話する"
+   ],
+   "hidden": [
+    "A.hd-menu disp=none",
+    "DIV.form-summary disp=none",
+    "DIV.form-alert form-alert-error disp=none",
+    "DIV.form-view form-confirm disp=none",
+    "DIV.form-alert form-alert-error disp=none",
+    "DIV.form-view form-done disp=none",
+    "P.form-done-ref disp=none"
+   ],
+   "tables": [
+    {
+     "cap": true,
+     "th": 0,
+     "scope": 0
+    }
+   ],
+   "vp": "width=device-width, initial-scale=1",
+   "tc": "#101f36"
+  }
+ },
+ "news": {
+  "overflow": {
+   "320": {
+    "sw": 320,
+    "cw": 320,
+    "bsw": 320,
+    "wide": []
+   },
+   "390": {
+    "sw": 390,
+    "cw": 390,
+    "bsw": 390,
+    "wide": []
+   },
+   "768": {
+    "sw": 768,
+    "cw": 768,
+    "bsw": 768,
+    "wide": []
+   },
+   "1024": {
+    "sw": 1024,
+    "cw": 1024,
+    "bsw": 1024,
+    "wide": []
+   },
+   "1440": {
+    "sw": 1440,
+    "cw": 1440,
+    "bsw": 1440,
+    "wide": []
+   }
+  },
+  "console": [],
+  "failed": [],
+  "dom": {
+   "bc": [
+    "ホーム",
+    "お知らせ"
+   ],
+   "bch": [
+    "index.html"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "ホーム",
+       "item": "https://{{DOMAIN}}/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "お知らせ",
+       "item": "https://{{DOMAIN}}/news.html"
+      }
+     ]
+    }
+   ],
+   "lang": "ja",
+   "imgs": [
+    {
+     "src": "assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 96,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/head-skyline-1920.jpg",
+     "alt": "",
+     "nat": 1920,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 96,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/brand/pmark-white.png",
+     "alt": "",
+     "nat": 200,
+     "role": null,
+     "hid": null
+    }
+   ],
+   "brokenImg": [],
+   "title": "お知らせ｜有限会社三豊運輸",
+   "desc": "有限会社三豊運輸からのお知らせの一覧です。休業日のご案内、車両・拠点に関するお知らせ、採用募集のご案内などを新しい順に掲載しています。",
+   "ogt": "お知らせ｜有限会社三豊運輸",
+   "ogd": "休業日のご案内、車両・拠点に関するお知らせ、採用募集のご案内などを新しい順に掲載しています。",
+   "ogu": "https://{{DOMAIN}}/news.html",
+   "ogi": "https://{{DOMAIN}}/assets/img/og-image.jpg",
+   "ogia": "高速道路の案内標識の下を走る三豊運輸のトラック（イラスト）",
+   "robots": "noindex",
+   "canon": "https://{{domain}}/news.html",
+   "h1": [
+    "お知らせ"
+   ],
+   "skip": "<a class=\"skip-link\" href=\"#main\">本文へスキップ</a>",
+   "main": 1,
+   "mainId": "main",
+   "anchors": [],
+   "ext": [],
+   "emptyLinks": [],
+   "emptyBtn": [],
+   "dupLandmarks": [
+    "グローバルナビゲーション",
+    "サイト内のページ",
+    "パンくずリスト",
+    "フッターメニュー",
+    "電話・お問い合わせ"
+   ],
+   "tel": [
+    "tel:+81-3-3935-7741 | 電話 03-3935-7741",
+    "tel:+81-3-3935-7741 | 電話をかける（03-3935-7741）",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-48-487-6181 | 048-487-6181",
+    "tel:+81-4-2968-4488 | 04-2968-4488",
+    "tel:+81-3-3935-7741 | 電話する"
+   ],
+   "hidden": [
+    "A.hd-menu disp=none"
+   ],
+   "tables": [],
+   "vp": "width=device-width, initial-scale=1",
+   "tc": "#101f36"
+  }
+ },
+ "news-20260620": {
+  "overflow": {
+   "320": {
+    "sw": 320,
+    "cw": 320,
+    "bsw": 320,
+    "wide": [
+     "SPAN.nw r=399 ご案内（8月13日〜16日）"
+    ]
+   },
+   "390": {
+    "sw": 390,
+    "cw": 390,
+    "bsw": 390,
+    "wide": [
+     "SPAN.nw r=416 ご案内（8月13日〜16日）"
+    ]
+   },
+   "768": {
+    "sw": 768,
+    "cw": 768,
+    "bsw": 768,
+    "wide": []
+   },
+   "1024": {
+    "sw": 1024,
+    "cw": 1024,
+    "bsw": 1024,
+    "wide": []
+   },
+   "1440": {
+    "sw": 1440,
+    "cw": 1440,
+    "bsw": 1440,
+    "wide": []
+   }
+  },
+  "console": [],
+  "failed": [],
+  "dom": {
+   "bc": [
+    "ホーム",
+    "お知らせ",
+    "夏季休業のご案内（8月13日〜16日）"
+   ],
+   "bch": [
+    "index.html",
+    "news.html"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "ホーム",
+       "item": "https://{{DOMAIN}}/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "お知らせ",
+       "item": "https://{{DOMAIN}}/news.html"
+      },
+      {
+       "@type": "ListItem",
+       "position": 3,
+       "name": "夏季休業のご案内（8月13日〜16日）",
+       "item": "https://{{DOMAIN}}/news-20260620.html"
+      }
+     ]
+    }
+   ],
+   "lang": "ja",
+   "imgs": [
+    {
+     "src": "assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 96,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/head-skyline-1920.jpg",
+     "alt": "",
+     "nat": 1920,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 96,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/brand/pmark-white.png",
+     "alt": "",
+     "nat": 200,
+     "role": null,
+     "hid": null
+    }
+   ],
+   "brokenImg": [],
+   "title": "夏季休業のご案内（8月13日〜16日）｜有限会社三豊運輸",
+   "desc": "有限会社三豊運輸からのお知らせです。2026年8月13日（木）から8月16日（日）まで、夏季休業とさせていただきます。",
+   "ogt": "夏季休業のご案内（8月13日〜16日）｜有限会社三豊運輸",
+   "ogd": "有限会社三豊運輸からのお知らせです。2026年8月13日（木）から8月16日（日）まで、夏季休業とさせていただきます。",
+   "ogu": "https://{{DOMAIN}}/news-20260620.html",
+   "ogi": "https://{{DOMAIN}}/assets/img/og-image.jpg",
+   "ogia": "高速道路の案内標識の下を走る三豊運輸のトラック（イラスト）",
+   "robots": "noindex",
+   "canon": "https://{{domain}}/news-20260620.html",
+   "h1": [
+    "夏季休業のご案内（8月13日〜16日）"
+   ],
+   "skip": "<a class=\"skip-link\" href=\"#main\">本文へスキップ</a>",
+   "main": 1,
+   "mainId": "main",
+   "anchors": [],
+   "ext": [],
+   "emptyLinks": [],
+   "emptyBtn": [],
+   "dupLandmarks": [
+    "グローバルナビゲーション",
+    "サイト内のページ",
+    "パンくずリスト",
+    "フッターメニュー",
+    "電話・お問い合わせ"
+   ],
+   "tel": [
+    "tel:+81-3-3935-7741 | 電話 03-3935-7741",
+    "tel:+81-3-3935-7741 | 電話をかける（03-3935-7741）",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-48-487-6181 | 048-487-6181",
+    "tel:+81-4-2968-4488 | 04-2968-4488",
+    "tel:+81-3-3935-7741 | 電話する"
+   ],
+   "hidden": [
+    "A.hd-menu disp=none"
+   ],
+   "tables": [],
+   "vp": "width=device-width, initial-scale=1",
+   "tc": "#101f36"
+  }
+ },
+ "news-20260515": {
+  "overflow": {
+   "320": {
+    "sw": 320,
+    "cw": 320,
+    "bsw": 320,
+    "wide": [
+     "SPAN.nw r=380 2台",
+     "SPAN.nw r=466 増車しました"
+    ]
+   },
+   "390": {
+    "sw": 390,
+    "cw": 390,
+    "bsw": 390,
+    "wide": [
+     "SPAN.nw r=397 2台",
+     "SPAN.nw r=483 増車しました"
+    ]
+   },
+   "768": {
+    "sw": 768,
+    "cw": 768,
+    "bsw": 768,
+    "wide": []
+   },
+   "1024": {
+    "sw": 1024,
+    "cw": 1024,
+    "bsw": 1024,
+    "wide": []
+   },
+   "1440": {
+    "sw": 1440,
+    "cw": 1440,
+    "bsw": 1440,
+    "wide": []
+   }
+  },
+  "console": [],
+  "failed": [],
+  "dom": {
+   "bc": [
+    "ホーム",
+    "お知らせ",
+    "志木営業所に大型ウイング車を2台増車しました"
+   ],
+   "bch": [
+    "index.html",
+    "news.html"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "ホーム",
+       "item": "https://{{DOMAIN}}/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "お知らせ",
+       "item": "https://{{DOMAIN}}/news.html"
+      },
+      {
+       "@type": "ListItem",
+       "position": 3,
+       "name": "志木営業所に大型ウイング車を2台増車しました",
+       "item": "https://{{DOMAIN}}/news-20260515.html"
+      }
+     ]
+    }
+   ],
+   "lang": "ja",
+   "imgs": [
+    {
+     "src": "assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 96,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/head-skyline-1920.jpg",
+     "alt": "",
+     "nat": 1920,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 96,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/brand/pmark-white.png",
+     "alt": "",
+     "nat": 200,
+     "role": null,
+     "hid": null
+    }
+   ],
+   "brokenImg": [],
+   "title": "志木営業所に大型ウイング車を2台増車しました｜有限会社三豊運輸",
+   "desc": "有限会社三豊運輸からのお知らせです。志木営業所に大型ウイング車を2台増車しました。保有車両の一覧は、車両・設備のページでご覧いただけます。",
+   "ogt": "志木営業所に大型ウイング車を2台増車しました｜有限会社三豊運輸",
+   "ogd": "有限会社三豊運輸からのお知らせです。志木営業所に大型ウイング車を2台増車しました。保有車両の一覧は、車両・設備のページでご覧いただけます。",
+   "ogu": "https://{{DOMAIN}}/news-20260515.html",
+   "ogi": "https://{{DOMAIN}}/assets/img/og-image.jpg",
+   "ogia": "高速道路の案内標識の下を走る三豊運輸のトラック（イラスト）",
+   "robots": "noindex",
+   "canon": "https://{{domain}}/news-20260515.html",
+   "h1": [
+    "志木営業所に大型ウイング車を2台増車しました"
+   ],
+   "skip": "<a class=\"skip-link\" href=\"#main\">本文へスキップ</a>",
+   "main": 1,
+   "mainId": "main",
+   "anchors": [],
+   "ext": [],
+   "emptyLinks": [],
+   "emptyBtn": [],
+   "dupLandmarks": [
+    "グローバルナビゲーション",
+    "サイト内のページ",
+    "パンくずリスト",
+    "フッターメニュー",
+    "電話・お問い合わせ"
+   ],
+   "tel": [
+    "tel:+81-3-3935-7741 | 電話 03-3935-7741",
+    "tel:+81-3-3935-7741 | 電話をかける（03-3935-7741）",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-48-487-6181 | 048-487-6181",
+    "tel:+81-4-2968-4488 | 04-2968-4488",
+    "tel:+81-3-3935-7741 | 電話する"
+   ],
+   "hidden": [
+    "A.hd-menu disp=none"
+   ],
+   "tables": [],
+   "vp": "width=device-width, initial-scale=1",
+   "tc": "#101f36"
+  }
+ },
+ "news-20260401": {
+  "overflow": {
+   "320": {
+    "sw": 320,
+    "cw": 320,
+    "bsw": 320,
+    "wide": [
+     "SPAN.nw r=536 募集を開始しました"
+    ]
+   },
+   "390": {
+    "sw": 390,
+    "cw": 390,
+    "bsw": 390,
+    "wide": [
+     "SPAN.nw r=552 募集を開始しました"
+    ]
+   },
+   "768": {
+    "sw": 768,
+    "cw": 768,
+    "bsw": 768,
+    "wide": []
+   },
+   "1024": {
+    "sw": 1024,
+    "cw": 1024,
+    "bsw": 1024,
+    "wide": []
+   },
+   "1440": {
+    "sw": 1440,
+    "cw": 1440,
+    "bsw": 1440,
+    "wide": []
+   }
+  },
+  "console": [],
+  "failed": [],
+  "dom": {
+   "bc": [
+    "ホーム",
+    "お知らせ",
+    "2026年度 ドライバー・倉庫スタッフの募集を開始しました"
+   ],
+   "bch": [
+    "index.html",
+    "news.html"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "ホーム",
+       "item": "https://{{DOMAIN}}/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "お知らせ",
+       "item": "https://{{DOMAIN}}/news.html"
+      },
+      {
+       "@type": "ListItem",
+       "position": 3,
+       "name": "2026年度 ドライバー・倉庫スタッフの募集を開始しました",
+       "item": "https://{{DOMAIN}}/news-20260401.html"
+      }
+     ]
+    }
+   ],
+   "lang": "ja",
+   "imgs": [
+    {
+     "src": "assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 96,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/head-skyline-1920.jpg",
+     "alt": "",
+     "nat": 1920,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 96,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/brand/pmark-white.png",
+     "alt": "",
+     "nat": 200,
+     "role": null,
+     "hid": null
+    }
+   ],
+   "brokenImg": [],
+   "title": "2026年度 ドライバー・倉庫スタッフの募集を開始しました｜有限会社三豊運輸",
+   "desc": "有限会社三豊運輸からのお知らせです。2026年度のドライバー・倉庫スタッフの募集を開始しました。募集職種と条件は、募集要項のページでご覧いただけます。ご応募は、エントリーフォームまたはお電話で受け付けています。",
+   "ogt": "2026年度 ドライバー・倉庫スタッフの募集を開始しました｜有限会社三豊運輸",
+   "ogd": "有限会社三豊運輸からのお知らせです。2026年度のドライバー・倉庫スタッフの募集を開始しました。募集職種と条件は、募集要項のページでご覧いただけます。ご応募は、エントリーフォームまたはお電話で受け付けています。",
+   "ogu": "https://{{DOMAIN}}/news-20260401.html",
+   "ogi": "https://{{DOMAIN}}/assets/img/og-image.jpg",
+   "ogia": "高速道路の案内標識の下を走る三豊運輸のトラック（イラスト）",
+   "robots": "noindex",
+   "canon": "https://{{domain}}/news-20260401.html",
+   "h1": [
+    "2026年度 ドライバー・倉庫スタッフの募集を開始しました"
+   ],
+   "skip": "<a class=\"skip-link\" href=\"#main\">本文へスキップ</a>",
+   "main": 1,
+   "mainId": "main",
+   "anchors": [],
+   "ext": [],
+   "emptyLinks": [],
+   "emptyBtn": [],
+   "dupLandmarks": [
+    "グローバルナビゲーション",
+    "サイト内のページ",
+    "パンくずリスト",
+    "フッターメニュー",
+    "電話・採用エントリー"
+   ],
+   "tel": [
+    "tel:+81-3-3935-7741 | 電話 03-3935-7741",
+    "tel:+81-3-3935-7741 | 電話をかける（03-3935-7741）",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-48-487-6181 | 048-487-6181",
+    "tel:+81-4-2968-4488 | 04-2968-4488",
+    "tel:+81-3-3935-7741 | 電話する"
+   ],
+   "hidden": [
+    "A.hd-menu disp=none"
+   ],
+   "tables": [],
+   "vp": "width=device-width, initial-scale=1",
+   "tc": "#101f36"
+  }
+ },
+ "contact": {
+  "overflow": {
+   "320": {
+    "sw": 320,
+    "cw": 320,
+    "bsw": 320,
+    "wide": [
+     "DIV.form-hp r=-9999 この欄は空欄のままにしてください",
+     "LABEL. r=-9984 この欄は空欄のままにしてください",
+     "INPUT. r=-9791 "
+    ]
+   },
+   "390": {
+    "sw": 390,
+    "cw": 390,
+    "bsw": 390,
+    "wide": [
+     "DIV.form-hp r=-9999 この欄は空欄のままにしてください",
+     "LABEL. r=-9984 この欄は空欄のままにしてください",
+     "INPUT. r=-9791 "
+    ]
+   },
+   "768": {
+    "sw": 768,
+    "cw": 768,
+    "bsw": 768,
+    "wide": [
+     "DIV.form-hp r=-9999 この欄は空欄のままにしてください",
+     "LABEL. r=-9984 この欄は空欄のままにしてください",
+     "INPUT. r=-9791 "
+    ]
+   },
+   "1024": {
+    "sw": 1024,
+    "cw": 1024,
+    "bsw": 1024,
+    "wide": [
+     "DIV.form-hp r=-9999 この欄は空欄のままにしてください",
+     "LABEL. r=-9984 この欄は空欄のままにしてください",
+     "INPUT. r=-9791 "
+    ]
+   },
+   "1440": {
+    "sw": 1440,
+    "cw": 1440,
+    "bsw": 1440,
+    "wide": [
+     "DIV.form-hp r=-9999 この欄は空欄のままにしてください",
+     "LABEL. r=-9984 この欄は空欄のままにしてください",
+     "INPUT. r=-9791 "
+    ]
+   }
+  },
+  "console": [],
+  "failed": [],
+  "dom": {
+   "bc": [
+    "ホーム",
+    "お問い合わせ"
+   ],
+   "bch": [
+    "index.html"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "ホーム",
+       "item": "https://{{DOMAIN}}/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "お問い合わせ",
+       "item": "https://{{DOMAIN}}/contact.html"
+      }
+     ]
+    }
+   ],
+   "lang": "ja",
+   "imgs": [
+    {
+     "src": "assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 96,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/head-skyline-1920.jpg",
+     "alt": "",
+     "nat": 1920,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 96,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/brand/pmark-white.png",
+     "alt": "",
+     "nat": 200,
+     "role": null,
+     "hid": null
+    }
+   ],
+   "brokenImg": [],
+   "title": "お問い合わせ｜有限会社三豊運輸",
+   "desc": "有限会社三豊運輸へのお問い合わせページです。輸送・倉庫保管・流通加工・3PL、採用に関するご相談は、フォームまたはお電話（03-3935-7741／平日 9:00〜17:00）で承ります。",
+   "ogt": "お問い合わせ｜有限会社三豊運輸",
+   "ogd": "輸送・倉庫保管・流通加工・3PL、採用に関するご相談を、フォームまたはお電話で承ります。",
+   "ogu": "https://{{DOMAIN}}/contact.html",
+   "ogi": "https://{{DOMAIN}}/assets/img/og-image.jpg",
+   "ogia": "高速道路の案内標識の下を走る三豊運輸のトラック（イラスト）",
+   "robots": "noindex",
+   "canon": "https://{{domain}}/contact.html",
+   "h1": [
+    "お問い合わせ"
+   ],
+   "skip": "<a class=\"skip-link\" href=\"#main\">本文へスキップ</a>",
+   "main": 1,
+   "mainId": "main",
+   "anchors": [],
+   "ext": [],
+   "emptyLinks": [],
+   "emptyBtn": [],
+   "dupLandmarks": [
+    "グローバルナビゲーション",
+    "サイト内のページ",
+    "パンくずリスト",
+    "このページの内容",
+    "フッターメニュー",
+    "電話・お問い合わせ"
+   ],
+   "tel": [
+    "tel:+81-3-3935-7741 | 電話 03-3935-7741",
+    "tel:+81-3-3935-7741 | 電話をかける（03-3935-7741）",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 電話 03-3935-7741",
+    "tel:+81-48-487-6181 | 電話 048-487-6181",
+    "tel:+81-4-2968-4488 | 電話 04-2968-4488",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 電話 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-48-487-6181 | 048-487-6181",
+    "tel:+81-4-2968-4488 | 04-2968-4488",
+    "tel:+81-3-3935-7741 | 電話する"
+   ],
+   "hidden": [
+    "A.hd-menu disp=none",
+    "DIV.form-summary disp=none",
+    "DIV.form-alert form-alert-error disp=none",
+    "FIELDSET.form-row form-fieldset disp=none",
+    "DIV.form-view form-confirm disp=none",
+    "DIV.form-alert form-alert-error disp=none",
+    "DIV.form-view form-done disp=none",
+    "P.form-done-ref disp=none"
+   ],
+   "tables": [
+    {
+     "cap": true,
+     "th": 0,
+     "scope": 0
+    }
+   ],
+   "vp": "width=device-width, initial-scale=1",
+   "tc": "#101f36"
+  }
+ },
+ "privacy": {
+  "overflow": {
+   "320": {
+    "sw": 320,
+    "cw": 320,
+    "bsw": 320,
+    "wide": []
+   },
+   "390": {
+    "sw": 390,
+    "cw": 390,
+    "bsw": 390,
+    "wide": []
+   },
+   "768": {
+    "sw": 768,
+    "cw": 768,
+    "bsw": 768,
+    "wide": []
+   },
+   "1024": {
+    "sw": 1024,
+    "cw": 1024,
+    "bsw": 1024,
+    "wide": []
+   },
+   "1440": {
+    "sw": 1440,
+    "cw": 1440,
+    "bsw": 1440,
+    "wide": []
+   }
+  },
+  "console": [],
+  "failed": [],
+  "dom": {
+   "bc": [
+    "ホーム",
+    "個人情報保護方針"
+   ],
+   "bch": [
+    "index.html"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "ホーム",
+       "item": "https://{{DOMAIN}}/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "個人情報保護方針",
+       "item": "https://{{DOMAIN}}/privacy.html"
+      }
+     ]
+    }
+   ],
+   "lang": "ja",
+   "imgs": [
+    {
+     "src": "assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 96,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/head-skyline-1920.jpg",
+     "alt": "",
+     "nat": 1920,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/brand/pmark.png",
+     "alt": "プライバシーマーク",
+     "nat": 200,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 96,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/brand/pmark-white.png",
+     "alt": "",
+     "nat": 200,
+     "role": null,
+     "hid": null
+    }
+   ],
+   "brokenImg": [],
+   "title": "個人情報保護方針｜有限会社三豊運輸",
+   "desc": "有限会社三豊運輸の個人情報保護方針です。個人情報の利用目的、安全管理のための措置、開示等のご請求の手続きと窓口をご案内します。当社は、プライバシーマーク（登録番号 10410126）の付与認定を受けています。",
+   "ogt": "個人情報保護方針｜有限会社三豊運輸",
+   "ogd": "個人情報の利用目的、安全管理のための措置、開示等のご請求の手続きをご案内します。",
+   "ogu": "https://{{DOMAIN}}/privacy.html",
+   "ogi": "https://{{DOMAIN}}/assets/img/og-image.jpg",
+   "ogia": "高速道路の案内標識の下を走る三豊運輸のトラック（イラスト）",
+   "robots": "noindex",
+   "canon": "https://{{domain}}/privacy.html",
+   "h1": [
+    "個人情報保護方針"
+   ],
+   "skip": "<a class=\"skip-link\" href=\"#main\">本文へスキップ</a>",
+   "main": 1,
+   "mainId": "main",
+   "anchors": [],
+   "ext": [],
+   "emptyLinks": [],
+   "emptyBtn": [],
+   "dupLandmarks": [
+    "グローバルナビゲーション",
+    "サイト内のページ",
+    "パンくずリスト",
+    "このページの内容",
+    "フッターメニュー",
+    "電話・お問い合わせ"
+   ],
+   "tel": [
+    "tel:+81-3-3935-7741 | 電話 03-3935-7741",
+    "tel:+81-3-3935-7741 | 電話をかける（03-3935-7741）",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03‐3935‐7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-48-487-6181 | 048-487-6181",
+    "tel:+81-4-2968-4488 | 04-2968-4488",
+    "tel:+81-3-3935-7741 | 電話する"
+   ],
+   "hidden": [
+    "A.hd-menu disp=none"
+   ],
+   "tables": [
+    {
+     "cap": true,
+     "th": 3,
+     "scope": 3
+    },
+    {
+     "cap": true,
+     "th": 3,
+     "scope": 3
+    },
+    {
+     "cap": false,
+     "th": 7,
+     "scope": 7
+    },
+    {
+     "cap": true,
+     "th": 3,
+     "scope": 3
+    }
+   ],
+   "vp": "width=device-width, initial-scale=1",
+   "tc": "#101f36"
+  }
+ },
+ "sitepolicy": {
+  "overflow": {
+   "320": {
+    "sw": 320,
+    "cw": 320,
+    "bsw": 320,
+    "wide": []
+   },
+   "390": {
+    "sw": 390,
+    "cw": 390,
+    "bsw": 390,
+    "wide": []
+   },
+   "768": {
+    "sw": 768,
+    "cw": 768,
+    "bsw": 768,
+    "wide": []
+   },
+   "1024": {
+    "sw": 1024,
+    "cw": 1024,
+    "bsw": 1024,
+    "wide": []
+   },
+   "1440": {
+    "sw": 1440,
+    "cw": 1440,
+    "bsw": 1440,
+    "wide": []
+   }
+  },
+  "console": [],
+  "failed": [],
+  "dom": {
+   "bc": [
+    "ホーム",
+    "サイトポリシー"
+   ],
+   "bch": [
+    "index.html"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "ホーム",
+       "item": "https://{{DOMAIN}}/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "サイトポリシー",
+       "item": "https://{{DOMAIN}}/sitepolicy.html"
+      }
+     ]
+    }
+   ],
+   "lang": "ja",
+   "imgs": [
+    {
+     "src": "assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 96,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/head-skyline-1920.jpg",
+     "alt": "",
+     "nat": 1920,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 96,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/brand/pmark-white.png",
+     "alt": "",
+     "nat": 200,
+     "role": null,
+     "hid": null
+    }
+   ],
+   "brokenImg": [],
+   "title": "サイトポリシー｜有限会社三豊運輸",
+   "desc": "有限会社三豊運輸のホームページをご利用いただく際の注意事項です。著作権、リンク、免責事項、Cookie・外部サービス、セキュリティ、推奨環境、アクセシビリティ方針をご案内します。",
+   "ogt": "サイトポリシー｜有限会社三豊運輸",
+   "ogd": "当サイトをご利用いただく際の注意事項と、推奨する閲覧環境をご案内します。",
+   "ogu": "https://{{DOMAIN}}/sitepolicy.html",
+   "ogi": "https://{{DOMAIN}}/assets/img/og-image.jpg",
+   "ogia": "高速道路の案内標識の下を走る三豊運輸のトラック（イラスト）",
+   "robots": "noindex",
+   "canon": "https://{{domain}}/sitepolicy.html",
+   "h1": [
+    "サイトポリシー"
+   ],
+   "skip": "<a class=\"skip-link\" href=\"#main\">本文へスキップ</a>",
+   "main": 1,
+   "mainId": "main",
+   "anchors": [],
+   "ext": [],
+   "emptyLinks": [],
+   "emptyBtn": [],
+   "dupLandmarks": [
+    "グローバルナビゲーション",
+    "サイト内のページ",
+    "パンくずリスト",
+    "このページの内容",
+    "フッターメニュー",
+    "電話・お問い合わせ"
+   ],
+   "tel": [
+    "tel:+81-3-3935-7741 | 電話 03-3935-7741",
+    "tel:+81-3-3935-7741 | 電話をかける（03-3935-7741）",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-48-487-6181 | 048-487-6181",
+    "tel:+81-4-2968-4488 | 04-2968-4488",
+    "tel:+81-3-3935-7741 | 電話する"
+   ],
+   "hidden": [
+    "A.hd-menu disp=none"
+   ],
+   "tables": [
+    {
+     "cap": true,
+     "th": 4,
+     "scope": 4
+    }
+   ],
+   "vp": "width=device-width, initial-scale=1",
+   "tc": "#101f36"
+  }
+ },
+ "sitemap": {
+  "overflow": {
+   "320": {
+    "sw": 320,
+    "cw": 320,
+    "bsw": 320,
+    "wide": []
+   },
+   "390": {
+    "sw": 390,
+    "cw": 390,
+    "bsw": 390,
+    "wide": []
+   },
+   "768": {
+    "sw": 768,
+    "cw": 768,
+    "bsw": 768,
+    "wide": []
+   },
+   "1024": {
+    "sw": 1024,
+    "cw": 1024,
+    "bsw": 1024,
+    "wide": []
+   },
+   "1440": {
+    "sw": 1440,
+    "cw": 1440,
+    "bsw": 1440,
+    "wide": []
+   }
+  },
+  "console": [
+   "1024 error Failed to load resource: net::ERR_NO_BUFFER_SPACE"
+  ],
+  "failed": [
+   "http://127.0.0.1:8791/shots/site-mock/draft5/assets/fonts/noto-sans-jp-107-700-normal.woff2"
+  ],
+  "dom": {
+   "bc": [
+    "ホーム",
+    "サイトマップ"
+   ],
+   "bch": [
+    "index.html"
+   ],
+   "ld": [
+    {
+     "@context": "https://schema.org",
+     "@type": "BreadcrumbList",
+     "itemListElement": [
+      {
+       "@type": "ListItem",
+       "position": 1,
+       "name": "ホーム",
+       "item": "https://{{DOMAIN}}/"
+      },
+      {
+       "@type": "ListItem",
+       "position": 2,
+       "name": "サイトマップ",
+       "item": "https://{{DOMAIN}}/sitemap.html"
+      }
+     ]
+    }
+   ],
+   "lang": "ja",
+   "imgs": [
+    {
+     "src": "assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 96,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/img/head-skyline-1920.jpg",
+     "alt": "",
+     "nat": 1920,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/brand/logo-96.png",
+     "alt": "",
+     "nat": 96,
+     "role": null,
+     "hid": null
+    },
+    {
+     "src": "assets/brand/pmark-white.png",
+     "alt": "",
+     "nat": 200,
+     "role": null,
+     "hid": null
+    }
+   ],
+   "brokenImg": [],
+   "title": "サイトマップ｜有限会社三豊運輸",
+   "desc": "有限会社三豊運輸のホームページに掲載しているページの一覧です。事業内容、会社案内、採用情報、お知らせなど、各ページと主な項目へのリンクをまとめています。",
+   "ogt": "サイトマップ｜有限会社三豊運輸",
+   "ogd": "当サイトに掲載しているページの一覧です。",
+   "ogu": "https://{{DOMAIN}}/sitemap.html",
+   "ogi": "https://{{DOMAIN}}/assets/img/og-image.jpg",
+   "ogia": "高速道路の案内標識の下を走る三豊運輸のトラック（イラスト）",
+   "robots": "noindex",
+   "canon": "https://{{domain}}/sitemap.html",
+   "h1": [
+    "サイトマップ"
+   ],
+   "skip": "<a class=\"skip-link\" href=\"#main\">本文へスキップ</a>",
+   "main": 1,
+   "mainId": "main",
+   "anchors": [],
+   "ext": [],
+   "emptyLinks": [],
+   "emptyBtn": [],
+   "dupLandmarks": [
+    "グローバルナビゲーション",
+    "サイト内のページ",
+    "パンくずリスト",
+    "フッターメニュー",
+    "電話・お問い合わせ"
+   ],
+   "tel": [
+    "tel:+81-3-3935-7741 | 電話 03-3935-7741",
+    "tel:+81-3-3935-7741 | 電話をかける（03-3935-7741）",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-3-3935-7741 | 03-3935-7741",
+    "tel:+81-48-487-6181 | 048-487-6181",
+    "tel:+81-4-2968-4488 | 04-2968-4488",
+    "tel:+81-3-3935-7741 | 電話する"
+   ],
+   "hidden": [
+    "A.hd-menu disp=none"
+   ],
+   "tables": [],
+   "vp": "width=device-width, initial-scale=1",
+   "tc": "#101f36"
+  }
+ }
+}

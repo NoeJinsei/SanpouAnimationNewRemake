@@ -1,0 +1,33 @@
+[
+ {
+  "files": [
+   "404.html"
+  ],
+  "b": "<meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <meta name=\"format-detection\" content=\"telephone=no\"> <meta name=\"theme-color\" content=\"#101f36\"> <link rel=\"icon\" href=\"/favicon.ico\" sizes=\"any\"> <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/assets/brand/favicon-32.png\"> <link rel=\"apple-touch-icon\" href=\"/assets/brand/apple-touch-icon.png\"> <link rel=\"stylesheet\" href=\"/assets/fonts/fonts.css\"> <link rel=\"stylesheet\" href=\"/assets/css/site.css\">"
+ },
+ {
+  "files": [
+   "business.html",
+   "company.html",
+   "contact.html",
+   "fleet.html",
+   "index.html",
+   "network.html",
+   "news-20260401.html",
+   "news-20260515.html",
+   "news-20260620.html",
+   "news.html",
+   "privacy.html",
+   "reasons.html",
+   "receiving.html",
+   "recruit-entry.html",
+   "recruit-requirements.html",
+   "recruit.html",
+   "safety.html",
+   "sitemap.html",
+   "sitepolicy.html",
+   "terms.html"
+  ],
+  "b": "<meta charset=\"utf-8\"> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <meta name=\"format-detection\" content=\"telephone=no\"> <meta name=\"theme-color\" content=\"#101f36\"> <link rel=\"icon\" href=\"favicon.ico\" sizes=\"any\"> <link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"assets/brand/favicon-32.png\"> <link rel=\"apple-touch-icon\" href=\"assets/brand/apple-touch-icon.png\"> <link rel=\"stylesheet\" href=\"assets/fonts/fonts.css\"> <link rel=\"stylesheet\" href=\"assets/css/site.css\">"
+ }
+]

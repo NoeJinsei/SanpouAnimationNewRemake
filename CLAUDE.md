@@ -762,6 +762,12 @@ and asked for it to be checked against real Japanese corporate sites, with sever
   (the site's csp.mjs check fails inline scripts, so the integration must allow ld+json); descriptive titles and
   求人 (COPY-STYLE §7 to be updated at integration); the home description without the year; pay/hours slots hidden on
   the recruit cards until D-11; one page per job waits for D-11. Built in draft5: `decisions/build-notes.md`.
+- **Triple check (2026-12-17, after the reset): draft 6** (`shots/site-mock/draft6`). His standard: "on point to how it is
+  usually written online … as a corporate standard … without any errors in details". Five audits (facts, proofreading
+  against 10+ live sites, design at 320-1440 px, technical QA, cross-page consistency), a verifier (43 findings -> 25
+  fixes, none high; 6 are integration items such as {{DOMAIN}} and sitemap lastmod), builders, a full QA re-run.
+  Review page `evidence/2026-12-17-triple-check/index.html`. Proposal: 47 items, 30 questions. One small item left:
+  privacy table heads break before a particle from 768 px up.
 - **Next (older line, kept):** his answers to the decisions on that page (English label rule, よくあるご質問 in the phone menu, the
   spec rows moved to fleet, removed drawings, the recruit contact band, the font block), then one proposal to the
   company with every "company OK needed" row and the merged questions. The hero headline question is still open.

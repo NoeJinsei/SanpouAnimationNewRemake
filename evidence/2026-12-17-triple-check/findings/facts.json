@@ -1,0 +1,35 @@
+[
+  {
+    "id": "facts-01",
+    "page": "recruit-entry",
+    "section": "募集職種 (link card to ドライバー職の募集要項, data-draft 案6)",
+    "kind": "fact-removed",
+    "severity": "low",
+    "issue": "The driver job's vehicle types (軽1BOX・2t・4t・大型ウイング車) are gone from this page. On current they were in the 案6 job description; draft5 shortened it to the work alone. Proposal Q13 justifies the cut with 「車種はすぐ上に書かれているため」, which is true on recruit.html and recruit-requirements.html (the card/heading carries 軽1BOX／2t／4t／大型ウイング) but not here: the entry page now names no vehicle anywhere (no 軽1BOX in its visible text).",
+    "evidence": "current/recruit-entry.html:330 <p class=\"card-text\" data-draft=\"案6 …\">軽1BOX・2t・4t・大型ウイング車による、関東1都6県のルート配送・定期便と、新潟県新潟市方面への幹線輸送</p>; draft5/recruit-entry.html:329 link-card-text = 関東1都6県のルート配送・定期便と、新潟県新潟市方面への幹線輸送. grep 軽1BOX on draft5 recruit-entry visible text: 0 hits (current: 1).",
+    "fix": "draft6/recruit-entry.html:329, put the types in the card title as the other two recruit pages do: <span class=\"link-card-title\"><span class=\"nw\">ドライバー職</span><span class=\"nw\">（軽1BOX／2t／4t／</span><span class=\"nw\">大型ウイング）の</span><span class=\"nw\">募集要項</span></span> (keep the data-draft card text as it is). Alternatively leave the page and change Q13's note to 「募集要項と採用情報のページでは、車種がすぐ上に書かれているため」.",
+    "needs_company_ok": false
+  },
+  {
+    "id": "facts-02",
+    "page": "index",
+    "section": "meta description / og:description",
+    "kind": "binding-style (area sentence)",
+    "severity": "low",
+    "issue": "The new home description ends the area with 「…新潟県新潟市方面に対応しています」, so the areas are no longer tied to what is done there (輸送). COPY-STYLE-ja.md §5 fixes the area sentence for the top page and every description: 「3拠点から、関東1都6県と新潟県新潟市方面への輸送を行っています」 (会社案内: 「…への輸送と倉庫保管を行っています」). Facts are all kept (the year was dropped on the owner's decision); only the binding form drifted, and the guide was not updated to allow it.",
+    "evidence": "draft5/index.html description: 「有限会社三豊運輸は、輸送と倉庫保管をお引き受けする運送会社です。本社（板橋）・志木営業所・入間営業所の3拠点と32台の自社車両で、関東1都6県と新潟県新潟市方面に対応しています。」 (og:description the same without the subject). COPY-STYLE-ja.md §5 「エリアを述べる文」.",
+    "fix": "description: 有限会社三豊運輸は、東京・板橋の運送会社です。本社（板橋）・志木営業所・入間営業所の3拠点と32台の自社車両で、関東1都6県と新潟県新潟市方面への輸送と倉庫保管を行っています。 / og:description: 東京・板橋の運送会社です。本社（板橋）・志木営業所・入間営業所の3拠点と32台の自社車両で、関東1都6県と新潟県新潟市方面への輸送と倉庫保管を行っています。 (no year; every fact as before)",
+    "needs_company_ok": false
+  },
+  {
+    "id": "facts-03",
+    "page": "proposal (提案書.md)",
+    "section": "opening paragraph vs No.45",
+    "kind": "proposal-accuracy",
+    "severity": "low",
+    "issue": "The proposal's opening says no fact was added or changed (「数字や拠点、サービスの内容、時間、条件といった事実は、足したり変えたりしていません」), but No.45 adds a new dated commitment to the summer-closure notice: 「休業期間中にいただいたお問い合わせには、8月17日（月）以降、順次対応いたします。」. It is derived (contact page: 翌営業日以降の対応; 2026-08-17 is a Monday and not a holiday) and it is disclosed in No.45 and Q24, so nothing is hidden, but the blanket sentence is not literally true.",
+    "evidence": "提案書.md line 18 (opening) and the No.45 row; draft5/news-20260620.html body shows the added sentence; current has no 17日 anywhere on the site.",
+    "fix": "Add to the opening sentence: 「（No.45 の休業中のお問い合わせへの対応日だけは、お問い合わせのページの決まりをこの日程に当てはめて書き加えています）」, or drop the second sentence of No.45 until Q24 is answered.",
+    "needs_company_ok": false
+  }
+]

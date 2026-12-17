@@ -1,0 +1,101 @@
+[
+  {
+    "id": "proof-01",
+    "page": "index.html, business.html, network.html",
+    "section": "事業内容 cards (index alt) / 流通加工 figure (business figcaption) / 入間営業所 figure (network figcaption)",
+    "kind": "alt-text / grammar",
+    "severity": "low",
+    "issue": "The same picture (assets/img/art-processing-960.jpg: parcels at an open shutter, truck in front) is described three ways, and the index/business wording has a modifier problem: in 「倉庫の前に止まるトラックと荷物」 the verb 止まる governs both トラック and 荷物, but parcels do not 'stop'. recruit.html and recruit-requirements.html already describe it correctly as 「倉庫の搬入口に置かれた荷物と三豊運輸のトラック（イラスト）」. COPY-STYLE §7: alt and captions say what is drawn.",
+    "evidence": "index.html img alt=\"倉庫の前に止まるトラックと荷物（イラスト）\"; business.html <figcaption>倉庫の前に止まるトラックと<span class=\"nw\">荷物（イラスト）</span>; network.html <figcaption>営業所の前に止まる三豊運輸の<span class=\"nw\">トラックと荷物（イ…; recruit.html / recruit-requirements.html <figcaption>倉庫の搬入口に置かれた荷物と三豊運輸のトラック（イラスト）. Image viewed: shutter with two parcels in the doorway, truck parked at the kerb.",
+    "fix": "index.html alt=\"倉庫の搬入口に置かれた荷物と三豊運輸のトラック（イラスト）\"; business.html <figcaption>倉庫の搬入口に置かれた荷物と<span class=\"nw\">三豊運輸の</span><span class=\"nw\">トラック（イラスト）</span></figcaption>; network.html (入間, which has no warehouse, so keep 営業所) <figcaption>営業所の搬入口に置かれた荷物と<span class=\"nw\">三豊運輸の</span><span class=\"nw\">トラック（イラスト）</span></figcaption>. Check the wraps with wraps.mjs.",
+    "needs_company_ok": false
+  },
+  {
+    "id": "proof-02",
+    "page": "safety.html",
+    "section": "安全方針・公表事項 > 輸送の安全に関する基本的な方針, item 3",
+    "kind": "line break",
+    "severity": "low",
+    "issue": "On a 1440 px desktop the item breaks inside the word 乗務員: 「…体調に不安のある乗 / 務員は乗務させません。」. It is a two-line list item, so the split shows. 乗務員は has no nw guard.",
+    "evidence": "Rendered at 1440x900 (Playwright element shot): line 1 ends 「体調に不安のある乗」, line 2 starts 「務員は乗務させません。」. Markup: …体調に不安のある乗務員は<span class=\"nw\">乗務させません。</span></li>",
+    "fix": "<li>乗務の前後に対面点呼・<span class=\"nw\">アルコールチェック・</span>健康状態の確認を行い、<span class=\"nw\">体調に不安のある</span><span class=\"nw\">乗務員は</span><span class=\"nw\">乗務させません。</span></li> (wording unchanged; check 390 and 1440 with wraps.mjs)",
+    "needs_company_ok": false
+  },
+  {
+    "id": "proof-03",
+    "page": "recruit-entry.html (shared partial form-entry.html)",
+    "section": "フォームでの応募 > 保有免許・資格",
+    "kind": "line break",
+    "severity": "low",
+    "issue": "The licence choice 「フォークリフト（技能講習修了）」 breaks inside the term 技能講習 at 1440 px: 「フォークリフト（技能 / 講習修了）」. The two nw runs are cut at 技能|講習, so the only allowed break splits the compound. Same in the current site.",
+    "evidence": "Rendered at 1440 px (element shot): line 1 「フォークリフト（技能」, line 2 「講習修了）」. Markup: <span><span class=\"nw\">フォークリフト（技能</span><span class=\"nw\">講習修了）</span></span>",
+    "fix": "<span><span class=\"nw\">フォークリフト</span><span class=\"nw\">（技能講習修了）</span></span> (each run is 7 and 8 characters, shorter than the 10-character run it replaces, so the phone layout the CSS comment protects is not widened; confirm at 390 and 1440)",
+    "needs_company_ok": false
+  },
+  {
+    "id": "proof-04",
+    "page": "index.html, recruit.html",
+    "section": "index 採用 lead; recruit 三豊運輸で働く理由 Point 04 body",
+    "kind": "repetition",
+    "severity": "low",
+    "issue": "資格 and 取得 repeat within one sentence: 「業務に必要な資格は、資格取得支援制度を利用して取得できます。」. On the home page the sentence before it also ends 「資格も経験も問いません」, so 資格 appears three times in two sentences; on recruit the heading above already says 「…取得を支援」. Live carrier recruit pages keep the system name as a label and say what it covers in other words (mitsuwa-ex.jp/recruit.html: heading 「免許取得支援制度」, body 「中型や大型免許へのステップアップにかかる費用を会社が全額支援します。」).",
+    "evidence": "index.html: 「倉庫スタッフ（入出庫・ピッキング・流通加工）は、資格も経験も問いません。業務に必要な資格は、資格取得支援制度を利用して取得できます。」; recruit.html Point 04: 「中型・大型免許やフォークリフト運転技能講習など、業務に必要な資格は、資格取得支援制度を利用して取得できます。」",
+    "fix": "Both pages: 「業務に必要な資格は、資格取得支援制度を利用して取得できます。」 → 「業務に必要な資格の取得には、資格取得支援制度を利用できます。」 (recruit markup: <span class=\"nw\">業務に必要な資格の</span><span class=\"nw\">取得には、</span><span class=\"nw\">資格取得支援制度を</span><span class=\"nw\">利用できます。</span>). Same fact, no money terms added. The ★ heading on recruit is unchanged.",
+    "needs_company_ok": false
+  },
+  {
+    "id": "proof-05",
+    "page": "recruit-entry.html (shared partial form-entry.html)",
+    "section": "フォームでの応募 > ご質問・備考 hint",
+    "kind": "表記ゆれ",
+    "severity": "low",
+    "issue": "The form hint says 「職場見学のみ」. Every other place says 「職場見学だけ」, which is the COPY-STYLE §2 fixed phrase (「職場見学だけのご希望も歓迎します」): recruit.html note title, recruit-requirements.html (two tables), recruit-entry.html phone box. Both words are normal Japanese (live: 中村運輸 on mynavi 「見学のみもOK」, 豊忠運送 「まずは見学のみ」), so this is in-site consistency only.",
+    "evidence": "recruit-entry.html: 「職場見学のみをご希望の場合も、こちらの欄にご記入ください。」 vs 「職場見学だけのご希望も歓迎します。」 (4 places)",
+    "fix": "「職場見学だけをご希望の場合も、こちらの欄にご記入ください。」",
+    "needs_company_ok": false
+  },
+  {
+    "id": "proof-06",
+    "page": "contact.html, recruit-entry.html (同意文, partials form-contact.html / form-entry.html)",
+    "section": "個人情報の取扱いについて > 開示等のご請求",
+    "kind": "表記ゆれ (verbatim text)",
+    "severity": "low",
+    "issue": "The consent text's link reads 「個人情報保護方針（別ウィンドウで開きます）」. Every other new-window link on the 21 pages says 「（新しいウィンドウで開きます）」 (41 occurrences across all 21 pages). The consent text is 原文のまま (COPY-STYLE §0), so this cannot be edited here; it is not yet in CLIENT-QUESTIONS.",
+    "evidence": "partials/form-contact.html:132 and form-entry.html:137: …詳しくは<a href=\"privacy.html\" target=\"_blank\" rel=\"noopener\">個人情報保護<span class=\"nw\">方針（別ウィンドウで</span><span class=\"nw\">開きます）</span></a>を…; grep -o 新しいウィンドウで開きます in draft5: 41 hits in 21 files, 別ウィンドウ: 2 (these two).",
+    "fix": "Add to the proposal / CLIENT-QUESTIONS (同意文の表記): 「（別ウィンドウで開きます）」 → 「（新しいウィンドウで開きます）」, same wording as the rest of the site. No change until the company agrees.",
+    "needs_company_ok": true
+  },
+  {
+    "id": "proof-07",
+    "page": "safety.html (also index.html / reasons.html POINT 03)",
+    "section": "page lead and 点呼・健康管理",
+    "kind": "表記ゆれ",
+    "severity": "low",
+    "issue": "One practice has two names on the same page. The safety lead says 「対面点呼と健康チェック」; the h3 right below says 「健康状態の確認」, and so do the policy and the 主な取り組み list. The home page and reasons POINT 03 say 健康チェック, and the reasons cards say 健康状態の確認. Live carriers choose one wording (iwasa-butsuryu.co.jp/news/tenko-alcohol-check/: 「健康確認」 in the title, 「その日の体調、睡眠が取れているか」 in the body). These sentences are the F-4 / B-1 texts already listed in CLIENT-QUESTIONS item 6③ for confirmation, so the wording fix rides along with that question.",
+    "evidence": "safety.html lead: 「乗務前後の対面点呼と健康チェック、…」; h3 「健康状態の確認」; policy item 3 「…対面点呼・アルコールチェック・健康状態の確認を行い…」; reasons list 「乗務前後の対面点呼・健康チェック」; reasons card 「…アルコールチェックと健康状態の確認を行っています。」",
+    "fix": "In running text, use 健康状態の確認, which matches the policy: safety lead 「乗務前後の対面点呼と健康状態の確認、車両の日常点検と定期点検、運転と荷扱いの研修を行っています。」; index/reasons POINT 03 body 「乗務前後の対面点呼と健康状態の確認、…」. Short list items such as 「乗務前後の対面点呼・健康チェック」 may keep the short form. Put this in the F-4 / 6③ item of the proposal.",
+    "needs_company_ok": true
+  },
+  {
+    "id": "proof-08",
+    "page": "reasons.html",
+    "section": "POINT 02 32台すべてが自社車両",
+    "kind": "repetition",
+    "severity": "low",
+    "issue": "自社 appears three times in two sentences, under a heading that also says 自社: 「32台すべてを自社で保有し、自社のドライバーが乗務しています。繁忙期の増便にも、傭車に頼らず自社の車両とドライバーで対応できるため…」. The site's first person is 当社 (COPY-STYLE §1), so one 自社 can become 当社 with no change in meaning.",
+    "evidence": "reasons.html markup: <span class=\"nw\">自社で保有し、</span><span class=\"nw\">自社のドライバーが</span><span class=\"nw\">乗務しています。</span>…<span class=\"nw\">自社の車両と</span>",
+    "fix": "<span class=\"nw\">自社のドライバーが</span> → <span class=\"nw\">当社のドライバーが</span>. (The 傭車 / お約束 parts of this paragraph are D-6 / D-4 and are not touched.)",
+    "needs_company_ok": false
+  },
+  {
+    "id": "proof-09",
+    "page": "recruit-requirements.html, network.html, terms.html",
+    "section": "requirements 応募方法 cell (both tables); network 配送対応エリア dd; terms 運送約款 cell",
+    "kind": "line break",
+    "severity": "low",
+    "issue": "Three breaks a careful reader notices at 1440 px: a line opens with the particle で or と right after a closing bracket, or a legal citation splits from its number. Japanese line-breaking rules (kinsoku) allow all three, but the site's guard practice avoids them elsewhere.",
+    "evidence": "1440 px lines: requirements 「…（03-3935-7741／平日 9:00〜17:00） / でご応募ください。…」 (both tables); network 「関東1都6県（東京都・…・群馬県） / と新潟県新潟市方面」; terms 「…（平成2年運輸省告示 / 第575号、最終改正 令和7年国土交通省告示第193号）…」",
+    "fix": "requirements (x2): <span class=\"nw\">平日 9:00〜17:00）</span>で<span class=\"nw\">ご応募ください。</span> → <span class=\"nw\">平日 9:00〜17:00）で</span><span class=\"nw\">ご応募ください。</span>; network dd: <span class=\"nw\">群馬県</span>）と<span class=\"nw\">新潟県新潟市方面</span> → <span class=\"nw\">群馬県）と</span><span class=\"nw\">新潟県新潟市方面</span>; terms: <span class=\"nw\">運輸省告示</span><span class=\"nw\">第575号、</span> → <span class=\"nw\">運輸省告示第575号、</span>. Check 390 with wraps.mjs.",
+    "needs_company_ok": false
+  }
+]

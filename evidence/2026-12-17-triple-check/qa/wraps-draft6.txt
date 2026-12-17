@@ -1,0 +1,88 @@
+
+=== network @390  overflow 0px  console errors 0
+  [月曜日・火曜日・] 事務所 平日 9:00〜17:30 / 倉庫 平日 8:00〜12:00／ / 13:00〜16:30 / 月曜日・火曜日・金曜日は、 / 12:00〜13:00も / 入出庫が可能です。 / （土曜日・日曜日・ / 祝日は休業）
+  [関東1都6県（東京都] 関東1都6県（東京都・埼玉県・神奈川県・ / 千葉県・茨城県・栃木県・群馬県）と / 新潟県新潟市方面
+
+=== business @390  overflow 0px  console errors 0
+  [は、物流業務を一括して受託する] 3PLは、物流業務を一括して受託する / サービスです。担当者がコストや業務効率の / 改善をご提案し、運用の設計から / お手伝いします。
+
+=== company @390  overflow 0px  console errors 0
+  [32台（] 32台（軽1BOX〜13t車／ / ウイング車・ / パワーゲート付き車など）
+  [物流アウトソーシング事業] 3PL・物流アウトソーシング / 事業を本格化
+  [志木営業所（埼玉県] 志木営業所（埼玉県志木市）
+
+=== safety @390  overflow 0px  console errors 0
+  [乗務の前後に対面点呼] 乗務の前後に対面点呼・ / アルコールチェック・健康状態の確認を / 行い、体調に不安のある乗務員は / 乗務させません。
+
+=== reasons @390  overflow 0px  console errors 0
+  [新潟県新潟市方面への幹線輸送] 新潟県新潟市方面への幹線輸送で利用する / 関越自動車道（埼玉県東松山市付近） / 写真：M yanagisawa（CC0／Wikimedia Commons）
+
+=== receiving @390  overflow 0px  console errors 0
+  [志木に電話する] NOT FOUND (or hidden)
+
+=== recruit-entry @390  overflow 0px  console errors 0
+  [募集要項] 募集要項
+  [フォークリフト] フォークリフト（技能講習修了）
+
+=== recruit @390  overflow 0px  console errors 0
+  [要普通自動車] 要普通自動車免許（AT限定可）／ / 中型・大型免許歓迎（取得支援あり） / ※2017年（平成29年）3月12日以降に取得した / 普通免許で運転できるのは、車両総重量 / 3.5t未満・最大積載量2t未満の車両です。
+
+=== recruit-requirements @390  overflow 0px  console errors 0
+  [ご応募ください。担当者] エントリーフォーム、または / お電話（03-3935-7741／ / 平日 9:00〜17:00）で / ご応募ください。担当者より / 面接日程をご案内します。 / 職場見学だけのご希望も / 歓迎します。
+
+=== terms @390  overflow 0px  console errors 0
+  [倉庫の種類] 倉庫の種類
+  [第575号] 当社は、国土交通大臣が定める / 標準貨物自動車運送約款 / （平成2年運輸省告示第575号、 / 最終改正 令和7年 / 国土交通省告示第193号）を / 使用しています。
+
+=== sitepolicy @390  overflow 0px  console errors 0
+  [yanagisawa] 撮影：M yanagisawa（2014年）
+
+=== sitemap @390  overflow 0px  console errors 0
+  [配送対応エリアです] 板橋・志木・入間の3拠点と、関東1都6県と / 新潟県新潟市方面の配送対応エリアです。
+
+=== news-20260401 @390  overflow 0px  console errors 0
+  [採用情報を見る] 採用情報を見る
+
+=== network @1440  overflow 0px  console errors 0
+  [月曜日・火曜日・] 事務所 平日 9:00〜17:30 / 倉庫 平日 8:00〜12:00／13:00〜16:30 / 月曜日・火曜日・金曜日は、 / 12:00〜13:00も入出庫が可能です。 / （土曜日・日曜日・祝日は休業）
+  [関東1都6県（東京都] 関東1都6県（東京都・埼玉県・神奈川県・千葉県・茨城県・栃木県・ / 群馬県）と新潟県新潟市方面
+
+=== business @1440  overflow 0px  console errors 0
+  [は、物流業務を一括して受託する] 3PLは、物流業務を一括して受託するサービスです。担当者が / コストや業務効率の改善をご提案し、運用の設計からお手伝いします。
+
+=== company @1440  overflow 0px  console errors 0
+  [32台（] 32台（軽1BOX〜13t車／ウイング車・パワーゲート付き車など）
+  [物流アウトソーシング事業] 3PL・物流アウトソーシング事業を本格化
+  [志木営業所（埼玉県] 志木営業所（埼玉県志木市）
+
+=== safety @1440  overflow 0px  console errors 0
+  [乗務の前後に対面点呼] 乗務の前後に対面点呼・アルコールチェック・健康状態の確認を行い、体調に不安のある / 乗務員は乗務させません。
+
+=== reasons @1440  overflow 0px  console errors 0
+  [新潟県新潟市方面への幹線輸送] 新潟県新潟市方面への幹線輸送で利用する関越自動車道（埼玉県東松山市付近） / 写真：M yanagisawa（CC0／Wikimedia Commons）
+
+=== receiving @1440  overflow 0px  console errors 0
+  [志木に電話する] NOT FOUND (or hidden)
+
+=== recruit-entry @1440  overflow 0px  console errors 0
+  [募集要項] 募集要項
+  [フォークリフト] フォークリフト / （技能講習修了）
+
+=== recruit @1440  overflow 0px  console errors 0
+  [要普通自動車] 要普通自動車免許（AT限定可）／中型・大型免許 / 歓迎（取得支援あり） / ※2017年（平成29年）3月12日以降に取得した普通免許で / 運転できるのは、車両総重量3.5t未満・最大積載量2t未満の車両です。
+
+=== recruit-requirements @1440  overflow 0px  console errors 0
+  [ご応募ください。担当者] エントリーフォーム、またはお電話（03-3935-7741／ / 平日 9:00〜17:00）でご応募ください。担当者より面接日程を / ご案内します。職場見学だけのご希望も歓迎します。
+
+=== terms @1440  overflow 0px  console errors 0
+  [倉庫の種類] 倉庫の種類
+  [第575号] 当社は、国土交通大臣が定める標準貨物自動車運送約款 / （平成2年運輸省告示第575号、最終改正 令和7年国土交通省告示 / 第193号）を使用しています。
+
+=== sitepolicy @1440  overflow 0px  console errors 0
+  [yanagisawa] 撮影：M yanagisawa（2014年）
+
+=== sitemap @1440  overflow 0px  console errors 0
+  [配送対応エリアです] 板橋・志木・入間の3拠点と、関東1都6県と / 新潟県新潟市方面の配送対応エリアです。
+
+=== news-20260401 @1440  overflow 0px  console errors 0
+  [採用情報を見る] 採用情報を見る

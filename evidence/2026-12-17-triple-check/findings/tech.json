@@ -1,0 +1,57 @@
+[
+ {
+  "id": "tech-01",
+  "page": "(all pages, robots.txt, sitemap.xml)",
+  "section": "head / launch",
+  "kind": "launch-placeholder",
+  "severity": "low",
+  "issue": "Every page's canonical, og:url, og:image and JSON-LD (and sitemap.xml, robots.txt) still carry the literal token {{DOMAIN}}; the pages are noindex. Not a defect in the mock, but it must be replaced everywhere at integration or canonicals/JSON-LD/og:image point at a non-URL.",
+  "evidence": "grep: 20 pages contain https://{{DOMAIN}}/ in link rel=canonical, meta og:url, og:image and ld+json; sitemap.xml 20 <loc>; robots.txt Sitemap line. The token set is the site's own pre-launch convention (docs/DEPLOY-ja.md 9).",
+  "fix": "At launch run one replace of {{DOMAIN}} over public_html/*.html, sitemap.xml, robots.txt and remove the noindex meta; then re-run this audit (canonical == og:url == last JSON-LD breadcrumb item).",
+  "needs_company_ok": false
+ },
+ {
+  "id": "tech-02",
+  "page": "sitemap.xml",
+  "section": "lastmod",
+  "kind": "seo",
+  "severity": "low",
+  "issue": "All 20 <lastmod> values are 2026-11-04, the date of the original site; the draft changes the text of every page.",
+  "evidence": "sitemap.xml: 20 x <lastmod>2026-11-04</lastmod>",
+  "fix": "Set <lastmod> to the integration date for every URL (the sitemap's own comment says to update it when content changes).",
+  "needs_company_ok": false
+ },
+ {
+  "id": "tech-03",
+  "page": "index.html",
+  "section": "JSON-LD / CSP",
+  "kind": "csp",
+  "severity": "low",
+  "issue": "The draft adds 20 inline <script type=\"application/ld+json\"> blocks. The site's CSP is script-src 'self' (no inline). Browsers do not execute or block ld+json data blocks, so the page works (0 console errors), but the site's own csp.mjs check, which fails inline scripts, will flag all 20 pages.",
+  "evidence": "0 console errors on every page; _headers: script-src 'self'; style-src 'self'. The owner already knows (CLAUDE.md note).",
+  "fix": "Teach tools/csp.mjs (and tools/check_headers.py) to skip <script type=\"application/ld+json\"> at integration; do not add 'unsafe-inline' to script-src.",
+  "needs_company_ok": false
+ },
+ {
+  "id": "tech-04",
+  "page": "fleet.html, receiving.html (also business, privacy, reasons, company)",
+  "section": "meta description",
+  "kind": "seo",
+  "severity": "low",
+  "issue": "Several meta descriptions run past what a search result shows. Japanese results show about 110-120 full-width characters on desktop and about 55-80 on a phone, so the last sentence (the useful one on receiving.html: reservation phone number) is cut.",
+  "evidence": "Description lengths (characters): fleet 111, receiving 111, business 102, safety 99, reasons 105, privacy 104, news-20260401 105. The two longest end with the content the reader wants (fleet: 倉庫設備・荷役機器もご紹介します; receiving: ご予約は前日までに…お電話ください).",
+  "fix": "Optional: keep the key fact in the first ~70 characters, e.g. receiving: 有限会社三豊運輸 志木営業所の入出庫のご案内です。ご予約は前日までに志木営業所（048-487-6181）へお電話ください。予約枠、受付時間、ご来場時のお願いも掲載しています。",
+  "needs_company_ok": false
+ },
+ {
+  "id": "tech-05",
+  "page": "fleet, safety, recruit, recruit-requirements",
+  "section": "hidden placeholders",
+  "kind": "integration",
+  "severity": "low",
+  "issue": "Placeholder text 要入力 (33 occurrences) and data-pending / data-draft notes are in the HTML source inside hidden elements. They stay hidden on every page at 390 and 1440 px (verified: 0 visible matches; every [data-pending] element is display:none, including pay and working-hours slots on recruit.html, the 受動喫煙対策 rows and the last-updated date on recruit-requirements.html), but they are crawlable text in the source and the data-pending values name internal question ids.",
+  "evidence": "Browser scan of visible text for 要入力|{{|TODO|案N: only hidden nodes match. Counts: data-pending 18 (current: 12), 要入力 33 (current: 31).",
+  "fix": "Before launch strip every [data-pending] element and data-draft attribute that is still unanswered, or keep them only while the company answers D-11 / A-4; re-run b3 scan (evidence/2026-12-17-triple-check/tech/b3.mjs) after stripping.",
+  "needs_company_ok": false
+ }
+]

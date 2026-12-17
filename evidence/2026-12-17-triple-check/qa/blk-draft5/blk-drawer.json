@@ -1,0 +1,33 @@
+[
+ {
+  "files": [
+   "404.html"
+  ],
+  "b": "<dialog class=\"drawer\" id=\"drawer\" aria-labelledby=\"drawerTitle\"> <div class=\"drawer-bar\"> <p class=\"drawer-title\" id=\"drawerTitle\">メニュー</p> <button class=\"drawer-close\" type=\"button\" data-menu-close><svg class=\"ico\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5.5 5.5l13 13M18.5 5.5l-13 13\"/></svg><span>閉じる</span></button> </div> <nav class=\"drawer-nav\" aria-label=\"サイト内のページ\"> <p class=\"drawer-home\"><a href=\"/index.html\">トップページ</a></p> <div class=\"drawer-group\"> <p class=\"drawer-h\" id=\"dw-biz\">事業・サービス</p> <ul aria-labelledby=\"dw-biz\"> <li><a href=\"/business.html\">事業内容</a></li> <li><a href=\"/reasons.html\">選ばれる理由</a></li> <li><a href=\"/fleet.html\">車両・設備</a></li> <li><a href=\"/network.html\">拠点・配送エリア</a></li> <li><a href=\"/receiving.html\"><span>入庫の<span class=\"nw\">ご案内（志木）</span></span></a></li> </ul> </div> <div class=\"drawer-group\"> <p class=\"drawer-h\" id=\"dw-co\">会社情報</p> <ul aria-labelledby=\"dw-co\"> <li><a href=\"/company.html\">会社案内</a></li> <li><a href=\"/safety.html\">安全への取り組み</a></li> <li><a href=\"/terms.html\"><span>運送約款・<span class=\"nw\">掲示事項</span></span></a></li> </ul> </div> <div class=\"drawer-group\"> <p class=\"drawer-h\" id=\"dw-rec\">採用</p> <ul aria-labelledby=\"dw-rec\"> <li><a href=\"/recruit.html\">採用情報</a></li> <li><a href=\"/recruit-requirements.html\">募集要項</a></li> <li><a href=\"/recruit-entry.html\">採用エントリー</a></li> </ul> </div> <div class=\"drawer-group\"> <p class=\"drawer-h\" id=\"dw-info\">ご案内</p> <ul aria-labelledby=\"dw-info\"> <li><a href=\"/news.html\">お知らせ</a></li> <li><a href=\"/business.html#faq\">よくあるご質問</a></li> <li><a href=\"/contact.html\">お問い合わせ</a></li> <li><a href=\"/privacy.html\">個人情報保護方針</a></li> <li><a href=\"/sitepolicy.html\">サイトポリシー</a></li> <li><a href=\"/sitemap.html\">サイトマップ</a></li> </ul> </div> </nav> <div class=\"drawer-contact\"> <p class=\"drawer-tel-label\">お電話でのお問い合わせ</p> <p class=\"drawer-tel\"><a href=\"tel:+81-3-3935-7741\"><svg class=\"ico\" viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8.6 3.75 4.75 4.6C4.75 12.6 11.4 19.25 19.4 19.25l.85-3.85-4.1-1.8-2.05 2.05c-2.6-1.15-4.6-3.15-5.75-5.75L10.4 7.85Z\"/></svg>03-3935-7741</a></p> <p class=\"drawer-tel-hrs\">受付時間 平日 <span class=\"nw\">9:00〜17:00</span></p> <p class=\"drawer-btns\"><a class=\"btn btn-block\" href=\"/contact.html#form\">お問い合わせフォーム</a><a class=\"btn btn-outline btn-block\" href=\"/recruit-entry.html\">採用エントリー</a></p> </div> </dialog>"
+ },
+ {
+  "files": [
+   "business.html",
+   "company.html",
+   "contact.html",
+   "fleet.html",
+   "index.html",
+   "network.html",
+   "news-20260401.html",
+   "news-20260515.html",
+   "news-20260620.html",
+   "news.html",
+   "privacy.html",
+   "reasons.html",
+   "receiving.html",
+   "recruit-entry.html",
+   "recruit-requirements.html",
+   "recruit.html",
+   "safety.html",
+   "sitemap.html",
+   "sitepolicy.html",
+   "terms.html"
+  ],
+  "b": "<dialog class=\"drawer\" id=\"drawer\" aria-labelledby=\"drawerTitle\"> <div class=\"drawer-bar\"> <p class=\"drawer-title\" id=\"drawerTitle\">メニュー</p> <button class=\"drawer-close\" type=\"button\" data-menu-close><svg class=\"ico\" viewBox=\"0 0 24 24\" width=\"24\" height=\"24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M5.5 5.5l13 13M18.5 5.5l-13 13\"/></svg><span>閉じる</span></button> </div> <nav class=\"drawer-nav\" aria-label=\"サイト内のページ\"> <p class=\"drawer-home\"><a href=\"index.html\">トップページ</a></p> <div class=\"drawer-group\"> <p class=\"drawer-h\" id=\"dw-biz\">事業・サービス</p> <ul aria-labelledby=\"dw-biz\"> <li><a href=\"business.html\">事業内容</a></li> <li><a href=\"reasons.html\">選ばれる理由</a></li> <li><a href=\"fleet.html\">車両・設備</a></li> <li><a href=\"network.html\">拠点・配送エリア</a></li> <li><a href=\"receiving.html\"><span>入庫の<span class=\"nw\">ご案内（志木）</span></span></a></li> </ul> </div> <div class=\"drawer-group\"> <p class=\"drawer-h\" id=\"dw-co\">会社情報</p> <ul aria-labelledby=\"dw-co\"> <li><a href=\"company.html\">会社案内</a></li> <li><a href=\"safety.html\">安全への取り組み</a></li> <li><a href=\"terms.html\"><span>運送約款・<span class=\"nw\">掲示事項</span></span></a></li> </ul> </div> <div class=\"drawer-group\"> <p class=\"drawer-h\" id=\"dw-rec\">採用</p> <ul aria-labelledby=\"dw-rec\"> <li><a href=\"recruit.html\">採用情報</a></li> <li><a href=\"recruit-requirements.html\">募集要項</a></li> <li><a href=\"recruit-entry.html\">採用エントリー</a></li> </ul> </div> <div class=\"drawer-group\"> <p class=\"drawer-h\" id=\"dw-info\">ご案内</p> <ul aria-labelledby=\"dw-info\"> <li><a href=\"news.html\">お知らせ</a></li> <li><a href=\"business.html#faq\">よくあるご質問</a></li> <li><a href=\"contact.html\">お問い合わせ</a></li> <li><a href=\"privacy.html\">個人情報保護方針</a></li> <li><a href=\"sitepolicy.html\">サイトポリシー</a></li> <li><a href=\"sitemap.html\">サイトマップ</a></li> </ul> </div> </nav> <div class=\"drawer-contact\"> <p class=\"drawer-tel-label\">お電話でのお問い合わせ</p> <p class=\"drawer-tel\"><a href=\"tel:+81-3-3935-7741\"><svg class=\"ico\" viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8.6 3.75 4.75 4.6C4.75 12.6 11.4 19.25 19.4 19.25l.85-3.85-4.1-1.8-2.05 2.05c-2.6-1.15-4.6-3.15-5.75-5.75L10.4 7.85Z\"/></svg>03-3935-7741</a></p> <p class=\"drawer-tel-hrs\">受付時間 平日 <span class=\"nw\">9:00〜17:00</span></p> <p class=\"drawer-btns\"><a class=\"btn btn-block\" href=\"contact.html#form\">お問い合わせフォーム</a><a class=\"btn btn-outline btn-block\" href=\"recruit-entry.html\">採用エントリー</a></p> </div> </dialog>"
+ }
+]

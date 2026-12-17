@@ -1,0 +1,145 @@
+[
+  {
+    "id": "consistency-01",
+    "page": "recruit-entry.html",
+    "section": "shared:mobile-bar (phone bar)",
+    "kind": "shared-block",
+    "severity": "medium",
+    "issue": "The phone bar on the entry page is the general one (second button お問い合わせ -> contact.html#form), while the other three recruiting pages (recruit.html, recruit-requirements.html, news-20260401.html) carry the recruiting variant (電話・採用エントリー -> recruit-entry.html#form-area). On the page where an applicant is about to apply, the bar offers the customer inquiry form.",
+    "evidence": "Block comparison of all 21 pages: <!-- shared:mobile-bar --> on recruit-entry.html has aria-label=\"電話・お問い合わせ\" and href=\"contact.html#form\"; <!-- shared:mobile-bar-recruit --> exists on recruit.html, recruit-requirements.html, news-20260401.html only. The bar is hidden over the phone box and the form (data-hide-mobile-bar on .rec-entry-tel and #form-area) but is visible on the rest of the page (job list, lead).",
+    "fix": "On recruit-entry.html replace the shared:mobile-bar block with the recruit variant, pointing at the form on the same page: <!-- shared:mobile-bar-recruit --> <nav class=\"mobile-bar\" id=\"mobileBar\" aria-label=\"電話・採用エントリー\"> <a class=\"mb-tel\" href=\"tel:+81-3-3935-7741\">[same svg]<span>電話する</span></a> <a class=\"mb-form\" href=\"#form-area\">[same svg]<span>採用エントリー</span></a> </nav> <!-- /shared:mobile-bar-recruit -->",
+    "needs_company_ok": false
+  },
+  {
+    "id": "consistency-02",
+    "page": "receiving.html",
+    "section": "shared:mobile-bar-receiving (phone bar)",
+    "kind": "shared-block",
+    "severity": "low",
+    "issue": "On the receiving page the phone bar calls the Shiki office (048-487-6181) under the same visible label 電話する, while the header phone and the contact band on the same page show the head office number 03-3935-7741. A sighted phone user sees two different numbers behind one label on one screen. Only the aria-label says 志木営業所.",
+    "evidence": "receiving.html: <a class=\"mb-tel\" href=\"tel:+81-48-487-6181\" aria-label=\"志木営業所に電話する\"><span>電話する</span></a>; header hd-tel-a and cta-tel-num on the same page: tel:+81-3-3935-7741. The current site's receiving.html bar used 03-3935-7741.",
+    "fix": "If the Shiki number is intended, make it visible: <span>志木に電話する</span> (aria-label may stay). If not intended, return to tel:+81-3-3935-7741. Owner to choose; the visible label fix is the safe default.",
+    "needs_company_ok": false
+  },
+  {
+    "id": "consistency-03",
+    "page": "sitemap.html",
+    "section": "sm-business, sm-company, sm-recruit, sm-home (page descriptions)",
+    "kind": "card-text",
+    "severity": "low",
+    "issue": "Eight page descriptions on the sitemap word the same page differently from the link-card text used for that page on every other page (COPY-STYLE s3: the same page gets the same description everywhere). One of them also breaks the area wording rule (s5): 関東1都6県・新潟県新潟市方面 with a middle dot instead of 関東1都6県と新潟県新潟市方面. The differences already existed in the current site; draft5 did not align them.",
+    "evidence": "sitemap.html vs link-card text: 選ばれる理由: 'sitemap: 数字で見る当社の体制と、印刷物・原紙の輸送や自社車両、安全の仕組みなど、4つの強みです。' vs card '自社車両や安全の仕組み、保管から配送までの体制など、当社の強みをご紹介します。'; 車両・設備: '軽1BOXから13t車まで保有する32台の車両と、倉庫の設備・荷役機器です。' vs '軽1BOXから13t車までの車両と、倉庫の設備です。'; 拠点・配送エリア: '板橋・志木・入間の3拠点と、関東1都6県・新潟県新潟市方面の配送対応エリアです。' vs '3拠点の所在地と、配送対応エリアです。'; 入庫のご案内: '…予約と受付時間、ご来場時のお願いです。' vs '志木営業所での入出庫の予約と受付時間です。'; 会社案内: '代表挨拶、会社概要、沿革、拠点一覧と、本社へのアクセスです。' vs '代表挨拶・会社概要・沿革と、本社（板橋）・志木営業所・入間営業所の3拠点をご案内します。'; 運送約款・掲示事項: '…に基づく約款と掲示事項です。' vs '…に基づく掲示事項をご案内しています。'; 採用情報: 'ドライバー職・倉庫スタッフの仕事と、当社で働く理由、選考の流れです。' vs 'ドライバー職・倉庫スタッフの募集と、選考の流れをご案内します。'. Identical already: 事業内容, 安全への取り組み.",
+    "fix": "Minimum (rule violation): in sitemap.html, 拠点・配送エリア description -> 板橋・志木・入間の3拠点と、関東1都6県と新潟県新潟市方面の配送対応エリアです。 Full alignment (optional): replace the seven other descriptions by the card text quoted above, keeping the <span class=\"nw\"> guards of the card markup.",
+    "needs_company_ok": false
+  },
+  {
+    "id": "consistency-04",
+    "page": "reasons.html",
+    "section": "photo caption of the 関越自動車道 figure (and index.html prefecture list)",
+    "kind": "term",
+    "severity": "low",
+    "issue": "The caption uses the short form 新潟市方面. COPY-STYLE s5 allows the short form only in the top headline, the scene captions and map labels; body text and captions say 新潟県新潟市方面. index.html's area list uses a third form, 新潟県（新潟市方面）, where network.html and company.html write 関東1都6県（東京都・埼玉県・神奈川県・千葉県・茨城県・栃木県・群馬県）と新潟県新潟市方面.",
+    "evidence": "reasons.html figcaption: '新潟市方面への幹線輸送で利用する関越自動車道（埼玉県東松山市付近）'; index.html dd: '東京都・埼玉県・神奈川県・千葉県・茨城県・栃木県・群馬県・新潟県（新潟市方面）'; every other body sentence (business, company, network, fleet, recruit x3, sitemap, meta descriptions) reads 新潟県新潟市方面.",
+    "fix": "reasons.html caption: 新潟県新潟市方面への幹線輸送で利用する<span class=\"nw\">関越自動車道（埼玉県</span><span class=\"nw\">東松山市付近）</span> . index.html list: leave if the owner accepts a list item form, otherwise write the dd as 関東1都6県（東京都・埼玉県・神奈川県・千葉県・茨城県・栃木県・群馬県）と新潟県新潟市方面.",
+    "needs_company_ok": false
+  },
+  {
+    "id": "consistency-05",
+    "page": "privacy.html",
+    "section": "個人情報の取扱いについて 1. 代表者名 / 苦情・相談窓口",
+    "kind": "fact-variant",
+    "severity": "low",
+    "issue": "Two verbatim-text variants disagree with the rest of the site. (a) The representative's name is written 小松　雪恵 in the 代表者名 block but 小松 雪惠 everywhere else, including the policy's own signature. (b) The privacy desk hours read 9:30～17:00 (and a フリーダイヤル 0120-700-779 with 9:30〜12:00/13:00〜16:30 appears only here) while every other page says 平日 9:00〜17:00. The body is 原文のまま so nothing may be edited; both points are already listed for the company.",
+    "evidence": "privacy.html: '[代表者名]小松　雪恵' vs '代表取締役社長　小松 雪惠' further up and 雪惠 on company, contact, index, recruit-entry, safety; '受付時間　月曜日～金曜日…9:30～17:00' and '（※受付時間 平日9：30～12：00,13：00～16：30）'. Tracked in sanpou-site-v2/docs/CLIENT-QUESTIONS-ja.md line 67 (name) and line 73 (hours), and in the proposal (hours, line 226).",
+    "fix": "No page edit. Keep both questions in the proposal to the company; apply their answer (雪惠 in the 代表者名 block; hours as they decide) at integration.",
+    "needs_company_ok": true
+  },
+  {
+    "id": "consistency-06",
+    "page": "reasons.html, recruit-entry.html",
+    "section": "<title> and og:title",
+    "kind": "title",
+    "severity": "low",
+    "issue": "The owner decided on descriptive titles with 求人. Seven pages have a descriptor (business, company, fleet, network, safety, recruit, recruit-requirements) but reasons.html (a main content page, the only one with a rich description) has the bare form, and recruit-entry.html lacks the 求人 keyword that its two sibling recruit pages carry.",
+    "evidence": "reasons.html <title>選ばれる理由｜有限会社三豊運輸</title>; recruit-entry.html <title>採用エントリー｜有限会社三豊運輸</title>; recruit.html and recruit-requirements.html: '…｜ドライバー・倉庫スタッフの求人｜有限会社三豊運輸'. og:title equals title on every page (checked), so both changes go to both tags.",
+    "fix": "reasons.html: 選ばれる理由｜自社車両32台・点呼と点検・保管から配送まで｜有限会社三豊運輸 (all three facts are on the page). recruit-entry.html: 採用エントリー｜ドライバー・倉庫スタッフの求人｜有限会社三豊運輸. Optional; the other bare titles (contact, news, privacy, sitemap, sitepolicy, terms, receiving) need no descriptor.",
+    "needs_company_ok": false
+  },
+  {
+    "id": "consistency-07",
+    "page": "fleet.html (also recruit.html)",
+    "section": "車種別の保有台数 vs 車種と主な用途",
+    "kind": "term",
+    "severity": "low",
+    "issue": "The same vehicles carry different names inside one page: the lineup says 2t箱車 and 4tウイング車, the use table says 2tトラック and 4tトラック, and 3tウイング車 and 7tウイング車 never appear in the use table. recruit.html's step-up diagram says 2t車 and 4t車. COPY-STYLE s2 fixes the names as 軽1BOX車 / 2t箱車 / 3t・4t・7tウイング車 / 13t大型ウイング車. Pre-existing in the current site (the company's own text), not introduced by draft5.",
+    "evidence": "fleet.html lineup: 軽1BOX車, 2t箱車, 3tウイング車, 4tウイング車, 7tウイング車, 13t大型ウイング車; use table: 軽1BOX車, 2tトラック, 4tトラック, 13t大型ウイング車. current/fleet.html has the identical set.",
+    "fix": "Needs the company's confirmation that the use-table 4tトラック entry means the 4tウイング車 (and that the 2tトラック is the 2t箱車). If yes: 2t箱車 and 4tウイング車 in the use table. Raise as a question rather than editing.",
+    "needs_company_ok": true
+  },
+  {
+    "id": "consistency-08",
+    "page": "company.html, network.html, receiving.html, business.html, recruit.html and others",
+    "section": "in-page index (nav.page-index)",
+    "kind": "navigation",
+    "severity": "low",
+    "issue": "The in-page index is not built by one rule. company.html alone lists 関連ページ (#related); business, fleet, safety and recruit also have a #related section but do not list it. Several labels are shortened against the heading they jump to, and the sitemap uses the full heading.",
+    "evidence": "company.html page-index: '#message, #profile, #history, #bases, #access, #related=関連ページ'. Label vs heading: business '3PL' vs 3PL・物流アウトソーシング; recruit '働く理由' vs 三豊運輸で働く理由; receiving '予約と受付時間' vs 入出庫の予約と受付時間; reasons '選ばれる4つの理由' vs 三豊運輸が選ばれる4つの理由; contact '採用へのご応募' vs 採用へのご応募について; privacy '苦情・相談窓口' vs the verbatim heading ４．当社の個人情報の取扱いに関する苦情の申し出先. Sitemap lists the full headings (all anchors verified to exist).",
+    "fix": "company.html: remove the <li> for #related from the page-index so every page lists content sections only. The shortened labels may stay (they are navigation labels and the privacy heading is verbatim), but note the sitemap and the index will then differ by design.",
+    "needs_company_ok": false
+  },
+  {
+    "id": "consistency-09",
+    "page": "index.html, reasons.html, business.html",
+    "section": "same content told in two wordings",
+    "kind": "wording",
+    "severity": "low",
+    "issue": "Where home and the detail page say the same thing, the words differ without a reason. POINT 01: the index and reasons sentences differ in structure; the four service one-liners on the home page (輸送・配送, 倉庫保管, 流通加工, 3PL) use different verbs from the lead of the matching 事業内容 section (出荷まで管理します / お引き受けします; 付帯作業を…承ります / 作業を…行います). The index company card 拠点・アクセス is one card that carries two names used elsewhere as 拠点一覧 and 本社へのアクセス. A summary may be shorter than the page, so this is a polish choice, not an error.",
+    "evidence": "index POINT 01: '紙に特化した配送部門で、印刷物や原紙（平判・巻取紙）などのパレット輸送と、平判・巻取紙の保管を承っています。' vs reasons: '…などをパレットで輸送し、平判・巻取紙の保管も承っています。'; index 倉庫保管: '…入庫から保管・ピッキング・出荷までお引き受けします。' vs business: '…入庫から保管・ピッキング・出荷まで管理します。'; index 流通加工: '出荷前の作業を倉庫内で行います。' vs business: '出荷前の付帯作業を倉庫内で承ります。'; index card '拠点・アクセス 3拠点の所在地と、本社へのアクセスです。' -> company.html#bases (heading 拠点一覧).",
+    "fix": "Optional. Align the index POINT 01 sentence to the reasons sentence word for word. Keep the service one-liners as they are (a summary may differ). For the index card, either keep 拠点・アクセス or rename it 拠点一覧 together with the text 3拠点の所在地と、本社へのアクセスです。 so that title and target heading agree.",
+    "needs_company_ok": false
+  },
+  {
+    "id": "consistency-10",
+    "page": "news-20260401.html",
+    "section": "shared:cta-recruit (contact band for applicants)",
+    "kind": "shared-block",
+    "severity": "low",
+    "issue": "The applicants' band keeps the secondary link よくあるご質問 -> business.html#faq. Those questions are about customer requests (small loads, area, quotation), not about applying. The owner decided the contact band's FAQ link; whether the recruiting variant should carry it was not decided.",
+    "evidence": "news-20260401.html cta-act: <a class=\"link-arrow link-on-dark\" href=\"business.html#faq\"><span class=\"nw\">よくあるご質問</span></a>. The three FAQ entries on business.html: 少量の荷物でも…, 対応エリアはどこまで…, お見積もりに費用は…. No recruiting FAQ exists on the site.",
+    "fix": "Owner to choose: drop the link from cta-recruit, or point it to recruit.html#flow with the label 選考の流れ. Safe default: remove the link-arrow <a> from cta-recruit.",
+    "needs_company_ok": false
+  },
+  {
+    "id": "consistency-11",
+    "page": "contact.html",
+    "section": "志木営業所 card, お電話でのお問い合わせ",
+    "kind": "fact-wording",
+    "severity": "low",
+    "issue": "The Shiki card says 受付時間 平日 9:00〜17:30, while network.html, receiving.html and terms.html state that 9:00〜17:30 is the 事務所 (office) and the warehouse takes 入出庫 8:00〜12:00／13:00〜16:30. Without the 事務所 qualifier the contact page reads as one 受付 window for the whole branch.",
+    "evidence": "contact.html: '電話 048-487-6181 受付時間 平日 9:00〜17:30'; receiving.html: '048-487-6181（事務所 平日 9:00〜17:30）'; COPY-STYLE s4: '志木営業所：事務所 平日 9:00〜17:30／倉庫 平日 8:00〜12:00／13:00〜16:30'.",
+    "fix": "contact.html Shiki card: 受付時間 事務所 平日 9:00〜17:30 (keep the nw spans).",
+    "needs_company_ok": false
+  },
+  {
+    "id": "consistency-12",
+    "page": "sitemap.xml",
+    "section": "<lastmod>",
+    "kind": "metadata",
+    "severity": "low",
+    "issue": "All 20 URLs carry lastmod 2026-11-04, a date that matches no edit round and is not the date of any of the three news items. The URL set itself is complete (20 pages, 404 excluded) and matches sitemap.html.",
+    "evidence": "sitemap.xml: every <lastmod>2026-11-04</lastmod>; the comment in the file says it is to be updated when an article is added.",
+    "fix": "At launch set lastmod to the publish date for all pages (news-20260401 2026-04-01, news-20260515 2026-05-15, news-20260620 2026-06-20 as their own dates).",
+    "needs_company_ok": false
+  },
+  {
+    "id": "consistency-13",
+    "page": "docs/COPY-STYLE-ja.md (read-only reference)",
+    "section": "s3 link-card texts, s7 title",
+    "kind": "style-guide",
+    "severity": "low",
+    "issue": "The guide still lists a link-card text for 選ばれる理由 that no page uses; draft5 uses a different one, identically on business.html, safety.html and the card elsewhere. At integration the guide and tools/check_copy.py would flag the draft text.",
+    "evidence": "COPY-STYLE s3 line 96: '創業からの実績や自社車両、安全の仕組みなど、当社の強みをご紹介します。'; draft5 (business.html, safety.html): '自社車両や安全の仕組み、保管から配送までの体制など、当社の強みをご紹介します。'. s7 says title = 'ページ名｜有限会社三豊運輸' while the owner has since chosen descriptive titles with 求人.",
+    "fix": "At integration update COPY-STYLE s3 (card text) and s7 (descriptive titles) to the draft5 wording; do not change the site copy to fit the old line.",
+    "needs_company_ok": false
+  }
+]

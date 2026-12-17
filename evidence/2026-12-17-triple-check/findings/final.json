@@ -1,0 +1,13 @@
+[
+ {
+  "id": "final-01",
+  "page": "privacy.html",
+  "section": "安全管理措置 (the table under 個人データの安全管理措置)",
+  "kind": "japanese-line-break",
+  "severity": "low",
+  "issue": "From 768 px up, the head 「②個人データの取扱いに係る規律の整備」 still breaks into a line that starts with a particle: 「②個人データの取扱い | に係る規律の整備」. design-11b fixed the same fault on phones only (below 768 the heads now stand above their text, one line each). The words are 原文のまま; only the layout can change. Pre-existing (same in draft5 and current). Not applied in this pass: it was not one of the verified rows, and both possible fixes change the desktop look of the table.",
+  "evidence": "Playwright, draft6 privacy.html, .lg-measures th broken into rendered lines: 768, 820, 900, 1024 and 1440 px all give 「②個人データの取扱い | に係る規律の整備」; the other six heads are one line. Column now 224 px (14em at 16 px). Tried and rejected: word-break: auto-phrase (same break); width 18.5em (296 px, still 「…規律 | の整備」, and the text column drops to 347 px at 1024). Option A below injected: all seven heads on one line at 768, 820, 900, 1024 and 1440. Script: evidence/2026-12-17-triple-check/qa/th768.mjs, qa/thw.mjs.",
+  "fix": "Option A (one rule, the phone layout everywhere): in css-src/62-legal.css move `.lg-measures th, .lg-measures td { display: block; width: auto; } .lg-measures th { border-bottom: 0; padding-bottom: 4px; }` out of the @media (max-width: 767.98px) block so it applies at every width. Option B: leave the desktop table as it is (a known, small typesetting flaw inside verbatim text). Owner's choice; measure again after either.",
+  "needs_company_ok": false
+ }
+]

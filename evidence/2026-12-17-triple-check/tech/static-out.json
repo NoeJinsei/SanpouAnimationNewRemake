@@ -1,0 +1,37 @@
+[
+ {
+  "page": "x.html",
+  "kind": "html",
+  "severity": "high",
+  "issue": "malformed: unclosed <span> from (1, 25) before </p> at (1, 32)",
+  "evidence": "unclosed <span> from (1, 25) before </p> at (1, 32)"
+ },
+ {
+  "page": "x.html",
+  "kind": "ids",
+  "severity": "high",
+  "issue": "duplicate ids",
+  "evidence": "['a']"
+ },
+ {
+  "page": "x.html",
+  "kind": "img",
+  "severity": "medium",
+  "issue": "img without alt",
+  "evidence": "x.png at (1, 95)"
+ },
+ {
+  "page": "x.html",
+  "kind": "link",
+  "severity": "high",
+  "issue": "broken link",
+  "evidence": "nope.html#x at (1, 68)"
+ },
+ {
+  "page": "x.html",
+  "kind": "img",
+  "severity": "high",
+  "issue": "img file missing",
+  "evidence": "x.png"
+ }
+]

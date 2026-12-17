@@ -1,0 +1,27 @@
+[
+ {
+  "files": [
+   "business.html"
+  ],
+  "b": "<section class=\"cta-band\" aria-labelledby=\"ctaTitle\" data-hide-mobile-bar> <div class=\"container cta-in\"> <div class=\"cta-head\"> <p class=\"en-label\" lang=\"en\" aria-hidden=\"true\">Contact</p> <h2 class=\"cta-title\" id=\"ctaTitle\">お問い合わせ・お見積もり</h2> <p class=\"cta-lead\">輸送・保管のご相談やお見積もりは無料です。<wbr>まずはお気軽にお問い合わせください。</p> </div> <div class=\"cta-tel\"> <p class=\"cta-tel-label\">お電話でのお問い合わせ</p> <p class=\"cta-tel-num\"><a href=\"tel:+81-3-3935-7741\"><svg class=\"ico\" viewBox=\"0 0 24 24\" width=\"30\" height=\"30\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8.6 3.75 4.75 4.6C4.75 12.6 11.4 19.25 19.4 19.25l.85-3.85-4.1-1.8-2.05 2.05c-2.6-1.15-4.6-3.15-5.75-5.75L10.4 7.85Z\"/></svg>03-3935-7741</a></p> <p class=\"cta-tel-hrs\">受付時間 平日 <span class=\"nw\">9:00〜17:00</span><span data-draft=\"案2 受付日時\"><span class=\"nw\">（土日祝・</span><span class=\"nw\">夏季休業・</span><span class=\"nw\">年末年始を除く）</span></span></p> <p class=\"cta-fax\">FAX <span class=\"nw\">03-3935-7544</span></p> </div> <div class=\"cta-act\"> <a class=\"btn btn-lg cta-btn\" href=\"contact.html#form\"><svg class=\"ico\" viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3.75 5.75h16.5v12.5H3.75Z\"/><path d=\"m3.75 6.5 8.25 6.75 8.25-6.75\"/></svg><span><span class=\"nw\">お問い合わせ</span><span class=\"nw\">フォーム</span></span></a> </div> </div> </section>"
+ },
+ {
+  "files": [
+   "company.html",
+   "fleet.html",
+   "index.html",
+   "network.html",
+   "news-20260515.html",
+   "news-20260620.html",
+   "news.html",
+   "privacy.html",
+   "reasons.html",
+   "receiving.html",
+   "safety.html",
+   "sitemap.html",
+   "sitepolicy.html",
+   "terms.html"
+  ],
+  "b": "<section class=\"cta-band\" aria-labelledby=\"ctaTitle\" data-hide-mobile-bar> <div class=\"container cta-in\"> <div class=\"cta-head\"> <p class=\"en-label\" lang=\"en\" aria-hidden=\"true\">Contact</p> <h2 class=\"cta-title\" id=\"ctaTitle\">お問い合わせ・お見積もり</h2> <p class=\"cta-lead\">輸送・保管のご相談やお見積もりは無料です。<wbr>まずはお気軽にお問い合わせください。</p> </div> <div class=\"cta-tel\"> <p class=\"cta-tel-label\">お電話でのお問い合わせ</p> <p class=\"cta-tel-num\"><a href=\"tel:+81-3-3935-7741\"><svg class=\"ico\" viewBox=\"0 0 24 24\" width=\"30\" height=\"30\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8.6 3.75 4.75 4.6C4.75 12.6 11.4 19.25 19.4 19.25l.85-3.85-4.1-1.8-2.05 2.05c-2.6-1.15-4.6-3.15-5.75-5.75L10.4 7.85Z\"/></svg>03-3935-7741</a></p> <p class=\"cta-tel-hrs\">受付時間 平日 <span class=\"nw\">9:00〜17:00</span><span data-draft=\"案2 受付日時\"><span class=\"nw\">（土日祝・</span><span class=\"nw\">夏季休業・</span><span class=\"nw\">年末年始を除く）</span></span></p> <p class=\"cta-fax\">FAX <span class=\"nw\">03-3935-7544</span></p> </div> <div class=\"cta-act\"> <a class=\"btn btn-lg cta-btn\" href=\"contact.html#form\"><svg class=\"ico\" viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M3.75 5.75h16.5v12.5H3.75Z\"/><path d=\"m3.75 6.5 8.25 6.75 8.25-6.75\"/></svg><span><span class=\"nw\">お問い合わせ</span><span class=\"nw\">フォーム</span></span></a> <a class=\"link-arrow link-on-dark\" href=\"business.html#faq\"><span class=\"nw\">よくあるご質問</span></a> </div> </div> </section>"
+ }
+]

@@ -1,0 +1,145 @@
+[
+  {
+    "id": "design-01",
+    "page": "network",
+    "section": "拠点案内 / 志木営業所 spec table (.nb-spec, 2nd card)",
+    "kind": "responsive-layout",
+    "severity": "high",
+    "issue": "On phones narrower than 390 px the label column of the 志木営業所 table is crushed: the labels break one character per line (ア|ク|セ|ス, F|A|X|番|号, 所|在|地). At 360 px, the most common Android width, every 4-character label still breaks in two (電話番|号, 営業時|間, 主な機|能). Cause: the 営業時間 cell carries the unbreakable span <span class=\"nw\">月曜日・火曜日・金曜日は、</span>, so the table gives the value column its minimum width and takes it from the label column. The other two cards keep 88-91 px labels, so the three cards do not match. Pre-existing: current is identical.",
+    "evidence": "Playwright, label/value column widths (px), card 1 / 志木 / 入間: 320: 91/165, 38/223, 88/168; 360: 91/205, 73/223, 91/205; 375: 91/220, 88/223, 91/220; 390: all 91/235. Screenshot evidence/2026-12-17-triple-check/design-shots/network-320-04.jpg and z-network-shiki-360.png. Live sites opened in this run keep a fixed label column on a 360 px phone: 南総通運 会社概要 th 121 px, 中山運送 110 px, 西濃運輸 120 px; 名正運輸 and 丸正運輸 stack the label above the value. None of them breaks a label one character per line.",
+    "fix": "network.html, 志木 営業時間 cell: replace <span class=\"nw\">月曜日・火曜日・金曜日は、</span> with <span class=\"nw\">月曜日・火曜日・</span><span class=\"nw\">金曜日は、</span>. site.css: @media (max-width: 767.98px) { .nb-spec th { white-space: nowrap; } }. Checked in the browser with both applied: the 志木 label column is 88 px at 320, 91 at 360/375/390, the same as the other cards, and nothing overflows (scrollWidth = clientWidth).",
+    "needs_company_ok": false
+  },
+  {
+    "id": "design-02",
+    "page": "index, business, reasons, company, fleet, safety, news, news-20260401/0515/0620, recruit, 404",
+    "section": "link cards (.link-card): 関連ページ, 三豊運輸のご案内, 会社案内 hub, 主なページ, 品質と安全を支える体制",
+    "kind": "alignment",
+    "severity": "medium",
+    "issue": "Cards in one row do not line up their titles. .link-card is a flex column with justify-content: center, so a card with one line of description puts its title 12 px lower than its neighbour with two lines, and 24 px lower than one with three. In a 2- or 3-card row the titles step up and down. Japanese corporate card grids align titles on one line. Pre-existing (site.css is unchanged since current).",
+    "evidence": "Title offset from the card top, per row (px), measured with Playwright: 768 index 36/24 and 24/36; business 24/36 and 48/24; fleet 24/48; 1024 news 36/24/36; safety 24/36 twice; 1440 business 36/24, company 36/24, fleet 24/36 twice, recruit 24/36 and 36/24, 404 24/36 twice. Visible in design-shots/business-1024-03.jpg (関連ページ) and news-1024-01.jpg (三豊運輸のご案内).",
+    "fix": "site.css, .link-card: justify-content: center -> justify-content: flex-start. The arrow (::after, top: 50%) can stay centred. Checked in the browser on business at 768, 1024 and 1440: every row is 24/24.",
+    "needs_company_ok": false
+  },
+  {
+    "id": "design-03",
+    "page": "business",
+    "section": "04 3PL・物流アウトソーシング, body paragraph",
+    "kind": "japanese-line-break",
+    "severity": "medium",
+    "issue": "The draft5 wording of this paragraph has unguarded runs, so at 1024 px it breaks inside words: 「担当|者が」 and 「設計か|らお手伝い」. Sibling paragraphs in sections 01-03 do not break like this. This came in with the draft (current has a different sentence).",
+    "evidence": "Line walker at 1024 (444 px column): 「3PLは、物流業務を一括して受託するサービスです。担当 | 者がコストや業務効率の改善をご提案し、運用の設計か | らお手伝いします。」 Screenshot design-shots/business-1024-02.jpg.",
+    "fix": "business.html #threepl paragraph: <p><span class=\"nw\">3PL</span>は、物流業務を一括して受託する<span class=\"nw\">サービスです。</span><span class=\"nw\">担当者が</span><span class=\"nw\">コストや業務効率の</span><span class=\"nw\">改善をご提案し、</span><span class=\"nw\">運用の設計から</span><span class=\"nw\">お手伝いします。</span></p> (same words, guards only). Checked: 1024 「…サービスです。 | 担当者がコストや業務効率の改善をご提案し、 | 運用の設計からお手伝いします。」; 320, 390, 768, 1280 and 1440 break only at the guards.",
+    "needs_company_ok": false
+  },
+  {
+    "id": "design-04",
+    "page": "news-20260401",
+    "section": "応募方法 band on the recruiting notice (cta-band variant)",
+    "kind": "structure",
+    "severity": "medium",
+    "issue": "The applicants' band on the recruiting notice has the text link 「よくあるご質問」 under 採用エントリーフォーム, and it goes to business.html#faq. That FAQ has three customer questions (少量の荷物, 対応エリア, お見積もり費用) and nothing for a job seeker. The link was added in draft5 along with the band (current has none). The owner's FAQ-link decision was for the customers' contact band.",
+    "evidence": "draft5/news-20260401.html, cta-band: <a class=\"link-arrow link-on-dark\" href=\"business.html#faq\"><span class=\"nw\">よくあるご質問</span></a>; business.html #faq holds 少量の荷物でもご依頼いただけますか？ / 対応エリアはどこまでですか？ / お見積もりに費用はかかりますか？. Screenshot design-shots/news-20260401-1024-01.jpg.",
+    "fix": "In the applicants' band only (news-20260401.html, and the shared:cta-recruit source in tools/sync.py at integration): <a class=\"link-arrow link-on-dark\" href=\"recruit-requirements.html\"><span class=\"nw\">募集要項を見る</span></a>. The customers' band keeps よくあるご質問. Ask the owner, because it touches his band decision.",
+    "needs_company_ok": false
+  },
+  {
+    "id": "design-05",
+    "page": "company",
+    "section": "保有車両 row (会社概要) and 沿革 2020",
+    "kind": "japanese-line-break",
+    "severity": "medium",
+    "issue": "Katakana words split across lines: 「パワーゲー|ト付き車」 in the 保有車両 cell at 1024 and 320, and 「アウトソーシン|グ」 in the 2020 history title and body at 320. In the 保有車両 cell パワーゲート is the one unguarded word between two guarded spans. Pre-existing.",
+    "evidence": "Line walker: 1024 「32台（軽1BOX〜13t車／ウイング車・パワーゲー | ト付き車など）」; 320 「／ウイング車・パワー | ゲート付き車など）」; 320 「3PL・物流アウトソーシン | グ事業を本格化」 and 「・物流アウトソーシン|グ事業」. Screenshots design-shots/company-1024-01.jpg (bottom row) and z-company-history-320.png (2020 row).",
+    "fix": "company.html 保有車両: <span class=\"nw\">ウイング車・</span>パワーゲート<span class=\"nw\">付き車など）</span> -> <span class=\"nw\">ウイング車・</span><span class=\"nw\">パワーゲート付き車など）</span>. 沿革 2020 title: <span class=\"nw\">3PL・</span>物流アウトソーシング<span class=\"nw\">事業を本格化</span> -> <span class=\"nw\">3PL・</span><span class=\"nw\">物流アウトソーシング</span><span class=\"nw\">事業を本格化</span>, and the same guard in the 2020 body sentence. Checked: 1024 「ウイング車・ | パワーゲート付き車など）」, 320 「3PL・ | 物流アウトソーシング | 事業を本格化」.",
+    "needs_company_ok": false
+  },
+  {
+    "id": "design-06",
+    "page": "company",
+    "section": "代表挨拶 (#message), below 1024 px",
+    "kind": "spacing",
+    "severity": "low",
+    "issue": "Below 1024 px the office drawing under 代表挨拶 is hidden (.co-message-fig display: none), but the heading's own 48 px margin stays, and the grid row gap is added on top. The gap between 代表挨拶 and the message's first heading is 88 px at 768 and 56 px at 390. Every other stacked split section on the site leaves 40 / 24 px. This is layout residue from the hidden figure. Pre-existing.",
+    "evidence": "Playwright: distance from the h2 bottom to the message heading 「地域のお客様とともに、」 is 88 px at 768 and 56 px at 390. Screenshot design-shots/company-768-01.jpg (gap under 代表挨拶).",
+    "fix": "site.css: @media (max-width: 1023.98px) { .co-message .sec-head { margin-bottom: 0; } }. Checked: 768 88 -> 40 px, 390 56 -> 24 px, the same as the other split sections. 1024+ is unchanged.",
+    "needs_company_ok": false
+  },
+  {
+    "id": "design-07",
+    "page": "company",
+    "section": "沿革 table, year column, 320 px",
+    "kind": "japanese-line-break",
+    "severity": "low",
+    "issue": "At 320 px all seven years break before 年 (1975 | 年, 昭和50 | 年), so each row head takes four lines and the number is cut off from its unit. Pre-existing.",
+    "evidence": "Line walker at 320: th 「1975 | 年 | 昭和50 | 年」, 「1985 | 年 | 昭和60 | 年」 … Screenshot design-shots/z-company-history-320.png.",
+    "fix": "site.css: .co-history .co-y, .co-history .co-j { white-space: nowrap; }. Checked: 320 「1975年 | 昭和50年」, label column 85 px, value column 208 px, no overflow (292/292); 360 unchanged at 91 px.",
+    "needs_company_ok": false
+  },
+  {
+    "id": "design-08",
+    "page": "index, business, reasons, company, fleet, … (all 21: shared footer)",
+    "section": "footer site navigation (.ft-nav) at 1024-1240 px",
+    "kind": "responsive-layout",
+    "severity": "low",
+    "issue": "Between 1024 and about 1240 px the footer keeps its two-column layout (addresses 5fr / navigation 7fr). The four navigation columns are then too narrow, and two links wrap: 「入庫の | ご案内（志木）」 and 「運送約款・ | 掲示事項」. This leaves ragged rows in an otherwise even grid. Pre-existing.",
+    "evidence": "Line walker on .ft-nav a: 1024, 1099 and 1100 px both items wrap; 1180 px 入庫の|ご案内（志木） wraps; from 1247 px none. Screenshot design-shots/z-footer-1024.png.",
+    "fix": "site.css: change the footer block from @media (max-width: 1023.98px) to @media (max-width: 1099.98px) (stacked footer up to the same breakpoint as the header menu), and add @media (min-width: 1100px) and (max-width: 1399.98px) { .ft-main { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 40px; } }. Checked at 1024, 1099, 1100, 1180, 1247, 1280, 1366 and 1440: no navigation link wraps, and no address line gains a wrap.",
+    "needs_company_ok": false
+  },
+  {
+    "id": "design-09",
+    "page": "company",
+    "section": "会社概要 拠点 row (ul.ledger-list), 320 px",
+    "kind": "japanese-line-break",
+    "severity": "low",
+    "issue": "At 320 px the place names in the 拠点 row split inside the city name: 「志木営業所（埼玉県志|木市）」 and 「入間営業所（埼玉県入|間市）」.",
+    "evidence": "Line walker at 320: 「入間営業所（埼玉県入 | 間市）」, 「志木営業所（埼玉県志 | 木市）」.",
+    "fix": "company.html: <li>志木営業所<span class=\"nw\">（埼玉県志木市）</span></li>, <li>入間営業所<span class=\"nw\">（埼玉県入間市）</span></li>, and the same for 本社. Checked: 320 「志木営業所 | （埼玉県志木市）」; one line from 390 up.",
+    "needs_company_ok": false
+  },
+  {
+    "id": "design-10",
+    "page": "recruit",
+    "section": "JOB 01 ドライバー職, 応募資格 (.rec-job-dl dd), 320 px",
+    "kind": "japanese-line-break",
+    "severity": "low",
+    "issue": "The guards split the compound 普通自動車免許, so at 320 px the cell reads 「要普通自動車 | 免許（AT限定可）／」.",
+    "evidence": "Line walker at 320 (216 px cell): 「要普通自動車 | 免許（AT限定可）／ | 中型・大型免許 | 歓迎（取得支援あり）」. Source: <span class=\"nw\">要普通自動車</span><span class=\"nw\">免許（AT限定可）／</span>. Screenshot design-shots/recruit-320-03.jpg.",
+    "fix": "recruit.html: <span class=\"nw\">要普通自動車免許</span><span class=\"nw\">（AT限定可）／</span> (same words). 360 px already shows 「要普通自動車免許（AT限定可）／」 on one line.",
+    "needs_company_ok": false
+  },
+  {
+    "id": "design-11",
+    "page": "terms, privacy",
+    "section": "table row heads on phones (.ledger th)",
+    "kind": "japanese-line-break",
+    "severity": "low",
+    "issue": "On phones the 7em label column leaves 1-character widows and choppy heads. terms 320: 「倉庫の種 | 類」. privacy 安全管理措置 at 320 and 390: 「②個人データ | の取扱い | に係る規律 | の整備」 (four lines, three of them starting with a particle). The words are 原文のまま; only the layout is in question.",
+    "evidence": "wrapsUI scan: terms@320 th 「倉庫の種 | 類」; privacy@320 and @390 th 「②個人データ | の取扱い | に係る規律 | の整備」, 「⑦委託先 | の管理」, 「①基本方針 | の策定」. Live comparison: 名正運輸 and 丸正運輸 stack label above value on a phone.",
+    "fix": "terms.html: <th scope=\"row\"><span class=\"nw\">倉庫の種類</span></th>. privacy: site.css @media (max-width: 767.98px) { .lg-measures th, .lg-measures td { display: block; width: auto; } .lg-measures th { border-bottom: 0; padding-bottom: 4px; } } (label above its text, words unchanged).",
+    "needs_company_ok": false
+  },
+  {
+    "id": "design-12",
+    "page": "index",
+    "section": "section heads",
+    "kind": "consistency",
+    "severity": "low",
+    "issue": "Of the six section heads on the top page, only 事業内容 (SERVICE) is centred (.sec-head.is-center with a centred link row). REASON, NETWORK, FLEET, RECRUIT and COMPANY / NEWS are left-aligned, and the CONTACT band is centred again. So the alignment changes from block to block with no pattern.",
+    "evidence": "index.html: one <div class=\"sec-head is-center\"> and five <div class=\"sec-head\">. Screenshots design-shots/index-768-01.jpg and -02.jpg (centred SERVICE, then left REASON / NETWORK).",
+    "fix": "Pick one rule: drop is-center from the 事業内容 head (and is-center from its two .more-row links) so every in-page head is left-aligned and only the dark CONTACT band is centred. This is a design choice; show it to the owner before building.",
+    "needs_company_ok": false
+  },
+  {
+    "id": "design-13",
+    "page": "sitepolicy",
+    "section": "写真の出典 (.lg-photo credits)",
+    "kind": "japanese-line-break",
+    "severity": "low",
+    "issue": "The photographer's name breaks between the initial and the surname at 1024 px: 「撮影：M | yanagisawa」.",
+    "evidence": "Line walker at 1024: 「撮影：M|yanagisawa（2014年）」. Source: 撮影：<span lang=\"en\">M</span> <span class=\"nw\"><span lang=\"en\">yanagisawa</span>（2014年）</span>.",
+    "fix": "sitepolicy.html: 撮影：<span class=\"nw\"><span lang=\"en\">M yanagisawa</span>（2014年）</span>.",
+    "needs_company_ok": false
+  }
+]
