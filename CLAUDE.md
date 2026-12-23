@@ -779,6 +779,10 @@ and asked for it to be checked against real Japanese corporate sites, with sever
   spec rows moved to fleet, removed drawings, the recruit contact band, the font block), then one proposal to the
   company with every "company OK needed" row and the merged questions. The hero headline question is still open.
 
+**An idea for later, NOT STARTED (owner, 2026-12-24):** a second, complete remake of the hero animation,
+Kurzgesagt-style, same or similar scenes, made with Opus 5.6. It is written down in `CONCEPT-NEXT-REMAKE.md`,
+with what the tool he gave (fframes, in `reference/fframes/`, not installed) would change. Wait for his go.
+
 ## EARLIER STATE NOTE (2026-11-17, the owner logged off)
 
 Everything is committed and pushed; the working tree is clean. Two threads are live.

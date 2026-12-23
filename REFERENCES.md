@@ -25,6 +25,10 @@ and features. The current hero (`sanpou-site-v2/public_html/assets/js/hero-port-
 - Original July daylight version: Logistics-Website-Animation `sanpou-site/index.html` @ d24a12c
 - The owner's GitHub repository for this project (given 2026-11-16, to upload this folder to and keep the
   session connected to): https://github.com/NoeJinsei/SanpouAnimationNewRemake.git
+- fframes, a tool that makes videos from code (given by the owner 2026-12-24, for the next remake, not started) —
+  https://github.com/dmtrKovalenko/fframes.git, commit 71b9259, MIT licence. Downloaded to `reference/fframes/`
+  (1.8 GB, kept out of git); **not installed, nothing in it has been run**. What it is good for and the concept:
+  `CONCEPT-NEXT-REMAKE.md`.
 - Tools installed for this work (each scanned with skill-inspector first):
   - frontend-design (official) — https://github.com/anthropics/claude-plugins-official.git — APPROVE
   - oil-ui — https://github.com/oil-oil/oil-ui.git (commit 28948c3, update check off) — CAUTION
