@@ -1,0 +1,9 @@
+/* Film 2 in the site's hero: the canvas fills the picture box; everything else is the site's own. */
+body { margin: 0; }
+#sanpou-journey .sjx-fit { position: absolute; inset: 0; transform: none; width: 100%; height: 100%; }
+#sanpou-journey .f2-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#sanpou-journey .f2-ghost { pointer-events: none; opacity: 0; }
+/* over a picture this rich the second button needs a face of its own */
+#sanpou-journey .hc-cta .hc-link { background: rgba(255, 255, 255, .92); }
+/* inside the clouds the picture behind the dark band is white: the small caption takes the full white of the scene name */
+#sanpou-journey .hc-lead { color: var(--on-dark); }

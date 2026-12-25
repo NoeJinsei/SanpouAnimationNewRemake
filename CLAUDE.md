@@ -779,9 +779,28 @@ and asked for it to be checked against real Japanese corporate sites, with sever
   spec rows moved to fleet, removed drawings, the recruit contact band, the font block), then one proposal to the
   company with every "company OK needed" row and the merged questions. The hero headline question is still open.
 
-**An idea for later, NOT STARTED (owner, 2026-12-24):** a second, complete remake of the hero animation,
-Kurzgesagt-style, same or similar scenes, made with Opus 5.6. It is written down in `CONCEPT-NEXT-REMAKE.md`,
-with what the tool he gave (fframes, in `reference/fframes/`, not installed) would change. Wait for his go.
+**FILM 2: first complete version built (2026-12-25), WAITING FOR THE OWNER'S VERDICT.** A second, complete remake in
+Opus 5.6, in the manner of two Kurzgesagt films he gave: new drawings, new camera angles, new transitions, the same five
+scenes. Read `film2/DIRECTION.md` first (it overrides the older look rules for this film only). `round2/`, the current
+film, is not touched, and neither is the site. Shown on `evidence/2026-12-25-film2/index.html`; recordings
+`films/film2-1.mp4` (desktop) and `films/film2-1-phone.mp4`.
+- Live: `film2/hero.html` (in the site's hero, with copy, buttons, captions, pause, reduced motion) and
+  `film2/index.html?t=<s>` (bare). Plain Canvas 2D, no library. fframes is NOT installed.
+- `film2/js/`: `engine.js` (pinhole camera, faces, sprites), `props.js` (the cast), `s1..s5.js`, `film.js` (running order
+  `F2T`), `player.js`. A picture is a pure function of `t`; the finale repeats exactly every 40 s, so anything new there
+  must go round a whole number of times in `F2T.loop`.
+- **Checks** (`film2/tools/`): `check.mjs` (loop exact, same moment same picture, no pops, never frozen, buttons, pause,
+  reduced motion), `contrast.mjs`, `perf.mjs phone 4`, `profile.mjs`, `hero-shot.mjs`, `sheet.sh`, `record.mjs`.
+- What cost speed: hairline strokes round every face, and mixing colours each frame. Kept drawings are made ahead of time,
+  one per idle moment (`F2W`); add new sprites to that list or their scene starts with a hitch.
+- Speed, slowed phone (CPU 4x slower), quiet machine: 95 fps over the film, scene 01 the lowest at 66 (measured before the
+  cars and houses were redrawn; the later readings were taken with a game running and are not comparable). Scene 01 is
+  heavier than the current film's. A new kind of gradient holds the graphics card for 150 ms the first time: `prime()` in
+  `player.js` shows it every kind at page start. Measure only when nothing else is running, both films in one sitting.
+- The words clear at 6 s (`COPY` in `player.js`), just as the camera sets off for the door: later than that and they run
+  over the company's sign, then over the dark hall.
+- New against his earlier taste, said to him: scene 02 is an indigo interior and the finale is in golden evening light
+  (he had preferred daylight). The airport is gone; the plane still crosses the finale.
 
 ## EARLIER STATE NOTE (2026-11-17, the owner logged off)
 

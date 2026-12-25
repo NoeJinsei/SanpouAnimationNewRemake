@@ -1,0 +1,7 @@
+// node film2/tools/profile.mjs <from> <to>   where the script time of these seconds goes (phone size); also ms per picture
+import { launch, BASE } from "../../tools/pw.mjs";
+const [a, z] = process.argv.slice(2, 4).map(Number), b = await launch({ channel: "chrome", headless: true, args: ["--headless=new", "--enable-gpu", "--ignore-gpu-blocklist", "--use-angle=d3d11"] }), c = await b.newContext({ viewport: process.argv[4] === "wide" ? { width: 1440, height: 720 } : { width: 390, height: 680 }, deviceScaleFactor: 2 }), p = await c.newPage(), s = await c.newCDPSession(p);
+p.on("pageerror", e => console.log("ERROR", e.message)); await p.goto(`${BASE}/film2/index.html?t=${a}`); const run = () => p.evaluate(([a, z]) => { let t0 = performance.now(), n = 0; for (let t = a; t < z; t += .02) { Film2.draw(t); n++; } return (performance.now() - t0) / n; }, [a, z]); await run();
+await s.send("Profiler.enable"); await s.send("Profiler.setSamplingInterval", { interval: 200 }); await s.send("Profiler.start"); const ms = await run(); const { profile: P } = await s.send("Profiler.stop"); await b.close();
+const m = {}, tot = P.samples.length, by = Object.fromEntries(P.nodes.map(n => [n.id, n.callFrame])); P.samples.forEach(i => { const f = by[i], k = (f.functionName || "?") + " " + f.url.split("/").pop() + ":" + (f.lineNumber + 1); m[k] = (m[k] || 0) + 1; });
+console.log(`${a}-${z}s  ${ms.toFixed(2)} ms a picture`); Object.entries(m).sort((x, y) => y[1] - x[1]).slice(0, 13).forEach(([k, v]) => console.log((v / tot * 100).toFixed(1).padStart(5) + "%  " + k));

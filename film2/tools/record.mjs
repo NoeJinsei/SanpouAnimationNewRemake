@@ -1,0 +1,16 @@
+// node film2/tools/record.mjs <out.mp4> [--view=desktop|phone] [--from=0] [--to=66] [--parts=5]
+// The film inside the site's hero, frame by frame on its own clock at 60 fps; the page's fades and timers are stepped on the same clock. Parts are drawn side by side and joined.
+import { spawn, spawnSync } from "node:child_process"; import fs from "node:fs"; import path from "node:path"; import { launch, BASE } from "../../tools/pw.mjs";
+const arg = (k, d) => { const m = process.argv.find(a => a.startsWith("--" + k + "=")); return m ? m.split("=")[1] : d; }, out = process.argv[2], view = arg("view", "desktop"), from = +arg("from", 0), to = +arg("to", 66), P = +arg("parts", 5), FPS = 60;
+const F0 = Math.round(from * FPS), F1 = Math.round(to * FPS), dir = path.join("shots", "f2", "rec-" + view); fs.mkdirSync(dir, { recursive: true }); fs.mkdirSync(path.dirname(out), { recursive: true }); const errs = [];
+async function part(k) {
+  const a = Math.round(F0 + (F1 - F0) * k / P), z = Math.round(F0 + (F1 - F0) * (k + 1) / P), b = await launch(), p = await b.newPage({ viewport: view === "phone" ? { width: 390, height: 844 } : { width: 1440, height: 900 }, deviceScaleFactor: view === "phone" ? 2 : 1 });
+  p.on("pageerror", e => errs.push(e.message)); p.on("console", m => { if (m.type() === "error") errs.push(m.text()); });
+  await p.addInitScript(() => { const Q = []; let now = 0, id = 1e6; window.setTimeout = (f, d = 0) => { Q.push({ f, at: now + d, id: ++id }); return id; }; window.clearTimeout = i => { const n = Q.findIndex(q => q.id === i); if (n >= 0) Q.splice(n, 1); }; window.__step = ms => { now += ms; for (const q of Q.filter(q => q.at <= now)) { Q.splice(Q.indexOf(q), 1); q.f(); } for (const a of document.getAnimations()) { a.pause(); a.currentTime = (a.currentTime || 0) + ms; const e = a.effect.getComputedTiming().endTime; if (a.currentTime >= e && isFinite(e)) a.finish(); } }; });
+  await p.goto(BASE + "/film2/hero.html"); await p.evaluate(() => document.fonts.ready); const box = await p.locator("#sanpou-journey").boundingBox(), file = path.join(dir, k + ".mp4");
+  const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", "60", "-i", "-", "-vf", "scale=trunc(iw/2)*2:trunc(ih/2)*2", "-c:v", "libx264", "-preset", "medium", "-crf", "21", "-pix_fmt", "yuv420p", "-threads", "3", file], { stdio: ["pipe", "inherit", "inherit"] });
+  for (let i = Math.max(0, a - 70); i < z; i++) { await p.evaluate(t => { F2Player.seek(t); __step(1000 / 60); }, i / FPS); if (i < a) continue; const s = await p.screenshot({ type: "jpeg", quality: 97, clip: box }); if (!ff.stdin.write(s)) await new Promise(r => ff.stdin.once("drain", r)); }
+  ff.stdin.end(); await new Promise(r => ff.on("close", r)); await b.close(); return file;
+}
+const files = await Promise.all([...Array(P).keys()].map(part)); fs.writeFileSync(path.join(dir, "list.txt"), files.map(f => `file '${path.basename(f)}'`).join("\n"));
+spawnSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", path.join(dir, "list.txt"), "-c", "copy", "-movflags", "+faststart", out], { stdio: "inherit" }); console.log(out, (fs.statSync(out).size / 1048576).toFixed(1) + " MB", F1 - F0, "frames; errors", errs.length, errs[0] || "");

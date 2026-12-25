@@ -25,6 +25,13 @@ and features. The current hero (`sanpou-site-v2/public_html/assets/js/hero-port-
 - Original July daylight version: Logistics-Website-Animation `sanpou-site/index.html` @ d24a12c
 - The owner's GitHub repository for this project (given 2026-11-16, to upload this folder to and keep the
   session connected to): https://github.com/NoeJinsei/SanpouAnimationNewRemake.git
+- Kurzgesagt films the owner gave as the style to follow for film 2 (2026-12-25; study copies in
+  `reference/kurzgesagt/`, kept out of git): "The Most Insane Megaproject You Never Heard About"
+  https://www.youtube.com/watch?v=h3DCdWyb0cc and "All Of Human History In One Hour"
+  https://www.youtube.com/watch?v=KNwMiydCYA4. What was learned from them: `film2/DIRECTION.md`.
+- Found while looking for company sites with this kind of hero (2026-12-25): Madar, a Saudi logistics platform whose
+  homepage is built around a road (3D, several awards), https://videinfra.com/work/madar. No Japanese logistics site
+  with an illustrated animated hero turned up.
 - fframes, a tool that makes videos from code (given by the owner 2026-12-24, for the next remake, not started) —
   https://github.com/dmtrKovalenko/fframes.git, commit 71b9259, MIT licence. Downloaded to `reference/fframes/`
   (1.8 GB, kept out of git); **not installed, nothing in it has been run**. What it is good for and the concept:

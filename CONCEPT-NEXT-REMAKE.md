@@ -1,4 +1,4 @@
-# Concept: a second, complete remake of the hero animation (NOT STARTED)
+# Concept: a second, complete remake of the hero animation (STARTED 2026-12-25: see `film2/DIRECTION.md`)
 
 Saved 2026-12-24. The owner gave this as an idea to keep, in his words: "Im thinking of trying to create a 2d
 animation for the hero section that we have to be further / completely remade but with same or similar scene
@@ -6,7 +6,7 @@ sequences, but using opus 5.6 since it came out, with a way better quality and d
 matches the animation that can be seen on company website. Not starting now, but just giving you a concept for
 it. (kurzgesagt style animation)."
 
-**Do not start it until he says so.** The finished film (`round2/`, `films/remake-6.mp4`) stays as it is and is
+**He said go on 2026-12-25; it is built in `film2/`.** The finished film (`round2/`, `films/remake-6.mp4`) stays as it is and is
 still the one waiting for his yes.
 
 ## What he asked for

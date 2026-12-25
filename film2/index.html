@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,">
+<title>Film 2</title>
+<style>html,body{margin:0;height:100%;background:#0d1440;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style></head>
+<body><canvas id="c"></canvas>
+<script src="js/glyphs.js"></script><script src="js/engine.js"></script><script src="js/props.js"></script><script src="js/film.js"></script>
+<script src="js/map-data.js"></script>
+<script src="js/s1.js"></script><script src="js/s2.js"></script><script src="js/s3.js"></script><script src="js/s4.js"></script><script src="js/s5.js"></script>
+<script>
+var q=new URLSearchParams(location.search),cv=document.getElementById("c"),dpr=Math.min(2,+(q.get("dpr")||devicePixelRatio||1)),t0=null,base=+(q.get("from")||0);
+function fit(){Film2.size(cv,innerWidth,innerHeight,dpr)} fit(); addEventListener("resize",fit);
+window.seek=function(t){fit();var a=performance.now();Film2.draw(t);return performance.now()-a};
+if(q.has("t"))Film2.draw(+q.get("t"));else requestAnimationFrame(function f(n){if(t0==null)t0=n;Film2.draw(base+(n-t0)/1000);requestAnimationFrame(f)});
+</script></body></html>
