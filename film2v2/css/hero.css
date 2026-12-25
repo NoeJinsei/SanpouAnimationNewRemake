@@ -1,0 +1,11 @@
+/* Film 2, version 2, in the site's hero: the canvas fills the picture box; everything else is the site's own. */
+body { margin: 0; }
+#sanpou-journey .sjx-fit { position: absolute; inset: 0; transform: none; width: 100%; height: 100%; }
+#sanpou-journey .f2-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#sanpou-journey .f2-ghost { pointer-events: none; opacity: 0; }
+/* the second button stands on solid white: trucks and houses pass behind it. (Kept as weak as the site's own rule, so its hover still turns it navy.) */
+#sanpou-journey .hc-link { background: #fff; }
+/* inside the clouds the picture behind the dark band is white: the small caption takes the full white of the scene name */
+#sanpou-journey .hc-lead { color: var(--on-dark); }
+/* tablets: the site lifts the mask off the pale patch there, and when the film is paused the patch reached down behind the caption (3.66 where 4.5 is needed) */
+@media (min-width: 768px) and (max-width: 1099.98px) { #sanpou-journey .hc-scrim::before { -webkit-mask-image: linear-gradient(to bottom, #000 56%, transparent 80%); mask-image: linear-gradient(to bottom, #000 56%, transparent 80%); } }
