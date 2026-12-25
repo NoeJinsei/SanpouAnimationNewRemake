@@ -1,4 +1,4 @@
-/* The kit: things in the air and on the water. K.plane, K.bird, K.gull, K.waterBus, K.ship. DIRECTION.md sections 1 to 3.
+/* The kit: things in the air and on the water. K.plane, K.bird, K.gull, K.waterBus. (The two ships from above are in s4.js and seams.js.) DIRECTION.md sections 1 to 3.
    EVERY ANGLE HERE IS A DIRECTION OF TRAVEL ON THE SCREEN, in radians: Math.atan2(dy, dx) of the path. 0 = to the right, negative = climbing.
    Beats are counted in whole beat-and-glides: beat = seconds / 2.5 + the bird's own offset (16 whole turns in the finale's 40 s). Nothing here keeps any state. */
 (function (root) {
@@ -58,7 +58,7 @@
   K.plane = function (x, y, k, angle) { if (k === undefined) k = 1; E.put(kept("plane", [-77, -42, 154, 84], k, drawPlane), x, y, k, angle || 0); };
 
   /* ---------- wings: one beat-and-glide (round 2's birdBeat). u in cycles -> [arm angle, hand angle, height gained 0..1, rate of climb] ---------- */
-  var GULL = { flap: .6, beats: 3, mid: [.14, .02], swing: [.52, .74], set: [.3, .12], lag: .95 };
+  var GULL = { flap: .6, beats: 3, mid: [.14, .02], swing: [.86, 1.12], set: [.3, .12], lag: .95 };
   var DARK = { flap: .6, beats: 3, mid: [.2, .1], swing: [.56, .72], set: [.36, .22], lag: .95 };                                        // the dark bird glides with its wings held a little up
   function birdBeat(u, B) {
     var c = u - Math.floor(u), f = B.flap;
@@ -145,7 +145,8 @@
   }
   function lens(x, y, w, h, col) { if (w <= 0) return; var g = E.ctx; g.fillStyle = col; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + w / 2, y - h, x + w, y); g.quadraticCurveTo(x + w / 2, y + h, x, y); g.fill(); }
   /* K.waterBus(x, y, k, t): the water bus going to the right, 122 x 38 at k 1, with its wake. (x, y) = the stern at the waterline, y the water, t = seconds.
-     Its wake reaches 110 to the left. The foam lies still on the water at the boat's 92.5 units a second, and all of it repeats exactly every 40 s */
+     Its wake reaches 110 to the left. The foam lies still on the water at 92.5 k units a second, and all of it repeats exactly every 40 s. For a boat at another speed
+     pass t = the distance it has gone / (92.5 k): the foam then lies still at any speed */
   K.waterBus = function (x, y, k, t) {
     // the pieces of foam grow and die by getting thicker and thinner, never as dots
     var foam = mix(C.mark, C.white, .72), pale = mix(C.sea, C.mark, .7), deep = mix(C.sea, C.steel, .45), i, u, e, bob = .7 * Math.sin(t * 2 * PI * 9 / 40);
@@ -159,23 +160,5 @@
       var s = 1 + .12 * Math.sin(t * 2 * PI * 20 / 40);                                                     // the bow's wave, swelling a little
       E.at(110, 1.6, s, 0, function () { F("M12 .8C7 .4 3 -3.4 -2 -4.2C-8 -4.8 -17 -1.4 -32 .4C-18 2.8 2 3 12 .8Z", foam); });
     });
-  };
-
-  /* ---------- the small ship on the map ---------- */
-  var SHIP = "M0 -10C1.7 -7.8 2.6 -5.2 2.6 -2.4L2.6 8.4Q2.6 10 1.2 10L-1.2 10Q-2.6 10 -2.6 8.4L-2.6 -2.4C-2.6 -5.2 -1.7 -7.8 0 -10Z";
-  function drawShip(rot) {
-    // everything in map units: 20 long, 5.2 wide (6.2 at the bridge), the bow up
-    E.at(1.5 * Math.cos(rot) + .8 * Math.sin(rot), .8 * Math.cos(rot) - 1.5 * Math.sin(rot), 1, 0, function () { F(SHIP, mix(C.sea, C.navy, .3)); });                                  // its own outline on the water, thrown to the right and down whatever its heading
-    F(SHIP, C.white);
-    F("M0 -10C1.7 -7.8 2.6 -5.2 2.6 -2.4L2.6 8.4Q2.6 10 1.2 10L.9 10L.9 -3C.9 -6 .6 -8 0 -10Z", C.whiteS);
-    F("M0 -7.4C1.05 -6 1.55 -4.6 1.55 -3L1.55 4.8L-1.55 4.8L-1.55 -3C-1.55 -4.6 -1.05 -6 0 -7.4Z", C.steel);
-    [K.MAT.cream, K.MAT.sage, K.MAT.clay].forEach(function (m, i) { E.rect(-1.55, -3.6 + i * 2.6, 3.1, i < 2 ? 2.65 : 2.4, m[0]); E.rect(.35, -3.6 + i * 2.6, 1.2, i < 2 ? 2.65 : 2.4, m[1]); });   // three rows of containers, close together
-    E.rect(-3.1, 4.6, 6.2, 2.8, C.white, .5); F("M1.5 4.6L2.6 4.6Q3.1 4.6 3.1 5.1L3.1 6.9Q3.1 7.4 2.6 7.4L1.5 7.4Z", C.whiteS); E.rect(-2.5, 4.6, 5, 1.3, C.navy, .4); E.circ(0, 8.7, .85, C.navy);
-  }
-  /* K.ship(x, y, k, heading): the small cargo ship on the map, seen from above. (x, y) = its middle, k 1 = 20 long, so in map units call it with k 1 inside
-     the map's own scale. It points straight up unless a heading (direction of travel) is given. Its two short wake marks are part of the drawing */
-  K.ship = function (x, y, k, heading) {
-    var rot = heading === undefined ? 0 : heading + PI / 2; if (k === undefined) k = 1;
-    E.at(x, y, k, rot, function () { F("M-2.2 8.6C-3.6 11.4 -5.4 15.6 -5.8 20.6C-3.4 17.4 -1.6 13.6 -.9 9.6Z", C.mark); F("M2.2 8.6C3.6 10.8 5 13.8 5.5 17.8C3.2 15.6 1.6 12.8 .9 9.6Z", C.mark); drawShip(rot); });
   };
 })(window);

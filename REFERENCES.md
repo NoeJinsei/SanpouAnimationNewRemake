@@ -29,6 +29,11 @@ and features. The current hero (`sanpou-site-v2/public_html/assets/js/hero-port-
   `reference/kurzgesagt/`, kept out of git): "The Most Insane Megaproject You Never Heard About"
   https://www.youtube.com/watch?v=h3DCdWyb0cc and "All Of Human History In One Hour"
   https://www.youtube.com/watch?v=KNwMiydCYA4. What was learned from them: `film2/DIRECTION.md`.
+- Studied for film 2 version 2 (2026-12-26; study only, notes and measurements in `film2v2/research/ref-other.md`):
+  Kurzgesagt "We WILL Fix Climate Change!" https://www.youtube.com/watch?v=LxgMdjyw8uw (one tall flat painting, up into
+  cloud), "GERMANY IS OVER" https://www.youtube.com/watch?v=n-gYFcVx-8Y (viaduct, city and tower), "How to Make a
+  Kurzgesagt Video" https://www.youtube.com/watch?v=uFk0mgljtns (layers); Japanese company sites with drawn or filmed heroes:
+  日東物流 https://www.nittobutsuryu.co.jp/, 川崎グリーンエナジー https://kgen.co.jp/.
 - Found while looking for company sites with this kind of hero (2026-12-25): Madar, a Saudi logistics platform whose
   homepage is built around a road (3D, several awards), https://videinfra.com/work/madar. No Japanese logistics site
   with an illustrated animated hero turned up.

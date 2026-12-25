@@ -35,7 +35,8 @@
 
   /* ---------- Mt Fuji ---------- */
   /* K.fuji(cx, y, w, h, key): cx the middle of the summit, y the line of its foot (hide it), w the full width there, h the height.
-     Measured down from the summit, the snow ends at .35 h on both outlines; its five tongues reach .47, .635, .49, .60 and .44 h, left to right. */
+     Measured down from the summit, the snow ends at .345 h on the left outline and .325 h on the right one; its five tongues reach .47, .635, .49, .60 and .455 h, left to right.
+     The last tongue climbs back to the outline as the first does: snow that ran out along the outline as a thin sliver looked like the shoulder of a second mountain. */
   K.fuji = function (cx, y, w, h, key) {
     var c = (KEY[key] || KEY.day).fuji, top = y - h, B = 1.75, EB = Math.exp(B) - 1;
     /* the cone: f runs from -1 (left outline) to 1 (right outline), v from 0 (summit) to 1 (foot) */
@@ -50,12 +51,12 @@
       return d + (closed ? "Z" : "");
     }
     function side(f, v0, v1) { var o = [], i; for (i = 0; i <= 8; i++) o.push(P(f, v0 + (v1 - v0) * i / 8)); return through(o); }
-    /* the summit: nearly level, two shallow notches, its left end a little the higher */
-    var rim = [[-1, .03], [-.9, .011], [-.66, 0], [-.42, .003], [-.22, .012], [.02, .013], [.3, .009], [.5, .015], [.72, .013], [1, .042]], rimP = rim.map(function (q) { return P(q[0], q[1]); });
-    var body = "M" + pt(P(-1, 1)) + side(-1, 1, .03) + through(rimP) + side(1, .042, 1) + "Z";
+    /* the summit is a crater's edge: straight pieces with firm corners, two unequal peaks and a wide shallow dip between them, the left peak a little the higher */
+    var rim = [[-1, .03], [-.84, .006], [-.5, 0], [-.3, .02], [.05, .03], [.3, .024], [.5, .008], [.8, .012], [1, .042]], rimP = rim.map(function (q) { return P(q[0], q[1]); });
+    var body = "M" + pt(P(-1, 1)) + side(-1, 1, .03) + rimP.map(function (q) { return "L" + pt(q); }).join("") + side(1, .042, 1) + "Z";
     /* the hem of the snow, left to right: five tongues, none like another. At both outlines and over the summit the snow runs past the mountain, whose own edge cuts it */
-    var hem = [[-1, .345, 1.2], [-.84, .47, .8], [-.67, .29, 1.35], [-.42, .635, .74], [-.25, .325, 1.3], [-.1, .49, .78], [.1, .27, 1.4], [.34, .6, .72], [.55, .29, 1.3], [.74, .44, .8], [.89, .315, 1], [1, .35]];
-    var snow = chain(hem) + "L" + pt(P(1.08, .35)) + side(1.08, .355, .042) + "L" + pt([cx + w * .06, top - 9]) + "L" + pt([cx - w * .06, top - 9]) + "L" + pt(P(-1.08, .03)) + side(-1.08, .03, .345) + "Z";
+    var hem = [[-1, .345, 1.2], [-.84, .47, .8], [-.67, .29, 1.35], [-.42, .635, .74], [-.25, .325, 1.3], [-.1, .49, .78], [.1, .27, 1.4], [.34, .6, .72], [.55, .29, 1.3], [.82, .455, .8], [1, .325]];
+    var snow = chain(hem) + "L" + pt(P(1.08, .27)) + side(1.08, .27, .042) + "L" + pt([cx + w * .06, top - 9]) + "L" + pt([cx - w * .06, top - 9]) + "L" + pt(P(-1.08, .03)) + side(-1.08, .03, .345) + "Z";
     /* the one broken ridge line between the lit side and the shaded side */
     var ridge = [[.02, .013], [.12, .105], [.035, .175], [.1, .27, .8], [.05, .46], [.12, .6], [.17, .78], [.2, 1]];
     var shade = chain(ridge) + "L" + pt([cx + w * .6, y]) + "L" + pt([cx + w * .6, top - 9]) + "L" + pt([cx, top - 9]) + "Z";
@@ -74,7 +75,7 @@
       E.clip("M" + pt([cx - w, top + h * .25]) + "H" + n(cx + w) + "V" + n(y + 5) + "H" + n(cx - w) + "Z", function () { E.fill(shade, c[1]); });
       E.fill(blade([[.1, .25], [.09, .44], [.19, .6], [.27, .86]], [[.27, .62], [.2, .42]]), rockD);
       E.fill(blade([[.55, .27], [.51, .5], [.54, .72], [.63, .95]], [[.68, .72], [.65, .5]]), rockD);
-      E.fill(blade([[.89, .3], [.85, .48], [.84, .66], [.88, .86]], [[.94, .66], [.95, .48]]), rockD);
+      E.fill(blade([[.91, .385], [.87, .52], [.86, .68], [.89, .86]], [[.94, .68], [.95, .52]]), rockD);
       E.fill(blade([[.34, .55], [.33, .72], [.37, .88], [.44, 1.06]], [[.48, .86], [.43, .7]]), mix(c[1], c[0], .5));
       E.clip(snow, function () {
         E.fill(snow, c[2]);
@@ -83,7 +84,7 @@
         E.fill(blade([[-.18, .02], [-.24, .14], [-.25, .325], [-.1, .49]], [[-.05, .32], [-.09, .16]]), fold);
         E.fill(shade, c[3]);
         E.fill(blade([[.46, .01], [.48, .16], [.42, .36], [.34, .62]], [[.55, .29], [.6, .14]]), mix(c[3], c[1], .26));
-        E.fill(blade([[.8, .02], [.86, .12], [.84, .28], [.74, .45]], [[.89, .315], [.97, .16]]), mix(c[3], c[1], .26));
+        E.fill(blade([[.8, .02], [.86, .13], [.87, .29], [.82, .465]], [[.95, .33], [.95, .16]]), mix(c[3], c[1], .26));
       });
     });
   };
@@ -313,7 +314,8 @@
   };
 
   /* K.quay(x0, x1, y, o): the stone quay of scene 05, its top edge at y (664), 30 high, buildings stand on y: a pale coping, two courses of blocks, timber fenders,
-     and the wet foot at the water. The left end x0 is a drawn corner with a mooring post and a small light beacon 40 high; o.end = false leaves both out and cuts it upright */
+     and the wet foot at the water. The left end x0 is a drawn corner with a mooring post and a small light beacon 40 high; o.end = false leaves both out and cuts it upright;
+     o.light = false keeps the corner and the post and leaves only the beacon out, where something behind it would stand on its lamp */
   K.quay = function (x0, x1, y, o) {
     var w = x1 - x0, body = "#bcb4ca", dark = mix(body, C.concD, .32), lit = mix(body, C.conc, .34), end = !o || o.end !== false, x, i, h;
     E.rect(x0, y, w, 30, body);
@@ -321,12 +323,11 @@
     for (i = 0; i < 2; i++) for (x = Math.floor(x0 / 60) * 60 - i * 30; x < x1; x += 60) { h = E.mod(x / 30 * 7 + i * 5, 11); if (h > 3) continue; var a = Math.max(x, x0), b = Math.min(x + 60, x1); if (b > a) E.rect(a, y + 8 + i * 9, b - a, 9, h > 1 ? lit : mix(body, dark, .6)); }
     E.rect(x0, y + 25, w, 5, C.concD); E.rect(x0, y + 7, w, 3, dark); E.rect(x0 - (end ? 5 : 0), y, w + 5, 7, C.conc); E.rect(x0 - (end ? 5 : 0), y, w + 5, 3, C.white);
     for (x = Math.ceil((x0 + 30) / 180) * 180; x < x1; x += 180) { E.rect(x, y + 7, 8, 20, C.under, 2); E.rect(x, y + 7, 3, 20, C.concD, 1.5); }
-    if (end) {
-      E.rect(x0, y + 7, 4, 18, lit);
+    if (end) { E.rect(x0, y + 7, 4, 18, lit); E.rect(x0 + 40, y - 7, 6, 7, C.navy, 1); E.rect(x0 + 38, y - 9, 10, 4, C.navy, 2); }
+    if (end && !(o && o.light === false)) {
       var c = x0 + 16; E.rect(c - 9, y - 4, 20, 4, C.concS); E.rect(c - 9, y - 4, 13, 4, C.conc);
       E.fill("M" + (c - 6) + " " + (y - 4) + "L" + (c - 4) + " " + (y - 28) + "H" + (c + 4) + "L" + (c + 6) + " " + (y - 4) + "Z", C.white); E.fill("M" + (c + 1) + " " + (y - 28) + "H" + (c + 4) + "L" + (c + 6) + " " + (y - 4) + "H" + (c + 2) + "Z", C.whiteS);
       E.rect(c - 7, y - 30, 14, 3, C.steel, 1); E.rect(c - 4, y - 37, 8, 7, C.warm); E.rect(c + 1, y - 37, 3, 7, mix(C.warm, C.box, .5)); E.rect(c - 6, y - 40, 12, 4, C.navy, 2);
-      E.rect(x0 + 40, y - 7, 6, 7, C.navy, 1); E.rect(x0 + 38, y - 9, 10, 4, C.navy, 2);
     }
   };
 

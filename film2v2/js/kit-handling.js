@@ -8,7 +8,8 @@
 
   /* ---------- tones ---------- */
   var VIOLET = C.concD, PALE = mix(C.whiteS, C.white, .5);                                   // shade turns to blue-violet; far stock pales toward the hall's wall
-  function shadeOf(c) { return mix(c, VIOLET, .34); }
+  function shadeOf(c, k) { return mix(c, VIOLET, k || .34); }
+  function boardS(c) { return mix(c, C.boxS, .5); }                                            // cardboard turns to a deeper brown instead: with violet in it a tan side goes grey and the box looks see-through
   function litOf(c) { return mix(c, C.white, .55); }
   function toneOf(pale) { return pale ? function (c) { return mix(c, PALE, pale); } : function (c) { return c; }; }
   var WOOD = mix(C.boxL, C.box, .55), WOOD_S = mix(C.boxS, VIOLET, .2), WOOD_D = mix(C.boxS, C.ink, .4);
@@ -24,7 +25,7 @@
   /* one plain carton; t = the tone function. kind of taping by i: 0 seam tape folded over the edge, 1 a band across, 2 a band down */
   function carton(t, x, y, w, h, i) {
     i = E.mod(i || 0, 9);
-    var c = C.carton[i % 3], s = shadeOf(c), sw = Math.max(3, Math.min(w, 60) * .17), lit = h > 30 ? 3 : 2, kind = (i / 3 | 0) % 3, big = w >= 56 && h >= 48, tape = mix(c, C.boxS, .5), tapeS = shadeOf(tape), r = w > 40 ? 2 : 1, tw = Math.max(3.4, Math.min(9, w * .16)), cx = x + (w - sw) / 2 - tw / 2;
+    var c = C.carton[i % 3], s = boardS(c), sw = Math.max(3, Math.min(w, 60) * .17), lit = h > 30 ? 3 : 2, kind = (i / 3 | 0) % 3, big = w >= 56 && h >= 48, tape = mix(c, C.boxS, .5), tapeS = mix(tape, C.trunk, .16), r = w > 40 ? 2 : 1, tw = Math.max(3.4, Math.min(9, w * .16)), cx = x + (w - sw) / 2 - tw / 2;
     R(x, y - h, w, h, t(s), r); R(x, y - h, w - sw, h, t(c), [r, 0, 0, r]); R(x, y - h, w - sw, lit, t(litOf(c)), [r, 0, 0, 0]); R(x + w - sw, y - h, sw, lit, t(mix(s, c, .5)), [0, r, 0, 0]);
     if (kind === 0) { R(cx, y - h, tw, h * (big ? .27 : .36), t(tape)); R(cx, y - h * .16, tw, h * .16, t(tape)); }
     else if (kind === 1) { var bh = Math.max(3.2, h * .13), by = y - h + h * .2; R(x, by, w - sw, bh, t(tape)); R(x + w - sw, by, sw, bh, t(tapeS)); }
@@ -40,7 +41,7 @@
   /* ---------- paper rolls ---------- */
   /* a wrapped roll standing on end */
   function rollUp(t, x, y, w, h, i) {
-    var c = KRAFT[i % 3], s = shadeOf(c), cap = Math.max(3, h * .09);
+    var c = KRAFT[i % 3], s = i % 3 === 1 ? shadeOf(c) : boardS(c), cap = Math.max(3, h * .09);
     R(x, y - h, w, h, t(s), 2); R(x, y - h, w * .8, h, t(c), [2, 0, 0, 2]); R(x + w * .1, y - h, w * .13, h, t(litOf(c)));
     var cc = t(mix(c, C.boxS, .38)), cs = t(mix(s, C.boxS, .4)), k = w * .8;
     [y - h, y - cap].forEach(function (v) { R(x, v, w, cap, cs, 1.5); R(x, v, k, cap, cc, [1.5, 0, 0, 1.5]); });
@@ -49,7 +50,7 @@
   /* a wrapped roll lying down, its end toward us: middle (x, y), radius r */
   function rollEnd(t, x, y, r, i) {
     var c = KRAFT[i % 3], g = E.ctx;
-    O(x, y, r, t(shadeOf(c)));
+    O(x, y, r, t(i % 3 === 1 ? shadeOf(c) : boardS(c)));
     g.save(); g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.clip(); O(x - r * .13, y - r * .13, r * 1.01, t(c)); g.restore();
     O(x, y, r * .78, t(mix(c, C.boxS, .3))); O(x - r * .03, y - r * .03, r * .72, t(litOf(c)));
     O(x, y, r * .3, t(mix(C.boxS, C.boxL, .3))); O(x, y, r * .18, t(WOOD_D));
@@ -73,7 +74,7 @@
     /* 5 cartons under stretch film */    function (t, x, b) {
       var j; for (j = 0; j < 3; j++) { carton(t, x + 2, b - j * 15, 28, 15, 1); carton(t, x + 30, b - j * 15, 28, 15, 1); }
       var film = t(C.white), d = "M" + (x + 1) + " " + (b + 3) + "L" + (x + 1) + " " + (b - 44) + "Q" + (x + 1) + " " + (b - 47) + " " + (x + 4) + " " + (b - 47) + "L" + (x + 56) + " " + (b - 47) + "Q" + (x + 59) + " " + (b - 47) + " " + (x + 59) + " " + (b - 44) + "L" + (x + 59) + " " + (b + 3) + "Z";
-      P(d, t(mix(C.whiteS, C.steelL, .3)), .3); E.clip(d, function () { P("M" + (x + 14) + " " + (b - 47) + "l11 0l-16 50l-11 0Z", film, .5); P("M" + (x + 31) + " " + (b - 47) + "l5 0l-16 50l-5 0Z", film, .5); }); P("M" + (x + 50) + " " + (b - 47) + "l6 0q3 0 3 3l0 47l-9 0Z", t(mix(C.whiteS, VIOLET, .35)), .55);
+      P(d, t(mix(C.whiteS, C.steelL, .3)), .12); E.clip(d, function () { P("M" + (x + 14) + " " + (b - 47) + "l11 0l-16 50l-11 0Z", film, .5); P("M" + (x + 31) + " " + (b - 47) + "l5 0l-16 50l-5 0Z", film, .5); }); P("M" + (x + 50) + " " + (b - 47) + "l6 0q3 0 3 3l0 47l-9 0Z", t(mix(C.whiteS, VIOLET, .35)), .25);
     },
     /* 6 packs of sheet paper, strapped under a board */          function (t, x, b) { var j, c, sw = 10; for (j = 0; j < 5; j++) { c = j % 2 ? C.white : mix(C.whiteS, C.white, .45); R(x + 1, b - 8 * (j + 1), 58, 8, t(c)); R(x + 59 - sw, b - 8 * (j + 1), sw, 8, t(shadeOf(c))); }
       R(x, b - 43, PW, 3, t(WOOD)); R(x + PW - sw, b - 43, sw, 3, t(WOOD_S)); [13, 36].forEach(function (d) { R(x + d, b - 43, 3.6, 43, t(mix(C.steelL, C.whiteS, .3))); }); },
@@ -93,7 +94,7 @@
     var W = 94, H = 72, S = 6;                                                                  // the shade strip is narrow so that the name stands whole on one flat tone
     R(0, -H, W, H, C.boxS, 2.5); R(0, -H, W - S, H, C.box, [2.5, 0, 0, 2.5]); R(0, -H, 3, H, C.boxL, [2.5, 0, 0, 2.5]); R(0, -H, W - S, 3, C.boxL, [2.5, 0, 0, 0]); R(W - S, -H, S, 3, mix(C.boxS, C.box, .55), [0, 2.5, 0, 0]); 
     R(0, -H + 6, W - S, 12, C.ver); R(W - S, -H + 6, S, 12, C.verS); P("M0 -66H13V-46.5Q13 -44 10.5 -44H0Z", C.ver); R(0, -H + 6, 3, 22, C.verL);
-    E.text("三豊運輸", W / 2, -26, 19, C.navy, 40);
+    E.text("三豊運輸", (W - S) / 2, -26, 19, C.navy, 40);
     upMark(9, -4, 11, 9, C.boxS);
   }
   /* K.box(x, y)  THE box, 94 x 72, its left edge at x, its foot on y. x may be where its front edge is, minus 94 */
@@ -126,7 +127,8 @@
   function railArt(w, h) { return function () { R(0, -h, w, h, F.rail, 1); R(0, -h, w * .32, h, F.railL, [1, 0, 0, 1]); R(w * .7, -h, w * .3, h, F.dark, [0, 1, 1, 0]); }; }
   function carriageArt() {                                                                         // origin: the pallet's foot line at the forks' heel
     R(-4.2, -42, 5.4, 40, F.dark, 1); R(-5.4, -10, 3.4, 8, F.rail, .8); R(-5.4, -26, 3.4, 8, F.rail, .8);
-    P("M-3.2 -5.8L46 -5.8L60 -4L60 -3L-1.6 -2.2Q-3.2 -2.2 -3.2 -3.8Z", F.dark); P("M0 -5.8L46 -5.8L60 -4L46 -4.4L0 -4.4Z", F.railL);
+    /* the forks: shorter than the pallet, 5 thick at the heel, 3.5 at the blunt tip, lit along the top */
+    P("M-3.2 -5.8H48.5Q50 -5.8 50 -4.3V-3.8Q50 -2.3 48.5 -2.3L1 -.8Q-3.2 -.8 -3.2 -3Z", F.dark); P("M0 -5.8H48.5Q50 -5.8 50 -4.3H0Z", F.railL);
   }
   function wheelArt(r, n) {
     return function (g) {
@@ -144,7 +146,7 @@
   K.forkLoad = function (x, y, i) { E.put(E.art("kh-fk-load" + i, [-2, -60, 64, 62], 1.6, function () { loaded(toneOf(0), 0, 0, +i); }), x, y, 1); };
   K.forklift = function (x, y, o) {
     o = o || {}; var fork = o.fork || 0, dist = o.dist || 0, has = o.load !== undefined && o.load !== null && o.load !== false, rise = Math.max(0, fork - 30) * .5, S = 1.6;
-    R(x + 5, y - 2, 140, 6, SHADOW, 3);
+    R(x + 5, y - 2, has ? 140 : 76, 6, SHADOW, 3);                                               // under what stands there: with bare forks it ends at their heel
     E.put(E.art("kh-fk-inner", [-1, -83, 9, 84], S, railArt(4.6, 82)), x + 71.6, y - 5 - rise, 1);
     E.put(E.art("kh-fk-outer", [-1, -79, 9, 80], S, railArt(7, 78)), x + 70, y - 5, 1);
     E.put(E.art("kh-fk-carriage", [-7, -44, 69, 44], S, carriageArt), x + 80, y - fork, 1);
@@ -168,7 +170,7 @@
     // legs: a stand of two posts under one head plate, a cross rail between them, a foot under each
     for (i = n0; x0 + 96 + i * BELT.leg < b; i++) {
       x = x0 + 86.5 + i * BELT.leg; if (x > end - 44) break;
-      R(x - 1, foot - 1.5, 40, 5, SHADOW, 2.5); R(x + 5, y + 29, 18, 3.5, C.steel);
+      R(x - 1, foot - 1.5, 40, 5, SHADOW, 2.5); if (foot - y >= 36) R(x + 5, y + 29, 18, 3.5, C.steel);
       [x, x + 22].forEach(function (p) { R(p, y + 22, 6, foot - y - 24, C.steel); R(p, y + 22, 2, foot - y - 24, C.steelL); R(p - 2, foot - 4, 10, 4, C.navy, 1.2); });
       R(x - 3, y + 20, 34, 4, C.navy, 1);
     }
@@ -214,19 +216,19 @@
   ];
   var LEVELS = [0, 62, 142, 222, 302], TOP = 334, BAY = 180;
   K.RACKS = BAYS.length;
-  /* K.rack(x, y, i, {end, pale})  one racking bay, 180 from post to post: put the next one at x + 180. Its left post stands on y (742 in the hall); the beams' tops are
+  /* K.rack(x, y, i, {end, pale, skip})  one racking bay, 180 from post to post: put the next one at x + 180. Its left post stands on y (742 in the hall); the beams' tops are
      62, 142, 222 and 302 above that, the posts 334 high. i = 0..7 picks what is on it. end: true = also draw the last post, at the right.
-     pale (.42) = how far the stock fades toward the wall */
+     pale (.42) = how far the stock fades toward the wall. skip = places left empty, level * 2 + place: [0, 1] = nothing on the floor, [6] = nothing on the left of the 222 level */
   K.rack = function (x, y, i, o) {
-    o = o || {}; var bay = BAYS[E.mod(i || 0, BAYS.length)], t = toneOf(o.pale === undefined ? .42 : o.pale), rack = mix(C.steel, C.whiteS, .55), lit = mix(rack, C.white, .5), shade = mix(rack, C.steel, .3), far = mix(rack, PALE, .62);
+    o = o || {}; var bay = BAYS[E.mod(i || 0, BAYS.length)], skip = o.skip || [], t = toneOf(o.pale === undefined ? .42 : o.pale), rack = mix(C.steel, C.whiteS, .55), lit = mix(rack, C.white, .5), shade = mix(rack, C.steel, .3), far = mix(rack, PALE, .62);
     // behind the stock: the back posts' cross ties
     E.line([[x + 8, y - 302], [x + 180, y - 222]], far, 3, "butt"); E.line([[x + 8, y - 222], [x + 180, y - 302]], far, 3, "butt");
     LEVELS.forEach(function (h, l) {
-      bay[l].forEach(function (p, c) { if (p >= 0) { var px = x + 8 + 17 + c * 77 + ((i + l * 3 + c * 5) % 5 - 2) * 1.5; if (!l) R(px + 2, y - 1, PW + 5, 4, E.rgba(C.navy, .13), 2); loaded(t, px, y - h, p); } });
+      bay[l].forEach(function (p, c) { if (p >= 0 && skip.indexOf(l * 2 + c) < 0) { var px = x + 8 + 17 + c * 77 + ((i + l * 3 + c * 5) % 5 - 2) * 1.5; if (!l) R(px + 2, y - 1, PW + 5, 4, E.rgba(C.navy, .13), 2); loaded(t, px, y - h, p); } });
       if (h) { R(x + 4, y - h, BAY, 8, rack); R(x + 4, y - h, BAY, 2.4, lit); R(x + 4, y - h + 6, BAY, 2, shade); R(x + 86, y - h + 2.6, 14, 3.6, PALE, .8); }
     });
     function post(px) {
-      R(px - 3, y - 1, 18, 4, E.rgba(C.navy, .13), 2); R(px, y - TOP, 8, TOP, rack); R(px, y - TOP, 2.4, TOP, lit); R(px + 6, y - TOP, 2, TOP, shade); R(px - 3, y - 4, 14, 4, shade, 1); R(px - 1, y - 34, 10, 26, mix(rack, C.steel, .45), 2);
+      R(px - 3, y - 1, 18, 4, E.rgba(C.navy, .13), 2); R(px, y - TOP, 8, TOP, rack); R(px, y - TOP, 2.4, TOP, lit); R(px + 6, y - TOP, 2, TOP, shade); R(px - 3, y - 4, 14, 4, shade, 1);
       LEVELS.forEach(function (h) { if (h) R(px - 1.5, y - h - 2, 11, 13, shade, 1.5); });
     }
     post(x); if (o.end) post(x + BAY);

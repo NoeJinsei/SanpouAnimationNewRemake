@@ -32,15 +32,17 @@
     var c = E.ctx, i; c.fillStyle = lit; c.beginPath(); c.moveTo(p[0][0], y); p.forEach(function (q) { c.lineTo(q[0], q[1]); }); c.lineTo(p[p.length - 1][0], y); c.closePath(); c.fill();
     c.fillStyle = shade; for (i = 1; i + 1 < p.length; i += 2) { var a = p[i], b = p[i + 1], w = b[0] - a[0], h = b[1] - a[1], n = p[i + 2] || [b[0] + 100, b[1] - 40], m = (b[1] - n[1]) / (n[0] - b[0]); c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.lineTo(a[0] + w * .3, b[1] + w * .7 * m); c.lineTo(a[0] + w * .1, a[1] + h * 1.02); c.lineTo(a[0] + w * .24, a[1] + h * .6); c.closePath(); c.fill(); }
   }
-  var apron = line([[-900, 596], [-300, 588], [60, 596], [420, 588], [700, 592], [980, 578], [1160, 574], [1420, 592], [1900, 580], [2400, 592], [3300, 584]]);
+  var apron = line([[-1400, 588], [-900, 596], [-300, 588], [60, 596], [420, 588], [700, 592], [980, 578], [1160, 574], [1420, 592], [1900, 580], [2400, 592], [3300, 584], [4000, 592]]);
+  /* ridges only the widest pictures ever see: made only for the pieces they reach */
+  function wide(l) { l.forEach(function (q) { if (on(q[0], q[1] - q[0])) K.ridge(q[0], q[1], q[2], q[3], q[4], q[5], "day", true); }); }
   function drawMountains(a, b) {
     var L = mix(HAZE, "#8fa9d8", .5), S = mix(HAZE, "#7590c8", .66);
-    range([[-640, 590], [-520, 546], [-430, 576], [-330, 530], [-190, 580], [-60, 552], [70, 604]], 660, L, S);
-    range([[1000, 606], [1152, 545], [1240, 580], [1350, 534], [1470, 572], [1652, 510], [1752, 564], [1836, 534], [1930, 580], [2020, 538], [2110, 568], [2250, 502], [2390, 570], [2490, 538], [2620, 580], [2760, 530], [2900, 572], [3030, 546], [3180, 590]], 660, L, S);
+    range([[-1500, 590], [-1330, 542], [-1190, 576], [-1060, 520], [-890, 580], [-770, 550], [-640, 590], [-520, 546], [-430, 576], [-330, 530], [-190, 580], [-60, 552], [70, 604]], 660, L, S);
+    range([[1000, 606], [1152, 545], [1240, 580], [1350, 534], [1470, 572], [1652, 510], [1752, 564], [1836, 534], [1930, 580], [2020, 538], [2110, 568], [2250, 502], [2390, 570], [2490, 538], [2620, 580], [2760, 530], [2900, 572], [3030, 546], [3180, 590], [3330, 538], [3460, 576], [3620, 514], [3770, 572], [3890, 542], [4020, 588]], 660, L, S);
     ground(apron, a, b, 760, mix(HAZE, G.a, .16));
     /* wooded foothills in one soft blue green: Fuji's foot goes in behind them */
-    var g = mix("#6fae9c", HAZE, .5), h = mix("#6fae9c", HAZE, .3); K.ridge(-900, 330, 640, 44, g, 23, "day", true); K.ridge(180, 1010, 640, 36, g, 12, "day", true); K.ridge(860, 1900, 642, 62, g, 31, "day", true); K.ridge(1780, 3400, 640, 52, g, 9, "day", true);
-    ground(wave(622, 7, .0083, 3, 4, .0192, 2), a, b, 760, mix(HAZE, G.a, .5)); K.ridge(-700, 40, 660, 34, h, 41, "day", true); K.ridge(420, 1240, 660, 38, h, 17, "day", true); K.ridge(1500, 2300, 660, 40, h, 27, "day", true); K.ridge(2500, 3300, 660, 36, h, 37, "day", true);
+    var g = mix("#6fae9c", HAZE, .5), h = mix("#6fae9c", HAZE, .3); K.ridge(-900, 330, 640, 44, g, 23, "day", true); K.ridge(180, 1010, 640, 36, g, 12, "day", true); K.ridge(860, 1900, 642, 62, g, 31, "day", true); K.ridge(1780, 3400, 640, 52, g, 9, "day", true); wide([[-1700, -740, 640, 46, g, 15], [3240, 4300, 640, 48, g, 21]]);
+    ground(wave(622, 7, .0083, 3, 4, .0192, 2), a, b, 760, mix(HAZE, G.a, .5)); K.ridge(-700, 40, 660, 34, h, 41, "day", true); K.ridge(420, 1240, 660, 38, h, 17, "day", true); K.ridge(1500, 2300, 660, 40, h, 27, "day", true); K.ridge(2500, 3300, 660, 36, h, 37, "day", true); wide([[-1480, -860, 660, 38, h, 13], [3420, 4180, 660, 38, h, 29]]);
     ground(wave(646, 5, .0083, 1, 3, .0192, 1), a, b, 760, mix(HAZE, G.a, .5));
   }
 
@@ -65,7 +67,10 @@
     { x: 1380, back: [[76, 46, 92, 2, 0], [138, 48, 108, 3, 0], [206, 52, 126, 2, 0], [280, 44, 90, 1, 0], [350, 46, 100, 1, 0], [416, 48, 80, 3, 0]],      /* no roof here above y 510: the sign passes over it, its lower edge is at 491 */
       front: [[46, 44, 60, 1, 0], [98, 48, 84, 1, 2], [152, 56, 64, 4, 0], [210, 44, 76, 0, 0], [258, 44, 100, 5, 3], [308, 50, 112, 1, 1], [364, 54, 72, 1, 0], [406, 44, 92, 0, 2], [456, 48, 54, 1, 0]] },
     { x: 2140, back: [[70, 44, 82, 1, 0], [136, 46, 112, 3, 0], [204, 42, 88, 2, 0]], front: [[42, 44, 58, 1, 1], [94, 50, 80, 4, 0], [152, 44, 96, 1, 2], [204, 52, 62, 0, 0]] },
-    { x: 2700, back: [[80, 46, 96, 2, 0], [150, 50, 132, 1, 0], [230, 44, 108, 3, 0], [300, 50, 142, 1, 0], [376, 46, 94, 2, 0]], front: [[46, 46, 66, 1, 2], [100, 50, 90, 5, 0], [160, 44, 72, 0, 1], [210, 52, 112, 1, 3], [270, 48, 82, 4, 0], [326, 50, 100, 1, 2], [384, 46, 64, 0, 0]] }
+    { x: 2700, back: [[80, 46, 96, 2, 0], [150, 50, 132, 1, 0], [230, 44, 108, 3, 0], [300, 50, 142, 1, 0], [376, 46, 94, 2, 0]], front: [[46, 46, 66, 1, 2], [100, 50, 90, 5, 0], [160, 44, 72, 0, 1], [210, 52, 112, 1, 3], [270, 48, 82, 4, 0], [326, 50, 100, 1, 2], [384, 46, 64, 0, 0]] },
+    /* the last two are for the widest pictures (W 3400 to 5100) */
+    { x: -1190, back: [[66, 44, 78, 1, 0], [132, 42, 96, 2, 0]], front: [[36, 44, 52, 1, 1], [90, 50, 66, 4, 0], [150, 44, 80, 1, 2], [204, 46, 48, 0, 0]] },
+    { x: 3600, back: [[72, 44, 84, 2, 0], [138, 46, 110, 3, 0], [206, 42, 82, 1, 0]], front: [[42, 44, 58, 1, 0], [96, 48, 72, 5, 2], [154, 44, 92, 1, 1], [208, 50, 58, 4, 0]] }
   ];
   function drawCity(a, b) {
     var P = [FAR[0], FAR[1], mix(FAR[0], FAR[1], .72)], Q = [mix("#b9c8e6", FAR[1], .1), "#a4b4dc", "#a4b4dc"];
@@ -111,23 +116,24 @@
   }
 
   /* ---------- hills, f .24 ---------- */
-  var HL = line([[-900, 650], [-420, 640], [0, 656], [420, 640], [760, 650], [1120, 634], [1440, 652], [1800, 636], [2180, 654], [2560, 636], [3000, 652], [3500, 638], [3900, 650]]), HM = line([[-900, 676], [-560, 668], [-120, 680], [300, 666], [640, 676], [960, 668], [1300, 680], [1640, 666], [2000, 682], [2400, 666], [2800, 682], [3240, 668], [3900, 680]]);
+  var HL = line([[-1250, 640], [-900, 650], [-420, 640], [0, 656], [420, 640], [760, 650], [1120, 634], [1440, 652], [1800, 636], [2180, 654], [2560, 636], [3000, 652], [3500, 638], [3900, 650], [4260, 636], [4600, 652]]), HM = line([[-1250, 668], [-900, 676], [-560, 668], [-120, 680], [300, 666], [640, 676], [960, 668], [1300, 680], [1640, 666], [2000, 682], [2400, 666], [2800, 682], [3240, 668], [3900, 680], [4300, 668], [4600, 680]]);
   function drawHills(a, b) {
     var g = mix("#6fae9c", HAZE, .1);
-    [[-760, -130, 60], [40, 560, 52], [900, 1420, 58], [1500, 2060, 66], [2020, 2500, 50], [2620, 3240, 62], [3160, 3760, 54]].forEach(function (q, i) { if (on(q[0], q[1] - q[0])) K.ridge(q[0], q[1], 690, q[2], g, i * 6 + 5, "day", true); });
+    [[-760, -130, 60], [40, 560, 52], [900, 1420, 58], [1500, 2060, 66], [2020, 2500, 50], [2620, 3240, 62], [3160, 3760, 54], [-1500, -830, 56], [3720, 4240, 50], [4180, 4800, 60]].forEach(function (q, i) { if (on(q[0], q[1] - q[0])) K.ridge(q[0], q[1], 690, q[2], g, i * 6 + 5, "day", true); });
     ground(HL, a, b, 880, mix(G.d, HAZE, .3)); ground(HL, a, b, up(HL, 4), mix(G.c, HAZE, .3));
     fields(up(HL, 8), HM, [[-700, 10], [-520, 6], [-360, 12], [-170, 4]], "rly", 1); fields(up(HL, 8), HM, [[230, 10], [390, 14], [560, 0], [720, -8]], "lgr", 1); fields(up(HL, 8), HM, [[900, 14], [1050, 6], [1220, -6]], "yr", 1); fields(up(HL, 8), HM, [[1560, 12], [1740, 4], [1930, -6]], "gl", 1); fields(up(HL, 8), HM, [[2300, 12], [2480, 4], [2660, -4]], "ry", 1); fields(up(HL, 8), HM, [[2980, 10], [3160, 0], [3330, -8]], "lr", 1);
+    fields(up(HL, 8), HM, [[-1240, 12], [-1060, 8], [-880, -6]], "gy", 1); fields(up(HL, 8), HM, [[3600, 12], [3770, 6], [3940, -6]], "gl", 1); fields(up(HL, 8), HM, [[4170, 12], [4340, 2], [4530, -8]], "yr", 1);
     ground(HM, a, b, 880, mix(G.b, HAZE, .2));
     /* trees in groups along the edges of the fields */
-    [[-640, 2], [-616, 5], [40, 3], [66, 0], [94, 4], [180, 1], [736, 0], [764, 3], [792, 1], [836, 4], [1246, 3], [1274, 1], [1304, 0], [1470, 4], [1500, 0], [1960, 1], [1990, 3], [2110, 0], [2140, 4], [2690, 1], [2718, 0], [2750, 5], [2900, 3], [3370, 0], [3400, 1], [3436, 4]].forEach(function (q, j) { if (on(q[0] - 40, 80)) K.tree(q[0], HM(q[0]) + 3 + (j % 2) * 3, 14 + (j * 7) % 9, q[1]); });
-    [[116, 46, 0], [856, 52, 1], [876, 40, 0], [1524, 50, 2], [2162, 46, 1], [2776, 54, 0]].forEach(function (q) { if (on(q[0] - 30, 60)) K.conifer(q[0], HM(q[0]) + 5, q[1], q[2]); });
+    [[-640, 2], [-616, 5], [40, 3], [66, 0], [94, 4], [180, 1], [736, 0], [764, 3], [792, 1], [836, 4], [1246, 3], [1274, 1], [1304, 0], [1470, 4], [1500, 0], [1960, 1], [1990, 3], [2110, 0], [2140, 4], [2690, 1], [2718, 0], [2750, 5], [2900, 3], [3370, 0], [3400, 1], [3436, 4], [-840, 3], [-812, 0], [-786, 4], [3556, 1], [3582, 3], [3990, 0], [4020, 4], [4052, 1], [4130, 3]].forEach(function (q, j) { if (on(q[0] - 40, 80)) K.tree(q[0], HM(q[0]) + 3 + (j % 2) * 3, 14 + (j * 7) % 9, q[1]); });
+    [[116, 46, 0], [856, 52, 1], [876, 40, 0], [1524, 50, 2], [2162, 46, 1], [2776, 54, 0], [4084, 50, 1]].forEach(function (q) { if (on(q[0] - 30, 60)) K.conifer(q[0], HM(q[0]) + 5, q[1], q[2]); });
   }
 
   /* ---------- the land, f .34: one long drawing, no part of it twice ---------- */
   /* the lines of the ground, far to near: the crest, the road (level in front of every house and through every town), the edge above the verge */
-  var CREST = line([[-900, 664], [-360, 652], [80, 668], [520, 666], [840, 646], [1090, 652], [1230, 646], [1420, 680], [1560, 652], [1680, 632], [1800, 642], [1960, 652], [2160, 668], [2560, 666], [2900, 652], [3190, 644], [3420, 662], [4100, 662]]);
-  var ROAD = line([[-900, 740], [-420, 732], [0, 757], [640, 757], [752, 716], [952, 716], [1070, 722], [1180, 712], [1318, 712], [1376, 726], [1500, 726], [1640, 738], [1836, 720], [2030, 720], [2110, 757], [2700, 757], [2960, 757], [3090, 718], [3330, 718], [3450, 757], [4200, 757]]);
-  var NEAR = line([[-900, 786], [600, 790], [900, 778], [1300, 782], [1600, 792], [1900, 780], [2300, 792], [3100, 780], [3500, 792], [4200, 790]]);
+  var CREST = line([[-1300, 664], [-900, 664], [-360, 652], [80, 668], [520, 666], [840, 646], [1090, 652], [1230, 646], [1420, 680], [1560, 652], [1680, 632], [1800, 642], [1960, 652], [2160, 668], [2560, 666], [2900, 652], [3190, 644], [3420, 662], [4100, 662], [4300, 646], [4520, 650], [4760, 666], [5000, 660]]);
+  var ROAD = line([[-900, 740], [-420, 732], [0, 757], [640, 757], [752, 716], [952, 716], [1070, 722], [1180, 712], [1318, 712], [1376, 726], [1500, 726], [1640, 738], [1836, 720], [2030, 720], [2110, 757], [2700, 757], [2960, 757], [3090, 718], [3330, 718], [3450, 757], [4200, 757], [4330, 716], [4560, 716], [4700, 728], [5000, 728]]);
+  var NEAR = line([[-900, 786], [600, 790], [900, 778], [1300, 782], [1600, 792], [1900, 780], [2300, 792], [3100, 780], [3500, 792], [4200, 790], [4560, 780], [5000, 790]]);
   var HALF = mid(CREST, up(ROAD, -8), .5), LANE = mix(C.conc, G.c, .12), LANES = mix(C.conc, C.trunk, .3);
   /* the marks that slide on the water of the flooded fields and of the river: x, y, length */
   var WATER = [[992, 0, 50, 0], [1032, 0, 36, 7], [1894, 1, 62, -4], [1936, 1, 44, 7], [3158, 1, 56, -3], [3190, 1, 38, 7]];
@@ -170,32 +176,33 @@
   /* a line of trees along the crest */
   function row(l) { l.forEach(function (q) { if (q[2] > 9) cedar(q[0], CREST(q[0]) + 4, q[1], q[2] - 10); else tree(q[0], CREST(q[0]) + 4, q[1], q[2]); }); }
   function drawLand(a, b) {
-    row([[-540, 20, 0], [-508, 26, 3], [-474, 18, 1], [650, 18, 4], [682, 24, 1], [716, 19, 0], [1098, 15, 3], [1122, 19, 0], [1470, 17, 1], [1496, 22, 4], [1822, 21, 0], [1850, 58, 11], [1874, 70, 10], [1898, 54, 12], [1926, 24, 1], [1960, 20, 5], [2996, 22, 1], [3026, 18, 3], [3352, 20, 0], [3380, 25, 4]]);
+    row([[-540, 20, 0], [-508, 26, 3], [-474, 18, 1], [650, 18, 4], [682, 24, 1], [716, 19, 0], [1098, 15, 3], [1122, 19, 0], [1470, 17, 1], [1496, 22, 4], [1822, 21, 0], [1850, 58, 11], [1874, 70, 10], [1898, 54, 12], [1926, 24, 1], [1960, 20, 5], [2996, 22, 1], [3026, 18, 3], [3352, 20, 0], [3380, 25, 4], [-930, 19, 1], [-900, 25, 3], [-866, 18, 0], [4180, 20, 1], [4208, 24, 0], [4640, 18, 3], [4668, 23, 1], [4698, 19, 4]]);
     ground(CREST, a, b, 900, G.b); ground(CREST, a, b, up(CREST, 5), mix(G.b, G.c, .7));
     var top = up(CREST, 9), h0 = up(HALF, -1), road0 = up(ROAD, -12), road1 = up(ROAD, 9);
     /* above the road: two rows of terraces */
-    fields(top, h0, [[-620, 20], [-440, 14], [-250, 8], [-60, 0]], "rly", 1); fields(top, h0, [[700, 24], [860, 16], [972, 8], [1096, -4], [1220, -10], [1352, -12]], "lgwry", 1); fields(top, h0, [[1836, 14], [1960, 4], [2080, -8]], "lr", 1); fields(top, h0, [[3010, 20], [3150, 10], [3290, 0], [3420, -12]], "yrl", 1);
+    fields(top, h0, [[-1230, 26], [-1010, 24], [-800, 22], [-620, 20], [-440, 14], [-250, 8], [-60, 0]], "ylgrly", 1); fields(top, h0, [[700, 24], [860, 16], [972, 8], [1096, -4], [1220, -10], [1352, -12]], "lgwry", 1); fields(top, h0, [[1836, 14], [1960, 4], [2080, -8]], "lr", 1); fields(top, h0, [[3010, 20], [3150, 10], [3290, 0], [3420, -12]], "yrl", 1); fields(top, h0, [[4260, 22], [4410, 14], [4560, 6], [4710, -4], [4900, -12]], "lygr", 1);
     ground(HALF, a, b, 900, mix(G.a, G.b, .4)); ground(HALF, a, b, up(HALF, 4), mix(G.b, G.c, .4));
-    fields(up(HALF, 8), road0, [[-560, 16], [-390, 8], [-160, -6]], "gr"); fields(up(HALF, 8), road0, [[968, 12], [1064, 4], [1166, -8]], "yd"); fields(up(HALF, 8), road0, [[3340, 8], [3410, -10]], "l");
+    fields(up(HALF, 8), road0, [[-1160, 22], [-960, 20], [-750, 18], [-560, 16], [-390, 8], [-160, -6]], "rlygr"); fields(up(HALF, 8), road0, [[968, 12], [1064, 4], [1166, -8]], "yd"); fields(up(HALF, 8), road0, [[3340, 8], [3410, -10]], "l"); fields(up(HALF, 8), road0, [[4590, 10], [4730, 2], [4900, -8]], "gd");
     tea(1530, 1812, up(CREST, 7), up(ROAD, -14), 6);
     /* the farms, their groves behind them */
     grove([[738, 23, 0], [768, 28, 1], [862, 20, 5], [888, 62, 11], [908, 76, 10], [944, 22, 3]]); house(758, 100, 60, 4); house(876, 60, 42, 3); hedge(940, 992, ROAD(960) - 2, 17, 4, 1);
     grove([[1184, 26, 1], [1216, 21, 4], [1312, 24, 0]]); house(1204, 94, 54, 0); if (on(1290, 60)) K.bush(1316, ROAD(1310) - 3, 11, 2);
     grove([[1842, 27, 4], [1934, 72, 10], [1954, 58, 11], [2024, 24, 0], [2050, 18, 3]]); house(1852, 96, 56, 6); house(1964, 62, 42, 8);
     grove([[3074, 27, 0], [3182, 22, 5], [3204, 66, 11], [3322, 25, 1]]); house(3092, 100, 58, 2); house(3218, 88, 52, 9);
+    grove([[4344, 26, 0], [4470, 23, 4], [4494, 68, 11], [4516, 78, 10], [4552, 24, 1]]); house(4362, 100, 58, 0); house(4482, 62, 42, 3);
     /* below the road */
     ground(ROAD, a, b, 900, mix(G.a, "#5fae6e", .3)); river();
-    fields(road1, NEAR, [[-640, 24], [-420, 16], [-230, 4], [-40, -20]], "lyr"); fields(road1, NEAR, [[664, 34], [800, 24], [968, 12], [1110, 2], [1240, -8], [1362, -8]], "rlyde"); fields(road1, NEAR, [[1600, 10], [1730, 8], [1868, 4], [2016, -10], [2084, -26]], "lyw "); fields(road1, NEAR, [[3010, 30], [3130, 16], [3266, 6], [3420, -14]], "gwy");
+    fields(road1, NEAR, [[-1220, 30], [-1020, 28], [-820, 26], [-640, 24], [-420, 16], [-230, 4], [-40, -20]], "ygrlyr"); fields(road1, NEAR, [[664, 34], [800, 24], [968, 12], [1110, 2], [1240, -8], [1362, -8]], "rlyde"); fields(road1, NEAR, [[1600, 10], [1730, 8], [1868, 4], [2016, -10], [2084, -26]], "lyw "); fields(road1, NEAR, [[3010, 30], [3130, 16], [3266, 6], [3420, -14]], "gwy"); fields(road1, NEAR, [[4270, 32], [4410, 22], [4560, 10], [4700, 0], [4900, -10]], "ylrg");
     road(a, b); bridge();
     ground(NEAR, a, b, 900, mix(G.a, C.tree, .34)); ground(NEAR, a, b, up(NEAR, 5), mix(G.b, G.a, .3));
     /* small trees and shrubs along the road */
-    tree(706, ROAD(706) + 20, 20, 7); pine(1008, ROAD(1008) + 12, 44, 0); tree(1604, 762, 22, 1); if (on(1560, 40)) K.bush(1578, 764, 12, 2); tree(2070, ROAD(2070) + 18, 20, 2);
+    tree(706, ROAD(706) + 20, 20, 7); pine(1008, ROAD(1008) + 12, 44, 0); tree(1604, 762, 22, 1); if (on(1560, 40)) K.bush(1578, 764, 12, 2); tree(2070, ROAD(2070) + 18, 20, 2); tree(4244, ROAD(4244) + 20, 21, 4);
     /* the wood behind the second town */
     if (on(2700, 360)) { [[2766, 92, 1], [2800, 118, 0], [2836, 104, 3], [2866, 130, 2], [2902, 108, 1], [2938, 96, 0], [2972, 78, 1]].forEach(function (q) { K.conifer(q[0], 732, q[1], q[2]); }); [[2748, 28, 4], [2816, 27, 1], [2884, 30, 0], [2954, 27, 5]].forEach(function (q) { K.tree(q[0], 740, q[1], q[2]); }); hedge(2716, 3006, 749, 26, 13, 1); [[2782, 31, 0], [2850, 28, 3], [2918, 31, 1], [2990, 24, 4]].forEach(function (q) { K.tree(q[0], 750, q[1], q[2]); }); }
-    /* towns. In the second one no roof ends between y 606 and 648: the lead truck's roof line, 636, runs across it for the whole hold */
+    /* towns. In the second one no roof ends between y 606 and 648, the height of the trucks' roof line (636) */
     town(20, 624, { x: 62, l: [{ w: 92, h: 146, f: "offices", m: "slate", c: "chill", s: 8 }, { w: 84, h: 122, f: "flats", m: "sage", c: "stair", s: 3, gap: 88 }, { w: 90, h: 158, f: "ribbon", m: "clay", c: "plant", s: 4, gap: 46 }, { w: 82, h: 130, f: "flats", m: "slate", c: "stair", s: 6, gap: 34 }] }, [[186, 27, 0], [230, 23, 4], [372, 25, 1], [606, 24, 3]],
       { x: 24, l: [{ w: 88, h: 92, f: "shop", m: "cream", c: "cube", s: 3 }, { w: 96, h: 126, f: "flats", m: "pale", c: "tank", s: 5 }, { w: 104, h: 82, f: "ribbon", m: "cream", c: "garden+rail", s: 2, gap: 24 }, { w: 84, h: 114, f: "offices", m: "pale", c: "stair", s: 6 }, { w: 92, h: 78, f: "shop", m: "sage", c: "dish", s: 8, gap: 26 }, { w: 88, h: 104, f: "flats", m: "cream", c: "chill", s: 9 }] });
-    town(2126, 2690, { x: 2160, l: [{ w: 88, h: 150, f: "flats", m: "clay", c: "stair", s: 7 }, { w: 80, h: 184, f: "offices", m: "slate", c: "plant", s: 5, gap: 70 }, { w: 94, h: 140, f: "ribbon", m: "sage", c: "chill", s: 1, gap: 40 }, { w: 84, h: 170, f: "glass", m: "slate", c: "frame", s: 9, gap: 30 }] }, [[2268, 27, 0], [2306, 24, 3], [2448, 26, 1], [2664, 25, 4]],
+    town(2126, 2690, { x: 2160, l: [{ w: 88, h: 150, f: "flats", m: "clay", c: "stair", s: 7 }, { w: 80, h: 184, f: "offices", m: "slate", c: "plant", s: 5, gap: 70 }, { w: 94, h: 140, f: "ribbon", m: "tea", c: "chill", s: 1, gap: 40 }, { w: 84, h: 170, f: "glass", m: "slate", c: "frame", s: 9, gap: 30 }] }, [[2268, 27, 0], [2306, 24, 3], [2448, 26, 1], [2664, 25, 4]],
       { x: 2130, l: [{ w: 88, h: 78, f: "shop", m: "sage", c: "none", s: 1 }, { w: 96, h: 150, f: "flats", m: "cream", c: "stair", s: 2 }, { w: 100, h: 88, f: "ribbon", m: "pale", c: "none", s: 6, gap: 26 }, { w: 82, h: 166, f: "offices", m: "clay", c: "plant", s: 3 }, { w: 94, h: 82, f: "ribbon", m: "cream", c: "none", s: 4, gap: 26 }, { w: 84, h: 148, f: "flats", m: "pale", c: "drum", s: 5 }] });
     town(3490, 4060, { x: 3520, l: [{ w: 86, h: 172, f: "offices", m: "slate", c: "stair", s: 5 }, { w: 94, h: 136, f: "flats", m: "sage", c: "chill", s: 3, gap: 66 }, { w: 90, h: 158, f: "ribbon", m: "clay", c: "plant", s: 8, gap: 40 }] }, [[3630, 26, 1], [3790, 25, 0], [3930, 26, 4]],
       { x: 3494, l: [{ w: 96, h: 110, f: "flats", m: "pale", c: "drum", s: 4 }, { w: 84, h: 84, f: "shop", m: "cream", c: "cube", s: 2 }, { w: 100, h: 124, f: "offices", m: "sage", c: "tank", s: 9, gap: 26 }, { w: 90, h: 92, f: "ribbon", m: "cream", c: "garden+rail", s: 3 }, { w: 92, h: 116, f: "flats", m: "slate", c: "stair", s: 1, gap: 28 }] });
@@ -206,23 +213,27 @@
   function drawVerge(a, b) {
     ground(bankTop, a, b, 1200, mix(G.a, C.tree, .56)); ground(bankTop, a, b, up(bankTop, 5), mix(G.a, G.c, .36));
     /* tall ones only where they never pass in front of a farm between 21 and 25 s */
-    [[-560, 38, 1], [-500, 30, 4], [150, 42, 0], [212, 32, 4], [268, 38, 2], [700, 46, 0], [752, 34, 4], [1290, 34, 4], [1336, 44, 1], [1962, 32, 3], [2014, 46, 0], [2676, 32, 4], [2736, 46, 1], [3176, 42, 2], [3240, 32, 3], [3294, 40, 0], [3900, 42, 1], [3956, 32, 5], [4460, 40, 0]].forEach(function (q) { tree(q[0], 800, q[1], q[2]); });
-    cedar(600, 800, 112, 0); cedar(640, 800, 90, 1); cedar(2086, 800, 108, 2); cedar(2120, 800, 86, 1); cedar(2840, 800, 116, 1); cedar(2880, 800, 94, 2); cedar(3600, 800, 118, 0); cedar(3638, 800, 96, 1);
-    [[-700, -300], [-260, 80], [110, 380], [350, 780], [830, 1010], [1070, 1190], [1230, 1450], [1500, 1660], [1720, 2010], [1990, 2270], [2330, 2560], [2620, 2990], [3040, 3380], [3400, 3760], [3800, 4110], [4180, 4560]].forEach(function (q, i) { hedge(q[0], q[1], 816, 40 + (i * 7) % 13, i + 3, [0, 2, 1, 0, 1, 2, 0, 1, 2, 0, 1, 1, 0, 1, 0, 1][i]); });
-    [[812, 17, 2], [1040, 19, 0], [1212, 16, 2], [1476, 18, 1], [1692, 20, 2], [2300, 19, 1], [2592, 18, 2], [3018, 17, 0], [3780, 18, 2]].forEach(function (q) { if (on(q[0] - 40, 80)) K.bush(q[0], 806, q[1], q[2]); });
+    [[-560, 38, 1], [-500, 30, 4], [150, 42, 0], [212, 32, 4], [268, 38, 2], [700, 46, 0], [752, 34, 4], [1290, 34, 4], [1336, 44, 1], [1962, 32, 3], [2014, 46, 0], [2676, 32, 4], [2736, 46, 1], [3176, 42, 2], [3240, 32, 3], [3294, 40, 0], [3900, 42, 1], [3956, 32, 5], [4460, 40, 0], [4700, 33, 1], [4754, 44, 2], [5150, 34, 4], [5202, 42, 0]].forEach(function (q) { tree(q[0], 800, q[1], q[2]); });
+    cedar(600, 800, 112, 0); cedar(640, 800, 90, 1); cedar(2086, 800, 108, 2); cedar(2120, 800, 86, 1); cedar(2840, 800, 116, 1); cedar(2880, 800, 94, 2); cedar(3600, 800, 118, 0); cedar(3638, 800, 96, 1); cedar(4900, 800, 112, 2); cedar(4938, 800, 90, 0);
+    [[-700, -300], [-260, 80], [110, 380], [350, 780], [830, 1010], [1070, 1190], [1230, 1450], [1500, 1660], [1720, 2010], [1990, 2270], [2330, 2560], [2620, 2990], [3040, 3380], [3400, 3760], [3800, 4110], [4180, 4560], [4610, 4860], [4900, 5240], [5290, 5520]].forEach(function (q, i) { hedge(q[0], q[1], 816, 40 + (i * 7) % 13, i + 3, [0, 2, 1, 0, 1, 2, 0, 1, 2, 0, 1, 1, 0, 1, 0, 1, 2, 0, 1][i]); });
+    [[812, 17, 2], [1040, 19, 0], [1212, 16, 2], [1476, 18, 1], [1692, 20, 2], [2300, 19, 1], [2592, 18, 2], [3018, 17, 0], [3780, 18, 2], [4588, 18, 1], [5266, 19, 0]].forEach(function (q) { if (on(q[0] - 40, 80)) K.bush(q[0], 806, q[1], q[2]); });
   }
 
   /* ---------- the one sign, f .5: a cantilever sign on one strong post beside the board, as they stand along the Kan-Etsu ---------- */
   var SIGN = 2302, GREEN = "#1f7a5c";
+  /* where it stands: [x, the board's upper edge, size, where the ground lies in its own units]. On upright tablets the site's buttons lie lower and the picture is wider: there it hangs higher on a longer post, so
+     that it passes wholly above them */
+  function signAt() { return !V.tall ? [SIGN, 316, 1, 476] : V.W < 900 ? [SIGN, 400, .8, 492] : [SIGN + 190, 190, .8, 754]; }
   function drawSign() {   /* in its own units: the board's upper left corner is 0, 0; g is the ground */
-    var g = V.tall ? 492 : 476;
+    var g = signAt()[3];
     var P = mix(C.concS, C.concD, .3);
     R(-30, g - 7, 84, 7, E.rgba(C.ink, .2), 3);
     [44, 120].forEach(function (y) { R(-40, y, 80, 13, P); R(-40, y, 80, 5, C.conc); });
     R(-57, 34, 22, g - 44, P); R(-57, 34, 8, g - 44, C.conc); R(-41, 34, 6, g - 44, C.concD); R(-60, 28, 28, 8, C.concS, 3);     /* the post ends just over its upper arm */ R(-64, g - 22, 36, 8, C.concD, 2); R(-64, g - 22, 26, 8, P, 2);
     R(-68, g - 15, 44, 14, C.conc, 2); R(-33, g - 15, 9, 14, C.concS, 2);
     R(5, 5, 440, 170, mix(GREEN, C.ink, .45), 11); R(0, 0, 440, 170, C.white, 11); R(5, 5, 430, 160, GREEN, 7);
-    E.text("関越自動車道", 220, 37, 44, C.white, 110); R(24, 68, 392, 4, C.white); E.text("新潟", 122, 118, 56, C.white, 120); E.text("前橋", 318, 118, 56, C.white, 120);
+    E.text("関越自動車道", 220, 37, 44, C.white, 110); R(24, 68, 392, 4, C.white); E.text("新潟", 122, 102, 50, C.white, 110); E.text("前橋", 318, 102, 50, C.white, 110);
+    E.text("Niigata", 122, 145, 26, C.white, 30); E.text("Maebashi", 318, 145, 26, C.white, 30);
     K.bush(-78, g + 3, 19, 1);
   }
 
@@ -247,60 +258,72 @@
     [[150, 520, 34, 0], [660, 830, 28, 1], [930, 1260, 36, 0], [1390, 1650, 30, 1], [1740, 2010, 36, 0]].forEach(function (q, i) { hedge(q[0], q[1], 1016, q[2], i + 21, q[3]); });
   }
 
-  /* ---------- pieces: every layer is one long drawing, cut into sprites as they are needed ---------- */
+  /* ---------- pieces: every layer is one long drawing from a to b, cut into sprites as they are needed. The cuts lie at `at` + n x step; the drawings reach far enough for a picture 5100 wide ---------- */
   var LAY = [
-    { id: "mt", f: .09, fy: .85, a: -760, b: 3200, y: 490, h: 190, step: 1660, under: mix(HAZE, G.a, .42), draw: drawMountains },
-    { id: "city", f: .16, fy: .92, a: -760, b: 3400, y: 460, h: 222, step: 1660, under: mix(HAZE, G.a, .62), draw: drawCity },
-    { id: "hill", f: .24, fy: .935, a: -760, b: 3700, y: 600, h: 116, step: 1660, under: mix(G.b, HAZE, .2), draw: drawHills },
-    { id: "land", f: .34, fy: .95, a: -640, b: 4060, y: 500, h: 314, step: 1300, under: mix(G.a, C.tree, .34), draw: drawLand },
-    { id: "verge", f: .5, fy: 1, a: -760, b: 4700, y: 670, h: 146, step: 1660, under: mix(G.a, C.tree, .56), draw: drawVerge }
+    { id: "mt", f: .09, fy: .75, a: -1370, b: 3970, at: -760, y: 490, h: 190, step: 1660, under: mix(HAZE, G.a, .42), draw: drawMountains },
+    { id: "city", f: .16, fy: .92, a: -1270, b: 4220, at: -760, y: 460, h: 222, step: 1660, under: mix(HAZE, G.a, .62), draw: drawCity },
+    { id: "hill", f: .24, fy: .935, a: -1150, b: 4510, at: -760, y: 600, h: 116, step: 1660, under: mix(G.b, HAZE, .2), draw: drawHills },
+    { id: "land", f: .34, fy: .95, a: -1000, b: 4870, at: -640, y: 500, h: 314, step: 650, under: mix(G.a, C.tree, .34), draw: drawLand },
+    { id: "verge", f: .5, fy: 1, a: -770, b: 5440, at: -760, y: 670, h: 146, step: 1660, under: mix(G.a, C.tree, .56), draw: drawVerge }
   ], jobs = root.F2W;
   /* the part of a layer that is ever seen at today's width: the hall's end wall (world x 4720) uncovers the picture from the right, and at 26.6 the road is gone */
   var RE = { k: "" };
   function reach(L) {
     var B = M.B(), k = V.W + "|" + B, half = V.W / 2 / B, o = 1080, r = RE.k === k ? RE : (RE = { k: k }), t, l; if (r[L.id]) return r[L.id]; l = 1e9;
-    for (t = 17.8; t < 26.6; t += .1) { var wall = V.W / 2 + (4720 - M.cam(t)) * B * M.zoom(t); if (wall < V.W) l = Math.min(l, o + (Math.max(0, wall) / B - half) + L.f * 1.6 * (M.cam(t) - M.cam(20))); }
+    for (t = 14.9; t < 26.6; t += .1) { var wall = V.W / 2 + (4720 - M.cam(t)) * B * M.zoom(t); if (wall < V.W) l = Math.min(l, o + (Math.max(0, wall) / B - half) + L.f * 1.6 * (M.cam(t) - M.cam(20))); }
     return r[L.id] = [l - 14, o + half + L.f * 1.6 * (M.cam(26.6) - M.cam(20)) + 4];
   }
+  /* the first and the last cut of a layer, and where piece i lies: [left, width] */
+  LAY.forEach(function (L) { L.i0 = Math.floor((L.a - L.at) / L.step); L.i1 = Math.ceil((L.b - L.at) / L.step); });
+  function part(L, i) { var x = L.at + i * L.step, l = Math.max(L.a, x); return [l, Math.min(L.b, x + L.step + 3) - l]; }
   function piece(L, i) {
-    var x = L.a + i * L.step, w = Math.min(L.step + 3, L.b - x);
+    var q = part(L, i), x = q[0], w = q[1];
     return E.art("s3-" + L.id + i, [x, L.y, w, L.h], M.B(), function () { cut = [x, x + w]; try { L.draw(x - 30, x + w + 30); } finally { cut = [-1e9, 1e9]; } });
   }
   function layer(L, T, more) {
     var under = L.under;
-    M.far3(T, L.f, L.fy, function (c, l) { var n = Math.ceil((L.b - L.a) / L.step), i, x; for (i = 0; i < n; i++) { x = L.a + i * L.step; if (x < l.r && x + L.step + 3 > l.l && l.t < L.y + L.h) E.put(piece(L, i), 0, 0); } if (under) R(l.l - 2, L.y + L.h - 2, l.r - l.l + 4, 700, under); if (more) more(); });
+    M.far3(T, L.f, L.fy, function (c, l) { var i, q; for (i = L.i0; i < L.i1; i++) { q = part(L, i); if (q[0] < l.r && q[0] + q[1] > l.l && l.t < L.y + L.h) E.put(piece(L, i), 0, 0); } if (under) R(l.l - 2, L.y + L.h - 2, l.r - l.l + 4, 700, under); if (more) more(); });
   }
-  LAY.forEach(function (L) { for (var i = 0; i < Math.ceil((L.b - L.a) / L.step); i++) (function (i) { jobs.push({ scene: "s3", fn: function () { var r = reach(L), x = L.a + i * L.step; if (x < r[1] && x + L.step + 3 > r[0]) piece(L, i); } }); })(i); });
+  LAY.forEach(function (L) { for (var i = L.i0; i < L.i1; i++) (function (i) { jobs.push({ scene: "s3", fn: function () { var r = reach(L), q = part(L, i); if (q[0] < r[1] && q[0] + q[1] > r[0]) piece(L, i); } }); })(i); });
 
   function fujiArt() { return E.art("s3-fuji", [-654, -412, 1308, 414], M.B(), function () { K.fuji(0, 0, 1300, 410); }); }
-  function signArt() { return E.art("s3-sign", [-112, -2, 560, 502], M.B() * (V.tall ? .8 : 1), drawSign); }
-  /* [x, base, width, outline, how far into the sky's own blue]: one large quiet cloud low on the right, one of the middle size at the left, a small far one; the rest for wide pictures */
-  var CLOUDS = [[-640, 108, 300, 0, 0], [-72, 178, 290, 2, 0], [900, 116, 150, 3, .07], [1330, 250, 440, 1, 0], [2210, 150, 300, 3, 0]], CLOUDT = [[1064, 122, 140, 3, .07], [1166, 236, 296, 1, 0], [300, 150, 240, 2, 0], [1610, 130, 240, 0, 0]];
-  function clouds() { return V.tall ? CLOUDT : CLOUDS; }
+  function signArt() { var q = signAt(); return E.art("s3-sign" + q[3], [-112, -2, 560, q[3] + 26], M.B() * q[2], drawSign); }
+  /* [x at T = 20, base, width, outline, how far into the sky's own blue]: one large quiet cloud low on the right, one of the middle size at the left, a small far one; the rest for wide pictures.
+     They lie behind Mt Fuji: they pass a little slower than it (f .035 to its .05) and sink a little less in the rise (.65 to its .75), so none is ever carried along by the picture and none sets behind its slopes */
+  var SKYF = { id: "sky", f: .035, fy: .65 };
+  var CLOUDS = [[-583, 108, 300, 0, 0], [-15, 262, 290, 2, 0], [1092, 116, 150, 3, .07], [1387, 250, 440, 1, 0], [2267, 150, 300, 3, 0], [-1200, 196, 290, 2, 0], [2960, 226, 440, 1, 0]], CLOUDT = [[1121, -130, 140, 3, .07], [1223, 268, 296, 1, 0], [257, 150, 240, 2, 0], [1790, 130, 240, 0, 0]],
+    CLOUDB = [[1121, 122, 140, 3, .07], [1223, 62, 296, 1, 0], [357, 150, 240, 2, 0], [1667, 130, 240, 0, 0]];
+  /* CLOUDT, phones: the small one stands above the page's two buttons, the large one below them, the outer two never show a crumb beside them while the picture is still. CLOUDB, upright tablets: the large one stands well above the road sign's board */
+  function clouds() { return !V.tall ? CLOUDS : V.W < 850 ? CLOUDT : CLOUDB; }
   function cloudArt(q) { return E.art("s3-cloud" + q[3] + "-" + q[2], [-4, -q[2] * .31, q[2] + 8, q[2] * .31 + 8], M.B(), function () { K.cloud(0, 0, q[2], q[3]); if (q[4]) { E.ctx.globalCompositeOperation = "source-atop"; R(-4, -q[2], q[2] + 8, q[2] * 2, E.rgba(mix(SKY, LOW, .4), q[4])); E.ctx.globalCompositeOperation = "source-over"; } }); }
   function bankArt(i) { var w = LONG / 2; return E.art("s3-bank" + i, [i * w, 916, w + 2, 100], M.B() * M.zoom(20), function () { var x = i * w; cut = [x, x + w + 2]; try { drawBank(x - 2, x + w + 4); } finally { cut = [-1e9, 1e9]; } }); }
-  jobs.push({ scene: "s3", fn: fujiArt }, { scene: "s3", fn: signArt }); [0, 1, 2, 3, 4].forEach(function (i) { jobs.push({ scene: "s3", fn: function () { var q = clouds()[i]; if (q) cloudArt(q); } }); }); [0, 1].forEach(function (i) { jobs.push({ scene: "s3", fn: function () { bankArt(i); } }); });
+  jobs.push({ scene: "s3", fn: fujiArt }, { scene: "s3", fn: signArt }); [0, 1, 2, 3, 4, 5, 6].forEach(function (i) { jobs.push({ scene: "s3", fn: function () { var q = clouds()[i], r = reach(SKYF); if (q && q[0] - 50 < r[1] && q[0] + q[2] + 50 > r[0]) cloudArt(q); } }); }); [0, 1].forEach(function (i) { jobs.push({ scene: "s3", fn: function () { bankArt(i); } }); });
 
-  jobs.push({ scene: "s3", fn: function () { if (!V.tall) K.car(10, 860, 1, 1, 0, 1.6); } });
+  jobs.push({ scene: "s3", fn: function () { if (hasCar()) K.car(10, 860, 1, 1, 0, 1.6); } });
 
-  /* ---------- the one plain car: it comes up from behind and stays 280 behind the truck ---------- */
+  /* ---------- the one plain car: it comes up from behind until its nose is a truck's length (464) behind truck 2, then lifts off and drops back a little, so it never stands still in the frame.
+     Pictures too narrow to hold it whole at that distance have none ---------- */
+  var GAP = 770;      /* its rear at its nearest, left of the middle: truck 2's tail 79 + 3 for its lamps, 464 clear, the car 224 */
   function carX(T) {   /* its rear, measured from the middle of the frame */
-    var H = V.W / 2, t0 = 20.55 + (H - 1080) / 544, D = H - 583 + 250, v = 240, ease = 1.6, te = t0 + D / v + ease / 2;
-    return -H - 250 + (T <= t0 ? 0 : M.walk(0, [[te - ease, v], [te, 0]])(T) - M.walk(0, [[te - ease, v], [te, 0]])(t0));
+    var H = V.W / 2, t0 = 20.05 + (H - 1080) / 544, D = H - GAP + 250, v = 240, ease = 1.6, te = t0 + D / v + ease / 2;
+    var back = Math.min(22, Math.max(0, (H - GAP - 24) / Math.max(1.4, 26.6 - te))), way = M.walk(0, [[te - ease, v], [te, 0], [te + 1.4, -back]]);      /* back: no more than the room at the left allows until the picture has risen (26.6) */
+    return -H - 250 + (T <= t0 ? 0 : way(T) - way(t0));
   }
+
+  function hasCar() { return !V.tall && V.W / 2 > GAP + 30; }
 
   root.F2S.s3 = function (t, T) {
     var lift = M.lift(T), c = E.ctx, tall = V.tall, B = M.B();
     c.fillStyle = E.vgrad(0, 640 + lift * 1.6, [[0, SKY], [.42, mix(SKY, LOW, .42)], [.78, LOW], [1, "#ecf5ec"]]); c.fillRect(0, 0, V.W, 1080);
-    M.far3(T, 0, 1, function () { clouds().forEach(function (q) { E.put(cloudArt(q), q[0] - 6 * (T - 22), q[1]); }); });
+    M.far3(T, SKYF.f, SKYF.fy, function () { clouds().forEach(function (q) { var x = q[0] - 6 * (T - 22); if (E.seen(x - 4, q[2] + 8)) E.put(cloudArt(q), x, q[1]); }); });
     M.far3(T, .05, .75, function (c, l) { if (l.t > 700) return; E.put(fujiArt(), 665, 600); ground(up(apron, 6), l.l - 2, l.r + 2, 760, mix(HAZE, G.a, .16)); E.tag("fuji", 590, 190, 150, 180, "keep"); }, 265);
     layer(LAY[0], T); layer(LAY[1], T); layer(LAY[2], T); layer(LAY[3], T, function () { WATER.forEach(function (q, i) { K.mark(q[0] + 7 * Math.sin(T * 1.05 + i * 2.1), waterY(q), q[2], mix(G.water, C.white, .8)); }); });
     layer(LAY[4], T);
-    M.far3(T, .5, 1, function () { var x = SIGN, k = tall ? .8 : 1, y = tall ? 400 : 316; if (E.seen(x - 112, 560)) E.put(signArt(), x, y, k); E.tag("roadsign", x - 60 * k, y, 505 * k, 170 * k, "keep"); }, 115);
+    M.far3(T, .5, 1, function () { var q = signAt(), x = q[0], k = q[2], y = q[1]; if (E.seen(x - 112, 560)) E.put(signArt(), x, y, k); E.tag("roadsign", x - 60 * k, y, 505 * k, 170 * k, "keep"); }, 115);
     M.near3(T, function (c, l) {
       if (l.t > 1100) return; var i, w = LONG / 2, x; for (i = Math.floor(l.l / w); i * w < l.r; i++) { x = E.mod(i, 2); E.put(bankArt(x), (i - x) * w, 0); } R(l.l - 2, 1010, l.r - l.l + 4, 1200, G.bank);
       K.deck(l.l - 4, l.r + 4);
-      if (!tall) { var k = l.k, wx = M.cam(T) + carX(T) / k; K.car(wx, 860, 1, 1, wx, 1.6); E.tag("car", wx, 808, 140, 52, "move", "lane"); }
+      if (hasCar()) { var k = l.k, wx = M.cam(T) + carX(T) / k; K.car(wx, 860, 1, 1, wx, 1.6); E.tag("car", wx, 808, 140, 52, "move", "lane"); }
     });
   };
 })(window);

@@ -33,10 +33,11 @@
     O(cx, cy, WHEEL, C.tyre); F(band(cx, cy, 14, 17, 178, 285), mix(C.tyre, C.steel, .42));
     O(cx, cy, 12.4, C.hubS); F(band(cx, cy, 9, 12.4, 135, 315), C.hub);
   }
-  /* the turning face of a wheel, about (0, 0): six holes round the hub. rear = the deep dish of the twin tyres */
+  /* the turning face of a wheel, about (0, 0): four holes round the hub. rear = the deep dish of the twin tyres. Never more than four: on the expressway the wheel turns
+     35 degrees a picture on a screen that shows 30 a second, and with six holes (alike every 60 degrees) it seemed to roll backwards from 30 on; with four the limit is 45 */
   function face(rear) {
     O(0, 0, 9.8, rear ? mix(C.hubS, C.under, .34) : C.hub);
-    for (var i = 0; i < 6; i++) O(Math.cos(i * TAU / 6) * 6.7, Math.sin(i * TAU / 6) * 6.7, 1.8, rear ? C.tyre : C.under);
+    for (var i = 0; i < 4; i++) O(Math.cos(i * TAU / 4) * 6.5, Math.sin(i * TAU / 4) * 6.5, 2.3, rear ? C.tyre : C.under);
     O(0, 0, 3.6, rear ? C.hub : C.hubS);
   }
 
@@ -75,7 +76,7 @@
       R(0, -60, 206, 11, C.ver); R(194, -60, 12, 11, C.verS);
     });
     R(-6, -138.5, 8, 14, mix(S, C.concD, .3), 2);                               // housing of the rear shutter
-    E.text("三豊運輸", 103, -110, 40, C.navy, 70); E.text("SANPOU", 103, -76, 15, C.navy, 420);
+    E.text("三豊運輸", 98.5, -110, 40, C.navy, 70); E.text("SANPOU", 99.8, -76, 15, C.navy, 420);      // both letterings stand with their middle on 99.5, the middle of the lit side (5 to 194)
     /* ---- the cab ---- */
     F("M219 -116V-131Q219 -134.4 222.6 -134Q247 -131.4 264 -117Z", mix(cab, T.cabL, .7)); F("M224.6 -116V-126.6Q224.6 -128.8 226.8 -128.6Q243 -126.8 256.6 -116Z", mix(cab, T.cabL, .3));   // wind deflector
     F(CAB, cab);
@@ -108,7 +109,7 @@
        o.pitch  degrees, box and cab only: + = nose down (braking), - = nose up (pulling away)
        o.door   0 shut .. 1 open: the rear shutter, x -5 to 0, runs up into its housing; the opening is y -122 to -38
        o.light  'day' (default) or 'hall'
-       o.bake   the largest k x zoom of the shot when the camera zooms (truck 1, 2, lead: 1.6; truck 3: 1.25); without it, today's size
+       o.bake   the largest k x zoom of the shot when the camera zooms (truck 1, 2: 1.6; truck 3: 1.25); without it, today's size
        o.live   true: no sprites, for use inside a scene's own E.art */
   K.truck = function (x, y, k, o) {
     k = k || 1; o = o || {};
@@ -178,8 +179,9 @@
     E.clip(B.shell, function () { F(B.tail, LAMP_RED); E.at(-1.2, 1.2, 1, 0, function () { F(B.lamp, s); }); F(B.lamp, C.white); });
     [CAR_REAR, CAR_FRONT].forEach(function (cx) { O(cx, -CAR_R, CAR_R, C.tyre); O(cx, -CAR_R, 7.6, C.hubS); });
   }
-  /* the turning face of a car's wheel: five spokes */
-  function carFace() { O(0, 0, 7, C.under); for (var i = 0; i < 5; i++) { var a = i * TAU / 5; E.line([[0, 0], [Math.cos(a) * 5.7, Math.sin(a) * 5.7]], C.hub, 3); } O(0, 0, 2.5, C.hub); }
+  /* the turning face of a car's wheel: a pale cover with three long slots. Three, because a car that overtakes turns it 38 degrees a frame, and with five spokes the eye saw it roll
+     backwards; slots and not spokes, because three spokes in a ring are a car maker's badge */
+  function carFace() { O(0, 0, 7, C.hub); for (var i = 0; i < 3; i++) F(band(0, 0, 3.5, 6, i * 120 - 38, i * 120 + 38), C.under); O(0, 0, 1.7, C.hubS); }
 
   /* K.car(x, y, k, i, dist, bake): a quiet modern car, 140 long, 52 high at k 1.
        i      which one: 0 compact, 1 saloon, 2 wagon, each in its own colour; 3 to 8 the same bodies in the other two colours

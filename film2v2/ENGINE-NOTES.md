@@ -4,7 +4,7 @@ Label: engineer. The version 2 player, hero page, CSS, baking order and tools ar
 
 Run against the real `film2v2/`, only the player check has been done (desktop size). It passes except for the 404s of `s1..s5.js` and `seams.js`, which did not exist yet. Nothing is committed.
 
-## Files (all in C:/Users/RTX4070TI/Desktop/sanpou-hero-remake/film2v2/)
+## Files (all in film2v2/)
 - **`js/player.js`**: behaves as version 1, with your landings, still moments and `COPY` = 5.0.
   - `START` and `LEN` come from `F2T`, except the last bar. It fills in 18 s as on the site, because `F2T` gives no end for the finale.
   - Reduced motion rests on the finale at 48 s, as on the site and in version 1.
@@ -53,3 +53,22 @@ The player already sets `V.bk`. Without this line, each time a slow phone drops 
    - have them on the sea from the start of the slide, coming in with it.
 2. **10.4 s on desktop, the landing of button 2: truck 1 stands right behind the two buttons.** The direction forbids this ("No truck may stop behind the buttons").
 3. **20.5 s, the landing of button 3: the hall's end wall may still be in view**, since it leaves between 20.5 and 22. If scene 02 is drawn then, a click on 03 has to bake its drawings in the first frame, under the held picture. Scene 02 should not be drawn at all once the wall is past the left edge.
+
+## Changes of round 4 (player.js, stage.js, hero.css, tools)
+- **The clock starts when the picture is ready.** The first picture is held until seven frames have arrived in time (0.5 to 0.8 s on a processor 4x slower, 1.2 s at the most); 6.8 and 8.2 are drawn once under it.
+  A long frame moves the clock by .05 s at most. Before, the first truck jumped in the first half second; now 8 runs of 8 have no long frame after the start.
+- **Landings** (`F2Player.land` gives them for the present width, `F2Player.still` the stills; the present numbers and reasons are above `land()` in player.js and in CHANGES-player.md). Button 02: 10.4 on a phone, 11.1 on an upright tablet, 12 wide (12.2 under 2000), 10.4 over 3100. Button 03: 20.6 upright, before the sign comes; wide 22.4, plus `(2160 - W) / 544`
+  under 2160, so that the sign always stands whole (22.85 is not enough at 1801 and less). If the sign or `F2T.s3` moves, measure again when the sign is whole and when the hall is gone.
+- **Next scene's drawings (`AHEAD`)**: 11.6 (10.5 on wide pictures, which see scene 03 from 13.05 at 2160 and from 11.25 at 3372), 22.6, 28.4. A desktop makes them while the last scene is still going out; a phone waits.
+- **Bitmaps are given back two a picture** (`E.drop(keep, most)`): all at once they held the landing on scene 03 for 40 to 58 ms on a phone.
+- **The pale patch behind the words has its own shape and no mask** (hero.css). Two things held the picture for 120 to 140 ms when the words leave at 5 s: a mask made of three gradients, and a
+  CSS gradient with five colours. Keep to four. The site's second wash (`.hc-scrim-sign`) is off on wide screens.
+- **E.tag** cuts a tag at the wall of a hand-over; **stage-check** accepts a mover that ends as a sliver, at such a wall, or just outside the frame. It still finds a real pop (tried). `FILM=<folder>` works for still and stage-check too;
+  contrast and hero-shot take a size, `--view=1120x800`.
+
+## Round 5 (player.js, hero.css, perf.mjs)
+- **Never more than 6 million pixels in the picture** (`top` in player.js): a 5K screen ran at 7 to 15 frames a second for the first 1.5 s of a run, until the sharpness had stepped down. Now 120 from the start, at 1.69.
+- **perf.mjs** starts 1.5 s before `--from` and counts from `--from` on. The 100 to 200 ms frames it used to show there were its own jump. After a real click the film is held under the old picture until it runs in time
+  (measured on all five buttons: 45 to 100 ms on a desktop, at most .27 s on a phone with a processor 4x slower), so no viewer sees one. `perf.mjs big` = 2560 x 1440.
+- **Images a picture:** 40 at 2160 wide, 46 at 2400, 55 at 3372. That is fine: script stays under 1 ms and the film at the screen's own rate even at 55. The guide is now 44 on a desktop, 60 on a very wide one, 30 on a phone.
+- **The pale patch goes with the words** over 1440 wide (it lay left of them, over the valley). **Buttons are 166 wide on small landscape tablets**, clear of the name on the box and on the truck.

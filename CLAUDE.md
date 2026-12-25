@@ -779,28 +779,32 @@ and asked for it to be checked against real Japanese corporate sites, with sever
   spec rows moved to fleet, removed drawings, the recruit contact band, the font block), then one proposal to the
   company with every "company OK needed" row and the merged questions. The hero headline question is still open.
 
-**FILM 2: first complete version built (2026-12-25), WAITING FOR THE OWNER'S VERDICT.** A second, complete remake in
-Opus 5.6, in the manner of two Kurzgesagt films he gave: new drawings, new camera angles, new transitions, the same five
-scenes. Read `film2/DIRECTION.md` first (it overrides the older look rules for this film only). `round2/`, the current
-film, is not touched, and neither is the site. Shown on `evidence/2026-12-25-film2/index.html`; recordings
-`films/film2-1.mp4` (desktop) and `films/film2-1-phone.mp4`.
-- Live: `film2/hero.html` (in the site's hero, with copy, buttons, captions, pause, reduced motion) and
-  `film2/index.html?t=<s>` (bare). Plain Canvas 2D, no library. fframes is NOT installed.
-- `film2/js/`: `engine.js` (pinhole camera, faces, sprites), `props.js` (the cast), `s1..s5.js`, `film.js` (running order
-  `F2T`), `player.js`. A picture is a pure function of `t`; the finale repeats exactly every 40 s, so anything new there
-  must go round a whole number of times in `F2T.loop`.
-- **Checks** (`film2/tools/`): `check.mjs` (loop exact, same moment same picture, no pops, never frozen, buttons, pause,
-  reduced motion), `contrast.mjs`, `perf.mjs phone 4`, `profile.mjs`, `hero-shot.mjs`, `sheet.sh`, `record.mjs`.
-- What cost speed: hairline strokes round every face, and mixing colours each frame. Kept drawings are made ahead of time,
-  one per idle moment (`F2W`); add new sprites to that list or their scene starts with a hitch.
-- Speed, slowed phone (CPU 4x slower), quiet machine: 95 fps over the film, scene 01 the lowest at 66 (measured before the
-  cars and houses were redrawn; the later readings were taken with a game running and are not comparable). Scene 01 is
-  heavier than the current film's. A new kind of gradient holds the graphics card for 150 ms the first time: `prime()` in
-  `player.js` shows it every kind at page start. Measure only when nothing else is running, both films in one sitting.
-- The words clear at 6 s (`COPY` in `player.js`), just as the camera sets off for the door: later than that and they run
-  over the company's sign, then over the dark hall.
-- New against his earlier taste, said to him: scene 02 is an indigo interior and the finale is in golden evening light
-  (he had preferred daylight). The airport is gone; the plane still crosses the finale.
+**FILM 2, VERSION 2: finished (2026-12-26), WAITING FOR THE OWNER'S VERDICT.** A second, complete remake in Opus 5.6, in
+the manner of the Kurzgesagt films he gave: the same five scenes, new drawings, new scene changes. His verdict on version 1
+(2026-12-25): good looking, but "pretty 3d ish with lack in quality", backgrounds that follow the camera, things appearing from
+nowhere, overlaps, Tokyo Tower not detailed; "Above direction itself is fine but the one you made now needs heavy refinements".
+Version 1 (`film2/`, `films/film2-1*.mp4`) had a 3D camera, and that caused most of it. Version 2 was drawn again from
+nothing as flat layers in **`film2v2/`**. `round2/`, `film2/` and the site are not touched.
+- **Read first:** `film2v2/DIRECTION.md` (section 9 wins over the older ones; section 6 is the acceptance list), then `KIT.md`
+  (the shared drawings) and `ENGINE-NOTES.md`. What each pass changed: `CHANGES-*.md`.
+- Live: `film2v2/hero.html` (the site's hero with words, buttons, pause, reduced motion), `film2v2/index.html?t=<s>` (bare).
+  Shown on `evidence/2026-12-26-film2v2/index.html`; recordings `films/film2-2.mp4` and `films/film2-2-phone.mp4`.
+- **How it is built:** plain Canvas 2D, no library, **no 3D camera**. A picture is a pure function of `t`; 1080 units high, as
+  wide as the hero. Every layer has ONE fixed factor for its whole scene. Scene changes are one camera move each (`seams.js`):
+  past the end of the building into the hall, out through the end wall, up through cloud, across the sea to the bay. No fades.
+  The finale repeats exactly every 40 s (`F2T.loop`): anything new there goes round a whole number of times.
+- **Rules it was reviewed to:** everything a straight-on elevation; nothing appears or leaves except over a frame edge or behind
+  something solid; everything stands on something; names centred on the lit face; on the map vermilion means route only.
+- **Checks** (`film2v2/tools/`): `stage-check.mjs [from] [to] [--view=]` (pops, jumps, floating things), `check.mjs` (loop, same,
+  speed, motion, player, device, odd), `contrast.mjs`, `perf.mjs phone 4`, `dropped.mjs phone 4 0 40` (pictures the browser
+  really dropped), `still.mjs`, `hero-shot.mjs`, `strip.sh`, `record.mjs`. Views are named in `views.mjs`. Run slices side by
+  side; measure speed only when nothing else runs.
+- **Speed:** the screen's own rate in every scene, 0 dropped pictures in 40 s, on a phone view with the processor 4x slower and
+  on desktop. The graphics card was this machine's: not measured on a real phone. A new gradient, clip or blend drawn live must
+  be shown once at page start (`prime()` in `player.js`) or it hitches.
+- **Told to him:** no airport (the airliner still crosses the bay); evening light in the finale; 志木 and 入間 stand a little
+  apart on the map; the expressway sign (関越自動車道, 新潟, 前橋) needs a native reader; the headline leaves at 5 s.
+- For the integration: ship the film's scripts as one file (note in `CHANGES-player.md`).
 
 ## EARLIER STATE NOTE (2026-11-17, the owner logged off)
 

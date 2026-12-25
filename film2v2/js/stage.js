@@ -13,9 +13,14 @@
    E.put(sprite, x, y, k, rot, flip)  places its own (0, 0) at x, y.
    E.fill / E.rect / E.circ / E.line / E.poly / E.text  live drawing with flat colours or gradients.
    E.tag(id, x, y, w, h, kind)  tells the checking tools what is where: kind "keep" (never crossed: the name, the Tower), "move"
-     (a mover: may not touch other movers of the same slot, may not appear or vanish inside the frame), slot as 7th argument. */
+     (a mover: may not touch other movers of the same slot, may not appear or vanish inside the frame), slot as 7th argument.
+     A mover that goes behind something: tag only the part still seen. It may end once it is a sliver (stage-check.mjs). */
 (function (root) {
   "use strict";
+  /* round corners for browsers without them (Safari and iOS 15 and older, Firefox before 112, Chrome before 99): the whole film stopped at the first one. One radius for all corners, as the kit uses it */
+  if (root.CanvasRenderingContext2D && !CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+    r = Math.min(+r || 0, Math.abs(w) / 2, Math.abs(h) / 2); this.moveTo(x + r, y); this.arcTo(x + w, y, x + w, y + h, r); this.arcTo(x + w, y + h, x, y + h, r); this.arcTo(x, y + h, x, y, r); this.arcTo(x, y, x + w, y, r); this.closePath();
+  };
   var E = {}, V = E.V = { W: 1920, H: 1080, k: 1, tall: false }, ctx = null;
   E.setCtx = function (c) { ctx = E.ctx = c; };
 
@@ -108,8 +113,8 @@
     if (!rot && !flip) { var L = x + s.x * k, T = y + s.y * k, w = s.w * k, h = s.h * k; if (L > lay.r || L + w < lay.l || T > lay.b || T + h < lay.t) return; ctx.drawImage(s.c, L, T, w, h); return; }
     ctx.save(); ctx.translate(x, y); if (rot) ctx.rotate(rot); ctx.scale(flip ? -k : k, k); ctx.drawImage(s.c, s.x, s.y, s.w, s.h); ctx.restore();
   };
-  /* scenes far from the one on screen give their bitmaps back */
-  E.drop = function (keepScenes) { for (var k in sprites) { var s = sprites[k]; if (s.used && keepScenes.indexOf(s.used) < 0) { bytes -= s.c.width * s.c.height * 4; s.c.width = s.c.height = 1; delete sprites[k]; } } };
+  /* scenes far from the one on screen give their bitmaps back; most = at most so many at a time (the graphics card has work with each). Returns whether some are still to go */
+  E.drop = function (keepScenes, most) { for (var k in sprites) { var s = sprites[k]; if (s.used && keepScenes.indexOf(s.used) < 0) { if (most === 0) return true; if (most) most--; bytes -= s.c.width * s.c.height * 4; s.c.width = s.c.height = 1; delete sprites[k]; } } return false; };
   E.mem = function () { return { mb: +(bytes / 1048576).toFixed(1), n: Object.keys(sprites).length }; };
 
   /* ---------- the camera: pan and zoom, nothing else ---------- */
@@ -128,7 +133,12 @@
 
   /* ---------- for the checking tools ---------- */
   E.tags = null;
-  E.tag = function (id, x, y, w, h, kind, slot) { if (E.tags) E.tags.push({ id: id, x: x * lay.k + lay.ox, y: y * lay.k + lay.oy, w: w * lay.k, h: h * lay.k, kind: kind || "move", slot: slot || "" }); };
+  E.tag = function (id, x, y, w, h, kind, slot) {
+    if (!E.tags) return; var a = x * lay.k + lay.ox, b = a + w * lay.k, l = lay.l * lay.k + lay.ox, r = lay.r * lay.k + lay.ox;
+    /* a hand-over shows this scene only beside a wall (E.lay is narrower than the frame then): what is behind the wall is not in the picture */
+    l = l > 1 ? l + 8 : -1e9; r = r < V.W - 1 ? r - 8 : 1e9; a = Math.max(a, l); b = Math.min(b, r); if (b <= a) return;
+    E.tags.push({ wall: [l, r], id: id, x: a, y: y * lay.k + lay.oy, w: b - a, h: h * lay.k, kind: kind || "move", slot: slot || "" });
+  };
 
   root.F2 = E;
 })(window);

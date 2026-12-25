@@ -4,7 +4,7 @@
 (function (root) {
   "use strict";
   var E = root.F2, V = E.V, S = root.F2S = root.F2S || {}, J = root.F2J = root.F2J || []; root.F2W = root.F2W || [];
-  var T = root.F2T = { s1: 0, s2: 8.2, s3: 18.3, s4: 26.6, s5: 37.2, loopAt: 39, loop: 40 }, N = ["s1", "s2", "s3", "s4", "s5"];
+  var T = root.F2T = { s1: 0, s2: 8.2, s3: 17.8, s4: 26.6, s5: 37.2, loopAt: 39, loop: 40 }, N = ["s1", "s2", "s3", "s4", "s5"];
   var film = root.Film2 = {
     on: {},
     size: function (canvas, w, h, dpr) {

@@ -138,7 +138,7 @@ Signatures are fixed so that scenes can be written at once. (x, y) is the foot o
 | `K.plane(x, y, k, angle)`, `K.bird(...)` | round 2 `JetPlane` with gear up and no name; round 2 `birdD` and `birdBeat` unchanged | round 2 |
 | `K.mark(x, y, w)` | water mark: a lens, pointed and thin at both ends, 5 high at most | plan A `lens` |
 
-**Truck.** 290 long, 140 high, facing right, origin at the rear of the box on the tyre line. Box x 0-206, y -140 to -38: lit top 5, rear corner post 5, shade strip 12 at the front, three faint panel joints as a tone step, not lines. **三豊運輸: letter size 40, centre (103, -110). SANPOU: letter size 15, centre (103, -76). Stripe: y -60 to -49, full width of the box.** Cab x 217-290, y -120 to -22: raked windscreen, one tinted side window with one diagonal light, mirror, step, lamp, bumper. Gap of 11 between box and cab with the chassis seen through it. Chassis, tank, tool box and side guard between the axles. Wheels r 18.5 at x 50 and 238, whole and visible, hub with six holes. Parts that move: chassis (never), box + cab (pitch), rear door leaf, two wheels. Bake at k 1 and k 1.6 and, for the truck at the back of the hall, k 1.25. While the camera zooms, draw the k 1.6 sprite reduced; a truck never changes sprite in view. `light`: 'day' or 'hall' (hall: whites `#f6f8fc`, shades one step lighter). No plates, no aerials, no other lettering.
+**Truck.** 290 long, 140 high, facing right, origin at the rear of the box on the tyre line. Box x 0-206, y -140 to -38: lit top 5, rear corner post 5, shade strip 12 at the front, three faint panel joints as a tone step, not lines. **三豊運輸: letter size 40, centre (99.5, -110). SANPOU: letter size 15, centre (99.5, -76): the middle of the lit side (5 to 194), not of the whole box. Stripe: y -60 to -49, full width of the box.** Cab x 217-290, y -120 to -22: raked windscreen, one tinted side window with one diagonal light, mirror, step, lamp, bumper. Gap of 11 between box and cab with the chassis seen through it. Chassis, tank, tool box and side guard between the axles. Wheels r 18.5 at x 50 and 238, whole and visible, hub with six holes. Parts that move: chassis (never), box + cab (pitch), rear door leaf, two wheels. Bake at k 1 and k 1.6 and, for the truck at the back of the hall, k 1.25. While the camera zooms, draw the k 1.6 sprite reduced; a truck never changes sprite in view. `light`: 'day' or 'hall' (hall: whites `#f6f8fc`, shades one step lighter). No plates, no aerials, no other lettering.
 
 **Sanpou building, the same parts in 01, 02 and 05:** white wall; navy roof band 10 high; vermilion stripe 6 high directly under it; navy sign panel with white letters, centred on the face it is on; steel canopy 8 high over the doors; dock doors with navy frames, numbered 1, 2, 3 .. in white on a small navy tab above each; shut door = `#b9c6e2` slats 9 apart, open door = warm `#ffdf9c` inside with two plain cartons. Draw the three buildings on one sheet and compare them before any scene uses them.
 
@@ -148,7 +148,7 @@ Signatures are fixed so that scenes can be written at once. (x, y) is the foot o
 
 **Clouds.** Four outlines, each used once per scene. Wide and low: 280 to 340 wide, 60 to 90 high, three to five unequal domes, base gently uneven, one shade area low on the right in the sky's own tint. No ruler-flat base, no needle ends, no dashes, no strips across the sun, Fuji or the Tower. Every base is above every roof it passes.
 
-**The box.** 94 x 72. Vermilion tape band 12 high, 6 under the top edge, with a short tab over the left edge. 三豊運輸 letter size 19, navy, centred at (47, 46). It is the only thing in the hall with tape or letters except the trucks.
+**The box.** 94 x 72. Vermilion tape band 12 high, 6 under the top edge, with a short tab over the left edge. 三豊運輸 letter size 19, navy, centred at (44.5, 46), the middle of the lit side. It is the only thing in the hall with tape or letters except the trucks.
 
 **Forklift.** Closed cab with dark tinted glass, so no empty seat can be seen; counterweight at the left, mast at the right, wheels r 13 and 10, forks 60 long. Parts: body, mast, carriage with load, wheels.
 
@@ -176,7 +176,7 @@ Morning. A high horizon with flat bands of country rising behind the building. W
 | **centre** | 1 | below |
 | yard and road | 1 | yard `#cfd8e6` y 780-838, road y 838-876, front edge and grass y 876 down, plain |
 
-**The Sanpou centre.** Office face x 1090-1630, y 476-846, wall white. Sign panel x 1130-1590, y 498-648: 三豊運輸 letter size 92 at (1360, 556); 物流センター letter size 34 at (1360, 620). Under it a band of six windows y 676-716 and a glass entrance x 1310-1410. Dock face x 1630-2630, y 560-846, cream wall `#f4eadb`, roof band and stripe along the whole top; canopy y 726; eight doors 72 x 92, first at x 1666, 116 apart, numbered 1 to 8. Doors 2 and 5 are open and warm. **The core tower** (end wall 1): x 2630-2820, y -330 to 846, white, navy edge 14 wide at its right, one column of narrow windows. It is taller than the frame, so its top is never seen. Nothing stands in front of the building except the truck.
+**The Sanpou centre.** Office face x 1090-1630, y 476-846, wall white. Sign panel x 1114-1574, y 498-648, centred on the lit front (1090-1598), not on the whole block: 三豊運輸 letter size 92 at (1344, 556); 物流センター letter size 34 at (1344, 620). Under it a band of six windows y 676-716 and a glass entrance x 1294-1394. Dock face x 1630-2630, y 560-846, cream wall `#f4eadb`, roof band and stripe along the whole top; canopy y 726; eight doors 72 x 92, first at x 1666, 116 apart, numbered 1 to 8. Doors 2 and 5 are open and warm. **The core tower** (end wall 1): x 2630-2820, y -330 to 846, white, navy edge 14 wide at its right, one column of narrow windows. It is taller than the frame, so its top is never seen. Nothing stands in front of the building except the truck.
 
 **Movers**
 | what | path | time, speed | clear of |
@@ -281,7 +281,7 @@ Late, golden, calm. The camera never moves after 39.0. Phone: same drawing at .7
 | far shore | .94 | y 600-640, hills x -900 to 800, and one low pale bridge with two small towers at x -350 to 450, top y 566 |
 | city | .97 | feet y 664. Left group low, x -700 to 640, tops y 600-560. Middle, x 716-1160: heights 110-166. **Open sky from x 1530 to 1830: only trees 30 high there.** Right group x 1840-2860, heights 200-330 with the highest at x 1930; three rows deep, `K.bld` families all five, crowns on all |
 | quay | 1 | y 664-694, stone, from x 660 to the right out of the frame. Its left end is a drawn corner with a small light beacon. Trees r 22 in two groups, x 1540-1610 and 1830-1900 |
-| **Sanpou depot** | 1 | office x 1220-1520, y 514-664; sign panel x 1252-1488, y 540-594, 三豊運輸 letter size 44 at (1370, 567); six windows and the entrance below. Dock hall x 1142-1220, y 560-664, one numbered door, a small truck (k .34, no letters) standing at it. No tree in front |
+| **Sanpou depot** | 1 | office x 1220-1520, y 514-664; sign panel x 1243-1479, y 540-594, 三豊運輸 letter size 46 at (1361, 567), centred on the lit front (1220-1502); six windows and the entrance below. Dock hall x 1142-1220, y 560-664, one numbered door, a small truck (k .34, no letters) standing at it. No tree in front |
 | **Tokyo Tower** | 1 | `K.tower(1720, 664, 520)`: tip y 144, feet x 1645-1795. Nothing behind it but sky, low trees and the last low slope of Fuji, nothing in front of it |
 | water | 1 | horizon y 640; marks 60-140 long, each sliding on its own sine, whole number of turns a loop |
 | water bus | 1 | 122 x 38, y 668-706, white with one blue band, a short wake |
@@ -312,7 +312,7 @@ All five scenes join by a move through something. There is no fade, no white-out
 | T | what |
 |---|---|
 | 5.0 | the headline and its pale patch begin to leave (`COPY` = 5.0, gone by 6.3) |
-| 5.6 | the camera sets off to the right and overtakes the truck slowly: 0 to 696 units/s by 7.0 |
+| 4.0 | the camera sets off to the right (3.4 under W 1860), goes along behind the truck and overtakes it as it brakes: 230 units/s from 5.4, 598 by 7.2 |
 | 7.1 | the core tower's right edge comes in over the right frame edge; the finished hall is seen beyond it: lit, belt running, box on it, forklift standing |
 | 8.2 | the edge is at mid-frame, truck 1 passes **in front of** the wall. Its size and place on screen barely change. Caption 01 becomes 02 |
 | 8.5-10.4 | zoom 1 to 1.6 about y 860 (phone 1 to 2.095). At 2160 the sign has left the frame by then |
@@ -323,7 +323,7 @@ How: for every frame, eX = screen x of world x 2820. Clip to the left of eX and 
 ## 02 to 03: out through the far end wall
 | T | what |
 |---|---|
-| 15.8 | truck 2 sets off. The camera goes with it exactly, so it does not move on screen. No zoom |
+| 15.8 | truck 2 sets off. The camera goes with it; on the expressway the truck gains some 80 units of the frame (35 on a phone) from 19 to 22 and gives a third of them back by 26 (`K.M.truck2`). No zoom |
 | 17.9-18.7 | the end wall (x 4700-4740) passes behind the truck. It is a wall seen edge on: 40 wide, pale, from the top of the frame down to y 700, so the opening is higher than the truck. Its navy edge is on the right |
 | 18.3 | caption 02 becomes 03 |
 | 20.5-22 | the wall leaves over the left edge |

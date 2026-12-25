@@ -1,11 +1,12 @@
 /* Scene 01, 入荷 (0 to 8.2, still in view at the left of the wall until about 12 s on the widest screens). Everything except truck 1, which seams.js draws.
    DIRECTION.md section 3 and section 9. Far to near: sky and clouds, birds, Mt Fuji, blue foothills, wooded hills, the village, the terraced fields with their stream,
    the wayside trees, the road with the Sanpou centre, the flowers along the bottom edge. One factor per layer, given in L below.
-   Each layer is one long painted picture (x -720 to 2842: a little past the wall, so that nothing is left bare under its soft edge), kept in pieces of 1188; only the pieces this width of screen can ever show are made. */
+   Each layer is one long painted picture (x -1908 to 2842: a little past the wall, so that nothing is left bare under its soft edge), kept in pieces of 1188; only the pieces this width of screen can ever show are made.
+   The first piece, the country west of x -720, is only for pictures wider than 3600 (a 21:9 screen, a low window on a large one): what stands there is painted when `west` says so. XL = where the ground of the piece at work begins: always a little before the piece, or its edge shows as a line. */
 (function (root) {
   "use strict";
   var E = root.F2, V = E.V, K = root.K, M = K.M, C = K.C, mix = E.mix, R = E.rect, F = E.fill;
-  var X0 = -720, X1 = 2842, WALL = 2820, STEP = 1188, PI = Math.PI;
+  var XW = -1908, X0 = -720, XL = X0 - 12, west = false, X1 = 2842, WALL = 2820, STEP = 1188, PI = Math.PI;
 
   /* the country's own tones (DIRECTION.md, "Key per scene", row 01) and mixes of them */
   var G = {
@@ -36,7 +37,7 @@
     var c = E.ctx, i, n = keys.length, d = "M" + keys[0][0] + " " + yb + "L" + keys[0][0] + " " + keys[0][1], dark = "";
     for (i = 1; i < n; i++) d += flank(keys[i - 1], keys[i]); d = new Path2D(d + "L" + keys[n - 1][0] + " " + yb + "Z");
     var fold = "", j, z; for (i = 0; i < n - 1; i++) if (keys[i][2]) { z = "M" + keys[i][0] + " " + keys[i][1]; for (j = i; j < n - 1 && (j === i || keys[j][2] === 2); j++) z += flank(keys[j], keys[j + 1]); z += down(keys[j], .5, -4, false) + down(keys[i], keys[i][3], 9, true) + "Z"; if (keys[i][2] === 1) dark += z; else fold += z; }
-    c.lineJoin = "round"; c.lineWidth = 7; F(d, lit); c.strokeStyle = lit; c.stroke(d); dark = new Path2D(dark); F(dark, shade); c.strokeStyle = shade; E.clip(strip(function () { return 0; }, yb, X0, X1), function () { c.lineWidth = 7; c.stroke(dark); }); E.clip(d, function () { F(new Path2D(fold || "M0 0"), mix(shade, C.steel, .16)); });
+    c.lineJoin = "round"; c.lineWidth = 7; F(d, lit); c.strokeStyle = lit; c.stroke(d); dark = new Path2D(dark); F(dark, shade); c.strokeStyle = shade; E.clip(strip(function () { return 0; }, yb, XL, X1), function () { c.lineWidth = 7; c.stroke(dark); }); E.clip(d, function () { F(new Path2D(fold || "M0 0"), mix(shade, C.steel, .16)); });
   }
   /* a ribbon that winds down the ground: keys [y, x, width]; grown by g on both sides */
   function ribbon(keys, g) { var t = E.track(keys), a = "", b = "", y0 = keys[0][0], y1 = keys[keys.length - 1][0], i, n = Math.ceil((y1 - y0) / 4); g = g || 0; for (i = 0; i <= n; i++) { var y = y0 + (y1 - y0) * i / n, q = t(y); a += (i ? "L" : "M") + (q[0] - q[1] / 2 - g).toFixed(1) + " " + y.toFixed(1); b = "L" + (q[0] + q[1] / 2 + g).toFixed(1) + " " + y.toFixed(1) + b; } return new Path2D(a + b + "Z"); }
@@ -88,20 +89,25 @@
   /* f .26: three ranges, one behind the other. They carry Mt Fuji's foot: from 1180 to 2300 there is always a crest above y 466. Behind the headline (x -250 to 1060) no
      summit is higher than y 455; the tall ones stand where no words are */
   function foothills() {
-    range([[-760, 470, 0], [-628, 394, 1, .34], [-500, 428, 2, .55], [-318, 476, 0], [-216, 458, 1, .3], [-30, 488, 0], [150, 458, 1, .42], [262, 470, 2, .6], [450, 496, 0], [592, 466, 1, .3], [668, 476, 0], [768, 455, 1, .5], [958, 488, 0], [1128, 420, 1, .36], [1222, 440, 2, .6], [1392, 462, 0], [1560, 444, 1, .3], [1744, 462, 0], [1950, 448, 1, .3], [2000, 452, 0], [2086, 430, 1, .46], [2268, 466, 0], [2452, 422, 1, .3], [2500, 430, 0], [2588, 388, 1, .42], [2706, 430, 2, .5], [2900, 474, 0]], 580, mix(G.haze, "#8fa9d8", .5), mix(G.haze, "#7590c8", .62));
-    range([[-760, 456, 1, .5], [-520, 490, 0], [-404, 462, 1, .4], [-300, 478, 2, .5], [-150, 500, 0], [20, 480, 1, .5], [330, 502, 0], [430, 482, 1, .3], [506, 490, 0], [600, 474, 1, .5], [860, 502, 0], [980, 474, 1, .4], [1206, 474, 0], [1310, 446, 1, .3], [1430, 456, 2, .5], [1610, 470, 0], [1726, 455, 1, .4], [1870, 468, 0], [2150, 440, 1, .36], [2288, 454, 2, .5], [2480, 480, 0], [2690, 448, 1, .4], [2900, 480, 0]], 590, mix(G.haze, G.wood, .24), mix(G.haze, "#6f9fb8", .55));
-    R(X0, 560, X1 - X0, 40, mix(G.haze, G.wood, .3));
+    range((west ? [[-1960, 440, 0], [-1820, 412, 1, .4], [-1690, 440, 2, .5], [-1500, 474, 0], [-1330, 436, 1, .32], [-1180, 462, 0], [-1040, 404, 1, .4], [-900, 446, 2, .6]] : []).concat([[-760, 470, 0], [-628, 394, 1, .34], [-500, 428, 2, .55], [-318, 476, 0], [-216, 458, 1, .3], [-30, 488, 0], [150, 458, 1, .42], [262, 470, 2, .6], [450, 496, 0], [592, 466, 1, .3], [668, 476, 0], [768, 455, 1, .5], [958, 488, 0], [1128, 420, 1, .36], [1222, 440, 2, .6], [1392, 462, 0], [1560, 444, 1, .3], [1744, 462, 0], [1950, 448, 1, .3], [2000, 452, 0], [2086, 430, 1, .46], [2268, 466, 0], [2452, 422, 1, .3], [2500, 430, 0], [2588, 388, 1, .42], [2706, 430, 2, .5], [2900, 474, 0]]), 580, mix(G.haze, "#8fa9d8", .5), mix(G.haze, "#7590c8", .62));
+    range((west ? [[-1960, 486, 0], [-1720, 462, 1, .4], [-1560, 474, 2, .5], [-1370, 494, 0], [-1210, 468, 1, .36], [-1010, 488, 0], [-930, 470, 1, .4], [-850, 484, 0]] : []).concat([[-760, 456, 1, .5], [-520, 490, 0], [-404, 462, 1, .4], [-300, 478, 2, .5], [-150, 500, 0], [20, 480, 1, .5], [330, 502, 0], [430, 482, 1, .3], [506, 490, 0], [600, 474, 1, .5], [860, 502, 0], [980, 474, 1, .4], [1206, 474, 0], [1310, 446, 1, .3], [1430, 456, 2, .5], [1610, 470, 0], [1726, 455, 1, .4], [1870, 468, 0], [2150, 440, 1, .36], [2288, 454, 2, .5], [2480, 480, 0], [2690, 448, 1, .4], [2900, 480, 0]]), 590, mix(G.haze, G.wood, .24), mix(G.haze, "#6f9fb8", .55));
+    R(XL, 560, X1 - XL, 40, mix(G.haze, G.wood, .3));
   }
   /* f .34: wooded hills, and in front of them open slopes with tea rows and groves. Right of x 760, where the dock roof passes in front, the open slope lies higher
      than the village's meadow, so that every tree on it is seen down to its foot */
-  var HG = lay([[-760, 516], [-520, 492], [-250, 518], [40, 546], [330, 528], [560, 506], [780, 487], [960, 482], [1180, 487], [1420, 478], [1700, 484], [1980, 477], [2260, 484], [2560, 476], [2860, 483]]);
+  var HG = lay([[-1940, 500], [-1700, 516], [-1430, 494], [-1160, 520], [-960, 500], [-760, 516], [-520, 492], [-250, 518], [40, 546], [330, 528], [560, 506], [780, 487], [960, 482], [1180, 487], [1420, 478], [1700, 484], [1980, 477], [2260, 484], [2560, 476], [2860, 483]]);
   function hills() {
+    if (west) K.ridge(-2200, -600, 580, 122, G.wood, 14, "day", true);
     K.ridge(-1000, 560, 580, 124, G.wood, 3, "day", true); K.ridge(1420, 3200, 562, 118, G.wood, 11, "day", true); K.ridge(420, 1640, 562, 116, G.wood, 6, "day", true);
-    hill(HG, X0, X1, 640, mix(G.wood2, G.rice, .5), mix(G.rice, G.field, .55), mix(G.wood2, G.rice, .16), .9);
+    hill(HG, XL, X1, 640, mix(G.wood2, G.rice, .5), mix(G.rice, G.field, .55), mix(G.wood2, G.rice, .16), .9);
     var far = [mix(G.wood2, C.tree, .75), mix(C.tree, G.rice, .5), mix(C.tree, G.rice, .78)];
     tea(HG, 20, [[-622, -352], [-640, -380], [-602, -330]], [-478], .72, far, 5); tea(HG, 21, [[84, 392], [60, 352], [96, 318]], [214], .72, far, 6); tea(HG, 17, [[540, 742], [516, 764], [548, 720]], [676], .72, far, 7);
     trees(HG, [[-300, 17, 3, 5], [-272, 13, 4, 8], [-690, 15, 1, 6], [-668, 19, 3, 10], [226, 15, 0, 6], [252, 19, 4, 8], [282, 14, 1, 9], [420, 40, "c", 6, 0], [436, 50, "c", 8, 1], [452, 42, "c", 8, 2], 
       [1838, 44, "c", 4, 0], [1858, 56, "c", 6, 1], [1880, 40, "c", 6, 2], [2126, 18, 3, 4], [2156, 23, 1, 6], [2188, 16, 0, 5], [2440, 19, 4, 5], [2468, 15, 3, 6], [2700, 18, 0, 5]]);
+    if (west) {
+      tea(HG, 20, [[-1530, -1250], [-1560, -1290], [-1510, -1230]], [-1392], .72, far, 12);
+      trees(HG, [[-1836, 18, 3, 5], [-1808, 14, 0, 7], [-1660, 42, "c", 6, 0], [-1642, 52, "c", 7, 1], [-1150, 16, 1, 6], [-1122, 21, 4, 7], [-1092, 15, 0, 8], [-880, 40, "c", 5, 0], [-862, 48, "c", 7, 2]]);
+    }
   }
   /* a tea garden on a slope: rows of clipped bushes that follow it, each with its foot on the ground, lit on top and dark at the foot. rows = [[from, to], ..] back to front, all of
      unequal length; paths = the places where a way runs down through all of them; k = size (1: bushes 15 to 22 wide, 10 high), y = how far the first row's foot lies under the crest */
@@ -125,9 +131,9 @@
      is seen over the dock roof (554, its highest box 520) all through the walk, so there are only meadow, tea and whole trees there, and nothing man-made. The trees left of the office are kept so low that they
      go behind its wall and never look over its roof (470).
      The ridge of every house stays under y 559, end ornaments included: when the dock passes in front, no slice of a roof is left standing on it */
-  var VG = lay([[-760, 574], [-560, 556], [-330, 566], [-80, 588], [180, 582], [430, 562], [640, 542], [830, 531], [940, 518], [1060, 500], [1240, 495], [1460, 503], [1700, 495], [1930, 501], [2160, 494], [2400, 502], [2640, 495], [2860, 501]]);
+  var VG = lay([[-1940, 572], [-1720, 554], [-1470, 570], [-1230, 586], [-1000, 562], [-760, 574], [-560, 556], [-330, 566], [-80, 588], [180, 582], [430, 562], [640, 542], [830, 531], [940, 518], [1060, 500], [1240, 495], [1460, 503], [1700, 495], [1930, 501], [2160, 494], [2400, 502], [2640, 495], [2860, 501]]);
   function village() {
-    hill(VG, X0, X1, 700, G.field, mix(G.field, G.light, .62), mix(G.field, G.rice, .8), .8);
+    hill(VG, XL, X1, 700, G.field, mix(G.field, G.light, .62), mix(G.field, G.rice, .8), .8);
     trees(VG, [[-640, 24, 3, 3], [-604, 19, 1, 4], [-470, 21, 0, 4], [-430, 27, 4, 5], [-396, 20, 1, 5], [566, 20, 3, 4], [602, 26, 0, 5], [646, 21, 4, 5], [744, 25, 1, 4], [842, 21, 0, 6], [876, 26, 4, 12], [936, 42, "c", 10, 1], [956, 58, "c", 14, 0], [980, 46, "c", 16, 2], [1028, 22, 3, 18], [1056, 17, 0, 22],
       [1690, 23, 3, 4], [1730, 28, 0, 5], [1768, 21, 4, 4], [2122, 26, 1, 4], [2158, 21, 3, 5], [2300, 24, 0, 4], [2338, 29, 3, 5], [2376, 21, 1, 4], [2530, 24, 4, 4], [2566, 28, 3, 5], [2760, 25, 0, 5]]);
     /* a kitchen garden and a mown strip, following the ground; tea on the open crest */
@@ -138,7 +144,7 @@
     /* the lanes come over the crest and end in the village, at a lane that runs from door to door */
     var lane = [[514, 806, 5], [532, 804, 8], [552, 786, 11], [574, 748, 14], [592, 724, 17], [609, 716, 19]], up = [[544, -540, 5], [558, -530, 8], [572, -506, 11], [590, -500, 14], [608, -516, 17]];
     var row1 = [[630, 616, 8], [680, 613, 11], [730, 608, 13], [800, 605, 10], [874, 604, 6]], row2 = [[-620, 614, 8], [-560, 611, 11], [-505, 607, 13], [-460, 603, 9], [-424, 599, 7]];
-    E.clip(strip(VG, 720, X0, X1), function () { [[3, 2, G.laneS], [0, 0, G.lane]].forEach(function (g) { F(ribbon(lane, g[0]), g[2]); F(ribbon(up, g[0]), g[2]); F(way(row1, g[1]), g[2]); F(way(row2, g[1]), g[2]); }); });
+    E.clip(strip(VG, 720, XL, X1), function () { [[3, 2, G.laneS], [0, 0, G.lane]].forEach(function (g) { F(ribbon(lane, g[0]), g[2]); F(ribbon(up, g[0]), g[2]); F(way(row1, g[1]), g[2]); F(way(row2, g[1]), g[2]); }); });
     /* houses [x, foot, w, h, kind], back row first; hedges and trees among them */
     [[626, 594, 62, 35, 2], [822, 594, 62, 35, 3], [936, 591, 58, 32, 7], [-606, 596, 66, 42, 0], [-446, 598, 60, 40, 5]].forEach(house);
     K.pine(702, 586, 40, false); K.tree(-382, 602, 16, 7); K.tree(1064, 592, 16, 4); K.hedge(532, 580, 606, 15, 4, 1);
@@ -146,32 +152,43 @@
     K.tree(846, 612, 16, 3); K.tree(548, 624, 18, 4); K.hedge(-600, -552, 626, 15, 7, 0); K.tree(-258, 622, 18, 0);
     /* small groves on the open knolls, away from the words */
     K.tree(330, 600, 17, 3); K.tree(300, 604, 13, 4); K.bush(356, 606, 9, 1);
+    if (west) {
+      tea(VG, 20, [[-1690, -1470], [-1730, -1500], [-1670, -1440]], [-1590], 1, near, 13);
+      trees(VG, [[-1840, 24, 1, 5], [-1802, 29, 3, 6], [-1380, 22, 0, 5], [-1346, 28, 4, 5], [-1080, 21, 3, 5], [-1044, 26, 0, 6], [-1008, 19, 4, 5], [-806, 24, 1, 5]]);
+      [[-1206, 612, 70, 42, 2], [-1080, 624, 84, 52, 4], [-958, 616, 74, 46, 1]].forEach(house); K.tree(-1118, 616, 16, 3); K.tree(-872, 616, 17, 0); K.hedge(-1000, -900, 628, 15, 9, 0);
+    }
   }
   function house(q) { K.house(q[0], q[1], q[2], q[3], q[4]); }
 
   /* f .65: terraced fields that follow the ground, a stream that winds between them, the farm track. The office and the docks hide everything right of x 1090 */
   var T = [
-    lay([[-760, 618], [-480, 636], [-200, 622], [60, 614], [330, 632], [560, 640], [760, 634], [900, 626], [1010, 615], [1130, 611]]),
-    lay([[-760, 656], [-480, 680], [-200, 664], [60, 652], [330, 668], [560, 684], [800, 674], [1050, 654], [1130, 652]]),
-    lay([[-760, 704], [-480, 722], [-200, 716], [60, 703], [330, 706], [560, 730], [800, 728], [1050, 706], [1130, 704]]),
-    lay([[-760, 760], [-480, 770], [-200, 774], [60, 764], [330, 762], [560, 780], [800, 784], [1050, 768], [1130, 766]])];
+    lay([[-1940, 634], [-1700, 620], [-1400, 640], [-1080, 622], [-760, 618], [-480, 636], [-200, 622], [60, 614], [330, 632], [560, 640], [760, 634], [900, 626], [1010, 615], [1130, 611]]),
+    lay([[-1940, 676], [-1700, 664], [-1400, 682], [-1080, 668], [-760, 656], [-480, 680], [-200, 664], [60, 652], [330, 668], [560, 684], [800, 674], [1050, 654], [1130, 652]]),
+    lay([[-1940, 722], [-1700, 708], [-1400, 726], [-1080, 718], [-760, 704], [-480, 722], [-200, 716], [60, 703], [330, 706], [560, 730], [800, 728], [1050, 706], [1130, 704]]),
+    lay([[-1940, 772], [-1700, 764], [-1400, 776], [-1080, 768], [-760, 760], [-480, 770], [-200, 774], [60, 764], [330, 762], [560, 780], [800, 784], [1050, 768], [1130, 766]])];
   var STREAM = [[620, 384, 9], [640, 394, 15], [662, 352, 26], [684, 268, 38], [706, 249, 50], [734, 296, 72], [774, 380, 96]];
   /* the farm track: it comes in at the left, crosses the stream by the bridge, climbs one terrace and goes on behind the trees and the office */
+  var PATHW = [[-1960, 714, 10], [-1700, 700, 10], [-1400, 717, 10], [-1080, 709, 10], [-880, 699, 10], [-760, 695, 10], [-700, 699, 10]];
   var PATH = [[-760, 695, 10], [-640, 704, 10], [-500, 712, 10], [-380, 712, 10], [-200, 707, 10], [0, 699, 10], [140, 699, 10], [250, 697, 10], [340, 700, 11], [450, 711, 13], [560, 709, 15], [660, 692, 15], [760, 676, 14], [870, 667, 13], [1000, 658, 12], [1130, 653, 12]];
   /* [from, to, kind, sun on its upper edge] */
   var FIELDS = [[[-740, -548, "rice"], [-462, -300, "light", 1], [-288, 26, "rice"], [48, 340, "light"], [434, 690, "rice", 1], [708, 930, "ripe"], [946, 1140, "rice"]],
     [[-740, -528, "light"], [-404, -96, "water"], [-74, 206, "mown", 1], [396, 612, "rice"], [734, 944, "light", 1], [966, 1140, "rice"]],
     [[-740, -520, "ripe", 1], [-500, -196, "rice"], [-174, 172, "water"], [420, 700, "light"], [722, 1000, "rice", 1], [1020, 1140, "ripe"]]];
+  var WEST = [[[-1880, -1570, "light", 1], [-1550, -1290, "rice"], [-1268, -1010, "ripe", 1], [-990, -762, "rice"]],
+    [[-1880, -1640, "rice"], [-1616, -1310, "water"], [-1288, -1040, "light", 1], [-1016, -762, "mown"]],
+    [[-1880, -1500, "mown", 1], [-1478, -1180, "rice"], [-1158, -900, "light"], [-880, -762, "rice"]]];
   function paddies() {
     var bank = G.field, i, end = 1130;
-    F(strip(T[0], 800, X0, end), mix(bank, C.treeS, .5)); F(strip(function (x) { return T[0](x) - 5; }, function (x) { return T[0](x) + 5; }, X0, end), mix(bank, G.light, .5));
+    F(strip(T[0], 800, XL, end), mix(bank, C.treeS, .5)); F(strip(function (x) { return T[0](x) - 5; }, function (x) { return T[0](x) + 5; }, XL, end), mix(bank, G.light, .5));
     for (i = 0; i < 3; i++) (function (i) {
       var top = function (x) { return T[i](x) + 6; }, low = function (x) { return T[i + 1](x) - (i === 1 ? 19 : 11); };
-      F(strip(T[i], function (x) { return T[i + 1](x) - 5; }, X0, end), bank); F(strip(function (x) { return T[i + 1](x) - 8; }, function (x) { return T[i + 1](x) - 4; }, X0, end), mix(bank, G.light, .6));
+      F(strip(T[i], function (x) { return T[i + 1](x) - 5; }, XL, end), bank); F(strip(function (x) { return T[i + 1](x) - 8; }, function (x) { return T[i + 1](x) - 4; }, XL, end), mix(bank, G.light, .6));
       FIELDS[i].forEach(function (q, j) { field(top, low, q[0], q[1], q[2], 7 + i * 31 + j, q[3]); });
+      if (west) WEST[i].forEach(function (q, j) { field(top, low, q[0], q[1], q[2], 107 + i * 31 + j, q[3]); });
     })(i);
-    F(strip(function (x) { return T[3](x) - 5; }, 800, X0, end), bank);
+    F(strip(function (x) { return T[3](x) - 5; }, 800, XL, end), bank);
     var rice2 = function (x) { return T[2](x) - 21; }, rice3 = function (x) { return T[3](x) - 14; }; cluster(rice2, -338, 5, 3); cluster(rice2, -178, 7, 4); cluster(rice3, -96, 6, 5); cluster(rice3, 108, 5, 9);
+    if (west) { F(way(PATHW, 2.5), G.laneS); F(way(PATHW), G.lane); K.tree(-1590, 640, 20, 3); K.tree(-1562, 642, 15, 0); K.bush(-1302, 668, 11, 1); K.tree(-1010, 632, 18, 4); K.tree(-1174, 744, 16, 1); K.bush(-1150, 748, 11, 0); K.bush(-892, 734, 12, 1); }
     F(way(PATH, 2.5), G.laneS); F(way(PATH), G.lane);
     /* the stream comes out from under a clump of bushes: grass lips, a stony edge in shade on its right bank, water */
     F(ribbon(STREAM, 11), bank); E.at(4, 0, 1, 0, function () { F(ribbon(STREAM, 3), mix(C.concS, bank, .3)); }); F(ribbon(STREAM), mix(G.water, "#5cb8e8", .42)); E.clip(ribbon(STREAM), function () { E.at(-9, 0, 1, 0, function () { F(ribbon(STREAM, -4), mix(G.water, "#5cb8e8", .16)); }); });
@@ -188,22 +205,25 @@
   }
 
   /* f .82: the wayside: trees in groups with open ground between them */
-  var WG = lay([[-760, 738], [-520, 726], [-300, 748], [-60, 762], [200, 758], [470, 764], [700, 752], [900, 734], [1100, 740], [1400, 750], [2860, 750]]);
+  var WG = lay([[-1940, 756], [-1700, 740], [-1400, 762], [-1080, 744], [-760, 738], [-520, 726], [-300, 748], [-60, 762], [200, 758], [470, 764], [700, 752], [900, 734], [1100, 740], [1400, 750], [2860, 750]]);
   function wayside() {
     var body = mix(G.hedge, G.rice, .35);
     K.hedge(-680, -360, 760, 34, 5, 0); K.hedge(742, 1240, 760, 36, 8, 0);
     trees(WG, [[-640, 52, 0, 8], [-566, 40, 4, 10], [-474, 34, 1, 12], [-404, 88, "p", 14, false], [650, 30, 6, 10], [716, 42, 1, 10], [842, 56, 3, 12], [934, 40, 0, 12], [1010, 34, 4, 12]]);
-    hill(WG, X0, X1, 860, body, mix(body, G.light, .42), mix(body, C.tree, .42), .7);
+    if (west) { K.hedge(-1500, -1180, 768, 34, 10, 0); trees(WG, [[-1800, 46, 3, 10], [-1716, 58, 0, 12], [-1130, 34, 1, 10], [-1062, 50, 4, 12], [-985, 38, 0, 12]]); }
+    hill(WG, XL, X1, 860, body, mix(body, G.light, .42), mix(body, C.tree, .42), .7);
     K.bush(-520, 748, 17, 1); K.bush(-350, 764, 15, 0); K.bush(-300, 768, 11, 2); K.bush(596, 776, 16, 0); K.bush(632, 780, 12, 2); K.bush(782, 764, 18, 1); K.bush(884, 762, 15, 0); K.bush(70, 772, 13, 1); K.bush(102, 775, 10, 0);
+    if (west) { K.bush(-1650, 756, 17, 0); K.bush(-1612, 762, 12, 1); K.bush(-1340, 776, 14, 2); K.bush(-920, 756, 15, 1); }
   }
 
   /* f 1: the ground the building stands on: a grass bank with a low stone wall, the yard, the road */
   function ground() {
-    var f = lay([[-760, 786], [-430, 796], [-120, 790], [240, 800], [560, 792], [800, 796], [900, 806], [2860, 806]]), i, x, r = E.rng(77), g = mix(G.field, G.rice, .4);
+    var f = lay([[-1940, 794], [-1640, 786], [-1300, 798], [-1000, 790], [-760, 786], [-430, 796], [-120, 790], [240, 800], [560, 792], [800, 796], [900, 806], [2860, 806]]), i, x, r = E.rng(77), g = mix(G.field, G.rice, .4);
     /* behind the building there is no country at this height: its own shade, so that no soft edge of a wall has nothing behind it */
     R(1100, 680, X1 - 1100, 140, C.whiteS);
-    F(strip(f, 846, X0, 904), g); F(strip(f, function (x) { return f(x) + 7; }, X0, 904), mix(G.field, G.light, .7));
+    F(strip(f, 846, XL, 904), g); F(strip(f, function (x) { return f(x) + 7; }, XL, 904), mix(G.field, G.light, .7));
     /* flowering bushes on the bank, then the wall in front of them */
+    if (west) { [[-1660, 15, 1], [-1612, 19, 0], [-1310, 14, 0], [-1060, 18, 1], [-1018, 13, 0]].forEach(function (q, j) { K.bush(q[0], 822, q[1], q[2]); blossom(q[0], 822, q[1] * 1.05, j); }); stonewall(XL, X0 + 4, 818, 838); }
     [[-690, 17, 0], [-610, 13, 1], [-330, 15, 1], [-292, 19, 0], [-40, 14, 0], [130, 17, 1], [170, 12, 0], [410, 18, 0], [452, 13, 1], [700, 15, 1], [738, 19, 0]].forEach(function (q, j) { K.bush(q[0], 822, q[1], q[2]); blossom(q[0], 822, q[1] * 1.05, j); });
     stonewall(X0, 872, 818, 838);
     /* the yard: a paved apron that ends in a kerb, its gate post with one navy band */
@@ -211,7 +231,7 @@
     K.tree(932, 836, 47, 6); K.tree(1004, 836, 55, 1); K.tree(962, 838, 40, 3); K.hedge(896, 1100, 838, 30, 9, 1); R(900, 834, 190, 6, C.conc); R(900, 834, 190, 2.5, C.white);
     R(873, 792, 24, 46, C.white, 2); R(890, 792, 7, 46, C.whiteS); R(870, 788, 30, 7, C.navy, 2); R(873, 812, 24, 8, C.navy);
     /* the road */
-    R(X0, 838, X1 - X0, 48, C.road); R(X0, 838, X1 - X0, 5, C.roadEdge); R(870, 838, X1 - 870, 8, C.concS); R(870, 838, X1 - 870, 3, C.conc);
+    R(XL, 838, X1 - XL, 48, C.road); R(XL, 838, X1 - XL, 5, C.roadEdge); R(870, 838, X1 - 870, 8, C.concS); R(870, 838, X1 - 870, 3, C.conc);
     /* the building's shadow on it: one flat tone, painted here once, so that the building's pieces can meet without a seam */
     R(1092, 845, 1730, 7, mix(C.road, C.navy, .2));
   }
@@ -226,10 +246,11 @@
 
   /* f 1: the near edge: turf with four long drifts of planting and open grass between them; under y 1000 only quiet dark green */
   var TURF = mix(G.rice, C.tree, .55), TURF2 = mix(C.tree, C.treeS, .5), TURF3 = mix(C.treeS, C.treeD, .7);
-  var NEAR = lay([[-760, 930], [-600, 916], [-380, 940], [-150, 926], [120, 946], [380, 930], [640, 950], [900, 930], [1180, 948], [1440, 934], [1760, 952], [2060, 932], [2380, 948], [2640, 934], [2860, 946]]);
+  var NEAR = lay([[-1940, 936], [-1720, 920], [-1460, 944], [-1200, 926], [-960, 942], [-760, 930], [-600, 916], [-380, 940], [-150, 926], [120, 946], [380, 930], [640, 950], [900, 930], [1180, 948], [1440, 934], [1760, 952], [2060, 932], [2380, 948], [2640, 934], [2860, 946]]);
   /* [what, x, how far under the line, size, kind]: h hydrangea, b low shrub, m marguerites, y yellow flowers, g grass. A shrub and its neighbour overlap by a quarter; flowers and
      grass stand free, so that no plant is cut by the next */
   var DRIFT = [
+    ["y", -1650, 14, 9, 15], ["g", -1560, 18, 24, 6], ["h", -1484, 8, 26, 1], ["h", -1428, 20, 32, 0], ["g", -1330, 16, 22, 5], ["m", -1236, 18, 10, 16], ["b", -1130, 8, 21, 2], ["b", -1086, 18, 26, 0], ["y", -980, 14, 10, 17], ["g", -880, 20, 24, 8], ["m", -790, 14, 8, 18],
     ["b", -640, 4, 22, 0], ["h", -590, 14, 30, 0], ["g", -508, 18, 26, 1], ["m", -446, 20, 9, 1], ["m", -354, 12, 7, 2], ["g", -290, 18, 20, 2],
     ["y", -96, 14, 8, 3], ["g", -22, 22, 24, 3], ["b", 34, 8, 20, 1], ["b", 78, 18, 27, 0], ["m", 180, 20, 11, 4], ["g", 268, 14, 22, 4],
     ["g", 438, 16, 24, 5], ["h", 508, 6, 25, 1], ["h", 566, 20, 34, 0], ["b", 634, 8, 21, 2], ["m", 712, 22, 9, 5], ["y", 810, 12, 10, 6],
@@ -237,13 +258,13 @@
     ["g", 1586, 16, 22, 9], ["m", 1668, 20, 12, 10], ["b", 1752, 6, 20, 2], ["h", 1806, 18, 32, 1], ["h", 1864, 8, 24, 0], ["g", 1938, 20, 24, 10],
     ["y", 2124, 12, 9, 11], ["b", 2204, 18, 25, 0], ["b", 2246, 8, 18, 1], ["g", 2306, 18, 22, 11], ["m", 2382, 20, 10, 12], ["g", 2546, 16, 20, 12], ["h", 2616, 14, 29, 0], ["m", 2708, 18, 8, 13], ["y", 2790, 14, 7, 14]];
   function front(a, b) {
-    K.grass(X0, X1, 896, 5, { h: 110, col: TURF }); F(strip(NEAR, 1010, X0, X1), TURF2); F(strip(NEAR, function (x) { return NEAR(x) + 7; }, X0, X1), mix(TURF2, C.treeL, .35));
+    if (west) K.grass(XL, X0 + 4, 896, 6, { h: 110, col: TURF }); K.grass(X0, X1, 896, 5, { h: 110, col: TURF }); F(strip(NEAR, 1010, XL, X1), TURF2); F(strip(NEAR, function (x) { return NEAR(x) + 7; }, XL, X1), mix(TURF2, C.treeL, .35));
     /* the nearest plant last */
     DRIFT.slice().sort(function (p, q) { return NEAR(p[1]) + p[2] - NEAR(q[1]) - q[2]; }).forEach(function (q) {
       var x = q[1], y = NEAR(x) + q[2]; if (x < a - 90 || x > b + 90) return;
       if (q[0] === "b") shrub(x, y, q[3], q[4]); else if (q[0] === "h") hydrangea(x, y, q[3], q[4]); else if (q[0] === "m") flowers(x, y, q[3], q[4], false); else if (q[0] === "y") flowers(x, y, q[3], q[4], true); else tuftOf(x, y, q[3], q[4]);
     });
-    F(strip(function (x) { return NEAR(x * .8 + 300) + 52; }, 1010, X0, X1), TURF3);
+    F(strip(function (x) { return NEAR(x * .8 + 300) + 52; }, 1010, XL, X1), TURF3);
   }
   /* a tuft of broad grass blades round x, h high, z wide: they spring from one narrow root, the outer ones a little further back, so that the foot is round */
   function blades(x, y, h, z, seed, c) {
@@ -283,6 +304,18 @@
     h.forEach(function (q) { if (yel) { E.circ(q[0] - 3, q[1] + 1.6, 3.6, mix(C.warm, C.fork, .75)); E.circ(q[0] + 3.2, q[1] + 1.2, 3.4, C.forkS); E.circ(q[0] - 1.6, q[1] - 3, 3.7, C.warm); E.circ(q[0] + 2.4, q[1] - 5.4, 2.9, mix(C.warm, C.fork, .35)); } else { E.circ(q[0], q[1], 5, C.white, 4.5); E.circ(q[0], q[1] + .2, 2.1, C.fork, 1.9); } });
   }
 
+  /* behind door 1 a short roller table runs from jamb to jamb, and THE box comes in on it, once: from behind the left jamb, away behind the right one, towards the hall where we meet it
+     again. On a wide picture just after the truck has gone by, on an upright one before the truck gets there. Its place is inside the kit's door, under the shutter's edge */
+  var WARM = [mix(C.warm, C.white, .5), mix(C.warm, C.box, .5)];
+  function receiving(t, up) {
+    var x = 1090 + P.doorX(1), y = 846, w = P.doorW, h = (P.doorH - 7) * up, y0 = y - P.doorH, t0 = V.tall ? 2.75 : 4.7, u = (t - t0) / 1.55, g = E.ctx, i, bx; if (h < 1) return;
+    g.save(); g.beginPath(); g.rect(x, y - h, w, h); g.clip();
+    R(x, y0, w, 92, C.warm); R(x, y0, w, 26, WARM[1]); R(x + 6, y0 + 34, w - 12, 4, WARM[1]); R(x + 14, y0 + 26, 14, 8, WARM[0]); R(x + 40, y0 + 25, 17, 9, mix(C.warm, C.box, .4));
+    R(x, y - 6, w, 6, C.concD); [x + 10, x + 56].forEach(function (p) { R(p, y - 15, 5, 13, C.navy); }); R(x, y - 20, w, 6, C.steel); R(x, y - 20, w, 1.8, C.steelL);
+    if (u > 0 && u < 1) { bx = x - 38 + (w + 40) * u; R(bx, y - 48, 36, 28, C.box, 1.5); R(bx + 31, y - 48, 5, 28, C.boxS, [0, 1.5, 1.5, 0]); R(bx, y - 45.5, 36, 6, C.ver); }
+    R(x, y0, 4, 92, E.rgba(C.navy, .16)); g.restore();
+  }
+
   /* the Sanpou centre, its foot at (1090, 846). Doors 3 and 6 stand open all the time; door 1 goes up in the first seconds and is drawn live over the kept picture.
      The parts are called one by one, so that the shadow on the road is the ground's own.
      Where two walls meet, each edge is half a pixel soft: a strip of shade behind the joint keeps the country from showing through */
@@ -301,9 +334,9 @@
     var a = 1e9, b = -1e9, t, k; for (t = 0; t < 13; t += .1) { k = M.B() * M.zoom(t); var e = Math.min(V.W, V.W / 2 + (WALL - M.cam(t)) * k); if (e < 0) break; a = Math.min(a, at(t, f, 0)); b = Math.max(b, at(t, f, e)); }
     return spans[f] = [a - 4, b + 4];
   }
-  function piece(n, i) { var q = L[n], x = X0 + i * STEP; return E.art("s1." + n + i, [x - 4, q[1], Math.min(STEP, q[4] - x) + 8, q[2] - q[1]], M.B(), function () { q[3](x - 4, x + STEP + 4); }); }
-  function wanted(n, i) { var s = span(L[n][0]), x = X0 + i * STEP; return x < s[1] && x < L[n][4] && x + STEP > s[0]; }
-  function paint(n) { for (var i = 0; i < 3; i++) if (wanted(n, i) && E.seen(X0 + i * STEP, STEP)) E.put(piece(n, i), 0, 0); }
+  function piece(n, i) { var q = L[n], x = XW + i * STEP; return E.art("s1." + n + i, [x - 4, q[1], Math.min(STEP, q[4] - x) + 8, q[2] - q[1]], M.B(), function () { west = !i; XL = i ? X0 - 12 : XW; try { q[3](x - 4, x + STEP + 4); } finally { west = false; XL = X0 - 12; } }); }
+  function wanted(n, i) { var s = span(L[n][0]), x = XW + i * STEP; return x < s[1] && x < L[n][4] && x + STEP > s[0]; }
+  function paint(n) { for (var i = 0; i < 4; i++) if (wanted(n, i) && E.seen(XW + i * STEP, STEP)) E.put(piece(n, i), 0, 0); }
 
   /* the building in three pieces: office, docks, the core tower. They overlap by 8 (and the pieces of a layer too): a soft pixel at the edge of one always lies on the other */
   var HOUSE = [[1084, 424, 574, 432, 1], [1650, 508, 978, 348, 1], [2620, -332, 204, 1188, 1.15]];
@@ -312,9 +345,9 @@
   var FUJI = [1720, 474, 836, 288];
   function fuji() { return E.art("s1.fuji", [-430, -300, 860, 302], M.B(), function () { K.fuji(0, 0, FUJI[2], FUJI[3]); }); }
   /* clouds: [x at t 0, base, width, outline, on which pictures: 0 wide, 1 an upright tablet, 2 a phone]. On a phone the big one floats in the open sky under the buttons, left
-     of Mt Fuji's slope; the small one at the top is counted from the right edge of the picture, so that it starts where the headline has ended on every phone */
+     of Mt Fuji's slope, alone: a second one at the top would stand beside the end of the headline */
   /* a sixth value: only in pictures at least this wide, so that never just a stub of it hangs at the edge */
-  var CLOUD = [[250, 118, 330, 1, "01"], [1150, 104, 270, 2, "0"], [2168, 262, 250, 3, "01", 2500], [-604, 232, 300, 0, "0", 3000], [868, -198, 250, 0, "1"], [1500, -222, 210, 3, "1"], [992, 266, 268, 1, "2"], [-160, -204, 180, 3, "2"]];
+  var CLOUD = [[210, 118, 400, 1, "0"], [1240, 78, 170, 2, "0"], [2168, 262, 250, 3, "01", 2500], [-604, 232, 300, 0, "0", 3000], [868, -198, 250, 0, "1"], [1500, -222, 210, 3, "1"], [992, 266, 268, 1, "2"], [250, 118, 330, 1, "1"]];
   function has(q) { return q[4].indexOf(!V.tall ? "0" : V.W >= 900 ? "1" : "2") >= 0 && V.W >= (q[5] || 0); }
   function cloud(i) { var q = CLOUD[i]; return E.art("s1.cloud" + i, [-3, -q[2] * .31, q[2] + 6, q[2] * .33], M.B(), function () { K.cloud(0, 0, q[2], q[3]); }); }
 
@@ -326,7 +359,10 @@
     M.layer(t, 1, 0, function () {
       c.fillStyle = E.vgrad(tall ? -330 : 0, 470, tall ? [[0, "#46aee6"], [.46, "#74c5ed"], [.76, "#a9dcef"], [.91, "#e2f1e8"], [1, "#fbf0d2"]] : [[0, "#46aee6"], [.36, "#7cc9ee"], [.66, "#b9e3ee"], [.86, "#e6f3e6"], [1, "#fbf0d2"]]); c.fillRect(E.lay.l - 2, E.lay.t - 2, E.lay.r - E.lay.l + 4, 580 - E.lay.t);
       E.glow(tall ? 1000 : right - W + 420, 250, 820, "#ffffff", .42);
-      CLOUD.forEach(function (q, i) { var x = (i === 7 ? right : 0) + q[0] + 6 * t; if (E.seen(x, q[2]) && has(q)) { E.put(cloud(i), x, q[1]); E.tag("s1.cloud" + i, x, q[1] - q[2] * .28, q[2], q[2] * .28, "move", "cloud"); } });
+    }, 0, true);
+    /* the clouds hang a little behind Mt Fuji and drift against the walk: they pass with the country, only slower than anything in it */
+    M.layer(t, 1, .12, function () {
+      CLOUD.forEach(function (q, i) { var x = q[0] - 4 * t; if (E.seen(x, q[2]) && has(q)) { E.put(cloud(i), x, q[1]); E.tag("s1.cloud" + i, x, q[1] - q[2] * .28, q[2], q[2] * .28, "move", "cloud"); } });
     }, 0, true);
     M.layer(t, 1, .18, function () { E.put(fuji(), FUJI[0], FUJI[1]); E.tag("s1.fuji", FUJI[0] - 50, FUJI[1] - FUJI[3], 100, 110, "keep"); }, -60, true);
     birds(t);
@@ -338,7 +374,7 @@
     M.layer(t, 1, 1, function () {
       paint("ground"); kerb(); for (var i = 2; i >= 0; i--) if (E.seen(HOUSE[i][0], HOUSE[i][2]) && span(1)[1] > HOUSE[i][0]) E.put(part(i), 0, 0);
       /* door 1 goes up, its lamp turns green; the lamp over door 6 follows as the truck comes by */
-      if (E.seen(1650, 110)) { P.door(1090, 846, 1, E.smooth(t, .4, 3)); P.lamp(1090, 846, 1, E.smooth(t, 3, 3.4)); } if (E.seen(2290, 40)) P.lamp(1090, 846, 6, E.smooth(t, 4.4, 4.9));
+      if (E.seen(1650, 110)) { var up = E.smooth(t, .4, 3); P.door(1090, 846, 1, up); receiving(t, up); P.lamp(1090, 846, 1, E.smooth(t, 3, 3.4)); } if (E.seen(2290, 40)) P.lamp(1090, 846, 6, E.smooth(t, 4.4, 4.9));
       var s = K.sanpou.signs.centre; E.tag("s1.sign", 1090 + s[0], 846 + s[1], s[2], s[3], "keep");
       paint("front"); R(E.lay.l - 2, 1008, E.lay.r - E.lay.l + 4, 200, mix(C.treeS, C.treeD, .7));
     });
@@ -365,6 +401,6 @@
   /* the baking order: one drawing a job, near things first */
   var W2 = root.F2W = root.F2W || [], push = function (fn) { W2.push({ scene: "s1", fn: fn }); };
   [0, 1, 2].forEach(function (i) { push(function () { if (span(1)[1] > HOUSE[i][0]) part(i); }); });
-  ["ground", "front", "wayside", "paddies", "village", "hills", "foothills"].forEach(function (n) { [0, 1, 2].forEach(function (i) { push(function () { if (wanted(n, i)) piece(n, i); }); }); });
+  ["ground", "front", "wayside", "paddies", "village", "hills", "foothills"].forEach(function (n) { [1, 2, 3, 0].forEach(function (i) { push(function () { if (wanted(n, i)) piece(n, i); }); }); });
   push(fuji); CLOUD.forEach(function (q, i) { push(function () { if (has(q)) cloud(i); }); });
 })(window);

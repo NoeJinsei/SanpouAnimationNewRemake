@@ -15,14 +15,18 @@
 - **The stream** comes out from under a clump of bushes at (384, 620).
 - **Two flooded fields instead of one** (one of them is only seen on wide screens). Two light marks slide on open water, 8 units on a 6 s sine, clear of the rice.
 - **The six poles are left out.** Their wires would run straight through the sub-copy, and on a phone they are thinner than 4 units.
+- **Truck 1 is in the picture from the first frame** (`K.M.truck1`, two paths, by `V.tall`): on wide pictures it stands clear of the page's buttons at 0 (x 970), passes the office at one steady
+  169.5 units a second and stops at x 2250, before docks 6 to 8, at 8.7. On upright pictures it comes in from the left at 352 a second and stops at the same place at 8.25. It used to stop with its nose
+  10 short of the hall's wall. The camera leaves it outside and the hall opens clear.
+- **A box at door 1** (`receiving`): one carton with vermilion tape runs in over a roller strip behind the open door, once, 4.7 to 6.25 (2.75 to 4.3 upright, before the truck covers the door).
 - **Dock doors.** Door 1 rolls up from .4 to 3 s and its lamp turns from amber to green by 3.4: a phone sees this door from the first frame and had no other movement
   until the truck comes at 2.6. Doors 3 and 6 stand open (the table has 2 and 5), so that no two open doors stand side by side. The lamp over door 6 turns green
   from 4.4 to 4.9 (the table has door 5 at 4.6).
-- **Clouds** (first x, base, width): 250/118/330, 1150/104/270, 2168/262/250, -604/232/300. The second one moved left so that the birds do not cross it. The third is used from W 2500
-  on and the fourth from W 3000 on: on narrower pictures a stub of them hung at the edge.
-  Upright tablets have 868/-198/250 and 1500/-222/210 above the headline. Phones have 992/266/268 under the buttons, left of Fuji, and a small one (180 wide, base -204) that is
-  counted from the right edge of the picture (right - 160), so that it starts past the end of the headline on every phone. Under W 1500 the blue of the sky reaches lower, so that the
-  cloud there stands out with its shade.
+- **Clouds** are in a layer of their own just behind Mt Fuji (f .12, all of them) and drift 4 units a second to the left, so none ever crosses the mountain or passes another one.
+  Upright tablets and phones have their own places; a phone has one cloud only, beside Mt Fuji: a small one at the top hung at the end of the headline like a smudge and is gone. Under W 1500
+  the blue of the sky reaches lower, so that the cloud there stands out with its shade.
+- **The country goes on to the left, to world x -1908** (`XW`, `west`): every ground layer reaches the left edge up to W 5100 (3440 x 734). It is drawn and baked only where the picture is that wide;
+  pieces overlap by 12 so that no hairline shows between them.
 - **Birds.** They fly in Mt Fuji's own layer (f .18) at 125 units a second (105 under W 1500), so they gain on the mountain all the way. Wide: nearly level at first, then one even
   curve upward; they cross the top edge at about 84 units a second, right of Fuji's summit, each in half a second. Upright tablet: from 4.9 s between the buttons and the
   summit. Phone (W under 900): from 5.2 s through the empty sky above the buttons (y -125), because on short phones the buttons cover the sky over the summit; the core tower then passes in
@@ -36,3 +40,4 @@
   flowers stand free of their neighbours, and every plant ends in its own mat of leaves with a rounded foot, which covers the feet of its blades.
 - **The kerb is drawn in every picture**, not kept, and the building's shadow is part of the ground, so the three pieces of the building meet without a mark.
 - Colours not in the kit are all mixes of the row for scene 01, `K.C` and the kit's evening Fuji tones (the hydrangeas).
+- **The two clouds of the first picture differ in size and height** (400 and 170 wide, bases 118 and 78; they were 330 and 270 at one height). Both bases stay above 120, clear of the headline at 1024. Tablets keep their own.

@@ -5,7 +5,7 @@
    (x, y) is always the foot on the left, y the ground line. Nothing here keeps state.
 
    K.sanpou.centre(x, y, o)          the whole centre of scene 01, 1730 long; the film calls it at (1090, 846)
-   K.sanpou.centreParts              its parts, all taking the centre's own (x, y): office, dock, core, door(x, y, n, open), lamp(x, y, n, go)
+   K.sanpou.centreParts              its parts, all taking the centre's own (x, y): office, dock, core, door(x, y, n, open), lamp(x, y, n, go); doors 1, 3 and 6 show three different rooms
    K.sanpou.window(x, y)             a high window of the hall, 200 x 64
    K.sanpou.office(x, y, o)          the glass office in the hall, 240 x 230
    K.sanpou.dockIn(x, y, n, open, go)  a dock door seen from inside, 100 x 124 and its frame
@@ -29,7 +29,7 @@
     warmD: mix(C.warm, C.box, .5), warmL: mix(C.warm, C.white, .5), warmS: mix(C.warm, C.concS, .35), warmDS: mix(mix(C.warm, C.box, .5), C.concS, .35), blind: mix(MAT.pale[0], C.concS, .3), blindS: mix(MAT.pale[1], C.concD, .3), roofBox: MAT.pale[0], roofBoxS: MAT.pale[1], louvre: mix(MAT.pale[1], C.concD, .35),
     steelS: mix(C.steel, C.navy, .7), creamD: mix(mix(C.conc, C.concS, .72), C.concD, .3),
     amber: mix(C.fork, C.ver, .3), go: mix(C.treeL, C.tree, .35), off: C.concD,
-    day: mix(C.warm, C.white, .62), skyLow: mix(C.glass, C.white, .62)
+    skyLow: mix(C.glass, C.white, .62)
   };
 
   /* ---------- small shared pieces ---------- */
@@ -104,18 +104,22 @@
   /* a signal lamp in a navy pod. go: 0 amber, 1 green (between: on its way), below 0 unlit */
   function signal(cx, cy, r, go) { R(cx - r * 1.55, cy - r * 1.95, r * 3.1, r * 3.9, C.navy, 3); E.circ(cx, cy, r, go < 0 ? T.off : mix(T.amber, T.go, E.clamp(go, 0, 1))); if (go >= 0) E.circ(cx - r * .28, cy - r * .32, r * .34, mix(go > .5 ? T.go : T.amber, C.white, .7)); }
   /* a dock door from outside. (x, y) foot on the left of the opening, w x h the opening, open 0..1 (1 = shutter right up).
-     Navy frame, f wide, with a padded seal, pad wide, lying round the opening; inside a warm room with a rack, two cartons; shutter slats 9 apart */
-  function door(x, y, w, h, open, f, pad) {
-    var y0 = y - h, up = (h - 7) * open, i, b;
+     Navy frame, f wide, with a padded seal, pad wide, lying round the opening; inside a warm room with a rack; shutter slats 9 apart.
+     kind: what stands inside. 0 two cartons on a pallet, 1 a tall stack and empty shelves, 2 a clear floor, three cartons on the shelf and three empty pallets in a stack */
+  function door(x, y, w, h, open, f, pad, kind) {
+    kind = kind || 0; var far = mix(C.warm, C.box, .28), y0 = y - h, up = (h - 7) * open, i, b;
     R(x - f, y0 - f, w + 2 * f, h + f, C.navy, 2);
     R(x - pad, y0 - pad, pad, h + pad, T.navyL); R(x, y0 - pad, w, pad, T.navyL); R(x + w, y0 - pad, pad, h + pad, C.navyS);
     E.clip("M" + x + " " + y0 + "h" + w + "v" + h + "h" + -w + "Z", function () {
       if (open > 0) {
         R(x, y0, w, h, C.warm); R(x, y0, w, h * .3, T.warmD);
         R(x + w * .1, y0 + h * .3, w * .05, h * .7, T.warmD); R(x + w * .84, y0 + h * .3, w * .05, h * .7, T.warmD); R(x + w * .1, y0 + h * .5, w * .79, h * .04, T.warmD);
-        R(x + w * .2, y0 + h * .37, w * .2, h * .13, T.warmL); R(x + w * .56, y0 + h * .34, w * .24, h * .16, mix(C.warm, C.box, .28));
-        R(x, y - h * .07, w, h * .07, C.concD);
-        R(x + w * .2, y - h * .12, w * .62, h * .05, C.boxS); K.carton(x + w * .22, y - h * .12, w * .32, h * .25, 0); K.carton(x + w * .56, y - h * .12, w * .24, h * .17, 2);
+        if (!kind) { R(x + w * .2, y0 + h * .37, w * .2, h * .13, T.warmL); R(x + w * .56, y0 + h * .34, w * .24, h * .16, far); }
+        if (kind === 2) { R(x + w * .18, y0 + h * .33, w * .2, h * .17, far); R(x + w * .41, y0 + h * .4, w * .17, h * .1, T.warmL); R(x + w * .61, y0 + h * .36, w * .2, h * .14, mix(C.warm, C.box, .42)); }
+        R(x, y - h * .07, w, h * .07, C.concD); if (kind < 2) R(x + w * .2, y - h * .12, w * .62, h * .05, C.boxS);
+        if (!kind) { K.carton(x + w * .22, y - h * .12, w * .32, h * .25, 0); K.carton(x + w * .56, y - h * .12, w * .24, h * .17, 2); }
+        if (kind === 1) [[.22, .12, .2, 1], [.52, .12, .2, 0], [.22, .32, .2, 0], [.52, .32, .16, 2]].forEach(function (q) { K.carton(x + w * q[0], y - h * q[1], w * .28, h * q[2], q[3]); });
+        if (kind === 2) for (i = 0; i < 3; i++) { var q = y - h * .07 - i * 7.4, z = w * .5; b = x + w * .25; [0, .41, .82].forEach(function (v) { R(b + z * v, q - 4.4, z * .18, 4.4, C.boxS); }); R(b, q - 7.4, z, 3.4, C.box); }
       }
       R(x, y0 - up, w, h, T.slat); for (i = 1; b = h - i * 9, b > 4; i++) R(x, y0 - up + b, w, 3, T.slatS); R(x, y0 - up + h - 7, w, 7, T.slatL);
       R(x + w * .42, y0 - up + h - 5, w * .16, 3, C.concD);
@@ -125,28 +129,30 @@
 
   /* ---------- the centre of scene 01 ---------- */
   /* local coordinates: 0 = the office's left edge, y 0 = the ground, up is negative. Office 0-540, docks 540-1540, core tower 1540-1730 */
-  var D0 = 576, DSTEP = 116, DW = 72, DH = 92, CAN = -120, SHADE = 462, DARK = 1484;
+  var D0 = 576, DSTEP = 116, DW = 72, DH = 92, CAN = -120, SHADE = 508, DARK = 1484;                      // both shades begin right of the last window and of the sign, and cross nothing but wall
   function doorX(n) { return D0 + (n - 1) * DSTEP; }
 
   /* the office face, 540 x 370: roof plant, sign panel with the name, six windows, glass entrance, planted edge */
   function centreOffice() {
-    var i, H = 370, dark = SHADE;
+    var H = 370, dark = SHADE;
     /* on the roof, right of the headline's place */
     vent(261, -H - 6, 11); rail(294, 394, -H - 6, 20, 32, 4); plant(418, -H - 6, 74, 30, 3);
-    /* wall: panels one step apart, the right side in shade */
-    R(0, -H, 540, H, T.wall); for (i = 1; i < 5; i += 2) R(i * 90, -H, 90, H - 119, T.wallB); R(0, -119, 540, 119, T.wallB); R(dark, -H, 540 - dark, H, T.wallS); R(dark, -119, 540 - dark, 119, T.wallSB);
+    /* wall: one clean white, the right side in shade */
+    R(0, -H, 540, H, T.wall); R(0, -119, 540, 119, T.wallB); R(dark, -H, 540 - dark, H, T.wallS); R(dark, -119, 540 - dark, 119, T.wallSB);
     roofLine(0, -H - 6, 540, dark); R(0, -H + 10, dark, 3, T.joint);
-    signPanel(40, -348, 460, 150, 7, dark);
-    E.text(NAME, 270, -290, 92, C.white, 20); E.text("物流センター", 270, -226, 34, C.white, 90);
-    band(40, -170, 460, 40, [1, 2, 5, 1, 3, 4], 6, dark);
+    /* sign, windows and entrance share one axis, 254: the middle of the lit front (0 to 508), not of the whole block.
+       (the outlines of 三豊運輸 stand .026 of their size right of the middle E.text is given, those of 物流センター .037 left of it: hence 251.6 and 255.3) */
+    signPanel(24, -348, 460, 150, 7, dark);
+    E.text(NAME, 251.6, -290, 92, C.white, 20); E.text("物流センター", 255.3, -226, 34, C.white, 90);
+    band(24, -170, 460, 40, [1, 2, 5, 1, 3, 4], 6, dark);
     /* a ledge between the floors, on one line with the dock's canopy */
     R(0, CAN, dark, 6, T.wall); R(dark, CAN, 540 - dark, 6, T.wallS); R(0, CAN + 6, dark, 4, T.joint); R(dark, CAN + 6, 540 - dark, 4, T.baseS);
     /* ground floor: a window at each side of the entrance */
-    band(40, -84, 152, 42, [4, 1], 6, 999); band(348, -84, 152, 42, [2, 1], 6, dark);
-    /* the plinth stops at the door's frame (x 215 to 325); a mat before the door; planting at both sides */
-    R(0, -10, 215, 10, T.base); R(325, -10, 215, 10, T.base); R(dark, -10, 540 - dark, 10, T.baseS);
-    entrance(220, 0, 100, 90); R(210, -3, 120, 3, C.concD);
-    planting(14, 196, 0, 27); planting(344, 526, 0, 27);
+    band(24, -84, 152, 42, [4, 1], 6, 999); band(332, -84, 152, 42, [2, 1], 6, dark);
+    /* the plinth stops at the door's frame (x 199 to 309); a mat before the door; planting at both sides */
+    R(0, -10, 199, 10, T.base); R(309, -10, 231, 10, T.base); R(dark, -10, 540 - dark, 10, T.baseS);
+    entrance(204, 0, 100, 90); R(194, -3, 120, 3, C.concD);
+    planting(10, 180, 0, 27); planting(328, 498, 0, 27);
   }
   /* a glass entrance with a steel canopy: (x, y) foot on the left, w x h the opening */
   function entrance(x, y, w, h) {
@@ -183,15 +189,19 @@
   function centreDockFront(lamps) {
     /* the canopy runs from wall to wall and is darker where the wall behind it lies in shade, so it has no loose end */
     var n; canopy(560, CAN, DARK - 560); canopy(540, CAN, 20, true); canopy(DARK, CAN, 1540 - DARK, true);
-    for (n = 1; n <= 8; n++) { tab(doorX(n) + 27, CAN - 20, n, 17); signal(doorX(n) + 57, CAN - 20, 5.6, lamps[n] === undefined ? -1 : lamps[n]); }
+    for (n = 1; n <= 8; n++) { tab(doorX(n) + 27, CAN - 32, n, 17); signal(doorX(n) + 57, CAN - 32, 5.6, lamps[n] === undefined ? -1 : lamps[n]); }
     for (n = 1; n < 8; n++) if (n % 2) bollard(doorX(n) + 94, 0, 30); else { R(doorX(n) + 86, -2, 20, 4, E.rgba(C.navy, .2), 2); R(doorX(n) + 88.5, -32, 11, 32, C.steel, 3); R(doorX(n) + 88.5, -24, 11, 6, C.white); }
     bollard(550, 0, 30); bollard(1476, 0, 30);
   }
-  /* the core tower, 190 wide, from the ground to far over the frame; navy edge 14 wide at its right */
+  /* the core tower, 190 wide, from the ground to far over the frame; navy edge 14 wide at its right. It is the hall's own outer wall: broad cladding panels, no storeys, one group of
+     high windows on the level of the hall's own (world y 236 to 300), and the dock row's cap and stripe carried on across it at the same height */
   function centreCore() {
-    var X = 1540, H = 1176, i, y;
-    R(X, -H, 190, H, T.wall); for (i = 0; i < 8; i += 2) R(X, -150 * (i + 1) - 26, 190, 150, T.wallB); R(X + 142, -H, 34, H, T.wallS); R(X + 176, -H, 14, H, C.navy); R(X + 176, -H, 4, H, T.navyL);
-    for (i = 0; i < 6; i++) { y = -300 - i * 150; pane(X + 52, y, 38, 86, [1, 0, 3, 1, 2, 1][i], false); R(X + 48, y + 86, 46, 5, T.wallS); }
+    var X = 1540, H = 1176;
+    R(X, -H, 190, H, T.wall); R(X + 48, -H, 47, H - 119, mix(T.wall, C.whiteS, .16)); R(X, -119, 142, 119, T.wallB); R(X + 142, -H, 34, H, T.wallS); R(X + 142, -119, 34, 119, T.wallSB);
+    band(X + 18, -610, 106, 64, [1, 0, 4], 6, 9999);
+    R(X, -292, 142, 10, C.navy); R(X, -292, 142, 3, T.navyL); R(X + 142, -292, 34, 10, C.navyS); R(X, -282, 142, 6, C.ver); R(X + 142, -282, 34, 6, C.verS); R(X, -276, 142, 3, T.joint);
+    pipe(X + 130, -276, -26, C.concS, C.concD);
+    R(X + 176, -H, 14, H, C.navy); R(X + 176, -H, 4, H, T.navyL);
     R(X, -26, 176, 26, T.base); R(X + 142, -26, 34, 26, T.baseS);
     R(X + 38, -100, 66, 100, C.navy, 2); R(X + 43, -95, 56, 95, C.steel); R(X + 43, -95, 27, 95, C.steelL); R(X + 48, -84, 17, 40, C.glass); R(X + 77, -84, 17, 40, C.glassS); R(X + 62, -38, 4, 12, C.white); R(X + 74, -38, 4, 12, C.white); R(X + 69.5, -95, 3, 95, C.navy);
     canopy(X + 24, -108, 94);
@@ -204,7 +214,7 @@
      dockFront takes { n: go } for the lamps that are lit. Order, back to front: core, dock, door x 8, dockFront, office, then a live lamp */
   S.centreParts = {
     office: local(centreOffice), dock: local(centreDock), core: local(centreCore), dockFront: local(function (l) { centreDockFront(l || LAMPS); }),
-    door: local(function (n, open) { door(doorX(n), 0, DW, DH, open || 0, 8, 4); }), lamp: local(function (n, go) { signal(doorX(n) + 57, CAN - 20, 5.6, go); }),
+    door: local(function (n, open) { door(doorX(n), 0, DW, DH, open || 0, 8, 4, { 3: 1, 6: 2 }[n]); }), lamp: local(function (n, go) { signal(doorX(n) + 57, CAN - 32, 5.6, go); }),
     doorX: doorX, doorW: DW, doorH: DH
   };
   /* the whole centre. x, y = foot on the left of the office (1090, 846 in the film). o.doors = { n: open 0..1 }, o.lamps = { n: go }; both optional */
@@ -214,28 +224,35 @@
   };
 
   /* ---------- the hall of scene 02 ---------- */
-  /* a high window, 200 x 64, three panes of warm daylight. (x, y) = its lower left corner */
+  /* a high window, 200 x 64, three panes of the morning sky. (x, y) = its lower left corner */
   S.window = function (x, y) {
     E.at(x, y, 1, 0, function () {
-      R(-6, -70, 212, 76, C.white, 2); R(0, -64, 200, 64, T.day);
-      for (var i = 0; i < 3; i++) shine(i * 68.6, -64, 62.8, 64, [.35, .1, .6][i], [.34, .26, .3][i], mix(T.day, C.white, .8));
-      R(0, -64, 200, 5, mix(C.warm, C.white, .25)); [62.8, 131.4].forEach(function (a) { R(a, -64, 5.8, 64, C.white); }); R(-10, 4, 220, 6, C.whiteS); R(-10, 4, 220, 3, C.white);
+      R(-6, -70, 212, 76, C.white, 2);
+      /* the morning sky, the same one that stands in the window over door 9 (s2.js, outside); one soft light on the glass */
+      R(0, -64, 200, 64, E.vgrad(-64, 0, [[0, "#7cc6ea"], [.55, "#b9e2ea"], [1, "#cfe8f2"]])); shine(68.6, -64, 62.8, 64, .3, .42, E.rgba(C.white, .34));
+      [62.8, 131.4].forEach(function (a) { R(a, -64, 5.8, 64, C.white); }); R(-10, 4, 220, 6, C.whiteS); R(-10, 4, 220, 3, C.white);
     });
   };
   /* the glass office in the hall, 240 x 230: two storeys at the scale of the trucks and the forklift (a person's door is 94 high). Below: the door,
-     a desk with a screen and a lamp, plants, a shelf; above: three panes. Nobody in it. o.glow 0..1 = how warm the pane over the desk is (default 1) */
-  S.office = function (x, y, o) {
-    var g = o && o.glow !== undefined ? o.glow : 1, room = mix(C.white, C.warm, .42), roomS = mix(C.white, C.warm, .8), dark = 200;
+     a desk with a screen and a lamp, plants, a shelf; above: the same kind of lit room behind the same frames, quieter. No sky in its glass: it stands indoors. Nobody in it */
+  S.office = function (x, y) {
+    var room = mix(C.white, C.warm, .42), roomS = mix(C.white, C.warm, .8), dark = 226;
     /* the hall's own quieter steel: the box and the forklift in front of it stay the strongest things in the hall */
     var H = { band: mix(C.steel, C.steelL, .35), bandS: mix(C.steel, C.navy, .1), lip: mix(C.steelL, C.white, .3), post: mix(C.steelL, MAT.slate[0], .5), postS: mix(C.steel, C.steelL, .5), wall: mix(C.white, MAT.pale[0], .3), wallS: mix(C.whiteS, MAT.pale[1], .3) };
     E.at(x, y, 1, 0, function () {
       R(-2, -1, 252, 6, E.rgba(C.navy, .16));
-      /* on its roof: an air unit */
-      plant(150, -230, 58, 20, 2);
+      /* it stands indoors: a flat lid, nothing on it */
       /* the walls */
       R(0, -230, 240, 230, H.wall); R(dark, -217, 240 - dark, 217, H.wallS); R(-6, -230, 252, 13, H.band); R(-6, -230, 252, 3, H.lip); R(dark, -230, 246 - dark, 13, H.bandS);
-      /* upper floor */
-      band(16, -196, 208, 58, [1, 3, 2], 6, dark); if (g < 1) R(16 + 214 / 3, -196, 196 / 3, 58, E.rgba(C.glass, 1 - g));
+      /* the room upstairs, x 7 to 233, its posts over those of the ground floor: a lamp, a low cupboard with folders, a blind half down */
+      E.clip("M7 -198H233V-138H7Z", function () {
+        R(7, -198, 226, 60, room); R(7, -198, 226, 8, roomS); R(174, -198, 59, 60, mix(room, roomS, .75));
+        E.line("M40 -198V-180", C.navy, 2); E.fill("M28 -169C28 -177 33 -181 40 -181C47 -181 52 -177 52 -169Z", C.navy);
+        R(84, -150, 62, 12, C.box); R(84, -150, 62, 3, C.boxL); [[90, 18, C.glass], [97, 15, C.steel], [104, 18, C.steel], [111, 18, C.glass]].forEach(function (b) { R(b[0], -150 - b[1], 7, b[1], b[2]); });
+        R(174, -198, 59, 31, C.white); [-190, -182, -174].forEach(function (a) { R(174, a, 59, 1.6, C.whiteS); }); R(174, -169, 59, 3, H.lip);
+        E.poly([[150, -198], [166, -198], [131, -138], [115, -138]], E.rgba(C.white, .5));
+      });
+      R(7, -201, 226, 3, H.post); R(7, -138, 226, 4, H.post); R(62, -198, 5, 60, H.post); R(169, -198, 5, 60, H.post);
       /* the floor between the storeys, and its shade on the wall below */
       R(0, -118, 240, 12, H.band); R(0, -118, 240, 3, H.lip); R(dark, -118, 240 - dark, 12, H.bandS); R(dark, -118, 240 - dark, 3, H.band);
       R(0, -106, dark, 5, C.whiteS); R(dark, -106, 240 - dark, 5, T.baseS);
@@ -260,7 +277,7 @@
       /* the door */
       R(17, -94, 45, 94, H.post); R(21, -90, 37, 85, room); R(21, -90, 37, 9, roomS); E.poly([[34, -90], [45, -90], [21, -42], [21, -64]], E.rgba(C.white, .6)); R(50, -52, 4, 14, H.bandS);
       /* the wall's base and the posts */
-      R(67, -6, 133, 6, C.concS); R(dark, -6, 40, 6, T.baseS); R(7, -6, 10, 6, C.concS);
+      R(67, -6, dark - 67, 6, C.concS); R(dark, -6, 240 - dark, 6, T.baseS); R(7, -6, 10, 6, C.concS);
       R(62, -106, 5, 106, H.post); R(0, -217, 7, 217, H.post); R(233, -217, 7, 217, H.postS);
     });
   };
@@ -273,43 +290,42 @@
   S.dockIn = function (x, y, n, open, go) {
     open = open || 0; var w = 100, h = 124, up = (h - 7) * open, i;
     E.at(x, y, 1, 0, function () {
-      R(-26, -1, 154, 5, E.rgba(C.navy, .16)); R(-9, -h - 9, w + 18, h + 9, C.steel, 2); R(-9, -h - 9, w + 18, 3, C.steelL); R(w, -h, 9, h, C.navy);
+      R(-11, -1, 122, 5, E.rgba(C.navy, .16)); R(-9, -h - 9, w + 18, h + 9, C.steel, 2); R(-9, -h - 9, w + 18, 3, C.steelL); R(w, -h, 9, h, C.navy);
       E.clip("M0 " + -h + "H" + w + "V0H0Z", function () {
-        if (open > 0) { R(0, -h, w, h, T.skyLow); E.fill('M0 -52C14 -66 30 -68 46 -60C62 -52 80 -58 100 -70V-20H0Z', mix(C.other, C.white, .2)); K.hedge(-8, 108, -27, 24, 5, 0); R(0, -28, w, 28, mix(MAT.pale[1], C.white, .35)); R(0, -28, w, 4, C.white); R(0, -8, w, 8, C.concD); R(0, -8, w, 3, C.whiteS); }
+        if (open > 0) { R(0, -h, w, h, "#bfe3e6"); K.ridge(-30, 130, -20, 78, "#a9d3dc", 9); K.tree(54, -20, 32, 3); K.tree(6, -20, 37, 1); K.tree(101, -20, 39, 7); K.hedge(-8, 108, -20, 20, 5, 0); R(0, -28, w, 28, mix(MAT.pale[1], C.white, .35)); R(0, -28, w, 4, C.white); R(0, -8, w, 8, C.concD); R(0, -8, w, 3, C.whiteS); }
         R(0, -h - up, w, h, T.slatL); for (i = 1; i < 8; i++) { R(0, -up - i * 16, w, 3.4, T.slat); } [18, 41, 64].forEach(function (a) { R(a, -up - 76, 18, 10, C.glass, 2); }); R(0, -up - 7, w, 7, C.steel); R(43, -up - 14, 14, 5, C.navy, 2);
         R(0, -h, w, 7, E.rgba(C.navy, .22)); R(0, -h, 4, h, E.rgba(C.navy, .12));
       });
-      /* the shutter's drum, the number and the lamp above; a guard at each foot */
+      /* the shutter's drum, the number and the lamp above */
       R(-14, -h - 23, w + 28, 16, C.white, 4); R(-14, -h - 13, w + 28, 6, C.whiteS, 3); tab(38, -h - 41, n, 17); signal(68, -h - 41, 5.6, go === undefined ? open > 0 ? 1 : -1 : go);
-      [-23, w + 13].forEach(function (a) { R(a - 1, -2, 14, 4, E.rgba(C.navy, .16), 2); R(a, -30, 10, 30, C.navy, 3); R(a, -23, 10, 6, C.white); });
     });
   };
 
   /* ---------- the depot of scene 05 ---------- */
   /* dock hall 78 x 104 at the left, office 300 x 150 right of it. (x, y) = foot on the left of the hall (1142, 664 in the film).
-     o.open 0..1 = its door (default 1). A small truck stands before the door: rear at about x + 34 */
+     o.open 0..1 = its door (default 1). A small truck stands right of the door: K.smallTruck(x + 66, y, .29) is clear of the door and of every window */
   S.depot = function (x, y, o) {
-    var open = o && o.open !== undefined ? o.open : 1, dark = 328, i;
+    var open = o && o.open !== undefined ? o.open : 1, dark = 360;                       // the lit front of the office is 78 to 360, its middle 219: sign, windows and entrance stand on it
     E.at(x, y, 1, 0, function () {
-      R(-2, -1, 390, 6, E.rgba(C.navy, .2));
+      E.poly([[27, -1], [378, -1], [384, 5], [27, 5]], E.rgba(C.navy, .2));
       /* hall */
       plant(16, -110, 34, 12, 1); R(0, -104, 78, 104, T.creamB); R(0, -59, 78, 59, T.creamM); roofLine(0, -110, 78, 66); R(66, -94, 12, 94, T.creamS); R(0, -6, 78, 6, T.base);
       door(12, 0, 46, 54, open, 5, 3); canopy(4, -67, 62); tab(35, -78, 1, 10.5);
       /* office */
       vent(92, -156, 9); rail(122, 184, -156, 15, 31, 4); plant(208, -156, 58, 20, 2); plant(292, -156, 26, 12, 0);
-      R(78, -150, 300, 150, T.wall); for (i = 0; i < 2; i++) R(128 + i * 100, -150, 50, 114, T.wallB); R(78, -36, 300, 36, T.wallB); R(dark, -150, 378 - dark, 150, T.wallS); R(dark, -36, 378 - dark, 36, T.wallSB);
-      roofLine(78, -156, 300, dark); signPanel(110, -124, 236, 54, 4, dark); E.text(NAME, 228, -97, 44, C.white, 60);
-      band(110, -62, 236, 16, [1, 0, 3, 1, 2, 1], 5, dark);
+      R(78, -150, 300, 150, T.wall); R(78, -36, 300, 36, T.wallB); R(dark, -150, 378 - dark, 150, T.wallS); R(dark, -36, 378 - dark, 36, T.wallSB);
+      roofLine(78, -156, 300, dark); signPanel(101, -124, 236, 54, 4, dark); E.text(NAME, 217.8, -97, 46, C.white, 50);
+      band(101, -62, 236, 16, [1, 0, 3, 1, 2, 1], 5, dark);
       /* ground floor */
-      R(206, -30, 44, 30, C.navy); R(210, -26, 36, 26, T.warmL); R(230, -11, 16, 11, C.box); E.poly([[220, -26], [226, -26], [214, 0], [210, 0], [210, -4]], C.white); R(226, -26, 4, 26, C.navy); canopy(196, -36, 64); R(206, -28, 44, 3, C.navyS);
-      band(150, -29, 42, 14, [1], 0, 999); band(264, -29, 42, 14, [4], 0, 999);
-      R(78, -5, 128, 5, T.base); R(250, -5, 128, 5, T.base); R(dark, -5, 378 - dark, 5, T.baseS);
-      planting(262, 366, 0, 15);
+      R(197, -30, 44, 30, C.navy); R(201, -26, 36, 26, T.warmL); R(221, -11, 16, 11, C.box); E.poly([[211, -26], [217, -26], [205, 0], [201, 0], [201, -4]], C.white); R(217, -26, 4, 26, C.navy); canopy(191, -36, 56); R(197, -28, 44, 3, C.navyS);
+      band(161, -29, 24, 14, [1], 0, 999); band(253, -29, 24, 14, [4], 0, 999);
+      R(78, -5, 119, 5, T.base); R(241, -5, 137, 5, T.base); R(dark, -5, 378 - dark, 5, T.baseS);
+      planting(253, 352, 0, 15);
     });
   };
 
   /* the two names, as [x, y, w, h] from the foot of their building: for E.tag(..., "keep") in the scene files */
-  S.signs = { centre: [40, -348, 460, 150], depot: [110, -124, 236, 54] };
+  S.signs = { centre: [24, -348, 460, 150], depot: [101, -124, 236, 54] };
   /* the same pieces under one name, as the hall's wall kit */
   S.hallWall = { window: S.window, office: S.office, dockIn: S.dockIn };
 })(window);

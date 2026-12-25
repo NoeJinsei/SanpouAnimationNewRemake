@@ -28,8 +28,8 @@ Drawn in `js/s4.js`. Coordinates are map units. Nothing in the kit was changed.
 
 **For the hand-overs**
 - The scene is one still sheet. It never slides or sinks by itself; `seams.js` does that.
-- On pictures wider than about 2250 the frame reaches past map x 832, where scene 05's water begins. If `S.s5.water` is true, scene 04 calls `S.s5(T - 37.2, T)` there
-  and that water moves from the first glimpse; otherwise it calls `S.s5(-2.2, 35)` and the water stands still until 35.0. Scene 05 must let its open water be drawn before 35.0 and set the flag.
+- On pictures wider than about 2250 the frame reaches past map x 832, where scene 05's water begins. Scene 04 calls `S.s5(T - 37.2, T)` there,
+  so that water moves from the first glimpse.
 
 The data block (coasts, ranges, shallows) is generated; the generator is scratch and not in git, the points in `s4.js` can be edited by hand.
 
@@ -51,5 +51,28 @@ The data block (coasts, ranges, shallows) is generated; the generator is scratch
 - The ship is drawn in `s4.js` (`ship`), because only this scene has one: a container ship 31 long and 8.3 wide (was 20 x 5), blunt bow, square stern, four rows of containers, bridge aft,
   bow wave beside the hull. `K.ship` in `kit-air.js` is no longer called by anything.
 - The head office's roof has a lit lip, and the four northern trucks are first drawn when 3.2 units are out (was 1.6), so that the first piece seen already shows the windscreen.
-- Waiting for `s5.js`: its water must be drawable before 35.0 (remove the early return, set `S.s5.water = true`) and use `S.s4.map.seaEnd` instead of 815. Tried on a patched copy: the right-hand sea then
-  moves from the first glimpse and 35.0 cannot be seen.
+- The sea right of the map on pictures wider than about 2250 is scene 05's own water, moving from the first glimpse. `seaEnd` is read by `K.M.sea5` (kit-core.js), and the moments of the slide and the rise come from `K.M`
+  (`SLIDE0`, `SLIDE1`, `RISE0`); s4.js writes none of them.
+
+**Repairs after the independent check (2026-12-26)** (these replace what is said above about the same things)
+- 茨城 stands just above its ring at (607, 651), like 栃木; it was 65 units away from it.
+- 入間営業所's card hangs left of its house on a level post, partly over the land of the neighbours; so there is room to draw the border between 東京 and 埼玉 from the west tip to the head office's yard (arc 2 is out of `HIDDEN`,
+  its first bend smoothed). 東京 moved to (459, 795.5), in the middle of its own land. The small range that lay under the card moved by (7, 22).
+- Upright pictures: cards 14.2 high with letters 11 (was 13 and 10).
+- Sado is other land (green, like Izu Oshima): the company names 新潟市方面, not the island.
+- The head office has a gate in its side wall; the 千葉 truck drives out of it.
+- Smallest gap of a truck to a card, name or house: 1.8 on wide pictures, 1.2 on a phone (both 千葉 to the head office's card).
+- **The west coast runs out of the picture.** Honshu used to end in an upright edge at map x -530, which a picture wider than about 4200 showed. The coast now goes on down to the south-west and leaves by the
+  lower left corner (to x -775; a picture 5100 wide sees to -715), with its shallows, its low land, one border (arc 93) and one range. Narrower pictures are the same to the pixel.
+
+**Repairs, second check (2026-12-26)** (these replace what is said above about the same things)
+- **The trucks run under the head office's yard** (order: roads, rings, trucks, yard, building). They come out along their roads from under its edge; none touches the building's walls or roof any more.
+  `shown` measures against `YARD`, one `LEAST` (2.5) for all roads. The times are unchanged; the first cab is seen .2 to .4 s later. The gate in the building's side is only a detail now.
+- **Low phones** (`low()`: upright, 690 to 960 units wide, which is a phone with its browser bars in view or a small one) have their own cards, `CARD.low`: letters 12.8 (was 11), 16.4 high, grown away from the roads;
+  神奈川 is 14 there (was 13). Smallest gap of a truck to a card: 1.2, as before. The map's pieces carry the letter size in their key, so a change of shape bakes them again. `S.s4.map.names` is a function now.
+- **Upright pictures 900 to 1056 wide** (375 x 553, 768 x 1024): the map stands up to 64 units further left; the edge cut the head office's card and 茨城's ring.
+- **The ship** starts further left on pictures under about 1880 wide (`shipX`), so the edge does not cut it; where that would be in the coast's shallows there is none.
+
+**Repairs, third check (2026-12-26)**
+- **A phone turned on its side** (a wide picture under 453 css px high, `side()`) has its own cards, `CARD.side`: letters 13.8, about 10 css px on an 844 x 390 screen (were 6), grown away from the buildings. The height is read from
+  the page and not from `V.k`: that counts the screen's own pixels, so a real phone with two or three of them to a css px would have kept the small cards. Desktops and tablets are unchanged.

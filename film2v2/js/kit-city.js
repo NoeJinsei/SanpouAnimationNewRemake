@@ -11,9 +11,8 @@
    K.farRow(x0, x1, y, hMin, hMax, tones, seed)     a far row of silhouettes. tones = [body, shade] or [body, shade, body, shade] with a paler row behind
    K.gasHolder(x, y, r, tones)          a round gas holder on legs for a far row, x = its middle
    K.street(items, x, y, o)             lays a row of buildings by rules D6 and D7 and draws it; returns the boxes
-   K.cityRow05(part)                    scene 05's rows: "left", "middle", "right" (or "all"), feet on y 664. Draw "left" before the water
-                                        (it is hidden below y 640), "middle" and "right" after it, after K.quay too, so that their shadows fall on its coping
-   K.cityBox05[part]                    the [x, y, w, h] each row needs for E.art */
+   K.cityRow05()                        scene 05's far town across the water, feet on y 664. Draw it before the water (it is hidden below y 640)
+   K.cityBox05.left                     the [x, y, w, h] it needs for E.art. The town on the quay is laid out in s5.js with K.cityParts.lay */
 (function (root) {
   "use strict";
   var E = root.F2, K = root.K = root.K || {}, R = E.rect, mix = E.mix, W = "#ffffff";
@@ -26,18 +25,20 @@
   function strip(x, x1, y0, y1, fn) { var c = E.ctx; c.save(); c.beginPath(); c.rect(x, y0, x1 - x, y1 - y0); c.clip(); fn(); c.restore(); }
 
   /* ---------- tones: every colour of a building from its material; .t(c) takes any other colour into the same light and air ---------- */
+  /* the shade side of a cream and of a pale house: solid tones of their own. K.MAT's two are so light and so near each other that a house looked like a pane of glass before the next one */
+  var SOLID = { cream: "#cfb8a4", pale: "#a3b3d6" };
   function tones(mat, shade, o) {
-    var m = K.MAT[mat] || K.MAT.cream, b = m[0], s = m[1], C = K.C, air = o && o.air, at = o && o.t || 0, bright = mat === "slate" || mat === "glass" || mat === "sage";
+    var m = K.MAT[mat] || K.MAT.cream, b = m[0], s = SOLID[K.MAT[mat] ? mat : "cream"] || m[1], C = K.C, air = o && o.air, at = o && o.t || 0, bright = mat === "slate" || mat === "glass" || mat === "sage";
     function a(c) { return air ? mix(c, air, at) : c; }
     var g = bright ? mix(C.glass, W, .42) : mix(C.glass, C.glassS, .45), P = shade ? {
-      wall: s, lit: mix(s, W, .34), line: mix(s, C.navy, .16), core: mix(s, C.navy, .07), dark: mix(s, C.navy, .55), g: mix(g, C.navy, .3), gl: mix(g, C.navy, .14), gd: mix(g, C.navy, .46), warm: mix(C.warm, K.MAT.clay[0], .5), steel: mix(s, C.navy, .38)
+      wall: s, lit: mix(s, W, .16), line: mix(s, C.navy, .16), core: mix(s, C.navy, .07), dark: mix(s, C.navy, .55), g: mix(g, C.navy, .3), gl: mix(g, C.navy, .14), gd: mix(g, C.navy, .46), warm: mix(C.warm, K.MAT.clay[0], .5), steel: mix(s, C.navy, .38)
     } : {
       wall: b, lit: mix(b, C.white, .72), line: mix(b, s, .75), core: mix(b, s, .32), dark: mix(s, C.navy, .38), g: g, gl: mix(g, W, .42), gd: mix(g, C.navy, .2), warm: C.warm, steel: mix(s, C.navy, .18)
     };
     for (var k in P) P[k] = k === "warm" && air ? mix(P[k], air, at * .45) : a(P[k]);
     /* tanks are the same pale stuff on every roof, only touched by the wall's colour; pj their joints, one step darker */
     P.pale = a(shade ? mix(mix(K.MAT.pale[1], W, .34), s, .14) : mix(mix(K.MAT.pale[0], C.white, .6), b, .12)); P.pj = mix(P.pale, a(shade ? mix(K.MAT.pale[1], C.navy, .16) : K.MAT.pale[1]), .6);
-    P.quiet = at > .15; P.t = function (c) { return a(shade ? mix(c, C.navy, .27) : c); }; P.shade = shade; P.mat = m; return P;
+    P.quiet = at > .15; P.t = function (c) { return a(shade ? mix(c, C.navy, .27) : c); }; P.shade = shade; P.mat = m; P.side = s; return P;
   }
 
   /* ---------- small parts ---------- */
@@ -131,17 +132,17 @@
   }
   function homeDoor(x, w, y, h, P, s) {       /* the foot of a block of flats: a tiled wall, a warm entrance under the stair, windows behind a hedge */
     var d = 26, core = flatsPlan(x, w, s).core, dx = Math.round(E.clamp(core[0] + core[1] / 2 - d / 2, x + 8, x + w - d - 8)); R(x, y - h, w, h, P.core); R(x, y - 5, w, 5, P.line);
-    [[x + 6, dx - 8], [dx + d + 8, x + w - 6]].forEach(function (g, a) { var hw = g[1] - g[0], n = Math.max(1, Math.round(hw / 26)), i; if (hw < 18) return; if (hw >= 34) for (i = 0; i < n; i++) pane(g[0] + 4 + i * hw / n, y - h + 8, hw / n - 8, 10, P, false, i % 2); bush(g[0], y, hw, 12, P, s + a); });
+    [[x + 6, dx - 8], [dx + d + 8, x + w - 8]].forEach(function (g, a) { var hw = g[1] - g[0], n = Math.max(1, Math.round(hw / 26)), i; if (hw < 18) return; if (hw >= 34) for (i = 0; i < n; i++) pane(g[0] + 4 + i * hw / n, y - h + 8, hw / n - 8, 10, P, false, i % 2); bush(g[0], y, hw, 12, P, s + a); });
     R(dx, y - h + 7, d, h - 7, P.dark); R(dx + 3, y - h + 10, d - 6, h - 10, P.warm); R(dx + d / 2 - 1.5, y - h + 10, 3, h - 10, P.dark); R(dx - 4, y - h + 3, d + 8, 6, P.lit, 1.5);
   }
   /* ---------- how a front is divided. Each plan says where its panes stand, and sx, where the shade begins: always at the edge of a pane, never
      a sliver inside it ---------- */
   function near(want, l) { return l.reduce(function (a, b) { return Math.abs(b - want) < Math.abs(a - want) ? b : a; }); }
   function flatsPlan(x, w, s) {               /* bays[i] = left edge of bay i, k wide; groups = [x, w, number of the first bay, how many]; the stair core stands at the left (even s) or after the first bay */
-    var cw = Math.round(Math.max(18, w * .2)), split = s % 2 === 1 && w >= 84, room = w - cw - (split ? 11 : 6), n = Math.max(split ? 2 : 1, Math.min(4, Math.round(room / 34))), k = room / n, a = split ? x + 5 + k : x, i, bays = [];
+    var cw = Math.round(Math.max(18, w * .2)), split = s % 2 === 1 && w >= 84, room = w - cw - (split ? 17 : 12), n = Math.max(split ? 2 : 1, Math.min(4, Math.round(room / 34))), k = room / n, a = split ? x + 5 + k : x, i, bays = [];
     for (i = 0; i < n; i++) bays.push(split && !i ? x + 5 : a + cw + (i - (split ? 1 : 0)) * k);
-    var wid = k - 4, dw = wid >= 28 ? Math.round(Math.min(wid * .62, wid - 15)) : Math.round(wid * .62), right = n === 1 || (n - 1 + s) % 2, end = x + w - 8, dx = right ? end - dw - 2 : end - wid + 2;
-    return { bays: bays, k: k, wid: wid, dw: dw, core: [a, cw], groups: split ? [[x + 5, k, 0, 1], [a + cw, room - k, 1, n - 1]] : [[x + cw, room, 0, n]], sx: near(x + w * .82, [dx, dx + dw / 2 + 1.5, dx + dw]) };
+    var wid = k - 4, dw = Math.round(wid >= 25 ? Math.min(wid * .62, wid - 13) : wid * .62);
+    return { bays: bays, k: k, wid: wid, dw: dw, core: [a, cw], groups: split ? [[x + 5, k, 0, 1], [a + cw, room - k, 1, n - 1]] : [[x + cw, room, 0, n]], sx: x + w - 12 };
   }
   function officePlan(x, w) { var n = w < 84 ? Math.max(3, Math.round((w - 10) / 17)) : Math.max(5, Math.min(6, Math.round((w - 10) / 19.5))), k = (w - 10) / n; return { n: n, k: k, ww: Math.round(k - 6), at: function (i) { return x + 8 + Math.round(i * k); }, sx: x + 7 + Math.round((n - 1) * k) }; }
   function ribbonPlan(x, w, s) { var core = s % 2 && w >= 84 ? Math.round(w * .16) : 0, bx = x + core + 6, bw = w - core - 12, n = Math.max(3, Math.min(6, Math.round(bw / 18.5))), k = bw / n; return { core: core, bx: bx, bw: bw, n: n, k: k, at: function (i) { return bx + Math.round(i * k); }, sx: bx + Math.round((n - 1) * k) + 1.5 }; }
@@ -157,7 +158,7 @@
       R(first ? x + 4 : cx, T, first ? cw - 4 : cw, G - T, P.core); R(cx + cw - 3, T, 3, G - T, P.line); if (!first) R(cx, T, 3, G - T, P.line);
       for (j = 0; j < nf; j++) { var y = T + 13 + j * f, py = y + f - 13; pane(cx + cw / 2 - 4, y + 2, 8, f - 13, P, j % 4 === s % 4);
         for (i = 0; i < n; i++) { var X = p.bays[i] + 2, r = hash(i, j, s + 50), dh = f - 5, right = n === 1 || (i + s) % 2, warm = isWarm(i, j, s), dx = right ? X + bwid - dw - 2 : X + 2; R(X, y, bwid, dh, P.dark); pane(dx, y + 3, dw, dh - 3, P, warm, false, true); R(dx + dw / 2 - 1.5, y + 3, 3, dh - 3, P.lit); if (!warm && r > .45) R(dx, y + 3, Math.round(dw * .26), dh - 3, P.lit);
-          if (P.quiet || bwid - dw - 4 < 11) continue; var fx = right ? X + (bwid - dw - 2) / 2 : X + bwid - (bwid - dw - 2) / 2;       /* the free wall beside the door */
+          if (P.quiet || bwid - dw - 4 < 9) continue; var fx = right ? X + (bwid - dw - 2) / 2 : X + bwid - (bwid - dw - 2) / 2;       /* the free wall beside the door */
           if (r < .38) ac(Math.round(fx - 5.5), py - 9, P); else if (r > .82) { E.circ(fx + 1.5, py - 2, 5, P.t(K.C.treeS)); E.circ(fx - 1.5, py - 5, 4, P.t(K.C.tree)); }
         }
         p.groups.forEach(function (g) { var gx = g[0], gw = g[1], m = g[3], q; function quilt(q) { return !P.quiet && j < nf - 1 && (g[2] + q + 3 * j + s) % 4 === 1 && hash(g[2] + q + 5, j * 3 + 2, s + 90) > .62; }
@@ -188,7 +189,7 @@
     },
     /* a wall of glass: the skyline and the sky in it as flat shapes, a grid over them, a plant floor on top */
     glass: function (x, w, T, G, P, s) {
-      var p = glassPlan(x, w), n = p.n, top = T + 22, nf = Math.max(2, Math.round((G - top - 2) / 21)), f = (G - top) / nf, c = E.ctx, i, j, H = G - top, b = P.mat[0], frame = P.shade ? mix(P.mat[1], K.C.navy, P.mat === K.MAT.cream || P.mat === K.MAT.pale ? .06 : .26) : mix(P.mat[1], b, .18), g = P.t(mix(mix(b, mix(K.C.mark, W, .4), .42), W, .16)), gl = P.t(mix(b, W, .62)), gd = P.t(mix(mix(b, P.mat[1], .5), mix(K.C.mark, W, .15), .25));
+      var p = glassPlan(x, w), n = p.n, top = T + 22, nf = Math.max(2, Math.round((G - top - 2) / 21)), f = (G - top) / nf, c = E.ctx, i, j, H = G - top, b = P.mat[0], frame = P.shade ? mix(P.side, K.C.navy, P.mat === K.MAT.cream || P.mat === K.MAT.pale ? .06 : .26) : mix(P.side, b, .18), g = P.t(mix(mix(b, mix(K.C.mark, W, .4), .42), W, .16)), gl = P.t(mix(b, W, .62)), gd = P.t(mix(mix(b, P.side, .5), mix(K.C.mark, W, .15), .25));
       frame = P.t(frame); R(x, T, w, G - T, frame); c.save(); c.beginPath(); c.rect(x + 5, top, w - 10, H); c.clip(); R(x, top, w, H, g);
       /* the town opposite, mirrored low in the glass */
       var hx = x, u = 0; while (hx < x + w) { var hw = w * (.2 + .16 * hash(u, 1, s)), hh = H * (.16 + .2 * hash(u, 2, s)); R(hx, G - hh, hw, hh, gd); hx += hw; u++; }
@@ -219,21 +220,21 @@
     c.restore();
   }
   /* the blade signs of a shop house, standing out over the street; quite empty */
-  function blades(x, T, G, A, s) { var n = Math.max(2, Math.floor((G - T - 24) / 30)), i, l = [K.C.steel, K.MAT.sage[1], K.C.white, K.MAT.clay[0], K.C.steelL]; R(x + 1, T + 16, 5, 3.5, A.steel); R(x + 1, T + n * 29 - 1, 5, 3.5, A.steel); for (i = 0; i < n; i++) { var y = T + 12 + i * 29, c = l[(i + s) % 5]; R(x + 4, y, 13, 26, A.t(c), 1.5); R(x + 13, y, 4, 26, A.t(mix(c, K.C.navy, .25)), 1.5); } }
+  function blades(x, T, G, A, s) { var n = Math.max(2, Math.floor((G - T - 24) / 30)), i, M = K.MAT, sage = A.mat === M.sage, clay = A.mat === M.clay, l = [K.C.steel, sage ? M.clay[0] : M.sage[1], K.C.white, clay ? M.sage[1] : M.clay[0], K.C.steelL]; R(x + 1, T + 16, 5, 3.5, A.steel); R(x + 1, T + n * 29 - 1, 5, 3.5, A.steel); for (i = 0; i < n; i++) { var y = T + 12 + i * 29, c = l[(i + s) % 5]; R(x + 4, y, 13, 26, A.t(c), 1.5); R(x + 13, y, 4, 26, A.t(mix(c, K.C.navy, .25)), 1.5); } }
 
-  /* a whole building; dark = all of it in its shade tones and without a crown: what a neighbour's cast shadow falls on */
-  function build(x, y, w, h, family, mat, crown, seed, o, dark) {
+  /* a whole building */
+  function build(x, y, w, h, family, mat, crown, seed, o) {
     x = Math.round(x); y = Math.round(y); w = Math.round(w); h = Math.round(h); if (!FACE[family]) family = "offices";
-    var B = tones(mat, true, o), A = dark ? B : tones(mat, false, o), T = y - h, gh = o.base === false ? 0 : Math.round(E.clamp(h * .16, 25, 32)), G = y - gh, p = PLAN[family](x, w, seed), sx = x + w - p.sx > w * .28 ? x + Math.round(w * .8) : p.sx, sw = x + w - sx;
+    var B = tones(mat, true, o), A = tones(mat, false, o), T = y - h, gh = o.base === false ? 0 : Math.round(E.clamp(h * .16, 25, 32)), G = y - gh, p = PLAN[family](x, w, seed), sx = x + w - p.sx > w * .36 ? x + Math.round(w * .8) : p.sx, sw = x + w - sx;
     A.slant = B.slant = (seed >> 1) % 2 === 0;
-    if (o.foot !== false && !dark) footShadow(x, y, w, 5);
-    if (!dark) crowns(crown, x, T - 5, w, A, B, seed);
+    if (o.foot !== false) footShadow(x, y, w, 5);
+    crowns(crown, x, T - 5, w, A, B, seed);
     function front(P) {
       R(x, T, w, h, P.wall); FACE[family](x, w, T, G, P, seed);
       if (gh) { if (family === "shop") { R(x, G, w, gh, P.core); shopFronts(p.fx, p.fw, y, gh, P, seed, o.seen); } else (family === "flats" ? homeDoor : family === "glass" || family === "offices" && seed % 2 ? lobby : shopFronts)(x, w, y, gh, P, seed, o.seen); R(x - 2, G - 5, w + 4, 5, P.lit, 1.5); R(x, G, w, 3, P.line); }
       if (p.st) ironStair(p.px, p.st - 4, T, G, y, P);
     }
-    front(A); if (family !== "glass") R(x, T, 4, G - T - 5, A.lit); if (!dark) strip(sx, x + w + 4, T, y, function () { front(B); });
+    front(A); if (family !== "glass") R(x, T, 4, G - T - 5, A.lit); strip(sx, x + w + 4, T, y, function () { front(B); });
     if (family === "shop" && gh) blades(x + w, T, G, A, seed);
     /* the coping, and its shadow on the wall */
     R(x, T, w, 4, A.line); R(sx, T, sw, 4, B.line); R(x - 3, T - 6, w + 6, 8, A.lit, 2); R(sx, T - 6, sw + 3, 8, B.lit, [0, 2, 2, 0]);
@@ -322,7 +323,7 @@
     box(x, T, w, h);
     if (kind === 0) box(x + w * .16, T - 9 * u, w * .42, 9 * u + 1);                                                                             /* plant room */
     else if (kind === 1) { box(x + w * .18, T - 16 * u, w * .6, 16 * u + 1); box(x + w * .34, T - 25 * u, w * .28, 10 * u); }                              /* two steps */
-    else if (kind === 2) { box(x + w * .5, T - 7 * u, w * .3, 7 * u + 1); R(x + w * .3, T - 34 * u, 3.5, 34 * u, b); R(x + w * .3 - 4, T - 24 * u, 11.5, 3, b); }        /* mast */
+    else if (kind === 2) { box(x + w * .5, T - 7 * u, w * .3, 7 * u + 1); R(x + w * .3, T - 34 * u, 3.5, 34 * u, b); R(x + w * .3 - 1.5, T - 15 * u, 6.5, 15 * u, b); }        /* mast */
     else if (kind === 3) { var tx = x + w * .2, tw = 26 * u; R(tx + 4 * u, T - 8 * u, 3, 8 * u, b); R(tx + tw - 4 * u - 3, T - 8 * u, 3, 8 * u, b); twoTone(tx, tx + tw * .7, tx + tw, T - 20 * u, T - 5 * u, a, b, function (c) { c.roundRect(tx, T - 19 * u, tw, 13 * u, 5 * u); }); } /* tank */
     else if (kind === 6) { box(x + w * .08, T - 7 * u, w * .24, 7 * u + 1); box(x + w * .5, T - 12 * u, w * .3, 12 * u + 1); }                              /* two huts */
   }
@@ -343,18 +344,16 @@
   };
 
   /* ---------- rows ---------- */
-  /* draws boxes [x, w, h, family, mat, crown, seed]: the tall ones first, the low ones in front, each front one with its shadow on the wall behind it */
-  /* before = another list of boxes that will be drawn in front of this one, if there is one */
+  /* draws boxes [x, w, h, family, mat, crown, seed]: the tall ones first, the low ones in front, each with one firm right edge: its own shade side.
+     No shadow is cast on the wall behind: beside the shade side it read as a second, see-through edge.
+     before = another list of boxes that will be drawn in front of this one, if there is one */
   function lay(l, y, o, before) {
     var q = l.slice().sort(function (a, b) { return b[2] - a[2]; }), c = E.ctx, p = { foot: false }, k; for (k in o) p[k] = o[k];
-    /* one contact shadow for the whole row, so that it has one level lower edge */
-    if (!o || o.foot !== false) { c.fillStyle = E.rgba(K.C.navy, .2); c.beginPath(); l.forEach(function (b) { c.rect(b[0] + 3, y, b[1] + 6, 5); }); c.fill(); }
+    /* one contact shadow for the whole row, so that it has one level lower edge; it starts on a slant, never with an upright step */
+    if (!o || o.foot !== false) { c.fillStyle = E.rgba(K.C.navy, .2); c.beginPath(); l.forEach(function (b) { var z = b[0] + b[1] + 9; c.moveTo(b[0], y); c.lineTo(z, y); c.lineTo(z, y + 5); c.lineTo(b[0] + 16, y + 5); c.closePath(); }); c.fill(); }
     /* the part of each front that no nearer building hides */
     function open(n) { var b = q[n], a = b[0], z = b[0] + b[1], g, o2 = {}; for (var over = q.slice(n + 1).concat(before || []), i = 0; i < over.length; i++) { g = over[i]; if (g[0] >= z || g[0] + g[1] <= a) continue; if (g[0] + g[1] / 2 > b[0] + b[1] / 2) z = Math.min(z, g[0]); else a = Math.max(a, g[0] + g[1]); } for (i in p) o2[i] = p[i]; o2.seen = [a, z]; return o2; }
-    q.forEach(function (b, n) { var x = b[0] + b[1], top, i; if (b[3] !== "house") for (i = 0; i < n; i++) { var a = q[i], x1 = Math.min(a[0] + a[1] + (a[3] === "shop" ? 17 : 0), x + 9); if (a[3] === "house" || x < a[0] || x1 <= x) continue; top = y - Math.min(b[2] - 5, a[2]);
-        /* the shadow this front one casts on the wall behind: that wall in its own shade tones */
-        strip(x, x1, top, y, (function (a, o) { return function () { build(a[0], y, a[1], a[2], a[3], a[4], a[5], a[6], o, true); }; })(a, open(i))); }
-      K.bld(b[0], y, b[1], b[2], b[3], b[4], b[5], b[6], open(n)); });
+    q.forEach(function (b, n) { K.bld(b[0], y, b[1], b[2], b[3], b[4], b[5], b[6], open(n)); });
     return q;
   }
   /* items = [{ w, h, f: family, m: mat, c: crown, s: seed, gap }], all but w and h may be left out; gap = 20 or more leaves a lane, otherwise it overlaps its neighbour by a good
@@ -371,27 +370,15 @@
     lay(out.map(function (b) { return [b.x, b.w, b.h, b.f, b.m, b.c, b.s]; }), y, o); return out.map(function (b) { return { x: b.x, y: y - b.h, w: b.w, h: b.h }; });
   };
 
-  /* ---------- scene 05, feet on y 664 ---------- */
-  var SHORE = "#c9cbe0", LOW = "#ffd09c";     /* far shore and low sky of this scene: DIRECTION.md, key per scene */
-  var ROW05 = {
-    /* across the water, x -700 to 640, tops y 600 to 560: a far low town, pale with air. The water hides it below y 640 */
-    left: function () {
-      K.farRow(-700, 640, 664, 64, 81, [mix(K.MAT.slate[0], SHORE, .66), mix(K.MAT.slate[1], SHORE, .56)], 5);
-    },
-    /* on the quay before Fuji's foot, x 716 to 1166 (the last one runs in behind the depot's dock), heights 110 to 166 */
-    middle: function () {
-      lay([[718, 92, 126, "flats", "cream", "tank", 2], [792, 78, 160, "offices", "pale", "stair", 9], [852, 64, 112, "shop", "clay", "cube", 4], [902, 92, 146, "glass", "sage", "plant", 1], [976, 100, 118, "ribbon", "cream", "garden+rail", 4], [1056, 104, 150, "flats", "slate", "chill", 11]], 664, { air: mix(LOW, W, .2), t: .03 });
-    },
-    /* right of the Tower's open sky, x 1846 to 2860: silhouettes, then tall houses a little in the air, then the street front */
-    right: function () {
-      var street = [[1846, 94, 206, "flats", "cream", "tank", 2], [1922, 66, 120, "shop", "sage", "cube", 3], [2012, 128, 154, "ribbon", "pale", "garden+rail", 2], [2112, 72, 104, "shop", "clay", "dish", 2], [2206, 128, 178, "offices", "slate", "chill", 5], [2308, 112, 130, "flats", "pale", "stair", 7], [2442, 124, 160, "ribbon", "cream", "board", 4], [2540, 70, 108, "shop", "slate", "drum", 5], [2632, 126, 184, "flats", "pale", "cube+tank", 6], [2732, 112, 136, "offices", "clay", "garden", 9], [2818, 74, 112, "shop", "cream", "chill", 4]];
-      K.farRow(1990, 2866, 664, 190, 286, [mix(K.MAT.slate[0], SHORE, .66), mix(K.MAT.slate[1], SHORE, .56)], 14);
-      lay([[1926, 116, 330, "glass", "glass", "frame", 1], [2020, 104, 258, "flats", "clay", "tank", 4], [2102, 98, 302, "offices", "cream", "step", 4], [2182, 124, 232, "ribbon", "slate", "plant", 6], [2284, 108, 316, "glass", "sage", "plant", 3], [2370, 112, 246, "offices", "pale", "stair+mast", 9], [2462, 104, 286, "flats", "cream", "cube", 6], [2546, 128, 222, "offices", "tea", "vault", 8], [2652, 104, 306, "glass", "slate", "chill", 2], [2736, 100, 244, "ribbon", "cream", "drum", 5], [2816, 96, 284, "offices", "pale", "mast", 3]], 664, { air: mix(K.MAT.slate[0], W, .5), t: .24, foot: false }, street);
-      lay(street, 664, { air: mix(LOW, W, .2), t: .03, foot: false }); R(1849, 664, 1050, 5, E.rgba(K.C.navy, .2));
-    }
-  };
-  K.cityRow05 = function (part) { if (part && part !== "all") ROW05[part](); else { ROW05.left(); ROW05.middle(); ROW05.right(); } };
-  /* the box each row needs for E.art (crowns, masts and the contact shadow included) */
-  K.cityBox05 = { left: [-706, 524, 1352, 142], middle: [708, 460, 464, 212], right: [1836, 280, 1086, 392] };
+  /* ---------- scene 05: the far town across the water, x -700 to 640, feet on y 664, pale with air. The water hides it below y 640, the bridge's deck crosses it at y 622.
+     Composed by hand: four groups with a slim tower or two in each (tops up to y 562, under the heads of the bridge) and a low town between them. The houses stand side by side
+     and never one before the other, so that every shade strip runs from its own roof to the ground; no water tanks, which would be as large as a house at this distance.
+     The town on the quay is laid out in s5.js itself, with K.cityParts.lay ---------- */
+  var SHORE = "#c9cbe0";
+  var ROW05 = [[52, 52, 6], [34, 62, 0], [24, 80, 1], [40, 68, 6], [30, 56, 0], [60, 50, 6], [44, 55, 0], [56, 50, 6], [36, 60, 4], [30, 70, 0], [22, 78, 2], [42, 64, 6], [34, 74, 1], [48, 54, 0], [66, 50, 6], [42, 56, 0], [50, 51, 6],
+    [36, 62, 0], [28, 72, 6], [24, 80, 1], [40, 66, 0], [30, 56, 6], [54, 51, 0], [34, 58, 6], [30, 70, 0], [20, 76, 2], [38, 62, 6], [34, 54, 0], [56, 49, 6], [36, 57, 4], [28, 69, 0], [26, 80, 1], [40, 64, 6], [32, 55, 0], [44, 50, 6]];   // [width, height, crown as in farOne]
+  K.cityRow05 = function () { var x = -700, a = mix(K.MAT.slate[0], SHORE, .66), b = mix(K.MAT.slate[1], SHORE, .6); ROW05.forEach(function (h, i) { farOne(x, 664, h[0], h[1], h[2], mix(a, b, i % 3 === 1 ? .28 : 0), b); x += h[0]; }); };
+  /* the box it needs for E.art */
+  K.cityBox05 = { left: [-706, 524, 1352, 142] };
   K.cityParts = { bush: bush, tones: tones, lay: lay, crowns: Object.keys(CROWN) };
 })(window);
