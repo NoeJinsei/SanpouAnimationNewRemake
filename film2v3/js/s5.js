@@ -145,14 +145,14 @@
     if (!V.tall) { K.tree(947, 655, 15, 1, "gold"); K.tree(1077, 655, 17, 2, "gold"); K.hedge(1054, g1, 655, 10, 6, 1, "gold"); [990, 1032].forEach(lampPost); } else K.hedge(g0 + 4, g1 - 4, 655, 12, 6, 1, "gold");
     E.rect(g0, 654, g1 - g0, 20, "#aba5bf"); E.rect(g0, 654, g1 - g0, 3.4, "#f6e9d8"); E.rect(g0, 669, g1 - g0, 5, C.concD); for (x = g0 + 26; x < g1; x += 44) E.rect(x, 658, 3, 11, "#938fb2");
   }
-  /* the landing stage in the channel, its gangway, two small motor launches: all of it low, so that the water bus passes before it and hides it whole */
+  /* the landing stage in the channel, its gangway, two small motor launches: all of it close under the quay, so that the water bus and the tug pass below it */
   function stage5() {
-    var R = E.rect; E.poly([[1000, 656], [1006, 656], [1024, 679], [1016, 679]], C.white); E.poly([[1000, 656], [1002.6, 656], [1019, 679], [1016, 679]], C.concS); R(966, 678, 112, 5, "#e9d3b2"); R(966, 678, 112, 2, "#fff1d8"); R(966, 683, 112, 4, C.steel); [972, 1034, 1070].forEach(function (x) { R(x, 667, 4, 22, C.steel); R(x, 665, 4, 3, C.white); });
+    var R = E.rect; E.poly([[1000, 656], [1006, 656], [1018, 667], [1010, 667]], C.white); E.poly([[1000, 656], [1002.6, 656], [1013, 667], [1010, 667]], C.concS); R(966, 666, 112, 5, "#e9d3b2"); R(966, 666, 112, 2, "#fff1d8"); R(966, 671, 112, 4, C.steel); [972, 1034, 1070].forEach(function (x) { R(x, 655, 4, 21, C.steel); R(x, 653, 4, 3, C.white); });
   }
   function launch(c, d) { var R = E.rect; R(12, -20, 17, 10, C.white, 1.5); R(14, -17.6, 5, 4.4, C.glassS, .8); R(20.6, -17.6, 5, 4.4, C.warm, .8); R(10, -22, 21, 3, C.navy, 1); R(17, -29, 2, 8, C.steel); E.fill("M0 -11H34Q42 -12 46 -14Q44 -4 38 1H5Q1 -4 0 -11Z", c); E.fill("M0 -11H34Q42 -12 46 -14L45 -9.6Q40 -8 34 -7.6H.6Z", "#fdf1dc"); E.fill("M34 -7.6Q40 -8 45 -9.6Q43 -3 38 1H30Z", d); }
   function moored() {
-    if (V.tall || !E.seen(955, 130)) return; E.put(E.art("s5-stage", [962, 652, 120, 40], 1, stage5), 0, 0); lens(958, 692, 128, 3.4, mix("#48a0b9", C.steel, .5));
-    E.put(E.art("s5-launch0", [-2, -31, 50, 34], 1, function () { launch(C.steel, C.navy); }), 968, 693 + .8 * wave(9, .2)); E.put(E.art("s5-launch1", [-2, -31, 50, 34], 1, function () { launch("#b9724e", "#8f5444"); }), 1027, 694 + .8 * wave(11, .7)); lens(968 + 3 * wave(4, .1), 696, 50, 2.4, MARKS5); lens(1024 + 3 * wave(3, .6), 697.4, 54, 2.4, MARKS5);
+    if (V.tall || !E.seen(955, 130)) return; E.put(E.art("s5-stage", [962, 652, 120, 40], 1, stage5), 0, 0); lens(958, 680, 128, 3.4, mix("#48a0b9", C.steel, .5));
+    E.put(E.art("s5-launch0", [-2, -31, 50, 34], 1, function () { launch(C.steel, C.navy); }), 968, 681 + .8 * wave(9, .2)); E.put(E.art("s5-launch1", [-2, -31, 50, 34], 1, function () { launch("#b9724e", "#8f5444"); }), 1027, 682 + .8 * wave(11, .7)); lens(968 + 3 * wave(4, .1), 684, 50, 2.4, MARKS5); lens(1024 + 3 * wave(3, .6), 685.4, 54, 2.4, MARKS5);
   }
   var MARKS5 = "#a9d6d6";
 
@@ -162,7 +162,7 @@
     /* its own ground shadow stays out: the whole group has one (cast). Its roof carries one louvred plant room and three fans, low and darker than the facades behind: the roof line stays the depot's own */
     [312, 330, 348].forEach(function (d) { E.rect(x + d, 498, 13, 10, "#566ba3", 1); E.rect(x + d, 498, 4, 10, "#8ea3cc", 1); E.rect(x + d - 1.4, 495.4, 15.8, 3.4, "#41558c", 1); }); var r = x + 126; E.rect(r, 489, 78, 19, "#6278ae"); E.rect(r + 64, 489, 14, 19, "#4b5f97"); E.rect(r, 489, 3.4, 19, "#a9b9d8"); E.rect(r - 3, 486, 84, 4, "#8ea3cc"); [494, 499, 504].forEach(function (y) { E.rect(r + 10, y, 46, 2.4, "#4b5f97"); });
     E.clip("M" + (x - 42) + " 553.6H" + (x + 72) + "V507.6H" + (x + 386) + "V663H" + (x + 378) + "V664H" + x + "V663H" + (x - 42) + "Z", function () { K.sanpou.depot(x, 664, { open: 1 }); });
-    E.poly([[x + 78, 566], [x + 96, 580.7], [x + 96, 660], [x + 78, 660]], mix(C.white, C.whiteS, .82)); K.smallTruck(x + 66, 664, .29);
+    E.poly([[x + 78, 566], [x + 96, 580.7], [x + 96, 660], [x + 78, 660]], mix(C.white, C.whiteS, .82)); K.smallTruck(x + 66, 664, .29, "gold");
   }
   function quayCorner(x, y) { E.rect(x - 6, y + 7, 6, 23, C.concD); E.rect(x, y, 5, 7, C.concS); E.rect(x, y, 5, 3, C.white); E.rect(x - 40, y - 7, 6, 7, C.navy, 1); E.rect(x - 42, y - 9, 10, 4, C.navy, 2); }
   /* our shore: quay, depot, the park with the Tower in it, the wheel's legs */
@@ -218,13 +218,14 @@
   };
   var ENDS = 2600, EXTREME = ["left", "bridgeL", "farL", "end"];
   /* clouds: [key, x, base y, width, outline, how far it drifts to each side, phase, tint, how much of it]. One slow sine a loop, the near white ones faster than the pale far ones. Wide pictures, phones and
-     upright tablets each have their own sky */
+     upright tablets each have their own sky. On phones the two buttons lie at the top: both near clouds stand clear below them, left of the airliner's climb, off the flock's line; the shorter phones (short()) have less sky there */
   var SKY = {
     wide: [["b1", -650, 404, 360, 2, 30, 0, LOWAIR, .25], ["b2", 2215, 236, 380, 3, 30, .62, "#c3dbe4", .2], ["b3", 520, 296, 230, 2, 30, .38, "#d9e0dc", .2], ["b6", 3130, 330, 340, 1, 30, .2, LOWAIR, .4], ["c1", -40, 128, 330, 1, 50, .57], ["c2", 1872, 206, 270, 2, 50, .81], ["c3", 1110, 132, 200, 3, 50, .11], ["c5", 2700, 152, 290, 0, 50, .43]],
-    tall: [["b4", 1080, -244, 440, 3, 30, 0], ["c4", 1625, -205, 270, 1, 50, .38], ["b7", 1462, 262, 236, 2, 26, .15, "#cfdde8", .22]],
+    tall: [["b4", 961, -6, 440, 3, 30, 0], ["c4", 1503, -77, 270, 1, 50, .08], ["b7", 1462, 262, 236, 2, 26, .15, "#cfdde8", .22]],
+    short: [["b4", 847, 60, 440, 3, 30, 0], ["c4", 1404, 10, 270, 1, 50, .08], ["b7", 1462, 262, 236, 2, 26, .15, "#cfdde8", .22]],
     tablet: [["c4", 1640, -18, 270, 1, 50, .38]]
   };
-  function clouds() { return SKY[V.tall ? V.W >= 900 ? "tablet" : "tall" : "wide"].filter(whole); }
+  function clouds() { return SKY[V.tall ? V.W >= 900 ? "tablet" : short() ? "short" : "tall" : "wide"].filter(whole); }
   /* a cloud is in the picture with at least 40 % of its width over all of its drift, or it is not in this picture at all: worked out from the frame's width, so it holds for every screen */
   function whole(c) { var m = V.tall ? 1480 : 1080, h = V.W / 2 / scale(), w = c[3]; return [c[1] - c[5], c[1] + c[5]].every(function (x) { return Math.min(m + h, x + w) - Math.max(m - h, x) >= .4 * w; }); }
 
@@ -283,10 +284,10 @@
   job(function () { if (V.tall) towerArt(); });
   [0, 1, 2, 3, 4, 5, 6, 7].forEach(function (i) { job(function () { var c = clouds()[i]; if (c) cloudArt(c); }); });
   job(function () { lamps("sky"); }); job(function () { if (!V.tall) lamps("city"); });
-  ahead(function () { K.truck(0, 860, size(1), { speed: 250 }); });
+  ahead(function () { K.truck(0, 860, size(1), { speed: 250, light: "gold" }); });
   [0, 1, 2, 3, 4, 5, 6].forEach(function (i) { ahead(function () { motor(CARS[i][1], 0, NEAR, size(0)); if (LEFT[i]) motor(LEFT[i][1], 0, BACK, size(0) * .9); }); });
-  ahead(function () { P.planeSide(0, 0, big(), { i: 0 }); });
-  ahead(function () { P.monorail(0, 0, 1); P.jetFar(0, 0, 1, 0); }); ahead(function () { P.freighterTop(0, 0, V.tall ? .9 : 1.1, 0, 0); }); ahead(function () { if (wheel()) P.ferrisWheel(0, 0, WHEEL, 0, false); K.waterBus(0, 0, BUS, 0); P.tugBoat(0, 0, .8, 0); });
+  ahead(function () { P.planeSide(0, 0, big(), { i: 0 }); }); ahead(function () { P.planeSide(0, 0, big(), { i: 1 }); });
+  ahead(function () { P.monorail(0, 0, 1); P.jetFar(0, 0, 1, 0); }); ahead(function () { P.freighterTop(0, 0, V.tall ? .9 : 1.1, 0, 0); }); ahead(function () { if (wheel()) P.ferrisWheel(0, 0, WHEEL, 0, false); K.waterBus(0, 0, bus5(), 0); P.tugBoat(0, 0, .8, 0); });
   ahead(moored); ahead(function () { K.forklift(0, 0, { k: .4, load: 0, bake: 1 }); K.forklift(0, 0, { k: .4, load: null, bake: 1 }); }); ahead(function () { P.car("train", 0, 0, .9); P.car("stairs", 0, 0, .9); }); ahead(function () { if (!V.tall || V.W >= 900) P.harbour(0, 0, 0, 1); }); ahead(function () { if (!V.tall) P.towerCraneLive(0, 0, 236, 0); });
 
   /* ================================================== the water ================================================== */
@@ -331,7 +332,7 @@
   /* and one coastal freighter, the map's little ship seen from near, on the same way up the coast. It lies in the moving water: across the middle of the picture at 36.2 to 36.8, gone under the lower edge before the quay
      is in it. [x, y at 36.5, size] */
   var COASTER = 1.12;
-  function coaster(T) { var p = V.tall ? [1290, 2400, .9] : [690, 1930, 1.1], d = 46 * (T - 36.5), x = p[0] + d * Math.cos(COASTER), y = p[1] - d * Math.sin(COASTER); if (T > 38 || y - 560 > E.lay.b || !E.seen(x - 420, 700)) return; P.freighterTop(x, y, p[2], -COASTER, T); E.tag("s5-coaster", x - 90 * p[2], y - 150 * p[2], 180 * p[2], 300 * p[2], "move", "gulls"); }
+  function coaster(T) { var p = V.tall ? [1290, 2400, .9] : [930, 1930, 1.1]      /* right of the page's two buttons */, d = 46 * (T - 36.5), x = p[0] + d * Math.cos(COASTER), y = p[1] - d * Math.sin(COASTER); if (T > 38 || y - 560 > E.lay.b || !E.seen(x - 420, 700)) return; P.freighterTop(x, y, p[2], -COASTER, T); E.tag("s5-coaster", x - 90 * p[2], y - 150 * p[2], 180 * p[2], 300 * p[2], "move", "gulls"); }
 
   /* Until K.M.SLIDE1 all of this slides in beside the map, whose last land lies just left of the place that ends at the frame's left edge. So nothing
      on the open water may cross that edge at rest: edge(x) keeps such things out for good, and nothing lies on the land or is switched on when the slide ends (the broad
@@ -396,11 +397,13 @@
   var EVERY = 20, LEAVE = 3.5, GAP = 400, GROUND = FIELD + 23, FLY = {};
   function big() { return 1.5; }                         /* the flying ones are nearer than the parked one, and larger: they are what the eye should follow */
   function flight() { var n = V.tall ? "tall" : "wide"; return FLY[n] || (FLY[n] = P.takeoff({ lift: at().lift, y: GROUND, a: V.tall ? 30 : 43.6, sky: 30, vr: 220, vmax: 390, nose: [1.7, 60, 480], turn: [90, V.tall ? 600 : 520], path: V.tall ? [[0, 520, .84]] : [[0, 500, .69], [480, 1040, .17]] })); }
+  /* two airlines take turns, navy and sage: a loop has two departures, so at T and T + 40 it is the same one, and the queue alternates */
+  function tail(n) { return E.mod(n, 2); }
   function fleet() {
     var f = flight(), c = U * LOOP + f.lift - LEAVE, m = Math.floor(c / EVERY), u = c - EVERY * m, t = U * LOOP, x0 = at().lift - f.run, up = E.smooth(u, 5, 15), n, x, q;
     function tag(p, x, y, up) { E.tag("s5-plane" + E.mod(p + 2 * LAP, 8), x - (up ? 62 : 90) * big(), y - 66 * big(), (up ? 116 : 172) * big(), (up ? 50 : 66) * big(), "move", "sky"); }     /* a climbing one: its nose is well over its wheels */
-    for (n = 5; n >= 1; n--) { x = x0 - GAP * (n - up); if (!E.seen(x - 150, 300)) continue; P.planeSide(x, GROUND, big(), { i: 0, spin: x - x0, t: t, flap: .6, lamp: n === 1 }); tag(m + n, x, GROUND); }
-    q = f(u); if (E.seen(q.x - 165, 330) && q.y > E.lay.t - 90) { P.planeSide(q.x, q.y, big(), { i: 0, pitch: q.pitch, gear: q.gear, flap: q.flap, air: q.air, h: q.h, spin: q.spin, t: t, lamp: true }); tag(m, q.x, q.y, q.h > 200); }
+    for (n = 5; n >= 1; n--) { x = x0 - GAP * (n - up); if (!E.seen(x - 150, 300)) continue; P.planeSide(x, GROUND, big(), { i: tail(m + n), spin: x - x0, t: t, flap: .6, lamp: n === 1 }); tag(m + n, x, GROUND); }
+    q = f(u); if (E.seen(q.x - 165, 330) && q.y > E.lay.t - 90) { P.planeSide(q.x, q.y, big(), { i: tail(m), pitch: q.pitch, gear: q.gear, flap: q.flap, air: q.air, h: q.h, spin: q.spin, t: t, lamp: true }); tag(m, q.x, q.y, q.h > 200); }
   }
   /* on the apron: stairs and baggage come from the hangar to the middle of the terminal, wait there clear of the airliner that stands lined up, and drive on into the service station, both while the runway is quiet */
   function apron() {
@@ -441,26 +444,18 @@
   }
   var OTHER = {
     van: little("#f1d184", "#cfa150", "#fdeec0"), vanC: little("#f3ead6", "#cbbfae", "#ffffff"),
-    coach: [[-4, -76, 220, 80], [44.8, 169.4], 11.6, 70, function () {
-      var b = "#f6ecd4", d = "#cdbfa8", g = "#33527f", i, R = E.rect; R(4, -2.8, 206, 6.4, E.rgba(C.ink, .4), 3.2); R(6, -11, 196, 7, C.navy); E.fill("M0 -9V-62Q0 -70 8 -70H188Q202 -69 206 -52L211 -28V-9Z", b); R(8, -70, 180, 3, "#fffaf0"); R(0, -14, 211, 5.4, d); R(0, -30, 210, 9, MATS[1]); R(0, -21, 211, 3.4, MATS[0]);
-      for (i = 0; i < 5; i++) { R(8 + i * 31, -62, 27.5, 26, i ? g : mix(g, C.navy, .3), 2); E.fill("M" + (20 + i * 31) + " -62h7l-9 26h-7Z", "#4f7bb0"); } E.fill("M166 -62H188Q197 -61 200 -50L204 -34H166Z", mix(g, C.navy, .22)); E.fill("M180 -62H188Q197 -61 200 -50L204 -34H196Z", "#a9cbe2");
-      R(0, -40, 4, 8, C.verS, 1); R(205, -24, 6, 6, "#fbf6e4", 2); R(30, -74, 70, 5, d, 2); [44.8, 169.4].forEach(function (x) { E.circ(x, -11.6, 14.2, C.navy); });
-    }],
-    logs: [[-4, -66, 160, 70], [27, 129], 11.6, 60, function () {
-      var w = ["#d3a26c", "#bd8a57", "#e0b581"], b = "#e9edf4", R = E.rect; R(4, -2.8, 142, 6.4, E.rgba(C.ink, .4), 3.2); R(2, -18, 112, 7, C.steel); R(2, -12, 146, 5, C.navy);
-      [[0, 0], [1, 1], [2, 2], [3, 0]].forEach(function (q) { var y = -26 - q[0] * 8.6, l = [2, 6, 4, 10][q[0]], r = [106, 103, 107, 98][q[0]]; R(l, y, r - l, 8.6, w[q[1]], [3, 2, 2, 3]); R(l, y + 6, r - l, 2.6, mix(w[q[1]], C.trunk, .3), 1); E.circ(l + 2, y + 4.3, 4.2, "#f2dab0"); });
-      [20, 84].forEach(function (x) { R(x, -56, 4, 40, C.steel, 1); }); R(108, -52, 4, 38, C.steel, 1); E.fill("M114 -8V-50Q114 -55 119 -55H134Q140 -55 142 -49L148 -30V-8Z", b); E.fill("M127 -50H134Q138 -50 139.5 -45L143.5 -31H127Z", "#33527f"); E.fill("M136 -50Q138.6 -49 139.5 -45L143.5 -31H139Z", "#a9cbe2"); R(114, -16, 34, 5, mix(b, C.navy, .3)); R(144, -24, 5, 6, "#fbf6e4", 2); R(0, -19, 4, 7, C.verS, 1);
-      [27, 129].forEach(function (x) { E.circ(x, -11.6, 14, C.navy); });
-    }]
+    /* the kit's coach and timber lorry, as on the expressway, in the paint and the light of this scene */
+    coach: [K.coach.BOX, K.coach.W, K.coach.R, K.coach.H, function () { K.coach({ body: "#f6ecd4", shade: "#cbbdae", light: "#fff3d2", glass: "#3f6493", belt: MATS[1], beltL: MATS[0] }); }],
+    logs: [K.logs.BOX, K.logs.W, K.logs.R, K.logs.H, function () { K.logs({ body: "#eeebe6", shade: "#bcb4c4", light: "#ffeac0", glass: "#3f6493", wood: ["#d3a26c", "#bd8a57", "#e0b581"] }); }]
   };
   /* one vehicle that is no truck of ours; gives back its length and height for the checking tool */
   function motor(kind, x, y, k) {
-    if (!OTHER[kind]) { K.car(x, y, k, kind, x); return [140 * k, 52 * k]; }
+    if (!OTHER[kind]) { K.car(x, y, k, kind, x, undefined, { gold: true }); return [140 * k, 52 * k]; }
     var o = OTHER[kind], b = o[0]; E.put(E.art("s5-road-" + kind, b, scale(), o[4]), x, y, k); o[1].forEach(function (u) { K.carWheel(x + u * k, y - o[2] * k, o[2] * k, x); }); return [(b[2] - 6) * k, o[3] * k];
   }
   function oncoming() {
     var f = size(0) * .9;
-    LEFT.forEach(function (c, i) { road(c[0], 190, function (x, id) { var b = motor(c[1], x, BACK + .4 * wave(31, i * .27), f); E.tag("s5-back" + i + id, x, BACK - b[1], b[0], b[1], "move", "lane2"); }, 7500); });
+    LEFT.forEach(function (c, i) { road(c[0], 330, function (x, id) { var b = motor(c[1], x, BACK + .4 * wave(31, i * .27), f); E.tag("s5-back" + i + id, x, BACK - b[1], b[0], b[1], "move", "lane2"); }, 7500); });
   }
   /* how a truck carries its weight, as in trucks.js: every joint of the deck (480 apart) is felt by the front axle first and by the rear one .6 s later, through damped springs; under it lies one slow long wave of
      the road. All of it hangs on the place alone, so it is the same in every loop */
@@ -469,9 +464,10 @@
     var r = x + 50 * a, f = x + 238 * a, yr = kick(r) + .4 * Math.sin(r / 31 + i), yf = kick(f) + .4 * Math.sin(f / 31 + i), slow = TAU * x / 690 + i * 1.7;
     return { dist: x, speed: 250, pitch: .8 * Math.sin(slow) - (yf - yr) * .26, nod: .5 * Math.sin(slow - .8) - .16 * yf, heave: 1 + (yr + yf) / 2 + .8 * Math.sin(slow * 1.37 + i), sway: 7 + 5 * Math.sin(slow * 2.3) + 1.5 * yf };
   }
+  function feel5(x, a, i) { var o = feel(x, a, i); o.light = "gold"; return o; }
   function traffic() {
     var a = size(1), b = size(0);
-    TRUCKS.forEach(function (p, i) { road(p, 320 * a, function (x, id) { K.truck(x, NEAR, a, feel(x, a, i)); E.tag("s5-truck" + i + id, x, NEAR - 140 * a, 290 * a, 140 * a, "move", "road"); }, 10000); });
+    TRUCKS.forEach(function (p, i) { road(p, 320 * a, function (x, id) { K.truck(x, NEAR, a, feel5(x, a, i)); E.tag("s5-truck" + i + id, x, NEAR - 140 * a, 290 * a, 140 * a, "move", "road"); }, 10000); });
     CARS.forEach(function (c, i) { road(c[0] + 20 * wave(1 + i % 2, i * .37), 170, function (x, id) { var q = motor(c[1], x, NEAR + .4 * wave(29, i * .37), b); E.tag("s5-car" + i + id, x, NEAR - q[1], q[0], q[1], "move", "road"); }, 10000); });
   }
   /* THE DEPOT AT WORK, one calm act a loop: at 53 the lamp over the dock goes from green to amber, the forklift brings a pallet across the lit bay to the truck's side (54 to 58), and comes back empty, in reverse, for the
@@ -481,20 +477,21 @@
     if (on <= 0 || !E.seen(x, 80)) return; E.circ(x + 44, LAND - 67.5, 6.4, mix(C.navy, C.fork, .35 * on)); E.circ(x + 44, LAND - 67.5, 4, mix("#58c88a", C.fork, on));
     if (go <= 0 || back >= 1) return; g.save(); g.beginPath(); g.rect(x + 16.5, LAND - 49, 37, 49); g.clip(); f = x - 46 + 104 * (go - back); K.forklift(f, LAND, { k: k, dist: f, fork: 5, load: back > 0 ? null : 0, beacon: s, bake: 1 }); g.restore();
   }
-  /* the water bus, 177 long: it is nearer than the quay, so it is larger than the truck at the depot. busAt = [the way it has gone, where it starts afresh]: one whole way a loop, 66 a second on a desktop, begun and ended outside the frame */
-  var BUS = 1.45;
+  /* the water bus, 165 long (146 on upright pictures): it is nearer than the quay, so it is larger than the truck at the depot. Its keel stays above the roofs of our trucks on the deck: lane5. busAt = [the way it has gone, where it starts afresh]: one whole way a loop, 66 a second on a desktop, begun and ended outside the frame */
+  function bus5() { return V.tall ? 1.2 : 1.35; }
+  function lane5() { return V.tall ? [716, 703] : [734, 718]; }      /* the water lines of the bus and of the tug */
   function busAt() { var w = V.W / M.B5(), way = Math.max(2640, w + 520), z = (V.tall ? 1480 : 1080) + w / 2 + 170 - way; return [E.mod((V.tall ? 900 : 330) - z + way * U, way), z]; }
   function boats() {
     /* the tug keeps close to the quays, slower and smaller; the bus overtakes it out of sight or passes before it */
-    var h = V.W / 2 / M.B5(), m = V.tall ? 1480 : 1080, z = m - h - 260, w = 2 * h + 420, x = z + E.mod(w * (U + .5), w); P.tugBoat(x, 716, .8, U * LOOP); E.tag("s5-tug", x, 676, 62, 40, "move", "tug");
+    var h = V.W / 2 / M.B5(), m = V.tall ? 1480 : 1080, z = m - h - 260, w = 2 * h + 420, x = z + E.mod(w * (U + .6125), w), y = lane5(), BUS = bus5(); P.tugBoat(x, y[1], .8, U * LOOP); E.tag("s5-tug", x, y[1] - 40, 62, 40, "move", "tug");
     /* its clock is the way it has gone since it set out (92.5 a second at k 1 is the speed its wake is made for), so the foam lies still on the water; it starts afresh far outside the picture */
-    var bus = busAt(), way = bus[0], bx = way + bus[1]; if (E.seen(bx - 260, 450)) { K.waterBus(bx, 738, BUS, way / (92.5 * BUS)); E.tag("s5-bus", bx, 683, 177, 55, "move", "water"); }
+    var bus = busAt(), way = bus[0], bx = way + bus[1]; if (E.seen(bx - 260, 450)) { K.waterBus(bx, y[0], BUS, way / (92.5 * BUS)); E.tag("s5-bus", bx, y[0] - 38 * BUS, 122 * BUS, 38 * BUS, "move", "water"); }
   }
   /* on short phones the band of sky between the buttons and the Tower is closed */
   function short() { return V.tall && V.W > 690 && V.W < 900; }
-  /* a small jet far off in the haze's own blue, once a loop, from 67 on, when the birds are long gone and the second airliner has left: climbing under the first cloud and over the third, through free sky all the way */
+  /* a small jet far off in the haze's own blue, once a loop, from 67 on, when the birds are long gone and the second airliner has left: climbing through free sky all the way (phones: under the two near clouds; short ones: over them) */
   function jet() {
-    if (V.W >= 900 && V.tall) return; var h = V.W / 2 / scale(), c = V.tall ? 1480 : 1080, s = E.mod(U * LOOP - 28, LOOP), x = c - h - 40 + 112 * s, y = V.tall ? -122 - .05 * (x - c) : 188 - .16 * x;
+    if (V.W >= 900 && V.tall) return; var h = V.W / 2 / scale(), c = V.tall ? 1480 : 1080, s = E.mod(U * LOOP - 28, LOOP), x = c - h - 40 + 112 * s, y = V.tall ? (short() ? -122 : 56) - .05 * (x - c) : 212 - .16 * x;
     if (x > c + h + 40 || !V.tall && y < -24) return; P.jetFar(x, y, .9, V.tall ? -.05 : -.16); E.tag("s5-jet", x - 24, y - 12, 48, 24, "move", "high");
   }
   /* five birds, a loose slanting line; each on its own beat (16 whole beats a loop). The first flies straight; the others drift a little along and across their way, each in whole turns of the loop, so the gaps breathe

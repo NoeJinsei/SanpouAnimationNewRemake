@@ -17,7 +17,7 @@
   if (!whole()) { host.classList.add("no-film"); return; }
   START = N.map(function (n) { return T[n]; });
   /* how long each scene's stretch of the progress bar takes; the finale runs on for ever, its bar is full after the site's own 18 s */
-  var LEN = [T.s2 - T.s1, T.s3 - T.s2, T.s4 - T.s3, T.s5 - T.s4, 18];
+  var LEN = [T.s2 - T.s1, T.s3 - T.s2, T.s4 - T.s3, T.s5 - T.s4, 7];
   /* THE WORDS leave at COPY. On wide pictures the two buttons go down with them, to a row under the road just above the caption (.low in hero.css), and stay there, playing or stopped, until 01 comes again: up in the
      picture they would lie on the names of the trucks in every other scene. Upright pictures and phones turned sideways keep them at the top.
      The words come back when the film is stopped, but never onto a name (away): the moments are worked out for the present width (moments), from the movements in K.M:
@@ -50,25 +50,42 @@
   var $ = function (i) { return document.getElementById(i); }, cv = document.createElement("canvas"), ghost = document.createElement("canvas");
   cv.className = "f2-canvas"; ghost.className = "f2-canvas f2-ghost"; cv.setAttribute("aria-hidden", "true"); ghost.setAttribute("aria-hidden", "true"); var st = $("sjxStage"); if (st) st.remove(); fit.appendChild(cv); fit.appendChild(ghost);
   var idxEl = $("sjxIndex"), btn = [].slice.call(idxEl.querySelectorAll("button")), fill = btn.map(function (b) { return b.querySelector(".hc-fill"); }), pause = $("sjxPause"), meta = $("hcMeta"), copy = host.querySelector(".hc-content"), cta = copy && copy.querySelector(".hc-cta"), foot = host.querySelector(".hc-bottom");
-  var calmly = matchMedia("(prefers-reduced-motion: reduce)"), still = calmly.matches, t = 0, playing = !still, full = still, ran = true, inView = true, raf = 0, last = 0, cur = -1, W = 0, H = 0, barW = 0, mt = 0, dead = false;
+  var calmly = matchMedia("(prefers-reduced-motion: reduce)"), still = calmly.matches, t = 0, playing = !still, full = still, ran = true, inView = true, raf = 0, last = 0, cur = -1, W = 0, H = 0, barW = 0, truckW = 60, post = [0, 0, 0, 0, 0, 0], at = -1, state = [], mt = 0, dead = false;
   var dpr = sharp(), top = dpr, Q = top, slow = 0, trial = null, fixed = false, cost = 0, calm = still ? 9 : 0, held = 0, warm = [];
-  var truck = document.createElement("span"); truck.className = "sjx-truck"; truck.setAttribute("aria-hidden", "true");
-  /* the film's own truck, small: its cab, white, stripe and tyres (K.C); the cab one step lighter, because it drives on the dark band */
-  truck.innerHTML = '<svg width="30" height="16" viewBox="0 0 30 16"><path d="M2 11h27v2H2z" fill="#23407a"/><rect x=".5" y=".5" width="19.5" height="11" rx="1" fill="#fffdf6" stroke="#23407a"/><path d="M1 7.4h18.5v2.4H1z" fill="#e8502f"/><path d="M21 1.9h5.2q.9 0 1.4.8l1.6 3.1q.3.6.3 1.3V12H21z" fill="#4468b4"/><path d="M23.6 3.3h2.5q.5 0 .8.5l1.5 3.2h-4.8z" fill="#d3e6f7"/><circle cx="6.5" cy="13" r="2.7" fill="#17233f"/><circle cx="24.6" cy="13" r="2.7" fill="#17233f"/><circle cx="6.5" cy="13" r="1.15" fill="#dfe5f2"/><circle cx="24.6" cy="13" r="1.15" fill="#dfe5f2"/></svg>';
-  idxEl.appendChild(truck);
+  /* THE LINE OF THE CONTROL STRIP (hero.css). rail = the road over the five names, run = its driven part, truck = the film's own truck seen from the side. The cab is K.truck's own outline, door glass and colours (kit-vehicles.js),
+     at .2055 of its size; the box with its stripe, the frame and the wheels stand on whole points, so that they are sharp at 60 x 30. Because it drives on navy, a fine light edge runs round what is navy itself. Both move by transform alone */
+  var rail = span("sjx-rail"), run = document.createElement("span"), truck = span("sjx-truck"); run.className = "sjx-run"; run.innerHTML = "<i></i>"; rail.appendChild(run);
+  function span(c) { var e = document.createElement("span"); e.className = c; e.setAttribute("aria-hidden", "true"); return e; }
+  /* its name in the film's own letters (glyphs.js) */
+  (function () {
+    var d = "", k = .0097, CAB = "M217 -21V-116.5Q217 -122.5 223 -122.5H256Q265.6 -122.5 269 -114.2L283.4 -74.5Q286.9 -64.6 287.4 -54L288 -36V-21Z", FIN = "M219 -119V-134.6Q219 -138 222.4 -137.6Q247 -134.6 263 -120Z", edge = '" fill="none" stroke="#9db3d8" stroke-width="9" stroke-linejoin="round"/>';
+    "三豊運輸".split("").forEach(function (c, i) { window.F2GLYPHS[c].p.forEach(function (q) { for (var j = 0; j < q.length; j += 2) d += (j ? "L" : "M") + (2 + i * 9.8 + q[j] * k).toFixed(2) + " " + (12.9 + q[j + 1] * k).toFixed(2); d += "Z"; }); });
+    function wheel(x) { return '<circle cx="' + x + '" cy="25.8" r="4.2" fill="#36435f"/><circle cx="' + x + '" cy="25.8" r="2.5" fill="#d2d8e7"/><circle cx="' + x + '" cy="25.8" r=".9" fill="#7f8fb2"/>'; }
+    truck.innerHTML = '<svg viewBox="0 0 60 30" focusable="false"><path d="M1 21h44v4H1z" fill="#48608f"/><path d="M16 22h8v2h-8z" fill="#8f9dbe"/><rect x="26" y="22" width="14" height="4" rx="1" fill="#c1c8dc"/><rect width="43" height="22" rx="1" fill="#3a5388"/><path d="M1 1h41v20H1z" fill="#fefcf5"/><path d="M41 1h1v20h-1z" fill="#c1c8dc"/>'
+      + '<path d="M1 15h40v3H1z" fill="#e8502f"/><path d="M41 15h1v3h-1z" fill="#c23f2c"/><path d="' + d + '" fill="#182c58" fill-rule="evenodd"/><g transform="translate(.6 30) scale(.2055)"><path d="' + FIN + edge + '<path d="' + CAB + edge + '<path d="' + FIN + '" fill="#1d3363"/><path d="M219 -138L226 -137.4Q249 -134 264 -120H252Q240 -129 219 -131Z" fill="#6c8dc6"/><path d="' + CAB
+      + '" fill="#1f3768"/><path d="M217 -52H287.4L288 -36V-21H217Z" fill="#16284f"/><path d="M228.4 -105.4Q228.4 -109.8 232.8 -109.8H256Q259.4 -109.8 260.6 -106.6L273 -74.6Q273.6 -73 272 -73H232Q228.4 -73 228.4 -77Z" fill="#8fc0e2"/><path d="M246 -109.8H257L245 -73H234Z" fill="#dcecf5"/><path d="M264 -117L270 -114L285 -70H279Z" fill="#dcecf5"/><path d="M274 -54h14v13h-14z" fill="#fff0c4"/><path d="M270 -37h20v16h-20z" fill="#d2d8e7"/></g>'
+      + '<path d="M44.6 25.8a4.9 4.9 0 0 1 9.8 0z" fill="#0b1427"/>' + wheel(10.5) + wheel(49.5) + '</svg>';
+  })();
+  idxEl.appendChild(rail); idxEl.appendChild(truck);
   /* V.bk = the size drawings are baked for. It stays at full sharpness when only the canvas gets fewer pixels (Q), so that nothing has to be baked again */
   /* top = pixels per point at full sharpness: 2 at the most, and never more than 6 million pixels in the picture (a 5K screen has 8.3: it ran at 7 to 15 frames a second until it had stepped down) */
   function sharp() { return Math.min(2, window.devicePixelRatio || 1); }
-  function size() { var r = fit.getBoundingClientRect(); W = r.width; H = r.height; barW = idxEl.clientWidth; dpr = sharp(); if (W && H) { var was = top; top = Math.min(dpr, Math.max(1, Math.sqrt(6e6 / (W * H)))); if (Q === was || Q > top) Q = top; Film2.size(cv, W, H, Q); E.V.bk = E.V.k * top / Q; stage = ""; lift(); } }
-  /* the buttons may rise to where the headline stands (hero.css): --lift is how far that is. .rise = they do so whenever the words are gone: upright tablets, and upright phones so low that their picture is wider than 660 units (360 x 640, 375 x 667, 390 x 664; not 390 x 844: 619).
-     There the buttons lay on Mt Fuji's snow, on the top of the Tower and, for the whole of the map, on 新潟市方面 or right above it. And phones turned sideways: there they lay on 三豊運輸 on truck 3 for the whole hold of 02. On these they go
+  /* where the five stretches begin and the line ends; and, for phones, where the name under them begins */
+  function posts() { barW = idxEl.clientWidth; truckW = truck.offsetWidth; post = btn.map(function (b) { return b.parentNode.offsetLeft; }).concat(barW); at = -1; if (cur >= 0) under(); }
+  /* and not so far to the right that the name runs out of its row: 9 px before it (hero.css), 9 after it */
+  function under() { if (innerWidth >= 768) return; var g = document.createRange(); g.selectNodeContents($("hcScene")); host.style.setProperty("--at", Math.max(0, Math.min(post[cur], Math.floor(foot.clientWidth - 2 * parseFloat(getComputedStyle(foot).paddingLeft) - g.getBoundingClientRect().width - 18))) + "px"); }
+  function size() { var r = fit.getBoundingClientRect(); W = r.width; H = r.height; posts(); dpr = sharp(); if (W && H) { var was = top; top = Math.min(dpr, Math.max(1, Math.sqrt(6e6 / (W * H)))); if (Q === was || Q > top) Q = top; Film2.size(cv, W, H, Q); E.V.bk = E.V.k * top / Q; stage = ""; lift(); } }
+  /* the buttons may rise to where the headline stands (hero.css): --lift is how far that is. .rise = they do so whenever the words are gone: upright tablets and phones (left where they were, the buttons floated in the middle of the sky under an empty place, and on low phones they lay on Mt Fuji's snow
+     and on 新潟市方面). And phones turned sideways: there they lay on 三豊運輸 on truck 3 for the whole hold of 02. On these they go
      to 6 px from the top: at the headline's own height (20 to 68 px) they hid the summit of Mt Fuji in scene 03 */
   var sideways = matchMedia("(max-width: 1099.98px) and (max-height: 500px) and (orientation: landscape)");
   function lift() {
     if (!cta || !H) return; var side = !E.V.tall && sideways.matches, row = side && innerWidth >= 768, last = cta.lastElementChild, k = 1080 / H, x0 = fit.getBoundingClientRect().left, g = document.createRange(), r = function (s) { var m = 0; [].forEach.call(copy.querySelectorAll(s), function (e) { g.selectNodeContents(e); m = Math.max(m, (g.getBoundingClientRect().right - x0) * k); }); return m; };
-    host.classList.toggle("rise", side && !row || E.V.tall && E.V.W > 660); host.style.setProperty("--lift", cta.offsetTop + (side ? copy.offsetTop - 6 : 0) + "px");
-    /* --drop = how far the buttons go down: to 14 px above the caption */
-    host.style.setProperty("--drop", Math.max(0, foot.offsetTop + (row ? (foot.offsetHeight + cta.offsetHeight) / 2 : meta.parentNode.offsetTop - 14) - copy.offsetTop - cta.offsetTop - cta.offsetHeight) + "px");
+    host.classList.toggle("rise", side && !row || E.V.tall); host.style.setProperty("--lift", cta.offsetTop + (side ? copy.offsetTop - 6 : 0) + "px");
+    /* --drop = how far the buttons go down: into the control strip, over the caption (--cta-in under its upper edge) or, where there is none, to the middle of its height; on phones turned sideways under 768 to 7 px above it */
+    var h = cta.offsetHeight, m = getComputedStyle(cta).transform, now = m && m !== "none" ? new DOMMatrix(m).f : 0, y = row || !side && innerWidth < 1100 ? (foot.offsetHeight - h) / 2 : !side && innerWidth >= 1100 ? parseFloat(getComputedStyle(host).getPropertyValue("--cta-in")) : -7 - h;
+    /* to a whole point on the page, whatever fraction the block stands on: else both edges of the buttons are blurred */
+    host.style.setProperty("--drop", (Math.round(foot.getBoundingClientRect().top + scrollY + y) - (cta.getBoundingClientRect().top - now + scrollY)).toFixed(2) + "px");
     /* row = a phone turned sideways, 768 and wider: into the row of the caption, to end 22 px before the bar */
     host.style.setProperty("--shift", (row ? foot.offsetLeft + idxEl.offsetLeft - 22 - (copy.offsetLeft + (last.offsetParent === copy ? 0 : cta.offsetLeft) + last.offsetLeft + last.offsetWidth) : 0) + "px"); wordsR = r(".hc-line"); copyR = r(".hc-sub"); moments();
   }
@@ -80,7 +97,7 @@
   /* a browser that cannot draw the film shows the site's own pale sky with the words and the two links, never a black or half drawn picture (.no-film in hero.css): the canvases go, and the caption and the scene buttons, which would do nothing */
   function paint(x) {
     if (dead) return false; try { Film2.draw(x); return true; } catch (e) { console.error("the film cannot be drawn", e); }
-    dead = true; queue = []; warm = []; clearTimeout(mt); cv.remove(); ghost.remove(); host.classList.remove("copy-out", "no-copy", "between", "low", "on-map", "on-sign", "on-bay", "is-static"); host.classList.add("no-film"); return false;
+    dead = true; queue = []; warm = []; clearTimeout(mt); cv.remove(); ghost.remove(); host.classList.remove("copy-out", "no-copy", "low", "on-map", "on-sign", "on-bay", "is-static"); host.classList.add("no-film"); return false;
   }
 
   /* ---------- the kept drawings ---------- */
@@ -112,14 +129,24 @@
     }, { timeout: 200 });
   }
 
-  /* full = a chosen still is shown (a button while the film is stopped, reduced motion): its stretch of the bar is filled. The pause button leaves the bar and its truck where they are */
+  /* The truck stands where the film is, playing, stopped or in a chosen still, so it never jumps when play is pressed. The middle of the truck runs with the time, so it is always over the stretch of the present scene. In the last one it brakes from the first moment and comes to rest with its bumper at the end of the line, 7 s after the
+     scene began: from there on nothing here changes any more, however long the finale goes round. The driven part ends under its front bumper. Standing still, it stands on whole points */
   function bar() {
-    if (dead) return; var i = sceneAt(t), f = full ? 1 : Math.min(1, (t - START[i]) / LEN[i]); fill.forEach(function (e, k) { var w = k < i ? 100 : k === i ? f * 100 : 0; w = w.toFixed(2) + "%"; if (e.style.width !== w) e.style.width = w; });
-    var li = (barW - 32) / 5, x = Math.max(0, Math.min(barW - 30, i * (li + 8) + li * f)); truck.style.transform = "translateX(" + x.toFixed(1) + "px)"; host.classList.toggle("copy-out", left()); host.classList.toggle("no-copy", away()); host.classList.toggle("low", low()); host.classList.toggle("between", t > 25.4 && t < 26.9); if (i !== cur) mark(i);
+    if (dead) return; var i = sceneAt(t), f = Math.min(1, (t - START[i]) / LEN[i]);
+    var a = i ? post[i] - truckW / 2 : 0, z = i < 4 ? post[i + 1] - truckW / 2 : barW - truckW, x = a + (z - a) * (i < 4 ? f : f * (2 - f)); x = running() && f < 1 ? Math.round(x * 20) / 20 : Math.round(x);
+    if (x !== at) { at = x; truck.style.transform = "translateX(" + x + "px)"; run.style.transform = "translateX(" + (i === 4 && f === 1 ? 0 : (x + truckW * .97 - barW).toFixed(2)) + "px)"; }
+    fill.forEach(function (e, k) { var w = k < i ? 100 : k === i ? Math.round(f * 50) * 2 : 0; if (state[k] !== w) { state[k] = w; e.style.width = w + "%"; } });
+    host.classList.toggle("copy-out", left()); host.classList.toggle("no-copy", away()); host.classList.toggle("low", low()); if (i !== cur) mark(i);
+  }
+  /* after a click the truck drives to its new place instead of being there: the drawing inside it (and inside the driven part) is set back by the way it has jumped and closes up, on the compositor, whether the film
+     runs, waits for its drawings or stands still. Not with reduced motion */
+  function glide(from) {
+    var d = from - at, o = { duration: 520, easing: "cubic-bezier(.2, .7, .15, 1)" }; if (still || !truck.animate || Math.abs(d) < 2) return;
+    [truck.firstChild, run.firstChild].forEach(function (e) { var m = getComputedStyle(e).transform, k = m && m !== "none" ? new DOMMatrix(m).e : 0; e.getAnimations && e.getAnimations().forEach(function (a) { a.cancel(); }); e.animate([{ transform: "translateX(" + (d + k) + "px)" }, { transform: "translateX(0)" }], o); });
   }
   function mark(i) {
     var first = cur < 0; cur = i; btn.forEach(function (b, k) { b.setAttribute("aria-current", k === i ? "true" : "false"); }); host.classList.toggle("on-map", i === 3); host.classList.toggle("on-sign", i === 1 || i === 2); host.classList.toggle("on-bay", i === 4);
-    var put = function () { $("hcNo").textContent = META[cur][0]; $("hcScene").textContent = META[cur][1]; $("hcLead").textContent = META[cur][2]; meta.classList.remove("is-swapping"); }; clearTimeout(mt); if (first || still) put(); else { meta.classList.add("is-swapping"); mt = setTimeout(put, 300); }
+    var put = function () { $("hcNo").textContent = META[cur][0]; $("hcScene").textContent = META[cur][1]; $("hcLead").textContent = META[cur][2]; under(); meta.classList.remove("is-swapping"); }; clearTimeout(mt); if (first || still) put(); else { meta.classList.add("is-swapping"); mt = setTimeout(put, 300); }
   }
   function running() { return playing && inView && !document.hidden && !hold && !dead; }
   function loop(n) {
@@ -156,8 +183,10 @@
   function setPlay(on) { playing = on; full = false; host.classList.toggle("is-static", !on); pause.setAttribute("aria-label", on ? "一時停止" : "再生"); pause.querySelector("path").setAttribute("d", on ? ICON.pause : ICON.play); if (on) kick(); else bar(); }
 
   /* a click: the buttons, the bar and the caption answer at once; the old picture stands until the new scene's drawings are made, then fades off the new one */
+  /* 05 while the finale is there already: it stays. It has no end, and only another scene or the pause button leaves it */
   function go(i) {
-    settle(); full = !playing; t = playing ? land(i) : rest(i); bar(); E.drop(wanted(t)); queue = jobs([N[i]]);
+    if (i === 4 && t >= T.loopAt && !hold && !still) return;
+    settle(); var was = at; full = !playing; t = playing ? land(i) : rest(i); bar(); glide(was); E.drop(wanted(t)); queue = jobs([N[i]]);
     if (!queue.length) { show(); return; }
     var me = hold = Math.random();
     setTimeout(function work() { if (hold !== me) return; var a = performance.now(); while (queue.length && performance.now() - a < 12) bake(queue.shift()); if (queue.length) setTimeout(work, 0); else show(); }, 0);
@@ -174,6 +203,8 @@
   /* a chosen still is chosen for the width: turned sideways, a phone gets the other one */
   function refit() { if (trial) Q = trial.q; trial = null; fixed = false; slow = 0; size(); hold = 0; if (full) t = rest(sceneAt(t)); draw(); kick(); }
   new ResizeObserver(refit).observe(fit);
+  /* the strip has its own widths: they may change without the picture, or after it */
+  new ResizeObserver(function () { posts(); bar(); }).observe(idxEl);
   /* the page zoomed, or the window dragged to a sharper screen: the box may keep its size, the picture needs other pixels */
   (function watch() { var q = matchMedia("(resolution: " + (window.devicePixelRatio || 1) + "dppx)"); if (q.addEventListener) q.addEventListener("change", function () { refit(); watch(); }, { once: true }); })();
   /* "reduce motion" switched while the page is open: the still of the present scene, with the words; switched off again, the film goes on if it was running before */
@@ -214,6 +245,7 @@
   function hill() { if (!W || !H) return; var s = E.scene; E.setCtx(bench); E.base(); E.scene = "s2"; try { window.F2S.tunnel(16.5); window.F2S.tunnelFront(16.5); } catch (x) { console.error("bake the hill", x); } E.scene = s; }
   if (!still) primePage();
   warm = [function () { if (W && H) prime(); }, outlines, function () { if (W && H) paint(6.8); }, function () { if (W && H) paint(8.2); }, hill];
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { posts(); bar(); lift(); });
   size(); if (still) { pause.style.display = "none"; t = rest(4); host.classList.add("is-static"); } draw(); kick();
   /* for the tools. seek = the picture at v as it looks while the film plays; baking = jobs left, scenes kept, bitmaps */
   window.F2Player = {

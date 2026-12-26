@@ -218,7 +218,7 @@
     /* the ground floor in blue-grey tile: broad courses */
     [-112, -76, -40].forEach(function (y, i) { R(X0, y, X1 - X0, 18, mix(H.tileL, H.tile, .45)); });
     /* no shade down its right side: the light shows under the edges only */
-    R(X0 - 4, OFF - 6, X1 - X0 + 8, 13, C.navy); R(X0 - 4, OFF - 6, X1 - X0 + 8, 3.4, T.navyL); R(X0, OFF + 7, X1 - X0, 6, H.shade);
+    R(X0 - 4, OFF - 6, X1 - X0 + 8, 13, C.navy); R(X0 - 4, OFF - 6, X1 - X0 + 8, 3.4, T.navyL); R(X0, OFF + 7, X1 - X0, 7, C.ver); R(X0, OFF + 14, X1 - X0, 4, H.shade);      /* the vermilion line and the soft shade under it, as on the hall */
     /* upstairs: one long window, two rooms lit */
     R(1216, -258, 170, 66, C.navy, 2); band(1220, -254, 162, 56, [3, 4, 2, 5], 5, 9999); R(1212, -193, 178, 6, C.white); R(1212, -187, 178, 4, H.shade);
     /* the ledge between the storeys, on one line with the hall's canopy */

@@ -51,9 +51,12 @@
       [-2700, 30, 720, 2], [-2140, 0, 720, 3, .9], [-960, 40, 700, 2, 1.1], [-1560, -10, 760, 1, .95], [-460, 0, 700, 1, .95], [140, 50, 700, 2, 1.1], [660, -10, 700, 0, .9], [1210, 40, 800, 2], [1830, 0, 720, 3, .85]] }
   ];
   BANK.forEach(function (b) { b.clouds.sort(function (a, c) { return a[1] - c[1] || a[0] - c[0]; }); });
-  /* the under side of the lowest row, and the whole clouds that hang in front of it: [x, base, width, outline, height] */
+  /* the under side of the lowest row */
   var UNDER = [[-2760, 1286], [-2330, 1322], [-1900, 1290], [-1480, 1330], [-1010, 1294], [-560, 1324], [-120, 1288], [330, 1326], [800, 1296], [1260, 1332], [1720, 1292], [2160, 1326], [2760, 1290]];
-  var FRONT = [[-2380, 1348, 640, 1, .9], [-1500, 1372, 760, 3, .85], [-560, 1340, 520, 2, 1.1], [90, 1386, 680, 0, .8], [980, 1344, 560, 2, 1.1], [1640, 1376, 700, 1, .9]], FRONTFALL = 1.4;
+  /* the whole clouds that hang in front of the under side: [x, base, width, outline, height]. Their domes stand before the open sky under the lowest row and never before its clouds: both are white and would run into one lump.
+     One stands over Mt Fuji's place (its summit is at -625 on wide pictures, at -20 on upright ones), so that a cloud, and not a bare edge of sky, covers the summit */
+  var FRONTW = [[-2560, 1440, 700, 1, .5], [-1790, 1404, 600, 2, 1.1], [-1020, 1428, 800, 1, .5], [70, 1400, 560, 2, 1.1], [780, 1400, 720, 3, .5], [1700, 1402, 560, 2, 1.1]], FRONTT = [[-390, 1410, 700, 3, .5], [390, 1446, 460, 2, 1.1]], FRONTFALL = 1.4;
+  function FRONT() { return V.tall ? FRONTT : FRONTW; }
   function mass(l) { var p = new Path2D(); l.forEach(function (q) { p.moveTo(q[0] + q[2], q[1]); p.ellipse(q[0], q[1], q[2], q[3], 0, 0, 6.2832); }); return p; }
   /* one cloud, standing on y, on a base of its own that sags a little, like K.cloud's */
   function heap(x, y, w, i, s, col, shade) {
@@ -75,8 +78,8 @@
     b.clouds.forEach(function (c) { if (c[0] < x1 && c[0] + c[2] > x0) heap(c[0], b.base + c[1], c[2], c[3], c[4] || 1, b.col, b.shade); }); g.restore();
   }
   /* a whole cloud is in the picture by a third at the least, or not at all */
-  function fronts() { var p = bankPlace(), l = p.mid - V.W / 2, r = p.mid + V.W / 2; return FRONT.filter(function (c) { return Math.min(r, c[0] + c[2]) - Math.max(l, c[0]) > c[2] / 3; }); }
-  function frontArt(c) { return E.art("bankf" + c[0], [c[0] - 4, c[1] - c[2] * .64, c[2] + 8, c[2] * .64 + 16], 1, function () { heap(c[0], c[1], c[2], c[3], c[4] || 1, C.white, BANK[3].shade); }); }
+  function fronts() { var p = bankPlace(), l = p.mid - V.W / 2, r = p.mid + V.W / 2; return FRONT().filter(function (c) { return Math.min(r, c[0] + c[2]) - Math.max(l, c[0]) > c[2] / 3; }); }
+  function frontArt(c) { return E.art("bankf" + (V.tall ? "t" : "") + c[0], [c[0] - 4, c[1] - c[2] * .64, c[2] + 8, c[2] * .64 + 16], 1, function () { heap(c[0], c[1], c[2], c[3], c[4] || 1, C.white, BANK[3].shade); }); }
   /* the rows are kept as pieces side by side, as wide as today's picture needs. A piece also holds 3 units of its neighbour, so no seam shows. The two rows inside are never seen but at full speed: they are kept a little smaller */
   var PART = 1360;
   function partKey(i, j, w) { return "bank" + i + "-" + j + "-" + Math.round(w); }
@@ -133,5 +136,5 @@
 
   /* drawn ahead: the bank, row by row. A job is one drawing, so none holds the picture up. to: after that moment it is not made again */
   BANK.forEach(function (r, i) { [0, 1, 2, 3].forEach(function (j) { JOBS.push({ scene: "s4", to: UP1, fn: function () { var p = bankPlace(); if (j < p.n) bankPart(i, j, p.x0 + j * p.w, p.w); } }); }); });
-  FRONT.forEach(function (c) { JOBS.push({ scene: "s4", to: UP1, fn: function () { if (fronts().indexOf(c) >= 0) frontArt(c); } }); });
+  [0, 1, 2, 3, 4, 5].forEach(function (i) { JOBS.push({ scene: "s4", to: UP1, fn: function () { var c = fronts()[i]; if (c) frontArt(c); } }); });
 })(window);

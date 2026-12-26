@@ -39,7 +39,8 @@
   function drawMountains(a, b) {
     var L = mix(HAZE, "#5f7fbb", .62), S = mix(HAZE, "#4666a8", .74);
     range([[-1500, 590], [-1330, 542], [-1190, 576], [-1060, 520], [-890, 580], [-770, 550], [-640, 590], [-520, 546], [-430, 576], [-330, 530], [-190, 600]], 660, L, S);
-    range([[1230, 610], [1370, 542], [1470, 576], [1652, 502], [1752, 564], [1836, 526], [1930, 580], [2020, 530], [2110, 568], [2250, 492], [2390, 570], [2490, 530], [2620, 580], [2760, 520], [2900, 572], [3030, 538], [3180, 590], [3330, 530], [3460, 576], [3620, 506], [3770, 572], [3890, 534], [4020, 588]], 660, L, S);
+    range([[1390, 606], [1652, 502], [1752, 564], [1836, 526], [1930, 580], [2020, 530], [2110, 568], [2250, 492], [2390, 570], [2490, 530], [2620, 580], [2760, 520], [2900, 572], [3030, 538], [3180, 590], [3330, 530], [3460, 576], [3620, 506], [3770, 572], [3890, 534], [4020, 588]], 660, L, S);
+    /* its first slope rises in one calm face from the end of Mt Fuji's foot, which stays a clean line down to the wood */
     ground(apron, a, b, 760, mix(HAZE, G.a, .16));
     /* wooded foothills in one soft blue green: Fuji's foot goes in behind them */
     var g = mix("#3a8078", HAZE, .46), h = mix("#3a8078", HAZE, .24); K.ridge(-900, 330, 640, 44, g, 23, "day", true); K.ridge(180, 1010, 640, 38, g, 12, "day", true); K.ridge(860, 1900, 642, 58, g, 31, "day", true); K.ridge(1780, 3400, 640, 52, g, 9, "day", true); wide([[-1700, -740, 640, 46, g, 15], [3240, 4300, 640, 48, g, 21]]);
@@ -132,14 +133,14 @@
   var FRONTROW = [[118, 148, "flats", "pale", "tank", 2], [96, 192, "offices", "slate", "stair", 5, -12], [130, 124, "ribbon", "pale", "chill", 7, 18], [104, 218, "flats", "slate", "drum", 3, -10], [92, 166, "offices", "pale", "plant", 8, 22], [124, 242, "flats", "pale", "stair", 6, -14], [110, 142, "ribbon", "slate", "none", 1, 20], [98, 200, "glass", "glass", "frame", 4, -10], [126, 172, "flats", "pale", "tank", 9, 16], [102, 226, "offices", "slate", "chill", 10, -12]];
   function drawMid(a, b) {
     if (on(1470, 300)) K.ridge(1470, 1980, 712, 52, mix("#33796d", HAZE, .06), 14, "day", true);
+    [1560, 1770].forEach(function (x) { pylon(x, 700, 196); });
     rowOf(BACKROW, 1905, 712, { air: TOWNB, t: .52, foot: false, base: false }, 24);
     if (on(CRANE.x - 40, 80)) crane();
     rowOf(FRONTROW, 1838, 712, { air: TOWNF, t: .32, foot: false, base: false }, 25);
     for (var x = 1800, i = 0; x < 4560; x += 58 + (i * 23) % 47, i++) if (on(x - 30, 60)) K.tree(x, 714, 17 + (i * 5) % 9, i % 9);
-    [1560, 1770].forEach(function (x) { pylon(x, 700, 196); });
     ground(function () { return 700; }, Math.max(a, 1520), b, 760, mix(G.a, HAZE, .16));
   }
-  /* a steel pylon of the river line; its wires go from one to the next and in behind the first houses */
+  /* a steel pylon of the river line, drawn before the town; its wires go from one to the next and in behind the first houses */
   function pylon(x, y, h) {
     if (!on(x - 60, 340)) return; var c = "#5b77ad", i; function at(v) { return 5 + 17 * v * v; } function P(s, v) { return [x + s * at(v), y - h + h * v]; }
     E.line([P(-1, 0), P(-1, 1)], c, 4); E.line([P(1, 0), P(1, 1)], mix(c, C.navy, .3), 4); for (i = 0; i < 6; i++) { var u = .16 + i * .14, w = u + .14; E.line([P(i % 2 ? -1 : 1, u), P(i % 2 ? 1 : -1, w)], c, 3); }
@@ -337,7 +338,7 @@
      slower than the trucks, kind: a car 0 to 8, 9 the coach, 10 the timber lorry]. The coach keeps more than a truck's length before the first truck until the road has left the picture.
      Three more (near4) are overtaken and then ride along with us, each whole in the gap between two trucks: a gap holds one only while it is wide enough, so they take turns, and one that has to
      leave goes behind the truck next to it and stays there: the green car behind trucks 1 and 2 (22 to 24.3), the silver one behind truck 3 (21.8 to 23), the timber lorry behind truck 2 (from 24.2) */
-  var SLOWY = 832, AHEAD = [[1010, 45, 9], [1420, 50, 1], [1808, 44, 0], [2200, 50, 2]], WIDE = { 9: 211, 10: 150 }, TLEN = 296, SWAY = null;
+  var SLOWY = 832, AHEAD = [[1010, 45, 9], [1450, 50, 1], [1808, 44, 0], [2200, 50, 2]], WIDE = { 9: 291, 10: 185 }, TLEN = 296, SWAY = null;
   /* where truck i really is: K.M.truckX and the little it gains and loses by itself (trucks.js tells only its speed: S.speed over steps of .04 s adds up to the way exactly) */
   function truckAt(i, t) {
     if (!SWAY) SWAY = [0, 1, 2, 3].map(function (n) { var l = [0], j, u; if (!root.F2S.speed) return l; for (j = 0; j < 275; j++) { u = 17.02 + j * .04; l.push(l[j] + .04 * root.F2S.speed(n, u) - M.truckX(n, u + .02) + M.truckX(n, u - .02)); } return l; });
@@ -349,24 +350,16 @@
   function silverAt(T) { var u = E.clamp(T - 16.9, 0, 1.97); return T > 18.87 ? 800 - 236 * (T - 18) : 822 - 45 * (T - 18) - 48.5 * u * u; }
   function near4(T) {
     var x3 = truckAt(3, T), sm = E.smooth, m = function (a, b, u) { return a + (b - a) * u; }, logs, silver, green;
-    logs = m(m(x3 + 462 - 215 * (T - 18), truckAt(2, T) + 75, sm(T, 21.4, 22.5)), between(1, T, 150), V.W < 700 ? 0 : sm(T, 23.1, 24.5));      /* a phone would see it cut off by the edge: there it stays behind the truck */
+    logs = m(m(x3 + 462 - 215 * (T - 18), truckAt(2, T) + 52, sm(T, 21.4, 22.5)), between(1, T, 185), V.W < 700 ? 0 : sm(T, 23.1, 24.5));      /* a phone would see it cut off by the edge: there it stays behind the truck */
     silver = m(m(m(M.truckX(3, 18) + M.SPEED * (T - 18), x3, sm(T, 17.4, 18.8)) + silverAt(T), between(2, T, 118), sm(T, 21.5, 22.4)), x3 + 74, sm(T, 22.7, 24.5));
     green = m(m(truckAt(1, T) + 88, between(0, T, 118), sm(T, 21, 22.2)), truckAt(0, T) + 88, sm(T, 24.1, 25.6));      /* it comes out of the hill beside truck 1, unseen */
     return [[logs, 10], [silver, 5], [green, 6]];
   }
-  function coachArt() { return E.art("s3-coach", [-4, -74, 220, 78], M.B() * 1.15, function () {
-    var b = "#e9eef6", s = "#b4c0d8", g = "#3f76ad", i; R(6, -11, 196, 7, C.navy); E.fill("M0 -9V-62Q0 -70 8 -70H188Q202 -69 206 -52L211 -28V-9Z", b); R(0, -27, 211, 8, C.steel); R(0, -18, 211, 3.4, C.steelL); R(0, -14, 211, 5, s);
-    for (i = 0; i < 5; i++) R(8 + i * 31, -62, 27.5, 26, i ? g : mix(g, C.navy, .3), 2); E.fill("M166 -62H188Q197 -61 200 -50L204 -34H166Z", mix(g, C.navy, .22)); E.fill("M180 -62H188Q197 -61 200 -50L204 -34H196Z", "#8fc0e2"); R(0, -36, 4, 8, C.ver, 1); R(205, -24, 6, 6, C.warm, 2); R(30, -74, 70, 5, s, 2);
-    [44.8, 169.4].forEach(function (x) { E.circ(x, -11.4, 14.2, C.navy); E.circ(x, -11.4, 12, C.tyre); });
-  }); }
-  /* a small lorry that brings logs down from the hill: the slowest thing on the road */
-  function logArt() { return E.art("s3-logs", [-4, -66, 160, 70], M.B() * 1.15, function () {
-    var i, j, w = ["#c99a68", "#b98656", "#d6ab79"], b = "#dfe5ef";
-    R(2, -18, 112, 7, C.steel); R(2, -12, 146, 5, C.navy); [[0, 0], [1, 1], [2, 2], [3, 0]].forEach(function (q) { var y = -26 - q[0] * 8.6, l = [2, 6, 4, 10][q[0]], r = [106, 103, 107, 98][q[0]]; R(l, y, r - l, 8.6, w[q[1]], [3, 2, 2, 3]); R(l, y + 6, r - l, 2.6, mix(w[q[1]], C.trunk, .3), 1); E.circ(l + 2, y + 4.3, 4.2, "#efd3a6"); });
-    [20, 84].forEach(function (x) { R(x, -56, 4, 40, C.steel, 1); }); R(108, -52, 4, 38, C.steel, 1);
-    E.fill("M114 -8V-50Q114 -55 119 -55H134Q140 -55 142 -49L148 -30V-8Z", b); E.fill("M127 -50H134Q138 -50 139.5 -45L143.5 -31H127Z", C.glassS); R(117, -50, 7, 19, mix(C.glassS, C.navy, .3), 1); R(114, -16, 34, 5, mix(b, C.navy, .3)); R(144, -24, 5, 6, C.warm, 2); R(0, -19, 4, 7, C.ver, 1);
-    [27, 129].forEach(function (x) { E.circ(x, -11.4, 14, C.navy); E.circ(x, -11.4, 12, C.tyre); });
-  }); }
+  /* the coach and the timber lorry are the kit's (K.coach, K.logs), in this road's own scale: [size, box, axles, radius of the tyre] */
+  var COACH = { k: .96, d: K.coach, p: { body: "#e9eef6", shade: "#b0bcd6", light: "#ffffff", glass: "#3f76ad", belt: C.steel, beltL: C.steelL } }, LOGS = { k: .9, d: K.logs, p: { body: "#e4e9f2", shade: "#a9b6d2", light: "#ffffff", glass: "#3f76ad", wood: ["#c99a68", "#b98656", "#d6ab79"] } };
+  function bigArt(id, q) { var b = q.d.BOX, k = q.k; return E.art("s3-" + id, [b[0] * k, b[1] * k, b[2] * k, b[3] * k], M.B() * 1.15, function () { E.at(0, 0, k, 0, function () { q.d(q.p); q.d.W.forEach(function (x) { E.circ(x, -q.d.R, q.d.R, C.tyre); E.circ(x, -q.d.R, q.d.R * .8, C.hubS); }); }); }); }
+  function coachArt() { return bigArt("coach", COACH); }
+  function logArt() { return bigArt("logs", LOGS); }
   /* a car over there as one drawing; the turning part of all those wheels lies in one drawing over the still ones: w = [x, y, radius, angle]. Axles, from the tail: a car's 25.9 and 102.7 */
   function spin(w) {
     if (!w.length) return; var c = E.ctx; c.fillStyle = C.hub; c.beginPath(); w.forEach(function (q) { c.moveTo(q[0] + q[2] * .72, q[1]); c.arc(q[0], q[1], q[2] * .72, 0, 6.2832); }); c.fill();
@@ -377,8 +370,8 @@
   function slower(T, l) {
     if (l.b < 758) return; var W = [], x0 = M.truckX(3, 18) + M.SPEED * (T - 18); near4(T).concat(AHEAD.map(function (q) { return [x0 + q[0] - q[1] * (T - 18), q[2]]; })).forEach(function (q, i) {
       var k = q[1], w = WIDE[k] || 118, x = q[0], a = Math.max(x, 4530); if (i === 2 && x < 4530) E.tag("slow2", x, SLOWY - 48, 118, 48, "move", "lane2"); if (x + w < 4500 || !E.seen(x - 6, w + 14)) return;      /* before 4530 it is in the hill */
-      R(x + 5, SLOWY - 2, w - 6, 5, C.roadEdge, 2.5); E.put(slowArt(k), x, SLOWY); (k === 9 ? [44.8, 169.4] : k === 10 ? [27, 129] : [25.9, 102.7]).forEach(function (u) { W.push([x + u, SLOWY - 11.4, 11.2, x / 11.5]); });
-      if (x + w > a && (i !== 2 || x >= 4530)) E.tag("slow" + i, a, SLOWY - (k > 8 ? 70 : 48), x + w - a, k > 8 ? 70 : 48, "move", "lane2");
+      R(x + 5, SLOWY - 2, w - 6, 5, C.roadEdge, 2.5); E.put(slowArt(k), x, SLOWY); var o = k === 9 ? COACH : k === 10 ? LOGS : null; if (o) o.d.W.forEach(function (u) { W.push([x + u * o.k, SLOWY - o.d.R * o.k, o.d.R * o.k * .94, x / (o.d.R * o.k)]); }); else [25.9, 102.7].forEach(function (u) { W.push([x + u, SLOWY - 11.4, 11.2, x / 11.5]); });
+      if (x + w > a && (i !== 2 || x >= 4530)) E.tag("slow" + i, a, SLOWY - (k === 9 ? 118 : k === 10 ? 80 : 48), x + w - a, k === 9 ? 118 : k === 10 ? 80 : 48, "move", "lane2");
     }); spin(W);
   }
 
@@ -461,12 +454,12 @@
   /* Mt Fuji, the noblest thing in the film: 1760 wide and 508 high (a phone sees it a little lower, clear of the page's buttons). Two thin sheets of cloud lie before its shoulder */
   function fujiK() { return V.tall ? .86 : 1; }
   function fujiArt() { return E.art("s3-fuji", [-884, -512, 1768, 514], M.B() * fujiK(), function (c) { K.fuji(0, 0, 1760, 508);
-    /* the air before it, thicker toward its foot */ c.globalCompositeOperation = "source-atop"; c.fillStyle = E.vgrad(-420, 0, [[0, E.rgba("#a5d2f2", .06)], [1, E.rgba("#a5d2f2", .38)]]); c.fillRect(-884, -512, 1768, 514); c.globalCompositeOperation = "source-over"; }); }
+    /* the river's mist: only over its lowest fifth. Above, the rock keeps the tones it has in scenes 01 and 02 */ c.globalCompositeOperation = "source-atop"; c.fillStyle = E.vgrad(-508, 0, [[0, E.rgba("#a5d2f2", 0)], [.62, E.rgba("#a5d2f2", 0)], [.8, E.rgba("#a5d2f2", .09)], [1, E.rgba("#a5d2f2", .44)]]); c.fillRect(-884, -512, 1768, 514); c.globalCompositeOperation = "source-over"; }); }
   function signArt() { var q = signAt(); return E.art("s3-sign" + q[3], [-112, -2, 560, q[3] + 26], M.B() * q[2], drawSign); }
-  /* [x at T = 20, base, width, outline, how far into the sky's own blue]: they lie behind Mt Fuji: they pass a little slower than it (f .035 to its .05) and sink a little less in the rise (.65 to its .75),
-     so none is ever carried along by the picture and none sets behind its slopes */
-  var SKYF = { id: "sky", f: .035, fy: .65 };
-  var CLOUDS = [[-583, 108, 300, 0, 0], [-120, 214, 290, 2, 0], [1092, 116, 150, 3, .07], [1387, 250, 440, 1, 0], [2267, 150, 300, 3, 0], [-1200, 196, 290, 2, 0], [2960, 226, 440, 1, 0]], CLOUDT = [[1121, -130, 140, 3, .07], [1223, 268, 296, 1, 0], [257, 150, 240, 2, 0], [1790, 130, 240, 0, 0]],
+  /* [x at T = 20, base, width, outline, how far into the sky's own blue]: they lie behind Mt Fuji and pass a little slower than it (f .035 to its .05). In the rise they go down
+     faster than anything on the ground (1.07; the sky's own colours take 1.3), so they have left at the bottom before the cloud bank (seams.js, 1.36 and more) could slide over one of them */
+  var SKYF = { id: "sky", f: .035, fy: 1.07 };
+  var CLOUDS = [[-583, 108, 300, 0, 0], [-120, 214, 290, 2, 0], [1092, 116, 150, 3, .07], [1387, 250, 440, 1, 0], [2267, 190, 300, 3, 0], [-1200, 196, 290, 2, 0], [2960, 226, 440, 1, 0]], CLOUDT = [[1121, -130, 140, 3, .07], [1223, 268, 296, 1, 0], [257, 150, 240, 2, 0], [1790, 130, 240, 0, 0]],
     CLOUDB = [[1121, 122, 140, 3, .07], [1223, 62, 296, 1, 0], [357, 150, 240, 2, 0], [1667, 130, 240, 0, 0]];
   /* CLOUDT, phones: the small one stands above the page's two buttons, the large one below them, the outer two never show a crumb beside them while the picture is still. CLOUDB, upright tablets: the large one stands well above the road sign's board */
   function clouds() { return !V.tall ? CLOUDS : V.W < 850 ? CLOUDT : CLOUDB; }

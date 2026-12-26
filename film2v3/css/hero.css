@@ -13,13 +13,8 @@ body { margin: 0; }
    words left at 5 s; the site's own mask kept a larger patch away from the caption, these end well above it). Each frame shape below gives two: --patch-faint while the film plays, --patch-full when it is paused
    or the keyboard is on a button of the block.
    No more than four colours in a gradient: with five the graphics card needs another shader, made the moment the patch starts to fade (a phone stood still for 120 ms) */
-/* THE DARK BAND is the film's deep navy, not the site's near-black: over the white clouds of the rise black turned to a dirty grey-brown. Strength and heights are the site's, a trace stronger because navy is a little lighter.
-   (The two bands of phones turned sideways are further down) */
-#sanpou-journey { --band: 9, 31, 80; }
-#sanpou-journey .hc-scrim { background: linear-gradient(to top, rgba(var(--band), .85) 0, rgba(var(--band), .55) 96px, rgba(var(--band), 0) 32%); transition: opacity .3s var(--ease); }
-@media (max-width: 1099.98px) and (orientation: portrait) { #sanpou-journey .hc-scrim { background: linear-gradient(to top, rgba(var(--band), .86) 0%, rgba(var(--band), .58) 14%, rgba(var(--band), 0) 30%); } }
-/* and while the picture rises through the clouds without a caption (.between) it is only half there: the bar and the pause button have dark edges of their own. Not when stopped: then the patch behind the words, which lies in it, is needed whole */
-#sanpou-journey.between:not(.is-static):not(:has(.hc-content :focus-visible)) .hc-scrim { opacity: .5; }
+/* There is no dark band over the foot of the picture any more: caption, bar and pause stand on a ground of their own (THE CONTROL STRIP, below), and the film keeps its colours down to its edge */
+#sanpou-journey .hc-scrim { background: none; }
 #sanpou-journey .hc-scrim::before { -webkit-mask-image: none; mask-image: none; }
 /* THE KEYBOARD BRINGS THE WORDS BACK, A MOUSE OR A FINGER DOES NOT. The site's rules (hero-copy.css, patch-faint.css, 40-hero.css; not to be edited) ask for :focus-within, and a clicked button keeps the focus, also when
    the visitor comes back from the page it leads to: headline and full patch then lay over the running film until the next click somewhere else, in the finale for ever. Here only :focus-visible counts.
@@ -48,13 +43,9 @@ body { margin: 0; }
 @media (min-width: 1100px) and (max-height: 700px), (min-width: 768px) and (orientation: landscape) and (min-height: 501px) and (max-height: 700px) {
   #sanpou-journey .hc-cta .btn, #sanpou-journey .hc-link { min-height: 40px; height: 40px; }
 }
-/* heroes under 660 px high (windows to 824): between the road and the caption there are about 60 px. The caption stands in one line there, a little lower on the lowest ones, and the buttons are 36 px, so that they lie free: 10 px under the road, 14 over the caption */
+/* heroes under 660 px high (windows to 824): the control strip is lower there, and the buttons are 36 px, so that they find room in it */
 @media (min-width: 1100px) and (max-height: 824px), (min-width: 768px) and (orientation: landscape) and (min-height: 501px) and (max-height: 824px) {
   #sanpou-journey .hc-cta .btn, #sanpou-journey .hc-link { min-height: 36px; height: 36px; padding-block: 0; }
-  #sanpou-journey .hc-metatx { flex-direction: row; align-items: baseline; gap: 16px; white-space: nowrap; }
-}
-@media (min-width: 1100px) and (max-height: 750px), (min-width: 768px) and (orientation: landscape) and (min-height: 501px) and (max-height: 750px) {
-  #sanpou-journey .hc-bottom { bottom: 9px; }
 }
 /* and the patches hang from the same line, in the same pixels as the words: one for the headline, one for the text under it. The office wall begins at 50.4 % of the width on every wide screen: the second patch
    ends just before the wall, and above the roofs of the trucks (the name on the arriving truck used to turn grey under it). 三豊運輸 on the wall used to fade away to the left. The site's second wash, over two thirds
@@ -85,7 +76,7 @@ body { margin: 0; }
   /* and two patches: a wide one behind the headline alone, which ends above the tip of the mast, and one behind the small copy, which ends with it. One over the whole width bleached the upper mast to pink and the aircraft to a grey ghost */
   #sanpou-journey.on-bay { --patch-full: radial-gradient(95% 140px at 40% 78px, rgba(238, 246, 251, .76) 0%, rgba(238, 246, 251, .7) 62%, rgba(238, 246, 251, .36) 82%, rgba(238, 246, 251, 0) 100%), radial-gradient(300px 105px at 180px 232px, rgba(238, 246, 251, .72) 0%, rgba(238, 246, 251, .66) 55%, rgba(238, 246, 251, .36) 80%, rgba(238, 246, 251, 0) 100%); }
 }
-/* UPRIGHT TABLETS, AND UPRIGHT PHONES WITH A LOW, WIDE PICTURE (.rise, player.js: over 660 units). Once the words have gone, the two buttons rise into the empty sky they leave, to the headline's place (--lift is measured by
+/* UPRIGHT TABLETS AND PHONES (.rise, player.js). Once the words have gone, the two buttons rise into the empty sky they leave, to the headline's place (--lift is measured by
    player.js): where they stand under the words they lay across the snow of Mt Fuji in scene 03 and for the whole finale, over the clock in the hall and the corner of the road sign, and on a low phone over 新潟市方面 on the map. They never cross a word that can be read: up only when the words are out (.3 s), and on the way back they go first and the
    words follow; for the keyboard all of it is there at once. Pressing one does not move it (only the keyboard counts, see above). No travel with reduced motion.
    PHONES TURNED SIDEWAYS do the same (6 px from the top, see lift() in player.js): there is no room for a row of their own below the road. */
@@ -102,10 +93,8 @@ body { margin: 0; }
   #sanpou-journey { --patch-full: radial-gradient(43% 180px at 34% calc(66.8% - 285px), rgba(238, 246, 251, .9) 0%, rgba(238, 246, 251, .82) 45%, rgba(238, 246, 251, .42) 73%, rgba(238, 246, 251, 0) 100%), radial-gradient(28% 160px at 22.5% calc(66.8% - 165px), rgba(238, 246, 251, .92) 0%, rgba(238, 246, 251, .88) 50%, rgba(238, 246, 251, .6) 75%, rgba(238, 246, 251, 0) 100%); }
   #sanpou-journey .hc-scrim-sign { display: none; }
 }
-/* a phone turned sideways shows the headline and the buttons only: one patch behind the headline, which ends before the road sign (64 % of the width). And its own dark band: the site's goes from .5 at 96 px to nothing at 32 %
-   of the height, which is 93 to 104 px on a hero this low, so it began at one hard line across the map and the bridge. This one is dark behind the caption and the bar and fades out below the trucks */
+/* a phone turned sideways shows the headline and the buttons only: one patch behind the headline, which ends before the road sign (64 % of the width) */
 @media (min-width: 768px) and (max-width: 1099.98px) and (orientation: landscape) and (max-height: 500px) {
-  #sanpou-journey .hc-scrim { background: linear-gradient(to top, rgba(var(--band), .8) 0, rgba(var(--band), .62) 44px, rgba(var(--band), .28) 72px, rgba(var(--band), 0) 104px); }
   #sanpou-journey { --patch-faint: radial-gradient(34% 40% at 20% 20%, rgba(238, 246, 251, .5) 0%, rgba(238, 246, 251, .46) 45%, rgba(238, 246, 251, .28) 72%, rgba(238, 246, 251, 0) 100%); }
   #sanpou-journey { --patch-full: radial-gradient(34% 40% at 20% 20%, rgba(238, 246, 251, .9) 0%, rgba(238, 246, 251, .82) 45%, rgba(238, 246, 251, .42) 73%, rgba(238, 246, 251, 0) 100%); }
 }
@@ -113,12 +102,16 @@ body { margin: 0; }
 @media (max-width: 1099.98px) and (max-height: 500px) and (orientation: landscape) {
   #sanpou-journey .hc-cta .btn, #sanpou-journey .hc-link { min-height: 44px; height: 44px; }
 }
+/* under 768 as small as from 768 on (36 px to look at, 44 to press): on the map the white one lay on the coast of 神奈川, now they stand below it */
+@media (max-width: 767.98px) and (max-height: 500px) and (orientation: landscape) {
+  #sanpou-journey .hc-cta { gap: 8px; }
+  #sanpou-journey .hc-cta .btn, #sanpou-journey .hc-link { min-width: 0; padding: 0 11px; font-size: 14px; min-height: 36px; height: 36px; }
+}
 /* from 768 on they are small and go down with the leaving words, like on wide pictures, but into the caption's own row, between the scene's name and the bar, which is a little shorter for it (--shift, --drop: lift() in
    player.js). At the top the white one lay on the snow of Mt Fuji for the whole of scene 03 */
 @media (min-width: 768px) and (max-width: 1099.98px) and (max-height: 500px) and (orientation: landscape) {
   #sanpou-journey .hc-cta { gap: 8px; }
   #sanpou-journey#sanpou-journey .hc-cta .btn, #sanpou-journey#sanpou-journey .hc-link { min-width: 0; padding: 0 11px; font-size: 14px; height: 36px; min-height: 36px; }
-  #sanpou-journey .sjx-index { width: 25vw; }
 }
 /* and on the narrowest of them (568 x 320) tighter ones: the white one covered 新潟 of 新潟市方面 on the map and the edge of the office's sign in the opening */
 @media (max-width: 650px) and (max-height: 500px) and (orientation: landscape) {
@@ -129,49 +122,195 @@ body { margin: 0; }
   #sanpou-journey { --patch-faint: radial-gradient(125% 34% at 46% 0%, rgba(238, 246, 251, .68) 0%, rgba(238, 246, 251, .62) 45%, rgba(238, 246, 251, .4) 70%, rgba(238, 246, 251, 0) 100%); }
   #sanpou-journey { --patch-full: radial-gradient(125% 34% at 46% 0%, rgba(238, 246, 251, .8) 0%, rgba(238, 246, 251, .76) 58%, rgba(238, 246, 251, .44) 79%, rgba(238, 246, 251, 0) 100%); }
 }
-/* low upright phones (a hero under about 600): the bar lies 16 px lower, in the space above the caption, so that its little truck does not drive through 千葉 on the map. The pause button stays the one on top */
-@media (max-width: 767.98px) and (max-height: 720px) and (orientation: portrait) {
-  #sanpou-journey .sjx-index { top: 16px; }
-  #sanpou-journey .hc-pause { position: relative; z-index: 1; }
-}
 /* a small phone turned sideways: its hero is only 400 high, the patch above ended in the middle of the line under the headline (2.3 : 1 on Mt Fuji when stopped).
-   Caption, bar and pause button stand in one row, as from 768 px on, with the same short dark band (8 px deeper, the caption stands higher here: 4.2 : 1 inside the white clouds without it): in the site's two rows the bar lay across the road, on the wheels of the trucks, and its little truck drove in the traffic */
+   Not a second row in the control strip: it would lie on the wheels of the trucks */
 @media (max-width: 767.98px) and (max-height: 500px) and (orientation: landscape) {
-  #sanpou-journey .hc-bottom { flex-wrap: nowrap; }
-  #sanpou-journey .sjx-index { order: 0; width: min(400px, 42vw); margin-left: auto; }
-  #sanpou-journey .hc-scrim { background: linear-gradient(to top, rgba(var(--band), .8) 0, rgba(var(--band), .62) 52px, rgba(var(--band), .28) 72px, rgba(var(--band), 0) 104px); }
   #sanpou-journey { --patch-faint: radial-gradient(85% 50% at 28% 0%, rgba(238, 246, 251, .68) 0%, rgba(238, 246, 251, .62) 45%, rgba(238, 246, 251, .4) 74%, rgba(238, 246, 251, 0) 100%); }
   #sanpou-journey { --patch-full: radial-gradient(85% 56% at 28% 0%, rgba(238, 246, 251, .95) 0%, rgba(238, 246, 251, .9) 64%, rgba(238, 246, 251, .5) 82%, rgba(238, 246, 251, 0) 100%); }
 }
 /* stopped (or the keyboard on a button) at a moment when the words would lie on a name: on the hall's sign, the road sign or the map. They stay away there, as they are while the film runs (.no-copy: away() in player.js). The caption stays */
 #sanpou-journey.no-copy :is(.hc-title, .hc-tag, .hc-sub) { opacity: 0 !important; transition: opacity .3s var(--ease) !important; }
 #sanpou-journey.no-copy .hc-scrim::before { opacity: 0 !important; transition: opacity .3s var(--ease) !important; }
-/* the caption goes with its scene: while the picture rises to the map (.between: player.js) the road sign sinks through the place where it stands, and two texts lay over each other */
-#sanpou-journey .hc-meta { transition: opacity .25s var(--ease); }
-#sanpou-journey.between .hc-meta { opacity: 0; }
-/* THE TWO BUTTONS. Phones: they stay where they are. Upright tablets and phones turned sideways: they rise (.rise, above).
-   WIDE PICTURES (.low, player.js): with the leaving words they glide down to a row of their own, under the road and above the caption (--drop is measured by player.js), and stay there until the opening comes again, also when the
-   film is stopped or the keyboard is on one of them: nothing of the page then lies on a truck, a name or the airport in any scene. On the way back they go first and the words follow.
-   In the dark band the teal one takes the fine white edge the pause button has, and the keyboard's ring is white */
+/* THE TWO BUTTONS. Upright pictures and phones turned sideways: they rise (.rise, above).
+   WIDE PICTURES (.low, player.js): with the leaving words they glide down into the control strip, to the place over the caption (--drop is measured by player.js),
+   and stay there until the opening comes again, also when the film is stopped or the keyboard is on one of them: nothing of the page then lies on the picture in any scene, and the bridge of the finale runs through whole.
+   The large ones (44 px) come down to 36 on the way. On the way back they go first and the words follow.
+   There both take a white edge, drawn as their own border: on the navy the two boxes are the same 36 px (a ring outside the teal one made it 42, and the navy border of the white one vanished, which made that 38).
+   A finger or a mouse finds 44 px all the same (::after). The keyboard's ring is white with a navy one round it */
 /* the words fade where they stand. (They used to drift up 10 px: at the end of that the page drew them once more, a kind of drawing the graphics card met for the first time there: 11 ms, a picture lost at 5.3) */
 #sanpou-journey#sanpou-journey.copy-out :is(.hc-title, .hc-tag, .hc-sub) { transform: none; }
 #sanpou-journey.copy-out .hc-cta { transform: none; }
 #sanpou-journey:not(.rise) .hc-cta { transition: opacity .4s var(--ease), transform .95s cubic-bezier(.5, 0, .15, 1); }
-#sanpou-journey .hc-cta .btn { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0); transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), box-shadow .5s var(--ease); }
-#sanpou-journey#sanpou-journey.low .hc-cta { transform: translate3d(var(--shift, 0px), var(--drop, 0px), 0) !important; }
-#sanpou-journey.low .hc-cta .btn { box-shadow: 0 0 0 1px rgba(255, 255, 255, .62); }
-#sanpou-journey.low .hc-cta :focus-visible { outline-color: var(--on-dark); }
+#sanpou-journey .hc-cta > a { position: relative; transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease); }
+#sanpou-journey .hc-cta > a::after { content: ""; position: absolute; inset: -5px 0; }
+/* its box is wider than the two buttons and would lie on 01 in the strip: only the buttons take the pointer */
+#sanpou-journey .hc-cta { transform-origin: 0 0; pointer-events: none; }
+#sanpou-journey .hc-cta > * { pointer-events: auto; }
+#sanpou-journey#sanpou-journey.low .hc-cta { transform: translate3d(var(--shift, 0px), var(--drop, 0px), 0) scale(var(--sc, 1)) !important; }
+@media (min-width: 1100px) and (min-height: 824.02px) {
+  #sanpou-journey { --sc: .81818; }
+  #sanpou-journey .hc-cta { margin-top: 40px; }      /* the words stay where they stood over buttons of 48 px */
+  #sanpou-journey .hc-cta .btn, #sanpou-journey .hc-link { min-height: 44px; height: 44px; }
+}
+#sanpou-journey#sanpou-journey.low .hc-cta .btn { border-color: rgba(255, 255, 255, .62); }
+#sanpou-journey#sanpou-journey.low .hc-link { border-color: #fff; }
+#sanpou-journey.low .hc-cta > a { transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color .5s var(--ease); }
+#sanpou-journey.low .hc-cta :focus-visible { outline: 3px solid var(--on-dark); outline-offset: 2px; box-shadow: 0 0 0 7px var(--navy-950); }
 #sanpou-journey.rise.no-copy .hc-cta { transform: translate3d(0, calc(-1 * var(--lift, 0px)), 0) !important; }
 /* the smallest phones turned sideways: at the top the white one would lie on 新潟市方面 for the whole map. There, and only on the map, they stand at the lower left, on the mountains */
 @media (max-width: 767.98px) and (max-height: 500px) and (orientation: landscape) { #sanpou-journey#sanpou-journey.rise.on-map .hc-cta { transform: translate3d(0, var(--drop, 0px), 0) !important; } }
 @media (prefers-reduced-motion: reduce) { #sanpou-journey#sanpou-journey .hc-cta { transition: none; } }
-/* small landscape tablets: buttons a little narrower, so that the second one ends before the name on the box (scene 02) and on the truck (03) */
+/* small landscape tablets: buttons narrower, so that both find room in the strip (THE CONTROL STRIP) */
 @media (min-width: 768px) and (max-width: 999.98px) and (orientation: landscape) {
-  #sanpou-journey .hc-cta .btn, #sanpou-journey .hc-link { min-width: 166px; padding: 0 14px; }
+  #sanpou-journey .hc-cta .btn, #sanpou-journey .hc-link { min-width: 0; padding: 0 14px; }
 }
 /* and the small copy a little smaller, in lines that end before the office's wall: at 18 px its second line lay on the wall and the roof for the whole of the opening */
 @media (min-width: 768px) and (max-width: 999.98px) and (orientation: landscape) and (min-height: 501px) {
   #sanpou-journey .hc-sub { font-size: 15px; line-height: 1.75; max-width: 24em; }
 }
+/* ==================== THE CONTROL STRIP ====================
+   One band at the foot of the hero, in the navy of the site's own footer (--navy-950), solid: over town, hall, road, map and sea it is the same quiet ground, and nothing of the film shows through it.
+   From left to right: the caption (over it, once the words have left, the two buttons), five stretches with number and name, pause. Over the names lies ONE line, the road the little truck drives on: a solid vermilion
+   line as far as it has come, dashes for the rest. The five stretches are as wide as their names, with the same margin on both sides of each.
+     --lane   the room over the line, for the truck          --deck   the height of the band
+     --tw     the width of the truck (its height is half of it: 60 x 30, drawn on whole points)
+     --row    upright phones: the height of the line with its numbers; under it lies the name
+   .sjx-rail is the line; .sjx-run in it is the driven part. Truck and driven part only ever move by transform.
+   The site's .hc-fill is not drawn (it is a drawing made of widths): it only keeps the state of each stretch, and is shown where the system's own colours are forced and the truck is gone. */
+#sanpou-journey { --deck: 88px; --lane: 42px; --tw: 60px; --cta-in: 11px; --lit: #3b557d; --hov: rgba(126, 163, 226, .13); --press: rgba(126, 163, 226, .42); --rule: rgba(198, 208, 221, .3); --track: #94a7bf; --verm: #e8502f; --tag: #c93f25; }
+#sanpou-journey .hc-bottom { z-index: 3; left: 0; right: 0; bottom: 0; height: var(--deck); padding-inline: max(var(--gutter), calc((100% - var(--container)) / 2)); gap: 0; align-items: stretch; background: var(--navy-950); }
+#sanpou-journey .hc-content { z-index: 4; }
+#sanpou-journey .hc-meta { flex: 1 1 0; align-items: center; gap: 0; padding: calc(var(--lane) + 3px) 20px 1px 0; }
+#sanpou-journey .hc-no { display: none; }      /* the number stands in the present stretch, once */
+#sanpou-journey .sjx-index { flex: none; gap: 0; width: 648px; margin: 0; padding: 0; list-style: none; }
+#sanpou-journey .sjx-index li { flex: 1 1 auto; min-width: 0; }
+#sanpou-journey .sjx-index button { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; min-height: 0; padding: calc(var(--lane) + 3px) 8px 1px; color: var(--on-dark-2); font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+/* the ground of a stretch, from the line down */
+#sanpou-journey .sjx-index button::before { content: ""; position: absolute; inset: calc(var(--lane) + 3px) 0 0; border-left: 1px solid var(--rule); background: rgba(255, 255, 255, 0); transition: background-color var(--t-fast) var(--ease); }
+#sanpou-journey .sjx-index li:last-child button::before { border-right: 1px solid var(--rule); }
+#sanpou-journey .sjx-index .tr { position: absolute; left: 0; right: 0; top: var(--lane); width: auto; height: 3px; background: none; outline: 0; }
+#sanpou-journey .sjx-index .hc-fill { display: none; }
+#sanpou-journey .sjx-name { position: relative; display: flex; align-items: center; gap: 11px; font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: .02em; white-space: nowrap; transition: color var(--t-fast) var(--ease); }
+#sanpou-journey .sjx-name b { position: relative; z-index: 0; font-size: 13px; font-weight: 700; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+/* THREE STATES. Done: white on the band, under the driven line. The present one: a lit field, its number on a vermilion plate, the name bold. Still to come: a step quieter, under the dashes */
+#sanpou-journey .sjx-index li:has(~ li [aria-current="true"]) .sjx-name { color: #f1f4f8; }
+#sanpou-journey .sjx-index button[aria-current="true"]::before { background: var(--lit); border-color: transparent; }
+#sanpou-journey .sjx-index button[aria-current="true"] .sjx-name { color: var(--on-dark); font-weight: 700; }
+#sanpou-journey .sjx-index button[aria-current="true"] b::before { content: ""; position: absolute; z-index: -1; inset: 0 -5px; border-radius: 2px; background: var(--tag); }
+@media (hover: hover) {
+  #sanpou-journey .sjx-index button:not([aria-current="true"]):hover::before { background: var(--hov); }
+  #sanpou-journey#sanpou-journey .sjx-index button:hover .sjx-name { color: var(--on-dark); }
+  #sanpou-journey .sjx-index button:not([aria-current="true"]):hover .tr { background: var(--on-dark); }
+}
+#sanpou-journey#sanpou-journey .sjx-index button:focus-visible .sjx-name { color: var(--on-dark); }
+#sanpou-journey .sjx-index button:active::before { background: var(--press); }
+/* the keyboard's ring lies on the ground of the stretch, under the line: round the whole button it stood about the truck, and the lit ground hid its lower half */
+#sanpou-journey .hc-bottom button:focus-visible { outline: none; }
+#sanpou-journey .hc-bottom button:focus-visible::before { outline: 2px solid var(--on-dark); outline-offset: var(--ring, -4px); }
+#sanpou-journey .sjx-rail { position: absolute; left: 0; right: 0; top: var(--lane); height: 3px; overflow: hidden; pointer-events: none; background: repeating-linear-gradient(90deg, var(--track) 0 8px, rgba(148, 167, 191, 0) 8px 14px) 0 1px / 100% 1px no-repeat; }
+#sanpou-journey .sjx-run { position: absolute; inset: 0; will-change: transform; transform: translateX(-100%); }
+#sanpou-journey .sjx-run i { position: absolute; inset: 0 0 0 -100%; background: var(--verm); }
+#sanpou-journey .sjx-truck, #sanpou-journey.is-static .sjx-truck { top: calc(var(--lane) - var(--tw) * .5); width: var(--tw); height: calc(var(--tw) * .5); margin: 0; transition: none; }
+#sanpou-journey .sjx-truck svg { display: block; width: 100%; height: 100%; overflow: visible; }
+/* pause: a closed field of the same family, set off from the road: it is no stretch of it */
+#sanpou-journey .hc-pause { position: relative; width: 56px; height: 100%; margin-left: 12px; padding: var(--lane) 0 0; border: 0; border-radius: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#sanpou-journey .hc-pause::before { content: ""; position: absolute; inset: var(--lane) 0 0; border: 1px solid var(--rule); border-top: 3px solid var(--track); border-bottom: 0; background: rgba(126, 163, 226, .08); transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease); }
+#sanpou-journey .hc-pause .i { position: relative; top: 1px; width: 24px; height: 24px; stroke-width: 2.25; }
+@media (hover: hover) { #sanpou-journey .hc-pause:hover { background: none; } #sanpou-journey .hc-pause:hover::before { background: rgba(126, 163, 226, .22); border-top-color: var(--on-dark); } }
+#sanpou-journey .hc-pause:active::before { background: var(--press); }
+/* from 1100 on the present stretch says number and name: the caption is the sentence alone. (Under 1100 the site shows no sentence) */
+@media (min-width: 1100px) {
+  #sanpou-journey .hc-scene { display: none; }
+  #sanpou-journey .hc-lead { font-size: 14px; line-height: 20px; white-space: nowrap; }
+}
+@media (min-width: 1100px) and (max-width: 1239.98px) { #sanpou-journey .sjx-index { width: 600px; } }
+/* the narrowest of them: the white button lay on the first stretch */
+@media (min-width: 1100px) and (max-width: 1179.98px) and (max-height: 824px) {
+  #sanpou-journey .hc-cta { gap: 12px; }
+  #sanpou-journey .hc-cta .btn, #sanpou-journey .hc-link { min-width: 164px; padding: 0 12px; }
+}
+/* low wide windows (heroes under about 660): a lower band, so that the road and the bridge stay whole over it */
+@media (min-width: 768px) and (max-height: 824px) and (orientation: landscape), (min-width: 1100px) and (max-height: 824px) { #sanpou-journey { --deck: 76px; --lane: 36px; --cta-in: 7px; } }
+/* tablets: the five names over the whole width, no caption: the name stands in the present stretch */
+@media (min-width: 768px) and (max-width: 1099.98px) {
+  #sanpou-journey { --deck: 82px; --lane: 38px; }
+  #sanpou-journey .hc-meta { display: none; }
+  #sanpou-journey .sjx-index { flex: 1; width: auto; }
+}
+/* lying down: as low as on the other low windows, so that the water shows under the bridge */
+@media (min-width: 1000px) and (max-width: 1099.98px) and (max-height: 824px) and (orientation: landscape) { #sanpou-journey { --deck: 76px; --lane: 36px; } }
+/* the lowest heroes (under 596): there only a sliver of water was left between beam and band, cut up by the heads of the piers. The band meets the underside of the beam instead (922 of 1080 units; the site's own height of the hero x .148) */
+@media (min-width: 1100px) and (max-height: 744px) { #sanpou-journey { --deck: calc(clamp(560px, 80vh, 820px) * .148); --lane: 40px; --cta-in: 10px; } }
+@media (min-width: 1000px) and (max-width: 1099.98px) and (min-height: 501px) and (max-height: 744px) and (orientation: landscape) { #sanpou-journey { --deck: calc(clamp(520px, 80vh, 820px) * .148); --lane: 40px; } }
+/* lying down: the two buttons stand at the left end of the band, here too. Under 1000 the number stands over the name */
+@media (min-width: 768px) and (max-width: 999.98px) and (orientation: landscape) and (min-height: 501px) {
+  #sanpou-journey { --deck: 80px; --lane: 36px; }
+  #sanpou-journey .hc-cta { gap: 8px; }
+  #sanpou-journey .hc-cta .btn, #sanpou-journey .hc-link { min-width: 0; padding: 0 11px; font-size: 14px; }
+  #sanpou-journey .sjx-index { flex: none; width: calc(100vw - 384px); margin-left: auto; }
+  #sanpou-journey .sjx-index button { padding-inline: 4px; }
+  #sanpou-journey .sjx-name { flex-direction: column; gap: 2px; font-size: 12px; line-height: 17px; letter-spacing: 0; }
+  #sanpou-journey .sjx-name b { font-size: 12px; line-height: 16px; }
+}
+@media (min-width: 768px) and (max-width: 999.98px) and (min-height: 501px) and (max-height: 760px) and (orientation: landscape) { #sanpou-journey { --deck: max(80px, clamp(520px, 80vh, 820px) * .148); } }
+@media (min-width: 1000px) and (max-width: 1099.98px) and (orientation: landscape) and (min-height: 501px) {
+  #sanpou-journey .hc-cta { gap: 8px; }
+  #sanpou-journey .hc-cta .btn, #sanpou-journey .hc-link { min-width: 146px; padding: 0 12px; }
+  #sanpou-journey .sjx-index { flex: none; width: calc(100vw - 442px); margin-left: auto; }
+  #sanpou-journey .sjx-name { gap: 10px; font-size: 13px; letter-spacing: 0; }
+}
+/* upright phones: the line with its five numbers; under it, in the same light as the present stretch and grown together with it, the name, which begins under its number (--at: player.js). Pause is the closed field at the end of the line */
+@media (max-width: 767.98px) {
+  #sanpou-journey { --deck: 88px; --lane: 27px; --tw: 44px; --row: 58px; --ring: -2px; }
+  #sanpou-journey .hc-bottom { display: grid; grid-template: var(--row) 1fr / 1fr auto; margin: 24px 0 0; }
+  #sanpou-journey .sjx-index { grid-area: 1 / 1; width: auto; height: auto; }
+  #sanpou-journey .sjx-index li { flex: 1 1 0; }
+  #sanpou-journey .sjx-index button { padding-inline: 0; }
+  #sanpou-journey .sjx-name > span { display: none; }
+  #sanpou-journey .sjx-name b { font-size: 14px; }
+  #sanpou-journey .hc-meta { grid-area: 2 / 1 / 3 / 3; padding: 0 0 1px calc(var(--at, 0px) + 9px); background: var(--lit); }
+  #sanpou-journey .hc-scene { font-size: 15px; line-height: 24px; letter-spacing: .03em; white-space: nowrap; }
+  #sanpou-journey .hc-pause { grid-area: 1 / 2; width: 48px; margin-left: 10px; }
+  #sanpou-journey .hc-pause::before { bottom: 5px; border-bottom: 1px solid var(--rule); }
+  #sanpou-journey .hc-pause .i { top: -2px; width: 22px; height: 22px; }
+}
+/* on low ones (a hero under about 600) a little lower, to stay under 千葉 on the map */
+@media (max-width: 767.98px) and (max-height: 720px) and (orientation: portrait) {
+  #sanpou-journey { --deck: 74px; --lane: 21px; --tw: 34px; --row: 46px; --ring: -1px; }
+  #sanpou-journey .sjx-index button[aria-current="true"] b::before { inset: 1px -5px 2px; }
+  #sanpou-journey .hc-scene { font-size: 14px; }
+  #sanpou-journey .hc-pause::before { bottom: 4px; }
+  #sanpou-journey .hc-pause .i { top: -1px; width: 20px; height: 20px; }
+}
+/* phones turned sideways: one low row, the name of the scene and the five numbers. From 768 on the two buttons come between them */
+@media (max-width: 1099.98px) and (max-height: 500px) and (orientation: landscape) {
+  #sanpou-journey { --deck: 56px; --lane: 23px; --tw: 36px; }
+  #sanpou-journey .hc-bottom { display: flex; flex-wrap: nowrap; }
+  #sanpou-journey .hc-meta { display: flex; padding: 0; background: none; }
+  #sanpou-journey .hc-scene { font-size: 14px; line-height: 24px; letter-spacing: .02em; white-space: nowrap; }
+  #sanpou-journey .sjx-index { order: 0; flex: none; width: min(310px, 44vw); height: 100%; margin: 0; }
+  #sanpou-journey .sjx-index li { flex: 1 1 0; }
+  #sanpou-journey .sjx-index button { padding-inline: 0; }
+  #sanpou-journey .sjx-name > span { display: none; }
+  #sanpou-journey .hc-pause { width: 46px; margin-left: 8px; }
+  #sanpou-journey .hc-pause::before { bottom: 0; border-bottom: 0; }
+  #sanpou-journey .hc-pause .i { top: 1px; width: 22px; height: 22px; }
+}
+@media (min-width: 768px) and (max-width: 1099.98px) and (max-height: 500px) and (orientation: landscape) { #sanpou-journey .sjx-index { width: min(310px, 33vw); } }
+/* and here too the band meets the underside of the bridge's beam: no sliver of water is left over it */
+@media (min-width: 768px) and (max-width: 1099.98px) and (max-height: 500px) and (orientation: landscape) { #sanpou-journey { --deck: max(56px, calc((100vh - var(--hd-h)) * .148)); } }
+@media (max-width: 767.98px) and (max-height: 500px) and (orientation: landscape) { #sanpou-journey { --deck: 59px; --lane: 24px; } }
+/* the system's own colours (high contrast): a plain band; the stretches show their state themselves, the truck is gone (the site's rule) */
+@media (forced-colors: active) {
+  #sanpou-journey .hc-bottom { border-top: 1px solid CanvasText; }
+  #sanpou-journey .sjx-rail { display: none; }
+  #sanpou-journey .hc-bottom button:focus-visible { outline: 2px solid Highlight; outline-offset: -4px; }
+  #sanpou-journey .hc-bottom button:focus-visible::before { outline: none; }
+  #sanpou-journey .sjx-index .tr { top: calc(var(--lane) - 5px); height: 8px; background: Canvas; border: 1px solid CanvasText; }
+  #sanpou-journey .sjx-index .hc-fill { display: block; background: Highlight; }
+  #sanpou-journey .sjx-index button, #sanpou-journey .sjx-index button .sjx-name { color: ButtonText !important; }
+  #sanpou-journey .sjx-index button[aria-current="true"]::before { border: 2px solid Highlight; }
+}
+
 /* the film cannot be drawn in this browser, or did not load whole (paint() and whole() in player.js): the site's own pale sky, the words and the two links */
 #sanpou-journey.no-film :is(.hc-stagebox, .hc-scrim, .hc-scrim-sign, .hc-bottom) { display: none; }

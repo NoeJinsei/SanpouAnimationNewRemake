@@ -31,6 +31,8 @@
       ns0: "1541,1341 =f:ZG_M[SrUUXPYHW:[M[?S:L@HC!1223,1581 JZ1xI[KcUR[O_LXJd?RIO+!1625,1672 IWCsDg=h=g8iEcP[VXUSXLfBlNu+fDRJPBL4TCb=QINFIF=E=J!929,1734 C_HbMXQfGlKU<_IcS[]S_LiFoDnDMLFQHJ;FJIOIW=PFF4HCO@LL!1316,1744 FV1v+e1l.[7hIO@JFTC[=j=iJcNrQrViBfNUTS[SRTItPxQRUP[Fe-Y8_@SHO:Y:JC_IUFI4V1Z6Y5b1UKXPUSQWJlOf8oL[QTXS{VUJUF[/P(QCVCd9d8TCQ4P4JH!1376,1744 JVOXTVYWSlSlKl@lLiJZISFMFPCV=q=pUQiK_IdBOIKGMHTCUJRWOfYXT_[RcJ[U[PXOXJe1G=NI]:OIII:I(iKONIVFWI^J_NiBWGTCPCG7R=OCIEFM-_GOO>CI4OJEMCMK!857,1765 3f2fBj@fLXU_O_[RaLZIPLIIMLl4SFR7h.NC!1190,2107 1Y:k:j;{RXWXUSUNcDbBk-k,TCNCHH!1733,2551 7a:N=]E[Ge0pLXPWXLcF^>_CY?XFXL_X[KVKSFOFM=",
       nl1: "1544,1076 MfA_K[N[R[NUA_iYRWNU8l8lLiT_NXCcJ_:_H[NXSUd_XVRPc7fDYCPFK7X*X)TGd?Q1]+[:NFII4CFI!1355,1482 CXGZK[PfLXEc;fLXOUTSrFXPTVMULR9XIUPUX[_uLYAZORLrZUcPSKW7]7MCJGGKOLP:W7S1Y:PCB=P4C4!1199,1569 7h2cM_G[OUQXZU^OWIX:j.SCMCMI!1595,1669 CT@ZVUOUDf*{BYIVK]O[SXURXLp1f5e4Z3U7OLJK!1280,1699 IUGd;_I_JVFRCDCPGUEbCS@[1XCc:TWjL[GW7a6i;pEeO_]RRROUIX@ULXO[U]]^^W_TXKXCRCI=M+R7Q7UCn,m,RN[[VNe9rEr2o?l0U@H@N@KJ!896,1729 CWD^LXQ_M[?cG_Nf__UQRMV@d@X:PCL=P=QCV@!836,1753 =R1Y2Z1YOc[iTkXbUVUOPJKCQIa7Z7YE_Fo2PLNK!1358,1767 LRJ^OiL_I[/xLXP[M[DkCjM[RYUNYF^=W7TI^GcMULRJR:a1R=K7J7IF!1148,2086 FUIWBjBj9fMXR[TUSOXC[7h6d2RFMFJJ",
       ns1: "1538,1347 @c;ZH_NXVrXQXFQ2RFSNRQU_UMTGT7NFIC!1631,1675 FWCmBm-{;fG[M[WVXO[Fw9S@UHUKcKYFQ=e+PIG:KLCK!1313,1750 .y(g1l.Z7hIP@JFSFWBe8lIcNuQoWiLXDcTS[TRUIxSrTOVId1V7e:P=S=NLCRFNODSFZCRILK4BKKNITIUMlTUOULU:_?[/c/UIdQURQUFoPl<hM]WToTXLUIY6L4U+Z@U=i;TES7S7LIKLFM!920,1762 GYPiEo9cI_RXXV_NcH{>KF;@OIW:MIHIO=GG!851,1774 =Z1hKUJ_;iM[U[PXUS]KQLOFq1S4h+OIML!1397,1780 KaS{GiCiMfIfSiY_T_UQUMRFM7R=L:]@fCaAaHTIPFKH7MFISIj@TFMIGM1WFOKLI@GJ!1442,1906 8]JUMUXuUT[OSSTRRNX>G1V=JH!1175,2116 @T.w8{M[VYXSZJe@Z>c<l(PFMIDL" };
+  /* the edge of that broad step, from the north down the Pacific side and round under Izu */
+  var SLOPE = "700 -190 778 -190 772 -60 777 90 764 230 772 380 778 470 762 560 738 632 734 700 754 770 768 822 752 878 712 918 664 938 628 972 590 1008 552 1016 540 960 600 900 640 800 640 600 660 300 640 0";
   /* two islands JRMAP leaves out: Sado and Izu Oshima. Both are other land: the company names 新潟市方面, not the island */
   var EXTRA = ["347 389 361 384 368 392 365 405 357 413 365 421 367 433 357 446 341 451 326 447 322 438 333 430 339 421 332 413 325 410 328 400 338 399", "470 936 478 937 481 946 477 954 470 952 466 943"];
   /* borders under the head office's plate */
@@ -100,12 +102,12 @@
 
   /* ================= the camera ================= */
   /* the scale and place of the sheet. z = 1 is the final frame, whose place seams.js and scene 05 count on; before it the camera is nearer, on the head office, and draws back in one move */
-  function size() { return V.tall ? 1.8 : 2.4; }
+  function size() { return M.map4().s; }
   var Z0 = 26.7, Z1 = 31.4;
   /* one breath out: it begins while the sheet is still settling, is quickest when that is over, and has ended before the first truck arrives. So little that 新潟市方面 is in the picture from the first moment.
-     On a phone the page's buttons stand just above that name: there the picture draws back about the name's own height, and the sheet does not come down from above, so that it never passes behind them. On wide pictures, where that name stands near the upper edge, it draws back about the name too and the sheet comes down only half as far: the name is whole from the first moment */
-  function zoom(T) { var u = clamp((T - Z0) / (Z1 - Z0), 0, 1); return 1 + (!V.tall ? .14 : V.W >= 900 ? .12 : .06) * (1 - u * u * (3 - 2 * u)); }
-  function hub() { return [!V.tall ? V.W / 2 + 380 : V.W >= 900 ? Math.min(V.W / 2 + 260, V.W - 268) : V.W / 2 + 35, low() ? 750 : V.tall ? 745 : 600]; }
+     On a phone the page's buttons stand just above that name: there the picture draws back about the name's own height, and the sheet does not come down from above, so that it never passes behind them. On wide pictures, where that name stands near the upper edge, it draws back about the name too and the sheet comes down only half as far: the name is whole from the first moment. The narrower ones of these (a tablet lying down) draw back less: nearer, 神奈川 would stand behind the white button */
+  function zoom(T) { var u = clamp((T - Z0) / (Z1 - Z0), 0, 1); return 1 + (!V.tall ? (V.W < 2000 ? .1 : .14) : V.W >= 900 ? .12 : .06) * (1 - u * u * (3 - 2 * u)); }
+  function hub() { var m = M.map4(); return [m.x, m.y]; }                      // chosen in kit-core.js, for the slide to scene 05 counts on it too
   function place(T) { var h = hub(), s0 = size(), s = s0 * (T === undefined ? 1 : zoom(T)); return { s: s, s0: s0, x: h[0] - HUB[0] * s, y: h[1] - HUB[1] * s + (T === undefined ? 0 : (!V.tall ? .5 : V.W < 900 ? 1 : 0) * drop(T) + (V.tall && V.W >= 900 ? .6 : 1) * (HUB[1] - NAME["新潟市方面"][1]) * (s - s0)) }; }
   function drop(T) { return 120 * (1 - sm(T, 26.1, 27.9)); }
   /* how far the sheet is shifted at T by the seams: only used to know which pieces of the map a screen will ever see */
@@ -208,6 +210,8 @@
     g.fillStyle = seaFill(g); g.fillRect(b[0] - 5, b[1] - 5, b[2] - b[0] + 10, b[3] - b[1] + 10);
     /* the sea floor: four steps up to the beach, each a clear flat tone. They narrow to nothing before SEAEND */
     [[3, .09], [2, .11], [1, .16], [0, .36]].forEach(function (q) { E.fill(L.shelf[q[0]], rgba(SHOAL, q[1])); });
+    /* wide pictures look far out over the ocean: there the sea floor has one more, broad step, where it falls away to the deep. It keeps inside the pieces that have a coast, and short of SEAEND */
+    if (!V.tall) E.fill(soft(new Path2D(), pts(SLOPE)), rgba(SHOAL, .1));
     /* the land: its height in flat steps, then light and shade on the slopes; the forest grows quieter away from the service area */
     var haze = g.createLinearGradient(-60, 0, 400, 0); haze.addColorStop(0, "rgba(14,62,84,.2)"); haze.addColorStop(1, "rgba(14,62,84,0)");
     E.fill(L.other, G.land); g.save(); g.clip(L.other); G.t.forEach(function (f, i) { E.fill(some("t" + i), f); }); [0, 1].forEach(function (i) { E.fill(some("sh" + i), G.sh[i]); E.fill(some("lit" + i), G.lit[i]); }); E.fill(L.other, haze); g.restore();
@@ -370,7 +374,9 @@
       LIGHT.forEach(function (m) { var w = m[2] * (1 + .1 * Math.sin(TAU * (m[3] * T / 40 + m[4] * 3))), x = m[0] * 2.4 + 34 * Math.sin(TAU * (m[3] * T / 40 + m[4])), y = m[1] * 2.4, h = w * .034; if (!E.seen(x, w) || y < l.t - 20 || y > l.b + 20) return; g.fillStyle = rgba(SHOAL, .1); g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + w * .26, y - h, x + w * .6, y - h * 1.2, x + w, y); g.bezierCurveTo(x + w * .7, y + h, x + w * .34, y + h * .9, x, y); g.fill(); });
       MARKS.forEach(function (m) { var i, x, y, d = 13 * Math.sin(TAU * (m[3] * T / 40 + m[4])), c = mix("#4a9cc6", C.mark, sm(m[0], 560, 770)); for (i = 0; i < m[2]; i++) { x = m[0] * 2.4 + IN[i][0] + d; y = m[1] * 2.4 + IN[i][1]; if (E.seen(x, IN[i][2]) && y > l.t - 6 && y < l.b + 6) K.mark(x, y, IN[i][2], c); } }); });
   }
-  var SHIP2 = [36, 566, -.5];                                                    // the other one, in the Sea of Japan, on its way to 新潟
+  /* wide pictures only: another in the Sea of Japan, on its way to 新潟: off the west coast, or, where the picture ends there, crossing the bay on the near side of the peninsula; one that comes down the coast the other way, farther out;
+     and on the widest pictures one far out at sea, so low that it has sunk out of the picture before scene 05 is drawn whole */
+  var OTHERS = [["ship2", 36, 566, -.5, .86, 0, 2500, 9999], ["ship2", 212, 578, -.42, .8, 1.9, 0, 2500], ["ship3", 768, 588, 1.84, 1, 0, 0, 9999], ["ship4", 1010, 838, -1.32, 1.08, 0, 3000, 9999]];
   var SHIP = [706, 806, -1.24];                                                  // where it is at 27 s, and where it is going: up the coast
   function shipX(p) { return V.tall ? SHIP[0] : Math.min(SHIP[0], (V.W - p.x) / p.s0 - 26); }
   /* a coastal container ship from straight above, its bow up before it is turned; two thin blades of bow wave and a long wake that runs out to nothing */
@@ -389,7 +395,7 @@
     marks(T, p);
     E.place(p.s, p.x, p.y, function () {
       d = 3.2 * (T - 27); a = [shipX(p) + Math.cos(SHIP[2]) * d, SHIP[1] + Math.sin(SHIP[2]) * d]; if (a[0] > 668 && E.seen(a[0] - 40, 80)) { ship(a[0], a[1], SHIP[2]); E.tag("ship", a[0] - 14, a[1] - 18, 28, 36, T < 28 ? "wait" : "move"); }
-      d = 2.6 * (T - 27); a = [SHIP2[0] + Math.cos(SHIP2[2]) * d, SHIP2[1] + Math.sin(SHIP2[2]) * d]; if (!V.tall) { ship(a[0], a[1], SHIP2[2], .86); E.tag("ship2", a[0] - 16, a[1] - 14, 32, 28, T < 28 ? "wait" : "move"); }
+      if (!V.tall) OTHERS.forEach(function (o) { if (V.W < o[6] || V.W >= o[7]) return; d = (o[5] || 2.6) * (T - 27); a = [o[1] + Math.cos(o[3]) * d, o[2] + Math.sin(o[3]) * d]; if (!E.seen(a[0] - 60, 120)) return; ship(a[0], a[1], o[3], o[4]); E.tag(o[0], a[0] - 16, a[1] - 14, 32, 28, T < 28 ? "wait" : "move"); });
       E.put(houseArt("SHIKI"), BASE.SHIKI[0], BASE.SHIKI[1]); E.put(houseArt("IRUMA"), BASE.IRUMA[0], BASE.IRUMA[1]);
       if (all) E.put(net(), 0, 0); else if (T > ROUTE[0].lay[0]) lay(done);
       if (T > ROUTE[0].lay[0]) flow(T, done);

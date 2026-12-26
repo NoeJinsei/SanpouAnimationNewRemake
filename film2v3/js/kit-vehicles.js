@@ -22,7 +22,8 @@
   var WHEEL = 18.5, REAR = 50, FRONT = 238, PIVOT = [144, -24], CABPIN = [246, -30];
   var LAMP_RED = mix(C.verS, C.navy, .14), LAMP_AMBER = mix(C.warm, C.ver, .45);
 
-  /* the tones that change with the light: 'day' outside, 'hall' inside (cooler white, every shade one step lighter), 'warm' under the lamps of the tunnel */
+  /* the tones that change with the light: 'day' outside, 'gold' in the low sun of scene 05 (the day's truck; only its edges and the light in the glass are warm), 'hall' inside (cooler white, every shade one step lighter),
+     'warm' under the lamps of the tunnel */
   var TONES = {
     day: { white: C.white, soft: "#eef0f3", shade: "#bfc7dd", rail: "#1c3160", railL: "#6f8fc6", cab: "#1d3363", cabS: "#13224a", cabL: "#6c8dc6", door: "#253f76", low: "#182b56", frame: "#111d3d", frameL: "#2f4674",
       glass: "#6fa6d2", glassS: "#35619b", in: "#1d3560", lit: "#cfe3ee", steel: "#8d9bbd", steelL: "#e3e8f2", steelS: "#5f6f98", ver: C.ver, verS: C.verS },
@@ -30,6 +31,8 @@
       glass: "#7f9cc0", glassS: "#3a5487", in: "#1b2d57", lit: "#ffe2a8", steel: "#a39bb0", steelL: "#ffe6bd", steelS: "#655f85", ver: "#f0562e", verS: "#bd3f2b", edge: "#ffd78f" }
   };
   TONES.hall = (function (d) { var h = {}, n; for (n in d) h[n] = d[n]; h.white = "#f3f5f9"; h.soft = "#e8ecf3"; h.shade = "#ccd3e5"; h.cab = mix(d.cab, d.cabL, .1); h.cabS = mix(d.cabS, d.cab, .4); h.door = mix(d.door, d.cabL, .08); h.frame = mix(d.frame, d.frameL, .3); return h; })(TONES.day);
+
+  TONES.gold = (function (d) { var h = {}, n; for (n in d) h[n] = d[n]; h.shade = "#cdc1cf"; h.rail = "#1f3059"; h.railL = "#f6d8a2"; h.cabL = "#edcb98"; h.rear = "#fbe0ae"; h.steelL = "#f1e6d6"; h.glass = "#80a4c6"; h.lit = "#fbdfae"; return h; })(TONES.day);
 
   /* the turning part of a wheel, about (0, 0): tyre, rim, four long holes, four pairs of nuts. rear = the deep dish of the twin tyres.
      smear 0..3: the faster it turns, the more the holes run together into a ring, as the eye sees it. Never more than four of anything: on the expressway the wheel turns 28 degrees a picture
@@ -71,7 +74,7 @@
     var W = T.white;
     E.clip(BOX, function () {
       R(0, -140, 206, 102, T.rail);                                                                 // the frame of rails and posts
-      R(0, -140, 206, 2.2, T.railL); R(0, -140, 1.8, 98, mix(T.rail, T.railL, .6));                  // its edge in the sun
+      R(0, -140, 206, 2.2, T.railL); R(0, -140, 1.8, 98, T.rear || mix(T.rail, T.railL, .6));                  // its edge in the sun
       R(4.6, -134.6, 197, 69.2, W);                                                                 // the wing
       R(4.6, -134.6, 197, 2.6, T.shade);                                                              // shade of the roof hinge
       R(4.6, -131.6, 197, 1.4, W); if (T.edge) { R(4.6, -134.6, 197, 5, T.edge); R(4.6, -134.6, 3, 69.2, T.edge); R(4.6, -63, 187, 2, T.edge); }        // under the lamps: the lit edges are warm, the white stays white
@@ -125,7 +128,7 @@
   var DOORW = 40, LEAF = 7.6;
   function doors(T, open) {
     var a = open * Math.PI, cos = Math.cos(a), face = DOORW * Math.sin(a), e = cos < 0 ? -LEAF * cos : 4.6 * cos, c = E.ctx;
-    R(-4.6, -136, 5, 95, T.shade); R(-4.6, -136, 1.6, 95, T.white); [-126, -90, -54].forEach(function (y) { R(-5.6, y, 6.4, 5, T.steelS, 1); });
+    R(-4.6, -136, 5, 95, T.shade); R(-4.6, -136, 1.6, 95, T.rear || T.white); [-126, -90, -54].forEach(function (y) { R(-5.6, y, 6.4, 5, T.steelS, 1); });
     if (open < .002) return;
     if (face > .1) {
       c.save(); c.translate(.4 - e, 0); c.scale((face + .4) / DOORW, 1);
@@ -155,14 +158,14 @@
        o.brake, o.blink, o.beam   0..1: tail lamps, indicators, head lamp.   o.pool  0..1: the flat pool of light the head lamp throws on the road ahead (x 296 to 520)
        o.warm   0..1: lit by the lamps of the tunnel; o.warmX = [x0, x1]: only this stretch of the truck, in its own units (a truck half in the tunnel is half lit)
        o.glint  [x, ..]: tunnel lamps overhead, in the truck's own units: each lays a bright mark on the roof rail
-       o.light  'day' (default) or 'hall'
+       o.light  'day' (default), 'gold' (scene 05) or 'hall'
        o.bake   the largest k x zoom of the shot when the camera zooms; without it, today's size
        o.live   true: no sprites, for use inside a scene's own E.art */
   var STEPX = 123;      /* from lamp to lamp in the tunnel (tunnel.js) */
   K.truck = function (x, y, k, o) {
     k = k || 1; o = o || {};
     if (!o.live && !E.seen(x - 46 * k, 570 * k)) return;
-    var light = o.light === "hall" ? "hall" : "day", T = TONES[light], turn = (o.dist || 0) / (WHEEL * k) % TAU, rad = Math.PI / 180, pitch = (o.pitch || 0) * rad, open = E.clamp(o.door || 0, 0, 1), sway = (o.sway || 0) * rad,
+    var light = TONES[o.light] ? o.light : "day", T = TONES[light], turn = (o.dist || 0) / (WHEEL * k) % TAU, rad = Math.PI / 180, pitch = (o.pitch || 0) * rad, open = E.clamp(o.door || 0, 0, 1), sway = (o.sway || 0) * rad,
       warm = E.clamp(o.warm || 0, 0, 1), smear = o.speed ? E.clamp(Math.round((Math.abs(o.speed) / k - 60) / 110), 0, 3) : 0, b = bakeAt(o.bake || k * E.lay.k), id = "-" + b;
     function stamp(name, bx, draw, tone) { if (o.live) { draw(TONES[tone]); return; } var s = E.art("truck-" + name + "-" + tone + id, bx, b, function () { draw(TONES[tone]); }); E.ctx.drawImage(s.c, s.x, s.y, s.w, s.h); }      /* straight to the canvas: E.put would judge by the layer's own units and leave it out */
     function lit(name, bx, draw) {
@@ -203,11 +206,11 @@
   function pool() { var c = E.ctx; [[404, 108, 9, .34], [390, 80, 6.2, .5], [376, 50, 3.6, .6]].forEach(function (p) { var g = c.createLinearGradient(p[0] - p[1], 0, p[0] + p[1], 0); g.addColorStop(0, E.rgba("#ffdf94", 0)); g.addColorStop(.22, E.rgba("#ffdf94", p[3])); g.addColorStop(1, E.rgba("#ffdf94", 0)); O(p[0], 3, p[1], g, p[2]); }); }
   K.truck.R = WHEEL; K.truck.L = 290; K.truck.H = 140; K.truck.DOOR = LEAF;
 
-  /* K.smallTruck(x, y, k): the same truck far away (k .3 = 87 long): the same measures and the same livery, only the shapes that still read; the name as large as the wing takes it.
+  /* K.smallTruck(x, y, k): the same truck far away (k .3 = 87 long): the same measures and the same livery, only the shapes that still read; the name as large as the wing takes it. light = 'gold' in scene 05.
      A still drawing, drawn live: bake it with what it stands in front of. */
-  K.smallTruck = function (x, y, k) {
+  K.smallTruck = function (x, y, k, light) {
     E.at(x, y, k || .34, 0, function () {
-      var T = TONES.day;
+      var T = TONES[light] || TONES.day;
       R(6, -5, 292, 13, E.rgba(C.ink, .28), 6);
       R(2, -42, 278, 18, T.frame); R(78, -32, 40, 9, T.steelL, 3); R(126, -32, 72, 20, T.steel, 6); R(126, -32, 72, 7, T.steelL, 3.5);
       R(0, -140, 206, 102, T.rail, 4); R(0, -140, 206, 5, T.railL, 2.5); R(6, -133, 194, 88, T.white); R(188, -133, 12, 88, T.shade);
@@ -227,6 +230,8 @@
   var CAR_K = 1.1275, CAR_R = 11, CAR_REAR = 25, CAR_FRONT = 99, DARK = "#1b2b52", DARK_LIT = "#4f7bb0", TRIM = "#1d2947";
   /* body, shade, edge in the sun: pearl white, slate blue, deep green */
   var PAINT = [["#e3e8f1", "#a4afca", "#ffffff"], ["#5f79ab", "#40558a", "#a3b7da"], ["#3d8f82", "#28666b", "#8cc7b4"]];
+  /* the same three in the low sun of scene 05: only the edge that takes the light is warm */
+  var GOLDEDGE = ["#ffeac0", "#e6cfae", "#d3dcae"];
   /* three bodies: 0 a compact hatchback, 1 a saloon, 2 a tall family van. shell = the whole side, glass = the side windows in one piece, screen = the windscreen from its edge,
      post = the pillar between the doors, doors = the door joints, seat = the head rests, mirror = its left end, line = height of the shoulder at the tail and at the nose */
   var BODY = [
@@ -241,8 +246,8 @@
       post: 62, doors: [36, 62, 91], seat: [24, 47, 70], mirror: 85, tail: "M0 -42H6.4L7 -40V-26Q7 -24.6 5.6 -24.6H0Z" }
   ];
   /* body b in paint p; everything but the turning wheels */
-  function carBody(b, p) {
-    var B = BODY[b], c = PAINT[p][0], s = PAINT[p][1], l = PAINT[p][2], i;
+  function carBody(b, p, gold) {
+    var B = BODY[b], c = PAINT[p][0], s = PAINT[p][1], l = gold ? GOLDEDGE[p] : PAINT[p][2], i;
     R(4, -2.8, 122, 6.4, E.rgba(C.ink, .4), 3.2); R(10, -13, 104, 8, TRIM, 3);
     F(B.shell, c);
     E.clip(B.shell, function () {
@@ -280,17 +285,61 @@
        i      which one: 0 compact, 1 saloon, 2 wagon, each in its own colour; 3 to 8 the same bodies in the other two colours
        dist   distance driven, in the units of x, growing as it drives (one turn = 2 pi x K.car.R x k)          bake   as for K.truck
        o.left   true: it drives to the left; x is still its left end (now the nose), and the wheels turn the other way
+       o.gold   true: in the low sun of scene 05
        o.speed  units a second over the road: when it is fast the slots of the wheels run together into a ring, but one still sees them turn */
   K.car = function (x, y, k, i, dist, bake, o) {
     k = (k || 1) * CAR_K; i = E.mod(i || 0, 9);
     if (!E.seen(x - 4 * k, 134 * k)) return;
-    var b = i % 3, p = (b + Math.floor(i / 3)) % 3, res = bakeAt(bake ? bake * CAR_K : k * E.lay.k), turn = (dist || 0) / (CAR_R * k) % TAU, left = !!(o && o.left), x0 = left ? x + 124.2 * k : x, d = left ? -k : k;
-    E.put(E.art("car-" + b + p + "-" + res, [0, -48, 128, 53], res, function () { carBody(b, p); }), x0, y, k, 0, left);
+    var b = i % 3, p = (b + Math.floor(i / 3)) % 3, res = bakeAt(bake ? bake * CAR_K : k * E.lay.k), turn = (dist || 0) / (CAR_R * k) % TAU, left = !!(o && o.left), x0 = left ? x + 124.2 * k : x, d = left ? -k : k, gold = !!(o && o.gold);
+    E.put(E.art("car-" + b + p + (gold ? "g" : "") + "-" + res, [0, -48, 128, 53], res, function () { carBody(b, p, gold); }), x0, y, k, 0, left);
     var w = carWheel(res, o && Math.abs(o.speed) / k > 330);
     E.put(w, x0 + CAR_REAR * d, y - CAR_R * k, k, left ? -turn : turn); E.put(w, x0 + CAR_FRONT * d, y - CAR_R * k, k, left ? -turn : turn);
   };
   /* K.carWheel(x, y, r, dist, speed): only the wheel, about its middle, r = its radius: for a bus or a van whose body is baked elsewhere. dist grows to the right and falls to the left */
   K.carWheel = function (x, y, r, dist, speed) { var k = r / CAR_R; E.put(carWheel(bakeAt(k * E.lay.k), Math.abs(speed || 0) / k > 330), x, y, k, (dist || 0) / r % TAU); };
+  /* THE OTHER TWO OF THE ROAD, the same drawing in scene 03 and in 05; each scene gives its own paint p and draws the turning wheels itself (K.coach.W = the two axles, .R the radius, .L, .H the size).
+     Units as K.truck's: a coach is a little longer than our 4-ton truck and nearly as high, the timber lorry two thirds of it. p: body, shade, light (the edge in the sun), glass, belt, beltL (coach), wood [3] (lorry) */
+  var SKYGLASS = "#a9cbe2", LAMPW = "#fbf6e4";
+  K.coach = function (p) {
+    var SHELL = "M0 -13V-112Q0 -122 10 -122H266Q281 -122 286.4 -108L299 -66Q300 -62 300 -56V-16Q300 -11 295 -11H3Q0 -11 0 -13Z", joint = mix(p.shade, TRIM, .45), i, x;
+    R(6, -3, 296, 8, E.rgba(C.ink, .4), 4); R(12, -17, 276, 11, TRIM, 4); R(66, -128, 96, 8, p.shade, 2.5); R(66, -128, 96, 2.6, p.light, 1.3);
+    F(SHELL, p.body);
+    E.clip(SHELL, function () {
+      R(0, -35, 300, 20, mix(p.body, p.shade, .55)); R(0, -50, 300, 12, p.belt); R(0, -38, 300, 3.4, p.beltL);                                                 // luggage flaps, the coloured band
+      F("M266 -123L288 -66V-10H304V-123Z", E.rgba(p.shade, .7)); R(0, -122, 272, 3.6, p.light); R(0, -122, 3, 72, p.light);                                       // the front turned from the sun; the roof's and the tail's edge in it
+      R(0, -17, 300, 8, TRIM); [92, 130, 196].forEach(function (x) { R(x, -34, 1.6, 17, joint); R(x + 7, -25, 9, 2.6, joint, 1.3); });
+      [142.6, 185].forEach(function (x) { R(x, -114, 1.6, 97, joint); }); R(174, -58, 8, 3, joint, 1.5); [215, 262].forEach(function (x) { R(x, -34, 1.6, 17, joint); });       // the door in the side and its handle
+      K.coach.W.forEach(function (x) { O(x, -K.coach.R, 21.4, TRIM); });
+      R(0, -34, 4.4, 15, C.verS, 1.4); R(0, -56, 3.4, 5, C.verS, 1);
+    });
+    /* the long band of glass: five panes with their posts, head rests, one broad light on each */
+    R(8, -110, 222, 46, DARK, 4);
+    for (i = 0; i < 5; i++) { x = 11 + i * 43.8; E.clip("M" + x + " -107H" + (x + 41) + "V-67H" + x + "Z", function () { R(x, -107, 41, 40, i ? p.glass : mix(p.glass, DARK, .5)); R(x, -107, 41, 8, mix(p.glass, DARK, .55)); [9, 28].forEach(function (d) { R(x + d, -80, 9, 16, mix(p.glass, DARK, .6), 3); }); if (i) { F("M" + (x + 20) + " -107h11l-14 40h-11Z", mix(p.glass, SKYGLASS, .46)); F("M" + (x + 34) + " -107h3l-14 40h-3Z", mix(p.glass, SKYGLASS, .46)); } }); }
+    /* the driver's window and the windscreen from its edge */
+    var DW = "M236 -110H260Q266 -110 268.4 -104.4L280.4 -70Q281.6 -64 277 -64H240Q236 -64 236 -68Z"; F(DW, DARK); E.clip(DW, function () { R(236, -101, 48, 40, p.glass); F("M239 -64V-79Q239 -84 244 -84H248Q252 -84 252.6 -80L255 -64Z", DARK); E.line("M262 -82L267 -69", DARK, 3); F("M254 -110h9l-15 46h-9Z", mix(p.glass, SKYGLASS, .5)); });
+    F("M269 -114.6L275 -116.6Q280 -113 282.6 -106L296.4 -64L289 -61.6Z", DARK); F("M274 -113L276.4 -112.4Q279 -109 280.4 -105L294 -65.4L290.4 -64.4Z", SKYGLASS);
+    E.line("M280 -115H299", TRIM, 3); R(295, -114, 8, 27, TRIM, 3); R(295, -112, 2.8, 23, mix(TRIM, p.light, .4), 1.4);                                                                   // the mirror
+    E.clip(SHELL, function () { F("M280 -37Q280 -39 282 -39H302V-26H287Q284.6 -26 283.6 -28.4Z", TRIM); R(288, -36.4, 14, 8, LAMPW, 2); R(283, -36.4, 3.6, 7, mix(C.warm, C.ver, .45), 1.4); });
+    R(272, -21, 29, 9, mix(p.shade, TRIM, .25), 3); R(272, -21, 29, 2.8, mix(p.shade, p.light, .5), 1.4);
+  };
+  K.coach.W = [60, 238]; K.coach.R = 16.5; K.coach.L = 303; K.coach.H = 122; K.coach.BOX = [-4, -130, 312, 137];
+  K.logs = function (p) {
+    var CABS = "M157 -14V-78Q157 -84 163 -84H183Q189.4 -84 192 -77.6L203.4 -50Q205 -46 205 -41V-18Q205 -14 201 -14Z", joint = mix(p.shade, TRIM, .45), GL = "M165 -73.6Q165 -76 167.4 -76H181.6Q184.6 -76 185.8 -73L194 -52.6Q195 -50 192.4 -50H167.4Q165 -50 165 -52.4Z";
+    R(5, -3, 200, 7, E.rgba(C.ink, .4), 3.5); R(2, -27, 152, 7, C.steel); R(2, -27, 152, 2, C.steelL); R(2, -20, 160, 8, C.navy); R(60, -14, 92, 4, C.hubS, 2);
+    [[3, 148, 0], [9, 145, 1], [5, 149, 2], [13, 139, 0]].forEach(function (q, j) { var l = q[0], w = q[1] - l, y = -39 - j * 11.8, c = p.wood[q[2]]; R(l, y, w, 11.8, c, 3.6); R(l + 4, y + 1.2, w - 6, 2.4, mix(c, "#fff0d2", .42), 1.2); R(l + 2, y + 8, w - 3, 3.4, mix(c, C.trunk, .32), 1.6); O(l + 3.6, y + 5.9, 5.8, "#f0d6aa"); O(l + 3.6, y + 5.9, 2.4, mix(c, C.trunk, .1)); });
+    [28, 112, 149].forEach(function (x) { R(x, -80, 5.4, 58, C.steel, 1.4); R(x, -80, 1.8, 56, C.steelL, .9); }); K.logs.W.forEach(function (x) { O(x, -K.logs.R, 19.4, TRIM); }); R(0, -27, 4.6, 10, C.verS, 1.4);
+    F(CABS, p.body);
+    E.clip(CABS, function () {
+      F("M184 -86L200 -46V-10H210V-86Z", E.rgba(p.shade, .8)); R(157, -29, 50, 16, mix(p.shade, TRIM, .3)); R(157, -84, 28, 3, p.light); R(157, -84, 2.6, 56, p.light); R(162, -46.6, 34, 2, p.light);
+      R(161.4, -79, 1.6, 52, joint); E.line("M187.6 -79L198 -53V-29", joint, 1.6, "butt"); R(166, -42, 9, 2.8, TRIM, 1.4); O(K.logs.W[1], -K.logs.R, 20, TRIM);
+    });
+    F(GL, p.glass); E.clip(GL, function () { R(163, -77, 34, 6, mix(p.glass, DARK, .55)); F("M165 -49V-61Q165 -65 169 -65H171.6Q174.6 -65 175 -62L177 -49Z", DARK); E.line("M184 -62L187.6 -52", DARK, 2.6); F("M178 -77h7.4l-10.6 28h-7.4Z", mix(p.glass, SKYGLASS, .6)); });
+    F("M187.6 -80.6L191 -80Q193 -78 194 -75.4L203 -52L199 -50Z", DARK); F("M191 -78Q192 -76.6 192.8 -74.6L201.4 -52.4L199.6 -51.8L190 -77.4Z", SKYGLASS);
+    E.line("M191 -77H203", TRIM, 2.4); R(200, -77, 6.4, 19, TRIM, 2.4); R(200, -75.4, 2.2, 16, mix(TRIM, p.light, .4), 1.1);
+    E.clip(CABS, function () { F("M191 -40Q191 -41.4 192.4 -41.4H206V-31H196Q194.4 -31 193.6 -32.6Z", TRIM); R(196.4, -39.4, 10, 6.4, LAMPW, 1.8); R(192.8, -39.4, 2.6, 5.4, mix(C.warm, C.ver, .45), 1.2); });
+    R(194, -22, 12.6, 9, mix(p.shade, TRIM, .2), 2.6); R(194, -22, 12.6, 2.6, mix(p.shade, p.light, .5), 1.3);
+  };
+  K.logs.W = [35, 178]; K.logs.R = 15; K.logs.L = 206; K.logs.H = 86; K.logs.BOX = [-4, -90, 214, 96];
   K.car.R = CAR_R * CAR_K; K.car.L = 140; K.car.H = 52;
 
   /* ================================================================ the map truck ================================================================ */

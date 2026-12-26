@@ -63,7 +63,7 @@
     draw(0); c.save(); c.beginPath(); c.rect(x + w * .84, y - h - 30 * u, w * .16 + 20 * u, h + 30 * u); c.clip(); draw(1); c.restore();
   }
   /* a cherry tree in flower beside the river, its crown wide and low: r as K.tree. Few tones: shade, body, light, and the sun on the upper left */
-  var PINK = [mix("#bd8aa8", C.steel, .14), "#dcabc1", "#eecbd8", "#f9e3e8"];
+  var PINK = ["#cf8fb0", "#eab2ca", "#f6cfdd", "#fdeaf0"];      /* as beside the expressway in s3.js */
   var CROWN = [
     { all: [[0, -88, 34], [-44, -76, 27], [44, -74, 28], [-72, -58, 17], [74, -56, 17], [-20, -62, 26], [24, -60, 25], [-52, -54, 16], [54, -52, 16]], lit: [[-6, -95, 30], [-50, -81, 23], [36, -82, 22], [-76, -61, 12], [-24, -66, 18], [18, -64, 15], [66, -62, 11]], sun: [[-12, -103, 20], [-56, -87, 14], [30, -88, 13]], dot: [[-28, -72, 9], [52, -70, 7], [4, -70, 8], [-66, -64, 6]] },
     { all: [[-14, -92, 31], [30, -84, 30], [-56, -70, 26], [62, -64, 23], [0, -62, 28], [-34, -56, 20], [36, -56, 22], [-80, -54, 13]], lit: [[-21, -98, 27], [23, -91, 24], [-62, -75, 21], [56, -69, 17], [-6, -67, 18], [30, -61, 12]], sun: [[-27, -105, 17], [16, -98, 14], [-67, -80, 12]], dot: [[-44, -64, 8], [42, -74, 8], [8, -78, 8], [68, -60, 6]] } ];
@@ -108,8 +108,10 @@
   var LOW = [[760, 90, 118, "offices", "pale", "chill", 5], [838, 66, 146, "ribbon", "slate", "plant", 8], [920, 96, 128, "flats", "pale", "stair", 3], [1010, 70, 164, "offices", "slate", "tank", 6], [1090, 80, 190, "glass", "pale", "step", 9], [1180, 84, 144, "ribbon", "pale", "chill", 3], [1254, 76, 236, "glass", "slate", "mast", 4], [1322, 96, 172, "ribbon", "pale", "step", 6], [1452, 70, 138, "glass", "slate", "plant", 5], [1530, 88, 104, "offices", "pale", "stair", 7], [1640, 66, 128, "ribbon", "slate", "plant", 9], [1716, 90, 100, "flats", "pale", "tank", 8], [1826, 72, 134, "offices", "slate", "step", 10], [1902, 94, 110, "ribbon", "pale", "chill", 12], [2006, 76, 160, "glass", "slate", "plant", 14]];
   function city() {
     var a = "#8db4df", b = "#789fd0";
-    K.farRow(580, 1190, 604, 96, 168, [mix(a, "#ffffff", .1), mix(b, "#ffffff", .08)], 14); K.farRow(1130, 2090, 604, 100, 186, [a, b], 5); K.farRow(2060, 3560, 604, 170, 330, [mix(a, "#ffffff", .16), mix(b, "#ffffff", .12)], 8);
-    row(LOW, 604, AIR, .5, .72); row(CITY, 604, BLUE, .46, .86); R(XL, 598, X1 - XL, 40, BLUE);
+    K.farRow(580, 1190, 604, 96, 168, [mix(a, "#ffffff", .1), mix(b, "#ffffff", .08)], 14);
+    /* the wood of the hills runs out before the first far towers in a falling line of trees, so that the town does not begin with an upright edge under the viaduct */
+    K.ridge(150, 860, 606, 116, mix(G.wood, C.steelL, .16), 17, "day", true); K.farRow(1130, 2090, 604, 100, 186, [a, b], 5); K.farRow(2060, 3560, 604, 170, 330, [mix(a, "#ffffff", .16), mix(b, "#ffffff", .12)], 8);
+    row(LOW, 604, AIR, .5, .72); row(CITY, 604, BLUE, .46, .86); if (X1 > 700) R(Math.max(XL, 700), 598, X1, 40, BLUE);      /* its left end lies behind the shrine's wood */
   }
   /* [x, the roof it stands on, height, arm, the way it looks, seconds] */
   var CRANES = [[2236, 290, 62, 112, .3, 7], [2476, 260, 72, 100, 2.7, 9], [2816, 268, 58, 104, .5, 8]];
@@ -263,16 +265,21 @@
     l.forEach(function (q) { E.circ(q[0], q[1], 4.4 * s, FLOWER[k][0]); E.circ(q[0] - .9, q[1] - 1.1, 2.9 * s, FLOWER[k][1]); });
   }
   /* f 1, called by s2.js: the kerb, the footpath with its slabs, then the bank with two soft folds, a hedge in unequal lengths and azaleas (one of its openings before the zebra crossing at the office, x 1322).
-     One piece VERGE long, laid end to end from the picture's left edge to the hill */
+     Two pieces, each VERGE long, laid in turn from the picture's left edge to the hill: 0 with the azaleas and the narcissi, 1 quieter, with a bench on the footpath, a young tree and a stone, and a long stretch of hedge alone */
   var VERGE = 1500, VX = 1322, VLOW = 1062;
   function fold(y, a, p, b, q) { var k = 2 * PI / VERGE; return function (x) { return y + a * Math.sin(x * k + p) + b * Math.sin(x * k * 3 + q); }; }
-  function verge() {
+  function verge(n) {
     var x, path = mix(C.concS, C.conc, .38), joint = mix(C.concS, C.concD, .1), a = -2, w = VERGE + 4;
     R(a, 874, w, 13, C.concS); R(a, 874, w, 4, C.conc); R(a, 884, w, 4, C.concD);
     R(a, 888, w, 36, path);
     for (x = 0; x <= VERGE; x += 75) { R(x - 1.5, 874, 3, 11, mix(C.concS, C.concD, .5)); R(x + 36, 888, 3, 36, joint); }
     R(a, 922, w, VLOW - 922, mix(BANK, G.rice, .16)); R(a, 922, w, 9, C.concS); R(a, 922, w, 3.5, C.conc); R(a, 931, w, 6, mix(BANK, C.treeDS, .5));
     [[fold(984, 7, 1.2, 4, .6), mix(BANK, G.rice, .05)], [fold(1030, 9, 3.9, 5, 2.4), BANK]].forEach(function (q) { var up = function (x) { return q[0](x) + 5; }; F(strip(q[0], VLOW, a, a + w), q[1]); F(strip(q[0], up, a, a + w), BANKL); });
+    if (n) {
+      [[26, 214, 34, 0], [604, 1118, 38, 1], [1236, 1440, 34, 0]].forEach(function (q, i) { K.hedge(q[0], q[1], 966, q[2], i + 31, q[3]); });
+      azalea(196, 970, 30, 0, 1, 13); K.tree(424, 968, 23, 3); K.bush(470, 969, 13, 0); stone(520, 970); azalea(1130, 971, 34, 2, 2, 15); azalea(1420, 970, 26, 0, 0, 16); bench(292, 921);
+      bollard(742, 958); bollard(1482, 958); daisies([[556, 12], [563, 5], [571, 16]]); return;
+    }
     [[28, 476, 38, 1], [566, 704, 33, 0], [806, 1214, 39, 1], [1300, 1452, 34, 0]].forEach(function (q, i) { K.hedge(q[0], q[1], 966, q[2], i + 21, q[3]); });
     [[212, 29, 2, 0], [424, 33, 0, 0], [494, 24, 2, 1], [690, 27, 2, 2], [1150, 35, 0, 1], [1226, 26, 2, 0]].forEach(function (q, i) { azalea(q[0], 970, q[1], q[2], q[3], i + 3); });
     bollard(752, 958); bollard(1482, 958);
@@ -282,10 +289,14 @@
     l.forEach(function (q, i) { var y = 918 + q[1], c = LEAF.grass[i % 2 + 1], k = i % 3 - 1; E.line("M" + (q[0] - 2 * k) + " 967Q" + (q[0] - 2 * k) + " " + (y + 24) + " " + q[0] + " " + y, c, 3); F("M" + (q[0] - 2 * k - 2) + " 968Q" + (q[0] + k * 3 - 3) + " 954 " + (q[0] + (k || 1) * 11) + " " + (944 + i % 4 * 2) + "Q" + (q[0] + k * 5 + 3) + " 958 " + (q[0] - 2 * k + 3) + " 968Z", c); });
     l.forEach(function (q) { var y = 918 + q[1]; E.circ(q[0], y, 3.6, C.white, 3); E.circ(q[0], y, 1.6, C.fork, 1.4); });
   }
+  /* a bench of the footpath seen from behind, as one sees it from this side: two boards of wood on steel legs, looking out over the road */
+  function bench(x, y) { R(x - 4, y - 1, 104, 4, E.rgba(C.ink, .2), 2); [10, 80].forEach(function (d) { R(x + d, y - 40, 6, 40, C.steel); R(x + d + 3.5, y - 40, 2.5, 40, C.navy); }); R(x, y - 18, 96, 6, C.boxS, 1.5); [-42, -31].forEach(function (d) { R(x, y + d, 96, 8, C.box, 1.5); R(x, y + d, 96, 2.6, C.boxL, 1.2); R(x + 84, y + d, 12, 8, C.boxS, [0, 1.5, 1.5, 0]); }); }
+  /* a garden stone, sunk in the turf */
+  function stone(x, y) { F("M" + (x - 26) + " " + y + "Q" + (x - 27) + " " + (y - 14) + " " + (x - 13) + " " + (y - 19) + "Q" + (x + 2) + " " + (y - 24) + " " + (x + 14) + " " + (y - 14) + "Q" + (x + 25) + " " + (y - 8) + " " + (x + 25) + " " + y + "Z", "#b4bfd3"); F("M" + (x + 2) + " " + (y - 20.5) + "Q" + (x + 9) + " " + (y - 19) + " " + (x + 14) + " " + (y - 14) + "Q" + (x + 25) + " " + (y - 8) + " " + (x + 25) + " " + y + "H" + (x + 4) + "Q" + (x + 11) + " " + (y - 11) + " " + (x + 2) + " " + (y - 20.5) + "Z", "#8795b8"); }
   /* a low lamp of a footpath: a dark post with a pale head */
   function bollard(x, y) { R(x - 5, y, 22, 4, mix(BANK, C.treeDS, .5), 2); R(x - 5, y - 34, 10, 34, C.steel); R(x + 1.500, y - 34, 3.500, 34, C.navy); R(x - 6, y - 41, 12, 8, C.white); R(x + 2, y - 41, 4, 8, C.whiteS); R(x - 7, y - 45, 14, 5, C.navy, 1.500); }
-  function vergeArt() { return E.art("s1.verge", [-2, 872, VERGE + 4, VLOW - 872], M.B() * M.z2(), verge); }
-  S.verge = function () { for (var a = vergeArt(), e = Math.min(E.lay.r, 3560), x = VX + Math.floor((E.lay.l - VX) / VERGE) * VERGE; x < e; x += VERGE) E.put(a, x, 0); if (e > E.lay.l) R(E.lay.l - 2, VLOW - 2, e - E.lay.l + 2, E.lay.b - VLOW + 4, BANK); if (E.seen(3240, 210)) E.put(footArt(), 0, 0); };
+  function vergeArt(n) { return E.art("s1.verge" + n, [-2, 872, VERGE + 4, VLOW - 872], M.B() * M.z2(), function () { verge(n); }); }
+  S.verge = function () { for (var e = Math.min(E.lay.r, 3560), x = VX + Math.floor((E.lay.l - VX) / VERGE) * VERGE; x < e; x += VERGE) if (E.seen(x - 2, VERGE + 4)) E.put(vergeArt(E.mod(Math.round((x - VX) / VERGE), 2)), x, 0); if (e > E.lay.l) R(E.lay.l - 2, VLOW - 2, e - E.lay.l + 2, E.lay.b - VLOW + 4, BANK); if (E.seen(3240, 210)) E.put(footArt(), 0, 0); };
   /* the last planting before the hill: a hedge that runs in behind the grass edge of the cut (tunnel.js, x about 3400 at this height) with two azaleas */
   function footArt() { return E.art("s1.foot", [3230, 966, 230, 84], M.B() * M.z2(), function () { K.hedge(3262, 3450, 1036, 46, 27, 1); azalea(3296, 1040, 35, 0, 0, 61); azalea(3364, 1041, 27, 2, 1, 62); }); }
 
@@ -296,14 +307,16 @@
     [580, [[0, 330, 62, 1], [290, 570, 52, 0]], [[104, 46, 0, 0], [270, 55, 2, 1], [350, 38, 0, 0], [492, 44, 2, 2]]],
     [400, [[0, 392, 50, 1]], [[70, 38, 2, 2], [150, 50, 0, 0], [330, 40, 0, 1]]],
     [780, [[0, 420, 54, 1], [380, 770, 64, 1]], [[84, 42, 0, 1], [330, 52, 2, 0], [420, 40, 0, 0], [640, 56, 0, 1], [716, 38, 2, 2]]],
-    [400, [[0, 236, 48, 0], [200, 394, 56, 1]], [[66, 44, 0, 1], [262, 52, 2, 0], [342, 38, 0, 2]]] ];
-  var PLOT = [[-1590, 0, 1056, 1.15], [-560, 2, 1056, 1.15], [830, 0, 1056, 1.15], [1850, 2, 1056, 1.15], [3020, 0, 1056, 1.12],
-    [-1060, 1, 1172, 1.45], [330, 1, 1172, 1.45], [1560, 0, 1172, 1.45], [2560, 1, 1172, 1.45], [3214, 3, 1172, 1.28]];
-  var STANDS = [[-730, 1, .95, 1064], [610, 0, .85, 1060], [1690, 1, 1, 1064], [2850, 0, .92, 1062]];
+    [400, [[0, 236, 48, 0], [200, 394, 56, 1]], [[66, 44, 0, 1], [262, 52, 2, 0], [342, 38, 0, 2]]],
+    [690, [[0, 236, 46, 0], [352, 690, 60, 1]], [[196, 42, 2, 2], [414, 54, 0, 0]], 296],      /* the last number: a stone between the two hedges */
+    [540, [[0, 330, 56, 1], [296, 540, 48, 0]], [[468, 48, 2, 1]]] ];
+  var PLOT = [[-1590, 0, 1056, 1.15], [-560, 2, 1056, 1.15], [770, 4, 1056, 1.15], [1960, 0, 1056, 1.15], [3040, 5, 1056, 1.12],
+    [-1060, 1, 1172, 1.45], [290, 5, 1172, 1.45], [1420, 3, 1172, 1.45], [2520, 1, 1172, 1.45], [3214, 3, 1172, 1.28]];
+  var STANDS = [[-730, 1, .95, 1064], [610, 0, .85, 1060], [1760, 1, 1, 1064], [2800, 0, .92, 1062]];
   function bedArt(i) { return E.art("s1.bed" + i, [-34, -84, BED[i][0] + 68, 96], M.B() * (1 + (M.z2() - 1) * 1.25), function (c) {
     var q = BED[i]; q[1].forEach(function (h, j) { K.hedge(h[0], h[1], 0, h[2], i * 5 + j + 3, h[3]); });
     c.globalCompositeOperation = "source-atop"; R(-40, -100, q[0] + 90, 120, E.rgba("#0e4a55", .26)); c.globalCompositeOperation = "source-over";
-    q[2].forEach(function (b, j) { azalea(b[0], 5, b[1], b[2], b[3], i * 7 + j + 40); });
+    if (q[3]) stone(q[3], 6); q[2].forEach(function (b, j) { azalea(b[0], 5, b[1], b[2], b[3], i * 7 + j + 40); });
   }); }
   function standArt(i) { return E.art("s1.stand" + i, [-92, -104, 184, 112], M.B() * (1 + (M.z2() - 1) * 1.25), function () {
     var z = E.rng(i * 71 + 5), n = 17, j, k; for (k = 2; k >= 0; k--) for (j = 0; j < n; j++) if (j % 3 === k) { var u = (j + .5) / n * 2 - 1 + .06 * (z() - .5), b = u * 30, l = u * (58 + 18 * z()), h = (92 - 38 * u * u) * (.82 + .18 * z()) * (k ? 1 : .8), w = 4.2; F(new Path2D("M" + (b - w) + " " + (9 - u * u * 7) + "C" + (b - w + l * .1) + " " + -h * .5 + " " + (b + l * .35 - w * .6) + " " + -h * .86 + " " + (b + l) + " " + -h + "C" + (b + l * .5 + w) + " " + -h * .74 + " " + (b + w + l * .16) + " " + -h * .42 + " " + (b + w) + " " + (9 - u * u * 7) + "Z"), LEAF.grass[k]); }
@@ -324,7 +337,7 @@
   function grove(t) { M.near3(t, function () { var o = groveBox(), a = Math.max(WALLS[0] + 6, E.lay.l), b = Math.min(WALLS[1] - 6, E.lay.r); if (b > a) R(a, 584, b - a, 268, C.concS); if (E.seen(o[0], o[1])) E.put(groveArt(), 0, 0); }); }
 
   /* name: [f, y0, y1, draw, y1 of the part that only ever stands behind the hall (0: nothing of it shows there, so nothing is painted), the ends of what is painted, scale] */
-  var L = { hills: [.26, 366, 640, hills, 600, -1e9, 1e9, .8], city: [.32, 196, 640, city, 618, 560, 3600], flats: [.42, 356, 716, flats, 620], viaduct: [.5, 476, 704, viaduct, 616], near: [.62, 396, 712, near, 640, NEAR0, 1e9], quarter: [.62, 500, 766, quarter, 0], street: [.76, 624, 866, street, 0], bank: [.88, 600, 852, bank, 0] };
+  var L = { hills: [.26, 366, 640, hills, 600, -1e9, 1e9, .8], city: [.32, 196, 640, city, 618, 130, 3600], flats: [.42, 356, 716, flats, 620], viaduct: [.5, 476, 704, viaduct, 616], near: [.62, 396, 712, near, 640, NEAR0, 1e9], quarter: [.62, 500, 766, quarter, 0], street: [.76, 624, 866, street, 0], bank: [.88, 600, 852, bank, 0] };
 
   /* ---------- which pieces this screen can ever show ---------- */
   var spans = {}, ends = {}, spanW = 0;
@@ -400,6 +413,6 @@
   /* the baking order: one drawing a job, near things first */
   var W2 = root.F2W = root.F2W || [], push = function (fn) { W2.push({ scene: "s1", fn: fn }); };
   ["bank", "street", "quarter", "near", "viaduct", "flats", "city", "hills"].forEach(function (n) { [0, 1, 2, 3].forEach(function (i) { push(function () { var p = plan(n)[i]; if (p) piece(n, p); }); }); });
-  push(groveArt); push(vergeArt); push(footArt); BED.forEach(function (q, i) { push(function () { bedArt(i); }); }); push(function () { standArt(0); standArt(1); });
+  push(groveArt); push(function () { vergeArt(0); }); push(function () { vergeArt(1); }); push(footArt); BED.forEach(function (q, i) { push(function () { bedArt(i); }); }); push(function () { standArt(0); standArt(1); });
   push(fuji); push(function () { trainArt(0); }); push(function () { trainArt(1); }); [4, 2, 7, 0, 6, 5, 1, 3].forEach(function (i) { push(function () { E.base(); K.car(60, 700, .4, i, 0, .4); }); }); CLOUD.forEach(function (q, i) { push(function () { if (has(q)) cloud(i); }); });
 })(window);

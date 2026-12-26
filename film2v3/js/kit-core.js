@@ -53,7 +53,10 @@
     lift: function (t) { return 2300 * sm(t, 25.1, 27.9); }, /* 04 to 05. land = how far scene 05 has come down, 0 to 1 (its moments live here and nowhere else: whatever a caller names after t is not read); sea5 = how far the open water still stands to the right of its
        place while the map slides away; FULL5 = from here on scene 05 is drawn whole (its deck comes into the picture just after) */
     RISE0: 35.85, REST: 39, SLIDE0: 35, SLIDE1: 37, FULL5: 36.8, land: function (t) { var u = E.clamp((t - M.RISE0) / (M.REST - M.RISE0), 0, 1); return 1 - Math.pow(1 - u, 3) * (1 + 3 * u); },
-    sea5: function (t) { if (t >= M.SLIDE1) return 0; var s = root.F2S.s4, sea = (s && s.map && s.map.seaEnd || 832) - 505.4; return (V.tall ? V.W / 2 + (V.W >= 900 ? 260 : 35) + 1.8 * sea : V.W / 2 + 380 + 2.4 * sea) * (1 - sm(t, M.SLIDE0, M.SLIDE1)); }
+    sea5: function (t) { if (t >= M.SLIDE1) return 0; var s = root.F2S.s4, m = M.map4(); return (m.x + ((s && s.map && s.map.seaEnd || 832) - 505.4) * m.s) * (1 - sm(t, M.SLIDE0, M.SLIDE1)); },
+    /* where the map of scene 04 stands: the picture place x, y of the head office (map x 505.4) and the units of the picture in one map unit. Its scene and sea5 both read it here. Wide pictures: the light
+       area, from the card of 入間 to the cape of 千葉, has its middle in the middle of the picture, and the office a little right of it; so high that 神奈川 and the cape of 千葉 stand clear of the page's buttons and of the scene bar's ground */
+    map4: function () { return !V.tall ? { x: V.W / 2 + 40, y: 570, s: 2.4 } : { x: V.W >= 900 ? Math.min(V.W / 2 + 260, V.W - 268) : V.W / 2 + 35, y: V.W > 690 && V.W < 960 ? 750 : 745, s: 1.8 }; }
   };
   /* ---------- the layers of each scene. fn draws in the scene's world units; E.lay tells what part of the world is in view ---------- */
   /* scenes 01 and 02: home 1080 (tall 1360) in 01, 3800 in 02; dx = the phone's sideways offset; flat = this layer does not zoom (sky, Fuji) */

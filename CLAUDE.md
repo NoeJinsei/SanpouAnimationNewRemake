@@ -779,11 +779,25 @@ and asked for it to be checked against real Japanese corporate sites, with sever
   spec rows moved to fleet, removed drawings, the recruit contact band, the font block), then one proposal to the
   company with every "company OK needed" row and the merged questions. The hero headline question is still open.
 
-**FILM 2, VERSION 3, THIRD ROUND (2026-12-26): the company buildings on the map, WAITING FOR THE OWNER'S VERDICT.** His verdict on the second
+**FILM 2, VERSION 3, FOURTH ROUND (2026-12-26): whole-film check, map framing, scene bar, WAITING FOR THE OWNER'S VERDICT.** He asked for four things: a thorough
+consistency and design check of every scene; the map not skewed to the right on PC; the ending looping on the website until the viewer clicks the scene bar; the scene bar and its
+little truck made anew so that they do not melt into the film. `evidence/2026-12-26-whole-film-check/index.html`; `films/film2-6.mp4`, `films/film2-6-phone.mp4` (the newest film).
+Rules: `film2v3/DIRECTION.md` section 11 (wins over all before).
+- **Map:** its place on wide pictures is `K.M.map4()` in `js/kit-core.js`, read by the map and by the slide to 05 (`sea5`). Phones as before.
+- **Page:** a solid navy strip at the foot holds caption, the two buttons (they glide into it when the words leave), the five scenes, the truck and pause. On upright phones the buttons
+  rise to the headline's place. Files: `hero.html`, `css/hero.css`, `js/player.js`. The site itself is untouched; the integration must take this strip over with the film.
+- **Loop, proven in the real page** (`shots/` is not in git; `check.mjs loop` and `player` stay): the page at T and T + 40, + 8000 is the same to the pixel, no step at the wrap, memory
+  flat over 200 rounds, nothing leaves scene 05 without a click. Clicking 05 while it loops does nothing.
+- **Sideways phones:** buttons are 36 px to look at and 46 to touch (`::after`); `check.mjs odd` now tests that.
+- **Checks:** all pass except the harmless motion spots on site (9.50, 12.58). Speed on a phone view at 4x slower: 120 a second. On desktop this version and the one before measured the same
+  (scene 01 about 64, scene 02 about 94, the rest 120) while another program was using the graphics card: measure again when the machine is quiet.
+- Losing bars (`film2v3b1`, `b3`) and the untouched last version (`film2v3p0`) are on disk only.
+
+**FILM 2, VERSION 3, THIRD ROUND (2026-12-26): the company buildings on the map; accepted (his next notes are the fourth round).** His verdict on the second
 round: "Looks very nice", with one last touch: the buildings on the map were drawn from above and he could not tell what they were. They are now
 the company's warehouse in straight front view (navy roof edge, vermilion line, 三豊運輸 band, three dock doors; 志木 and 入間 the same, smaller, two
 doors). **Rule: a building on the map is shown from the front, like Mt Fuji beside it; never as a roof plan.** Only `map-source/s4.src.js` changed
-(`js/s4.js` is built from it). `evidence/2026-12-26-map-buildings/index.html`; `films/film2-5.mp4`, `films/film2-5-phone.mp4` (the newest film).
+(`js/s4.js` is built from it). `evidence/2026-12-26-map-buildings/index.html`; `films/film2-5.mp4`, `films/film2-5-phone.mp4`.
 The motion check also lists 30.75 s now: looked at picture by picture, a name plate's edge while the camera glides, no jump.
 
 **FILM 2, VERSION 3, SECOND ROUND (2026-12-26): map, city and Tower redrawn; accepted ("Looks very nice"), one touch above.** His verdict on version 3:
