@@ -1,0 +1,4 @@
+<!doctype html><meta charset="utf-8"><title>drawing bench</title><style>body{margin:0;background:#cfe6f5}canvas{display:block}</style><canvas id="c"></canvas>
+<script src="../js/glyphs.js"></script><script src="../js/stage.js"></script>
+<script>/* one drawing on a plain ground: bench(w, h, scale, "#ground", function (E) {...}) after loading whatever it needs */
+window.bench=function(w,h,k,bg,fn){var c=document.getElementById("c"),E=F2;c.width=w*k;c.height=h*k;E.V.k=k;E.V.W=w;E.V.H=h;var g=c.getContext("2d");E.setCtx(g);E.base();g.fillStyle=bg;g.fillRect(0,0,w,h);fn(E)}</script>

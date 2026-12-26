@@ -779,7 +779,28 @@ and asked for it to be checked against real Japanese corporate sites, with sever
   spec rows moved to fleet, removed drawings, the recruit contact band, the font block), then one proposal to the
   company with every "company OK needed" row and the merged questions. The hero headline question is still open.
 
-**FILM 2, VERSION 2: finished (2026-12-26), WAITING FOR THE OWNER'S VERDICT.** A second, complete remake in Opus 5.6, in
+**FILM 2, VERSION 3: finished (2026-12-26) in `film2v3/`, WAITING FOR THE OWNER'S VERDICT.** Shown on `evidence/2026-12-26-film2v3/index.html`
+beside version 2 and the November remake; recordings `films/film2-3.mp4` and `films/film2-3-phone.mp4`; live `film2v3/hero.html`.
+His verdict on version 2 ("For the design structure, its alright but changes are required") asked for: livelier trucks, FOUR trucks at the
+warehouse and on the expressway, a slightly darker theme, a more presentable map with better trucks and lines, a livelier finale with city
+infrastructure and the airport with a take-off (bridge stays), a warehouse true to a small firm, without a conveyor belt. Reference = the
+November remake `films/remake-6.mp4`, as inspiration only ("miles better").
+- **Read first:** `film2v3/DIRECTION.md` (section 7 wins over 6, 6 over the rest), then `KIT.md` and `ENGINE-NOTES.md`. Same engine and rules
+  as version 2 below (flat layers, no 3D camera, camera moves as scene changes, the finale repeats exactly every 40 s).
+- **What it is:** 01 and 02 are one place, a low warehouse at the edge of the city, four bays that open one after another; 02 to 03 is a
+  drive through a cut-open hill; 03 to 04 up through cloud; the map starts near 板橋 and draws back, four trucks on four routes; 04 to 05
+  across the sea; 05 has airport, take-off every 20 s, Ferris wheel, monorail, harbour, bridge.
+- **The map** is built: edit `film2v3/map-source/s4.src.js`, run `map-source/build.cjs`; never edit `js/s4.js` by hand.
+- **Four trucks at most** in any picture of ours; the truck timetable (`K.M` in `kit-core.js`) drives camera, doors, loads and exhaust.
+- **On wide pages the two buttons go down below the road with the leaving words** (`css/hero.css`): nothing of the page lies on a truck.
+- **Checks:** all of `film2v3/tools/check.mjs` and `stage-check.mjs` pass on site and phone, except that `motion` lists three patches on site
+  (9.50, 12.58, 27.08) and one on phone (27.03): looked at frame by frame, a cloud uncovering a name and hair-thin edges. Read whole
+  outputs: `tail` once hid that FAIL. Speed on a quiet machine: 120 pictures a second on desktop, 113 on a phone view with the processor
+  4x slower, no long frames. Not measured on a real phone.
+- Told to him: the sign (関越自動車道, 新潟, 前橋) still needs a native reader; 志木 and 入間 stand a little apart on the map.
+- Usage rule of that week: pause and save at 85 % of the weekly limit.
+
+**FILM 2, VERSION 2: finished (2026-12-26); his verdict led to version 3.** A second, complete remake in Opus 5.6, in
 the manner of the Kurzgesagt films he gave: the same five scenes, new drawings, new scene changes. His verdict on version 1
 (2026-12-25): good looking, but "pretty 3d ish with lack in quality", backgrounds that follow the camera, things appearing from
 nowhere, overlaps, Tokyo Tower not detailed; "Above direction itself is fine but the one you made now needs heavy refinements".

@@ -1,0 +1,24 @@
+// node film2v3/tools/overlay-check.mjs [--view=any name in views.mjs, or 1120x800; none = fourteen sizes] [--step=.1] [--from=0 --to=79]   does anything of the page lie on a name, a sign or a truck?
+// Headline, small copy and the two buttons, at rest (no travel), against what the scenes tag (E.tag): while the film plays and when it is stopped at that moment. Prints stretches of time.
+// The white button also stands at least 40 units clear of the office's wall while it is up (opening, wide pictures).
+// To 5 s the page stands in the opening picture: there a truck may drive under it, a name may not. While the whole picture rises (25.1 to 27.9) and slides (35 to 38.2) things pass behind the buttons: left out. The little truck of the progress bar may not touch a name on the map (27 to 36),
+// nor the caption the road sign: the caption is gone from 25.65 to 26.9 (.between). Nothing is painted (only the tags are read), so it is quick.
+import { launch, BASE } from "../../tools/pw.mjs"; import { view } from "./views.mjs";
+const fl = {}; process.argv.slice(2).forEach(x => { const m = /^--(\w+)=(.*)$/.exec(x); if (m) fl[m[1]] = m[2]; }); const names = fl.view ? [fl.view] : ["site", "short", "land", "wide", "big", "low", "ultra", "most", "tablet", "phone", "844x390", "360x640", "390x664", "320x568"], b = await launch(); let bad = 0;
+await Promise.all(names.map(async n => {
+  const [w, h] = view(n, "hero"), p = await b.newPage({ viewport: { width: w, height: h } }); p.on("pageerror", e => console.log("ERROR", e.message)); await p.goto(`${BASE}/${process.env.FILM || "film2v3"}/hero.html`);
+  for (let i = 0; i < 6 && !await p.evaluate(() => !!window.F2Player); i++) { await p.waitForTimeout(500); await p.reload(); }
+  await p.evaluate(() => document.fonts.ready); await p.addStyleTag({ content: "#sanpou-journey#sanpou-journey#sanpou-journey#sanpou-journey * { transition: none !important; }" }); await p.waitForTimeout(300);
+  const r = await p.evaluate(([step, from, to]) => { F2Player.play(false); const P = CanvasRenderingContext2D.prototype; for (const f of ["fill", "stroke", "fillRect", "drawImage", "clip"]) P[f] = () => {};
+    const host = document.getElementById("sanpou-journey"), box = document.getElementById("sjxFit").getBoundingClientRect(), k = 1080 / box.height, out = {}, E = window.F2;
+    const parts = [["headline", ".hc-line"], ["small copy", ".hc-sub, .hc-tag"], ["buttons", ".hc-cta > a"], ["caption", "#hcNo, #hcScene, #hcLead"], ["progress truck", ".sjx-truck"]];
+    for (let t = from; t < to; t = +(t + step).toFixed(3)) {
+      if (t < 4.6 && !E.V.tall && E.V.W > 1850 && box.height > 500) { const w = document.querySelector(".hc-link").getBoundingClientRect(), air = Math.round(E.V.W / 2 + (K.sanpou.house.left - K.M.cam(t)) * K.M.zoom(t) - (w.right - box.left) * k); if (air < 40) { const id = "playing  the white button within 40 units of the office", o = out[id] ||= [], z = o.at(-1); if (z) { z[1] = t; } else o.push([t, t]); } }
+      E.tags = []; F2Player.t = t; const T = E.tags.filter(e => /name|sign|s4card/.test(e.id) || /^(truck\d|s5-truck.*)$/.test(e.id)); E.tags = null;
+      for (const stop of [false, true]) { host.classList.toggle("is-static", stop);
+        for (const [what, sel] of parts) for (const el of document.querySelectorAll(sel)) { const page = what === "caption" || what === "progress truck"; if (!el.getClientRects().length || !page && +getComputedStyle(el.closest("h1, p, .hc-cta")).opacity < .5 || page && stop || what === "caption" && t > 25.65 && t < 26.9 || what === "progress truck" && (t < 27 || t > 36)) continue; const g = document.createRange(); g.selectNodeContents(el); const L = what === "buttons" || what === "progress truck" ? [el.getBoundingClientRect()] : [...g.getClientRects()];
+          for (const q of L) for (const e of T) { if (page && !(what === "caption" ? /roadsign|^truck\d-name/ : /^s4name/).test(e.id)) continue; if (!page && (!/name|sign|card/.test(e.id) && t < 5 || what === "buttons" && (t > 25.1 && t < 27.9 || t > 35 && t < 38.2))) continue;
+            if ((q.left - box.left) * k < e.x + e.w - 1 && (q.right - box.left) * k > e.x + 1 && (q.top - box.top) * k < e.y + e.h - 2 && (q.bottom - box.top) * k > e.y + 2) { const id = (stop ? "stopped  " : "playing  ") + what + " on " + e.id.replace(/(s5-truck)\d+.*/, "$1"), o = out[id] ||= [], z = o.at(-1); if (z && t - z[1] < step * 1.6) z[1] = t; else o.push([t, t]); } } } } }
+    return out; }, [+(fl.step || .1), +(fl.from || 0), +(fl.to || 79)]);
+  const l = Object.entries(r); bad += l.length; console.log(`${n} (${w} x ${h}): ${l.length ? "" : "ok, nothing of the page on a name, a sign or a truck"}` + l.map(([id, o]) => "\n  " + id + "  " + o.map(z => z[0] === z[1] ? z[0].toFixed(1) : z[0].toFixed(1) + "-" + z[1].toFixed(1)).join(", ")).join("")); await p.close(); }));
+await b.close(); if (bad) process.exitCode = 1;
