@@ -20,3 +20,7 @@ reference/fframes/
 reference/kurzgesagt/
 film2v3b/
 film2v3[a-z][0-9]/
+
+# copies of the unpublished website: this repository is public, so they stay on this computer (own local history inside)
+website-final/
+website-look-*/

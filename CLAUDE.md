@@ -779,6 +779,21 @@ and asked for it to be checked against real Japanese corporate sites, with sever
   spec rows moved to fleet, removed drawings, the recruit contact band, the font block), then one proposal to the
   company with every "company OK needed" row and the merged questions. The hero headline question is still open.
 
+**WEBSITE, STAGE ONE: PAUSED BY THE OWNER (2026-12-27, they are gaming). DO NOT START ANYTHING HEAVY (browsers, agents, recordings) UNTIL THEY WRITE "start" OR SIMILAR.** Then do it in full:
+their words: "I want you yo do a full, thorough work including browser operation looking through different sites, etc, later when I am not gaming".
+- **What they asked:** the hero labelled as the latest / probably final version; the film put into the website; pictures and quiet loops from the film on fitting pages; colours and UI of the
+  whole site drastically better, from real corporate sites; the headline 「関東1都6県と新潟市方面へ、板橋からお届けします。」 replaced by something natural, and easy to edit. Kanto and 新潟市方面 are only
+  where requests have come from so far, NOT a limit: other places are welcome to ask (no 全国対応 claim). Brief: `website-final/BRIEF.md` (copy in `shots/web/state/`).
+- **Where:** `website-final/` (base draft 7, film hero and film pictures in) and `website-look-a|b|c/` (three rival looks: DAYLIGHT, PRECISION, WORKSHOP; home, 事業内容, 採用情報 built). All are git-ignored
+  because this repository is public; each has its own local git history. The real site `sanpou-site-v2` is untouched and read only.
+- **Done:** `hero-final/` (package, `VERSION.md`), `site-art/` (sources of the pictures and loops), three reference studies, the looks a, b, c in a first version, one of four reviews (owner's eye: a, b, c).
+- **Left, stage one:** three reviews (art director, buyer, engineer), then improve each look, then show the owner all three and let them choose. Resume: Workflow with
+  `shots/web/state/website-final-stage-one-wf_661485a0-9c2.js` and resumeFromRunId `wf_661485a0-9c2` (same session only; otherwise read the results in `shots/web/state/*.jsonl` and go on by hand).
+- **Left, wording:** `hero-wording-area` (`wf_8a8c208e-7f2`): the two readings of real sites are done, then write, judge, settle, proofread. Then: 4 or 5 headlines with English for the owner to choose;
+  the area sentences on all pages (the hardest limit is the map legend 「新潟県は新潟市方面のみ」, home and network); captions of the film too (`js/player.js`).
+- **Left, editable:** headline, sub text, buttons and the five captions in ONE marked place with a short guide; new characters must show in the right font (the hero's fonts are subsets: rebuild or fall back cleanly).
+- After the owner's choice: the look on all 21 pages, all checks, before/after page. Weekly limit: pause and save at 85 % (79 % on 2026-12-27).
+
 **FILM 2, VERSION 3, FOURTH ROUND (2026-12-26): whole-film check, map framing, scene bar: APPROVED BY THE OWNER (2026-12-27) AS THE LATEST VERSION.** His words: "Looks good. I think we can use this version for now as the latest version". `film2v3/` at this state is the current film: start any new work from it. Putting it into the website is a separate task and starts only when he says so. He asked for four things: a thorough
 consistency and design check of every scene; the map not skewed to the right on PC; the ending looping on the website until the viewer clicks the scene bar; the scene bar and its
 little truck made anew so that they do not melt into the film. `evidence/2026-12-26-whole-film-check/index.html`; `films/film2-6.mp4`, `films/film2-6-phone.mp4` (the newest film).

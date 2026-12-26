@@ -1,0 +1,11 @@
+/* the film cannot be drawn in this browser, or did not load whole (paint() and whole() in the player, and site.js): the still, the words and the two links */
+#sanpou-journey.no-film .hc-bottom { display: none; }
+/* without JavaScript: no controls that would do nothing, at any width */
+@media (scripting: none) { #sanpou-journey#sanpou-journey .hc-bottom { display: none; } }
+/* print: the words alone, also when the film had already sent them away */
+@media print {
+  #sanpou-journey#sanpou-journey#sanpou-journey { height: auto !important; min-height: 0 !important; }
+  #sanpou-journey#sanpou-journey#sanpou-journey :is(.hc-stagebox, .hc-scrim, .hc-bottom, .hc-cta) { display: none !important; }
+  #sanpou-journey#sanpou-journey#sanpou-journey .hc-content { position: static !important; transform: none !important; }
+  #sanpou-journey#sanpou-journey#sanpou-journey :is(.hc-title, .hc-tag, .hc-sub) { opacity: 1 !important; }
+}

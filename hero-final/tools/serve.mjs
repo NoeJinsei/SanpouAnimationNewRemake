@@ -1,0 +1,12 @@
+// node hero-final/tools/serve.mjs [port=8813] [root=website-final] [--tools]      the page as the real host sends it: the headers of sanpou-site-v2/tools/headers.json, and compressed (the test server csp-serve.py does not compress), for loading times.
+// --tools: without the Content-Security-Policy and with the film starting at once, so that the film's own checks (film2v3/tools) can look at the page:
+//   HERO_BASE=http://127.0.0.1:8813 FILM="index.html?x=" node film2v3/tools/contrast.mjs
+import http from "node:http"; import fs from "node:fs"; import path from "node:path"; import zlib from "node:zlib"; import { fileURLToPath } from "node:url";
+const pos = process.argv.slice(2).filter(a => !a.startsWith("--")), tools = process.argv.includes("--tools"), top = fileURLToPath(new URL("../..", import.meta.url)), root = path.resolve(top, pos[1] || "website-final"), H = JSON.parse(fs.readFileSync(path.join(top, "../sanpou-site-v2/tools/headers.json"), "utf8"));
+const M = { ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".avif": "image/avif", ".woff2": "font/woff2", ".ico": "image/x-icon", ".json": "application/json", ".mp4": "video/mp4", ".webm": "video/webm" }, Z = {};
+http.createServer((q, r) => {
+  let p = decodeURIComponent(q.url.split("?")[0]); if (p.endsWith("/")) p += "index.html"; const f = path.join(root, p), e = path.extname(f); if (!f.startsWith(root) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); }
+  const h = { ...H.all, ...(H.pages[path.basename(f)] || {}), "Content-Type": M[e] || "application/octet-stream", "Cache-Control": e === ".html" ? "no-cache" : "public, max-age=3600" }; if (tools) delete h["Content-Security-Policy"];
+  let b = fs.readFileSync(f); if (tools && f.endsWith("hero-film.js")) b = Buffer.from(b.toString().replace("window.F2Wait=1", "window.F2Wait=0")); if (/text|json|svg/.test(h["Content-Type"]) && /gzip/.test(q.headers["accept-encoding"] || "")) { const k = f + fs.statSync(f).mtimeMs; b = Z[k] ||= zlib.gzipSync(b, { level: 6 }); h["Content-Encoding"] = "gzip"; h.Vary = "Accept-Encoding"; }
+  h["Content-Length"] = b.length; r.writeHead(200, h); r.end(q.method === "HEAD" ? undefined : b);
+}).listen(+(pos[0] || 8813), "127.0.0.1", () => console.log("http://127.0.0.1:" + (pos[0] || 8813) + "/"));

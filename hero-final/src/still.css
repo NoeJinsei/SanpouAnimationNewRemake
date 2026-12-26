@@ -1,0 +1,5 @@
+/* THE FIRST PICTURE. A still of the film's first moment (with reduced motion: of the picture the film rests on) lies under the canvas, so the page is whole at once: before the script has come, without JavaScript, and where
+   the film cannot be drawn. The film keeps its ground at the left edge on pictures up to 2520 units wide, at the middle on wider and on upright ones: so do the stills. The widths are those of <picture> in the markup */
+#sanpou-journey .hc-still { display: block; position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 50%; }
+@media (prefers-reduced-motion: no-preference) and (min-aspect-ratio: 10/9) and (max-aspect-ratio: 9/5) and (max-width: 1845px) { #sanpou-journey .hc-still { object-position: 0 50%; } }
+@media (prefers-reduced-motion: no-preference) and (max-width: 1138px) and (min-height: 1025px) { #sanpou-journey .hc-still { object-position: 50% 50%; } }
