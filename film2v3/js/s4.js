@@ -77,7 +77,7 @@
   var ROUTE = [
     { id: "NIIGATA", at: ["埼玉", "群馬", "新潟市方面"], lay: [27.6, 30.6], due: 35.15, top: 49 },
     { id: "IBARAKI", at: ["栃木", "茨城"], lay: [27.8, 30.5], due: 33.4, top: 50, stop: 19 },
-    { id: "CHIBA", at: ["千葉"], lay: [28, 30.1], due: 34.35, top: 46 },
+    { id: "CHIBA", at: ["千葉"], lay: [28, 30.1], due: 34.1, top: 46 },
     { id: "KANAGAWA", at: ["神奈川"], lay: [28.2, 30.2], due: 33.65, top: 46 }
   ];
   /* a word belongs to a place and keeps its size on the picture while the camera draws back: [its place x, y, the side it stands on, its distance, a small shift along]. 東京 has no mark: the head office is there.
@@ -86,9 +86,10 @@
   /* one size for all of them; only 神奈川, between the bay, the border and the road, is one step smaller */
   function letter(n) { return n === "神奈川" ? 14.4 : V.tall ? 15.4 : 16; }
   function nameAt(n) { var d = NAME[n], q = letter(n), w = n.length * q / 2, k = d[2]; return k === "l" ? [-d[3] - w, d[4]] : k === "r" ? [d[3] + w, d[4]] : k === "a" ? [d[4], -d[3] - q / 2] : k === "b" ? [d[4], d[3] + q / 2] : [0, 0]; }
-  /* the three bases: the middle, the width and height of the plot. Their cards stand beside them; on upright pictures the cards are larger, because there they are the smallest words */
-  var BASE = { HQ: [505.4, 779.1, 64, 40], SHIKI: [479, 736, 30, 24], IRUMA: [421, 767, 30, 24] }, ROOF = [52, 27], WORD = { HQ: "板橋本社・倉庫", SHIKI: "志木営業所", IRUMA: "入間営業所" };
-  var CARD = { wide: { let: 9.8, h: 14.4, HQ: 76, SHIKI: 55.5, IRUMA: 55.5 }, tall: { let: 11.4, h: 15.8, HQ: 87.5, SHIKI: 57, IRUMA: 63, shiki: 10.4 }, low: { let: 12.6, h: 17, HQ: 95, SHIKI: 58, IRUMA: 66.4, shiki: 10.8 }, side: { let: 12.8, h: 17.4, HQ: 97, SHIKI: 58, IRUMA: 67.4, shiki: 10.8 } };
+  /* the three bases, each a building in straight front view standing on the map, as Mt Fuji does: [its point x, y, and from there its left end, roof, right end, foot]. The four roads begin at the head office's point: behind its walls,
+     and the one toward 神奈川 leaves at its foot, below the open door. A card hangs on a short stick at the wall of the hall (HQ), above the roof (志木), at the wall (入間); on upright pictures the cards are larger, because there they are the smallest words */
+  var BASE = { HQ: [505.4, 779.1, -28.5, -24.5, 40, 15.5], SHIKI: [477, 736.5, -15.5, -10, 15.5, 11], IRUMA: [421, 767, -15.5, -10, 15.5, 11] }, WING = [28.5, -6], WORD = { HQ: "板橋本社・倉庫", SHIKI: "志木営業所", IRUMA: "入間営業所" };
+  var CARD = { wide: { let: 9.8, h: 14.4, HQ: 75, SHIKI: 55.5, IRUMA: 55.5 }, tall: { let: 11.4, h: 15.8, hq: 10.8, HQ: 83, SHIKI: 57, IRUMA: 63, shiki: 10.4 }, low: { let: 12.6, h: 17, hq: 11.4, HQ: 87.5, SHIKI: 58, IRUMA: 66.4, shiki: 10.8 }, side: { let: 12.8, h: 17.4, hq: 11.6, HQ: 89, SHIKI: 58, IRUMA: 67.4, shiki: 10.8 } };
   /* on phones and upright pictures the card of 志木 stands between two roads with a truck on each: it is narrower (shiki = its letters) and stands clear of both.
      low = a phone whose picture is low for its width (the browser's bars are in view, or it is a small one): there every unit is fewer pixels. side = a phone turned on its side: a wide picture under 453 css px
      high (V.k counts the screen's own pixels, so the height is read from the page, and again only when the scale changes) */
@@ -148,9 +149,10 @@
     if (f <= 0) { h = R.h0; p = [R.p[0][0] + Math.cos(h) * f, R.p[0][1] + Math.sin(h) * f]; } else { h = pick(R.th, f); p = point(R.p, f); st = .5 * Math.tanh(((pick(R.dir, f - 6) + pick(R.dir, f - 2) + pick(R.dir, f + 2) + pick(R.dir, f + 6)) / 4 - h) * 2.6); }
     return [p[0] - Math.cos(h) * TR.front, p[1] - Math.sin(h) * TR.front, h, n, st];
   }
-  /* the trucks come out from under the roof of the head office. How far the front stands out beyond it; under LEAST nothing of it is drawn */
+  /* the trucks come out from behind the head office. How far the front stands out beyond its outline; under LEAST nothing of it is drawn */
   var LEAST = .3;
-  function shown(a) { var c = Math.cos(a[2]), n = Math.sin(a[2]), m = 0; if (a[3] > 64) return 99; if (a[3] <= 0) return 0; [[16, -5], [17, 0], [16, 5]].forEach(function (q) { m = Math.max(m, Math.abs(a[0] + TS * (c * q[0] - n * q[1]) - HUB[0]) - ROOF[0] / 2, Math.abs(a[1] + TS * (n * q[0] + c * q[1]) - HUB[1]) - ROOF[1] / 2); }); return m; }
+  function beyond(x, y) { var b = BASE.HQ; x -= HUB[0]; y -= HUB[1]; return Math.max(b[2] - x, x - b[4], b[3] - y, y - b[5]); }
+  function shown(a) { var c = Math.cos(a[2]), n = Math.sin(a[2]), m = 0; if (a[3] > 64) return 99; if (a[3] <= 0) return 0; [[16, -5], [17, 0], [16, 5]].forEach(function (q) { m = Math.max(m, beyond(a[0] + TS * (c * q[0] - n * q[1]), a[1] + TS * (n * q[0] + c * q[1]))); }); return m; }
 
   /* ================= colours ================= */
   var N0 = "#0d659a", N1 = "#0a76a6";                                          // the sea in the west, and near the Pacific coast; then C.sea
@@ -257,10 +259,10 @@
   function net() { return E.art("s4_net", [408, 556, 212, 306], size() * 1.12, function () { lay(null); }); }
   function laid(r, T) { return r.len * (function (u) { return u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u) * .55 + (1 - Math.pow(1 - u, 2.4)) * .45 * Math.min(1, u * 6); })((T - r.o.lay[0]) / (r.o.lay[1] - r.o.lay[0])); }
   /* light that runs along them, always toward the places and all at one pace: each streak one smooth drop, a soft point in front, broadest just behind it, then a long tail that runs out to nothing; a paler heart in its head.
-     It grows out of nothing in the first units clear of the roof and is gone again before the ring of the last place */
+     It grows out of nothing in the first units clear of the building and is gone again before the ring of the last place */
   var GAP = 40, FLOW = 27, BEAM = [[27, 2.3, "#ffb081"], [13, 1.4, "#ffe9cb"]];
   function drop1(f) { return f < .16 ? Math.pow(Math.sin(f / .16 * Math.PI / 2), .8) : Math.pow((1 - f) / .84, .85); }
-  function clearOf(r) { if (r.out === undefined) { for (var i = 0; i < r.p.length && Math.abs(r.p[i][0] - HUB[0]) < ROOF[0] / 2 + 2.4 && Math.abs(r.p[i][1] - HUB[1]) < ROOF[1] / 2 + 3.2; i++); r.out = i * STEP; } return r.out; }
+  function clearOf(r) { if (r.out === undefined) { for (var i = 0; i < r.p.length && beyond(r.p[i][0], r.p[i][1]) < 2.4; i++); r.out = i * STEP; } return r.out; }
   function flow(T, done) {
     var g = E.ctx, R = runs(), w = V.tall ? 1.16 : 1;
     BEAM.forEach(function (b, k) { var n = k ? 9 : 16; g.fillStyle = b[2]; g.beginPath();
@@ -279,25 +281,38 @@
     if (r > 0 && r < 1) { E.circ(x, y, q, rgba(C.ver, .2 * (1 - r) * sm(T, a, a + .2))); g.strokeStyle = C.ver; g.lineWidth = w; g.beginPath(); g.arc(x, y, q, 0, 7); g.stroke(); }
     E.circ(x + .8, y + 1.6, R + 1.1, rgba(SOIL, .22)); E.circ(x, y, R + 1.1, "#fff8e6"); E.circ(x, y, R, C.navy); E.circ(x, y, R - 2.1, C.white); if (end && u < 1) E.circ(x, y, 1.8, C.navy); if (u > 0) E.circ(x, y, (end ? 3.6 : 3) * u, C.ver);
   }
-  /* a base from straight above: the plot with its paved yard and the bays marked on it; and the roof, a layer of its own, because the trucks drive out from under it. The branches are the same, smaller */
-  function yard(id) {
-    var b = BASE[id], big = id === "HQ", w = b[2], h = b[3], x = -w / 2, y = big ? -20 : -h / 2, f = big ? 1 : .56, i;
-    E.rect(x + 1.6, y + 2.6, w, h + (big ? 7 : 0), rgba(SOIL, .26), 2.6); E.rect(x, y, w, h + (big ? 7 : 0), "#fffaf0", 2.6); E.rect(x + 1.5, y + 1.5, w - 3, h - 3 + (big ? 7 : 0), PAVE, 1.4);
-    if (big) { [-14.6, -9.6, 8.4].forEach(function (q) { E.rect(q, 15.5, 1.2, 9, "#fff6e2"); }); [[-27.6, 14.2], [-27.8, 20.4], [-21.6, 20.6]].forEach(tree); } else for (i = 0; i < 4; i++) E.rect(-3.4 + i * 4.6, 5.6, 1.1, 4.2, "#fff6e2");
-    function tree(q) { E.circ(q[0] + .9, q[1] + 1.4, 2.7, "#6d6a66"); E.circ(q[0], q[1], 2.7, C.tree); E.circ(q[0] - .7, q[1] - .8, 1.4, C.treeL); }
+  /* the company's buildings as the film shows them in scenes 02 and 05, from the front and in a few large shapes: white wall, navy roof edge with the vermilion line under it, a row of equal dock doors, one of them open and lit with a carton in it.
+     The head office has three doors, the name over them and a lower office at its right; the branches are its small sisters, two doors and no name. Like the cards and the trucks each has one fine light edge all round and one soft shadow, so that it
+     lies clear of the land and of the red lines. y = 0 is the ground line. Nothing is thinner than one unit */
+  var KEY = "#fffaf0", SLAT = "#c0cbe0", SLATS = "#8e9fc2", LAMP = "#ffe0a0", GLOW = "#ffc862", CARTON = "#a35a26", TAPE = "#d6954f";
+  /* one block: x0 to x1, h high; a = the navy of the roof edge, v = the vermilion under it; o0, o1 = how far the roof edge oversails left and right */
+  function block(x0, x1, h, a, v, o0, o1) { var w = x1 - x0; E.rect(x0, a - h, w, h - a, C.white); E.rect(x0, a - h, w, v, C.ver); E.rect(x0, a - h, 1, h - a, C.navy); E.rect(x1 - 1, a - h, 1, h - a, C.navy); E.rect(x0 - o0, -h, w + o0 + o1, a, C.navy, .5); }
+  function carton(x, z) { E.rect(x, -z, z, z, CARTON); E.rect(x, -z, z, 1.2, TAPE); E.rect(x + z * .5 - .8, -z, 1.6, z * .56, TAPE); }
+  /* a dock door with its frame, foot on the ground: shut, or open on the warm hall; goods = its carton [from the left, size] */
+  function dock(x, w, h, goods) {
+    var f = 1.1, i = h - f, y; E.rect(x + f / 2, -i, w - f, i, goods ? GLOW : SLAT);
+    if (goods) { E.rect(x + f, -i, w - 2 * f, i * .3, LAMP); carton(x + f + goods[0], goods[1]); } else for (y = 1; y < 4; y++) E.rect(x + f, -i + i * y / 4 - .55, w - 2 * f, 1.1, SLATS);
+    E.rect(x, -h, w, f, C.navy); E.rect(x, -h, f, h, C.navy); E.rect(x + w - f, -h, f, h, C.navy);
   }
-  var PAVE = "#b8ad9e", UNDER = "#6a6466", WALL = "#f4ebd8";
-  function roof(id) {
-    var big = id === "HQ", q = big ? [-ROOF[0] / 2, -ROOF[1] / 2, ROOF[0], ROOF[1]] : [-12.4, -9.6, 24.8, 14], e = big ? 1.1 : .9, r = q[1] + q[3] * (big ? .36 : .42), n = big ? 10 : 5, u = (q[2] - 2 * e) / n, i, x;
-    /* the office: a lower flat roof at the end of the hall, with its plant */
-    x = big ? q[0] + q[2] - 14 : q[0]; i = q[1] + q[3]; if (big) { E.rect(x + 1.6, i + 2.2, 14, 9, UNDER); E.rect(x, i - 1, 14, 10.6, C.navy); E.rect(x + 1.1, i, 11.8, 8.5, "#d9c9ab"); E.rect(x + 2.4, i + 1.3, 9.2, 5.9, "#f7eedb"); E.rect(x + 7.6, i + 3.8, 2.8, 2.3, C.steelL); } else { E.rect(x + 1, i + 1.2, 7.4, 4.8, UNDER); E.rect(x, i - 1, 7.4, 6, C.navy); E.rect(x + .9, i, 5.6, 4, "#f1e6d0"); }
-    E.rect(q[0] + 2.2, q[1] + 3, q[2], q[3], UNDER); E.rect(q[0], q[1], q[2], q[3], C.navy, .5); E.rect(q[0] + e, q[1] + e, q[2] - 2 * e, r - q[1] - e, C.white); E.rect(q[0] + e, r, q[2] - 2 * e, q[1] + q[3] - r - e, WALL);
-    for (i = 1; i < n; i++) { x = q[0] + e + i * u - .5; E.rect(x, q[1] + e, 1, r - q[1] - e, "#efe6d3"); E.rect(x, r, 1, q[1] + q[3] - r - e, "#e4d7bd"); }
-    E.rect(q[0] + e, r - .7, q[2] - 2 * e, 1.5, "#bba888"); if (big) { for (i = 0; i < 4; i++) { x = q[0] + q[2] * (i + .5) / 4; E.rect(x - 2.2, r - 1.3, 4.4, 2.8, "#a08f74"); E.rect(x - 2.2, r - 1.3, 4.4, 1.6, "#ffffff"); } E.text("三豊運輸", 0, r + 9, 9.6, C.navy, 110); }
-    else for (i = 0; i < 2; i++) { x = q[0] + q[2] * (i + .5) / 2; E.rect(x - 1.7, r - 1.1, 3.4, 2.4, "#a08f74"); E.rect(x - 1.7, r - 1.1, 3.4, 1.4, "#ffffff"); }
+  function house(id) {
+    var b = BASE[id], big = id === "HQ", h = b[5] - b[3], g = E.ctx, e = 1.1, P;
+    /* the whole outline, m wider all round, moved by dx, dy */
+    function all(dx, dy, m, col) { var o = big ? 1.2 : .8, r = big ? WING[0] : b[4]; P = new Path2D(); (big ? [[r - 2, WING[1] - b[5], b[4] + .8, 0]] : []).concat([[b[2] - o, -h, r + o, 0]]).forEach(function (q) { P.roundRect(q[0] - m + dx, q[1] - m + dy, q[2] - q[0] + 2 * m, q[3] - q[1] + 2 * m, m + .4); }); g.fillStyle = col; g.fill(P); }
+    all(0, 0, e, KEY);
+    if (!big) { block(b[2], b[4], h, 3.4, 2.2, .8, .8); dock(-13.2, 12, 13, [1, 6.2]); dock(1.2, 12, 13); }
+    else {
+      /* the light edge is open under the lit door: there the road to 神奈川 begins */
+      g.clearRect(-7.5, 0, 15, 3);
+      /* the office with its glass front */
+      block(WING[0] - 2, b[4], b[5] - WING[1], 3.2, 2.2, 0, .8); E.rect(29.6, -11.4, 8, 11.4, C.navy, .4); [30.6, 34.1].forEach(function (x) { E.rect(x, -10.4, 2.5, 10.4, C.glass); E.rect(x, -10.4, 2.5, 3.4, "#9cc3e2"); });
+      /* the hall: the name on its panel, and under it, as wide as the panel, the three doors */
+      block(b[2], WING[0], h, 4, 2.4, 1.2, 1.2);
+      E.rect(-25.2, -32, 50.4, 14.4, C.navy, 1); E.text("三豊運輸", 0, -24.8, 11.4, C.white, 40);
+      dock(-25.2, 15, 15.2); dock(-7.5, 15, 15.2, [1, 7]); dock(10.2, 15, 15.2);
+    }
+    g.save(); g.globalCompositeOperation = "destination-over"; all(1.7, 2.8, e, rgba(SOIL, .3)); g.restore();
   }
-  function yardArt(id) { var b = BASE[id]; return E.art("s4_y" + id, [-b[2] / 2 - 1, -21, b[2] + 4, 52], size() * 1.3, function () { yard(id); if (id !== "HQ") roof(id); }); }
-  function roofArt() { return E.art("s4_roof", [-28, -15, 60, 44], size() * 1.3, function () { roof("HQ"); }); }
+  function houseArt(id) { var b = BASE[id]; return E.art("s4_h" + id, [b[2] - 4, b[3] - 5, b[4] - b[2] + 14, b[5] - b[3] + 12], size() * 1.3, function () { E.at(0, b[5], 1, 0, function () { house(id); }); }); }
 
   /* the film's truck from above, its nose to the right: navy cab with windscreen, roof spoiler and mirrors, a gap, the white box with its roof ribs and the vermilion band at the tail (on the map vermilion along the side would read as route) */
   function truckBody() {
@@ -311,7 +326,7 @@
     E.rect(12.2, -8, 1.6, 2.3, C.navy, .5); E.rect(12.2, 5.7, 1.6, 2.3, C.navy, .5);                                                   // mirrors
   }
   function truckArt() { return E.art("s4_truck", [-18, -9, 36.5, 18], size() * 1.7, truckBody); }
-  /* a = where it is, lean = how far the body leans out of a bend, brake = its brake lamps, 0 to 1, from = what lies behind this point of its length is not drawn (it is still under the roof) */
+  /* a = where it is, lean = how far the body leans out of a bend, brake = its brake lamps, 0 to 1, from = what lies behind this point of its length is not drawn (it is still behind the head office) */
   function truck(a, lean, brake, from) {
     var g = E.ctx, c = Math.cos(a[2]), n = Math.sin(a[2]), s = truckArt(), x = Math.max(from, -17), u; E.at(a[0] + 2.2 - n * lean, a[1] + 3.6 + c * lean, TS, a[2], function () { E.rect(x, -6.4, 17 - x, 12.8, rgba(C.ink, .3), Math.min(2.4, (17 - x) / 2)); });
     if (x < 8) E.at(a[0], a[1], TS, a[2], function () { [-1, 1].forEach(function (s) { E.at(11.7 - 1.6, s * 5.7, 1, a[4], function () { E.rect(-2.3, -1.3, 4.6, 2.6, C.tyre, .7); }); }); });
@@ -325,11 +340,11 @@
 
   /* ================= the words ================= */
   function nameArt(n) { var q = letter(n), w = n.length * q + 4; return E.art("s4_n" + n + (V.tall ? "t" : ""), [-w / 2, -q * .72, w, q * 1.44], size(), function () { E.text(n, 0, 0, q, C.navy); }); }
-  function cardArt(id) { var c = cards(), w = c[id], h = c.h; return E.art("s4_c" + id + c.let, [-w / 2 - 1, -h / 2 - 1, w + 4, h + 5], size(), function () { E.rect(-w / 2 + 1.1, -h / 2 + 1.9, w, h, rgba(C.ink, .26), 2.6); E.rect(-w / 2, -h / 2, w, h, C.white, 2.6); E.rect(-w / 2 + 1.1, -h / 2 + 1.1, w - 2.2, h - 2.2, C.navy, 1.7); E.text(WORD[id], 0, 0, id === "SHIKI" && c.shiki || c.let, C.white); }); }
+  function cardArt(id) { var c = cards(), w = c[id], h = c.h; return E.art("s4_c" + id + c.let, [-w / 2 - 1, -h / 2 - 1, w + 4, h + 5], size(), function () { E.rect(-w / 2 + 1.1, -h / 2 + 1.9, w, h, rgba(C.ink, .26), 2.6); E.rect(-w / 2, -h / 2, w, h, C.white, 2.6); E.rect(-w / 2 + 1.1, -h / 2 + 1.1, w - 2.2, h - 2.2, C.navy, 1.7); E.text(WORD[id], 0, 0, id === "SHIKI" && c.shiki || id === "HQ" && c.hq || c.let, C.white); }); }
   /* where the middle of a card stands, in the picture: beside its base by a set distance */
   function cardAt(id, p) {
-    var c = cards(), b = BASE[id], x = p.x + b[0] * p.s, y = p.y + b[1] * p.s, k = p.s0, w = c[id], h = c.h; if (id === "HQ") return [x + b[2] / 2 * p.s + (6 + w / 2) * k, y - 17 * p.s];
-    if (id === "SHIKI") return [x - (V.tall || side() ? .4 : 3) * k, y - b[3] / 2 * p.s - (4.4 + h / 2) * k]; return [x - b[2] / 2 * p.s - (4.4 + w / 2) * k, y]; }
+    var c = cards(), b = BASE[id], x = p.x + b[0] * p.s, y = p.y + b[1] * p.s, k = p.s0, w = c[id], h = c.h; if (id === "HQ") return [x + WING[0] * p.s + (6.4 + w / 2) * k, y - 18 * p.s];
+    if (id === "SHIKI") return [x - (V.tall || side() ? -1.6 : 1) * k, y + b[3] * p.s - (4.4 + h / 2) * k]; return [x + b[2] * p.s - (4.4 + w / 2) * k, y]; }
 
   /* ================= tiles ================= */
   /* the map is baked in pieces that lie 4 units over each other; which ones a screen ever sees is worked out from the camera */
@@ -375,27 +390,27 @@
     E.place(p.s, p.x, p.y, function () {
       d = 3.2 * (T - 27); a = [shipX(p) + Math.cos(SHIP[2]) * d, SHIP[1] + Math.sin(SHIP[2]) * d]; if (a[0] > 668 && E.seen(a[0] - 40, 80)) { ship(a[0], a[1], SHIP[2]); E.tag("ship", a[0] - 14, a[1] - 18, 28, 36, T < 28 ? "wait" : "move"); }
       d = 2.6 * (T - 27); a = [SHIP2[0] + Math.cos(SHIP2[2]) * d, SHIP2[1] + Math.sin(SHIP2[2]) * d]; if (!V.tall) { ship(a[0], a[1], SHIP2[2], .86); E.tag("ship2", a[0] - 16, a[1] - 14, 32, 28, T < 28 ? "wait" : "move"); }
-      E.put(yardArt("SHIKI"), BASE.SHIKI[0], BASE.SHIKI[1]); E.put(yardArt("IRUMA"), BASE.IRUMA[0], BASE.IRUMA[1]); E.put(yardArt("HQ"), HUB[0], HUB[1]);
+      E.put(houseArt("SHIKI"), BASE.SHIKI[0], BASE.SHIKI[1]); E.put(houseArt("IRUMA"), BASE.IRUMA[0], BASE.IRUMA[1]);
       if (all) E.put(net(), 0, 0); else if (T > ROUTE[0].lay[0]) lay(done);
       if (T > ROUTE[0].lay[0]) flow(T, done);
       R.forEach(function (r) { r.at.forEach(function (e, i) { mark(e.x, e.y, e.T, T, i === r.at.length - 1); }); });
       R.forEach(function (r) {
         a = truckAt(r, T); var out = shown(a) > LEAST, q;
         E.tag("s4truck" + r.id, a[0] - 6, a[1] - 6, 12, 12, out ? "move" : "wait", a[3] > 52 ? "map" : ""); if (!out) return;
-        /* it is longer than half the roof: what is still behind the hub is not drawn, and the roof, laid over it, hides that edge */
-        q = feel(r, T, a); truck(a, q[0], q[1], a[3] < 44 ? ((HUB[0] - a[0]) * Math.cos(a[2]) + (HUB[1] - a[1]) * Math.sin(a[2])) / TS : -99);
+        /* it is longer than half the building: what is still behind the hub is not drawn, and the building, laid over it, hides that edge */
+        q = feel(r, T, a); truck(a, q[0], q[1], a[3] < 90 ? ((HUB[0] + (r.id === "CHIBA" ? BASE.HQ[4] - 3 : 0) - a[0]) * Math.cos(a[2]) + (HUB[1] - a[1]) * Math.sin(a[2])) / TS : -99);
       });
-      E.put(roofArt(), HUB[0], HUB[1]);
+      E.put(houseArt("HQ"), HUB[0], HUB[1]);
     });
     /* the words, at one size whatever the camera does */
-    for (id in WORD) { a = cardAt(id, p); var b = BASE[id], c = cards(), x = p.x + b[0] * p.s, y = p.y + b[1] * p.s; if (id === "HQ") E.rect(x + b[2] / 2 * p.s - 2, a[1] - 1.4 * k, 11 * k + 2, 2.8 * k, C.navy); else if (id === "SHIKI") E.rect(x - 1.3 * k, a[1], 2.6 * k, y - b[3] / 2 * p.s - a[1] + 3, C.navy); else E.rect(a[0], y - 1.3 * k, x - b[2] / 2 * p.s - a[0] + 3, 2.6 * k, C.navy);
+    for (id in WORD) { a = cardAt(id, p); var b = BASE[id], c = cards(), x = p.x + b[0] * p.s, y = p.y + b[1] * p.s; if (id === "HQ") E.rect(x + (WING[0] - .6) * p.s, a[1] - 1.3 * k, a[0] - x - (WING[0] - .6) * p.s, 2.6 * k, C.navy); else if (id === "SHIKI") E.rect(x - 1.3 * k, a[1], 2.6 * k, y + b[3] * p.s - a[1] + 3, C.navy); else E.rect(a[0], y - 1.3 * k, x + b[2] * p.s - a[0] + 3, 2.6 * k, C.navy);
       E.put(cardArt(id), a[0], a[1], k); E.tag("s4card" + id, a[0] - c[id] / 2 * k, a[1] - c.h / 2 * k, c[id] * k, c.h * k, "keep"); }
     for (n in NAME) { d = NAME[n]; b = nameAt(n); d = [p.x + d[0] * p.s, p.y + d[1] * p.s, letter(n) * k]; a = [d[0] + b[0] * k, d[1] + b[1] * k]; E.put(nameArt(n), a[0], a[1], k); E.tag("s4name" + n, a[0] - n.length * d[2] / 2, a[1] - d[2] / 2, n.length * d[2], d[2], "keep"); }
     /* the widest screens see past map x SEAEND, where scene 05's own water begins (seams.js draws it beside the map from K.M.SLIDE0 on): it is there from the first glimpse, and it moves */
     if (T < M.SLIDE0 && place().x + SEAEND * p.s0 < V.W && S.s5) S.s5(T - 37.2, T);
   };
   /* baking: one job a piece, in the order in which a screen meets them */
-  [function () { land(); runs(); }, function () { yardArt("HQ"); roofArt(); }, function () { yardArt("SHIKI"); yardArt("IRUMA"); }, truckArt, net, function () { for (var i in WORD) cardArt(i); }, function () { for (var n in NAME) nameArt(n); }].forEach(function (f) { W8.push({ scene: "s4", fn: function () { f(); } }); });
+  [function () { land(); runs(); }, function () { houseArt("HQ"); }, function () { houseArt("SHIKI"); houseArt("IRUMA"); }, truckArt, net, function () { for (var i in WORD) cardArt(i); }, function () { for (var n in NAME) nameArt(n); }].forEach(function (f) { W8.push({ scene: "s4", fn: function () { f(); } }); });
   for (var n = 0; n < 48; n++) (function (i) { W8.push({ scene: "s4", fn: function () { var c = tiles()[i]; if (c) tile(c); } }); })(n);
   S.s4.map = { seaEnd: SEAEND, place: place, land: land, marks: MARKS, cam: shift, runs: runs, truckAt: truckAt, feel: feel, laid: laid, nose: nose, names: NAME, cards: cards, base: BASE, tiles: tiles, reset: function () { RUN = null; cells = null; } };
 })(window);

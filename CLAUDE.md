@@ -779,7 +779,14 @@ and asked for it to be checked against real Japanese corporate sites, with sever
   spec rows moved to fleet, removed drawings, the recruit contact band, the font block), then one proposal to the
   company with every "company OK needed" row and the merged questions. The hero headline question is still open.
 
-**FILM 2, VERSION 3, SECOND ROUND (2026-12-26): map, city and Tower redrawn, WAITING FOR THE OWNER'S VERDICT.** His verdict on version 3:
+**FILM 2, VERSION 3, THIRD ROUND (2026-12-26): the company buildings on the map, WAITING FOR THE OWNER'S VERDICT.** His verdict on the second
+round: "Looks very nice", with one last touch: the buildings on the map were drawn from above and he could not tell what they were. They are now
+the company's warehouse in straight front view (navy roof edge, vermilion line, 三豊運輸 band, three dock doors; 志木 and 入間 the same, smaller, two
+doors). **Rule: a building on the map is shown from the front, like Mt Fuji beside it; never as a roof plan.** Only `map-source/s4.src.js` changed
+(`js/s4.js` is built from it). `evidence/2026-12-26-map-buildings/index.html`; `films/film2-5.mp4`, `films/film2-5-phone.mp4` (the newest film).
+The motion check also lists 30.75 s now: looked at picture by picture, a name plate's edge while the camera glides, no jump.
+
+**FILM 2, VERSION 3, SECOND ROUND (2026-12-26): map, city and Tower redrawn; accepted ("Looks very nice"), one touch above.** His verdict on version 3:
 "This version is really good personally", with three notes: the blue and white map "looks like its the arctic" (new colours, better orange
 lines); the finale's city needs better design, more lights and a few taller buildings; the rail on Tokyo Tower's middle deck looked cut off
 on the right. Everything he did not name stays as it was. Shown on `evidence/2026-12-26-film2v3-map-city/index.html`; `films/film2-4.mp4`,
