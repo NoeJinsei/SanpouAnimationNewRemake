@@ -779,7 +779,7 @@ and asked for it to be checked against real Japanese corporate sites, with sever
   spec rows moved to fleet, removed drawings, the recruit contact band, the font block), then one proposal to the
   company with every "company OK needed" row and the merged questions. The hero headline question is still open.
 
-**FILM 2, VERSION 3, FOURTH ROUND (2026-12-26): whole-film check, map framing, scene bar, WAITING FOR THE OWNER'S VERDICT.** He asked for four things: a thorough
+**FILM 2, VERSION 3, FOURTH ROUND (2026-12-26): whole-film check, map framing, scene bar: APPROVED BY THE OWNER (2026-12-27) AS THE LATEST VERSION.** His words: "Looks good. I think we can use this version for now as the latest version". `film2v3/` at this state is the current film: start any new work from it. Putting it into the website is a separate task and starts only when he says so. He asked for four things: a thorough
 consistency and design check of every scene; the map not skewed to the right on PC; the ending looping on the website until the viewer clicks the scene bar; the scene bar and its
 little truck made anew so that they do not melt into the film. `evidence/2026-12-26-whole-film-check/index.html`; `films/film2-6.mp4`, `films/film2-6-phone.mp4` (the newest film).
 Rules: `film2v3/DIRECTION.md` section 11 (wins over all before).
@@ -789,8 +789,9 @@ Rules: `film2v3/DIRECTION.md` section 11 (wins over all before).
 - **Loop, proven in the real page** (`shots/` is not in git; `check.mjs loop` and `player` stay): the page at T and T + 40, + 8000 is the same to the pixel, no step at the wrap, memory
   flat over 200 rounds, nothing leaves scene 05 without a click. Clicking 05 while it loops does nothing.
 - **Sideways phones:** buttons are 36 px to look at and 46 to touch (`::after`); `check.mjs odd` now tests that.
-- **Checks:** all pass except the harmless motion spots on site (9.50, 12.58). Speed on a phone view at 4x slower: 120 a second. On desktop this version and the one before measured the same
-  (scene 01 about 64, scene 02 about 94, the rest 120) while another program was using the graphics card: measure again when the machine is quiet.
+- **Checks:** all pass except the harmless motion spots on site (9.50, 12.58). Speed on a phone view at 4x slower: 120 a second. On desktop, 2026-12-27, with another
+  program using 81 % of the graphics card: scene 02 is 120, scene 01 104.5 with long frames (about 42 ms) in the first moments after the start; the version before measures the same. An earlier run
+  under load gave 64 and 94, again the same for both. A run on a quiet machine is still to be done, as is a real phone.
 - Losing bars (`film2v3b1`, `b3`) and the untouched last version (`film2v3p0`) are on disk only.
 
 **FILM 2, VERSION 3, THIRD ROUND (2026-12-26): the company buildings on the map; accepted (his next notes are the fourth round).** His verdict on the second
