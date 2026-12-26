@@ -1,6 +1,6 @@
 // builds the sea floor of the map: how far each point of the sea is from the coast, worn soft and a little uneven, cut into four depths. Out: shelf.json
 const fs = require("fs"), X0 = -760, Y0 = -170, W = 1660, H = 1220;
-const lines = fs.readFileSync(__dirname + "/s4-v2.js", "utf8").split("\n"), ARC = eval(lines[16].replace(/^\s*var ARC =/, "").replace(/,\s*$/, "")), POLY = eval(lines[17].replace(/^\s*POLY =/, "").replace(/,\s*$/, ""));
+const { ARC, POLY } = require("./coast.cjs");
 const pts = s => { const a = s.split(" ").map(Number), o = []; for (let i = 0; i < a.length; i += 2) o.push([a[i], a[i + 1]]); return o; }, arc = ARC.map(s => pts(s.slice(1))), D = new Float32Array(W * H).fill(1e4);
 function fillPoly(p) { for (let y = 0; y < H; y++) { const Y = y + Y0 + .5, xs = []; for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length]; if ((a[1] <= Y) !== (b[1] <= Y)) xs.push(a[0] + (Y - a[1]) / (b[1] - a[1]) * (b[0] - a[0])); } xs.sort((a, b) => a - b); for (let k = 0; k + 1 < xs.length; k += 2) for (let x = Math.max(0, Math.ceil(xs[k] - X0 - .5)); x < Math.min(W, xs[k + 1] - X0 - .5); x++) D[y * W + x] = 0; } }
 POLY.forEach(q => { let p = []; q[1].forEach(i => p = p.concat(i < 0 ? arc[~i].slice().reverse() : arc[i])); fillPoly(p); });

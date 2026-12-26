@@ -163,3 +163,14 @@ Harbour
     Every 20 s it lifts a container out of the hold and sets it down BEHIND the front stack: never leave out the stack (2 high) or the ship.
   containerShip(x, y, t, { k, move }) [own, 1 draw]: 390 long, 106 high, stern at x, y = waterline; move = under way (t = way gone / 92.5). tugBoat(x, y, k, t) [own, 1 draw]: 78 long, going right.
 Two of these on one line need care: the ferris wheel and the control tower want open sky behind their upper half. A whole tried arrangement (2160 x 1080, 14 s of motion): shots/v3/port/sheet.js, pictures sheet-a.jpg and sheet-b.jpg beside it.
+
+== kit-bay.js == (all K.bay.<name>; the city of scene 05. Everything but live() is a bake job: call it inside E.art)
+Straight front elevations: a cream sunlit edge and one warm bay on the left, one shaded strip on the right, lit windows laid on last. Offices light whole floors or a stretch of one, flats and hotels rooms one above the other.
+  town([[kind, x, w, h, haze 0..1, seed, theme, variant], ..], y, { air }) back to front; draw(kind, x, y, w, h, { t, air, seed, c, v }) = one of them. y = the ground.
+    Towers: sail crest deco (variant 1: a lit dome) gate diagrid mansion round fins stack portal slant vault media cove steps garden. Houses: flats office pencil brick hall store inn podium market.
+    Glass themes: azure teal dusk bronze steel pane. Stone: cream pale clay rose navy sage.
+  haze([[x, w, h, crown 0..12], ..], y, { w: [wall colour at 400, 264, 136 and 0 up], lamp }, { seed, from, calm: [x0, x1] }): a row of silhouettes, blue high up, rose at the ground. from = no windows under this height; calm = hardly a light there (behind the wheel).
+  veil(x0, x1, y, colour, [[height, alpha], ..]): warm low air over what the bitmap holds so far. grove(x0, x1, y, h, [two greens], seed): a far park.
+  lamps(fn, most, may): runs the drawing fn once without showing it and gives the groups of windows that change (three rooms, a floor); live(lamps, s) [own, 0 image draws] draws those that are on at the moment s of the 40 s loop.
+Composition rules (s5.js: TOWERS, HOUSES, HAZEA, HAZEB, EAST, LAST): nothing tall behind the Tower's body; no tower over 384 (the Tower's upper deck is at 412); red lamps only on the highest roofs; low, plain blocks behind the wheel (wheelBack); the quay
+crane's mast stands in the gap between two towers; the building crane has 110 free to its right; a tall phone's picture ends 108 right of the Tower (skyEnd leaves out what lies beyond).

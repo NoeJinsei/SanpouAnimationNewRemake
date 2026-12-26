@@ -13,7 +13,7 @@
   var N = ["s1", "s2", "s3", "s4", "s5"], START;
   /* THE FILM IS WHOLE OR IT IS NOT SHOWN. One file that did not arrive (a dropped connection) used to leave ten seconds of an empty slab in the middle of the film. One name out of every file, each defined in that file alone;
      if one is missing, the pale sky stands with the words and the two links from the first moment (.no-film in hero.css) */
-  function whole() { var K = window.K, S = window.F2S; return E && window.Film2 && T && S && J && J.length && window.F2GLYPHS && window.JRMAP && K && K.C && K.truck && K.forklift && K.port && K.plane && K.tower && K.sanpou && K.house && K.fuji && S.trucks && S.tunnel && N.every(function (n) { return S[n]; }); }
+  function whole() { var K = window.K, S = window.F2S; return E && window.Film2 && T && S && J && J.length && window.F2GLYPHS && window.JRMAP && K && K.C && K.truck && K.forklift && K.port && K.bay && K.plane && K.tower && K.sanpou && K.house && K.fuji && S.trucks && S.tunnel && N.every(function (n) { return S[n]; }); }
   if (!whole()) { host.classList.add("no-film"); return; }
   START = N.map(function (n) { return T[n]; });
   /* how long each scene's stretch of the progress bar takes; the finale runs on for ever, its bar is full after the site's own 18 s */

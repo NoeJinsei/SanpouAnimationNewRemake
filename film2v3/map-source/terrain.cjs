@@ -1,4 +1,4 @@
-// builds the relief of the map: real ranges (lat, lon), rain erosion, light from the upper left, cut into flat tones. Out: relief.json + preview ppm
+// The ground of the map: real ranges (lat, lon), worn by rain, and the helpers that cut outlines out of it. Not run by itself: relief2.cjs takes it in
 const fs = require("fs"), X0 = -740, Y0 = -150, W = 1520, H = 1140; // 1 cell = 1 map unit
 const A = process.argv.slice(2);
 const src = fs.readFileSync(__dirname + "/s4-v2.js", "utf8");
@@ -57,12 +57,6 @@ for (const r of RV) for (let k = 0; k + 1 < r.length; k++) { const a = r[k], b =
   let mx = 0; for (const i of cells) mx = Math.max(mx, Z[i]); console.log("top", mx);
 }
 function blur(a, r) { let b = a; const k = []; let q = 0; const n = Math.ceil(r * 2.6); for (let i = -n; i <= n; i++) { const v = Math.exp(-i * i / 2 / r / r); k.push(v); q += v; } for (const st of [1, W]) { const o = new Float32Array(W * H); for (let i = 0; i < W * H; i++) { let t = 0; for (let j = -n; j <= n; j++) { const p = i + j * st; t += k[j + n] * (p >= 0 && p < W * H ? b[p] : 0); } o[i] = t / q; } b = o; } return b; }
-const Zs = blur(Z, +(A[3] || 1.6)), B = Zs, L = new Float32Array(W * H);
-for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x, gx = (Zs[i + 1] - Zs[i - 1]) / 2, gy = (Zs[i + W] - Zs[i - W]) / 2; L[i] = (gx * .8 + gy * .6); }
-const CALM = eval(fs.readFileSync(__dirname + "/calm.json", "utf8")); const calm = new Float32Array(W * H).fill(1);
-for (const c of CALM) for (let y = c[1] - c[3] - 40 - Y0 | 0; y < c[1] + c[3] + 40 - Y0; y++) for (let x = c[0] - c[2] - 40 - X0 | 0; x < c[0] + c[2] + 40 - X0; x++) { const u = (x + X0 - c[0]) / (c[2] + 16), v = (y + Y0 - c[1]) / (c[3] + 16), d = Math.sqrt(u * u + v * v) + .12 * fbm(x / 9, y / 9, 2), t = Math.max(0, Math.min(1, (d - .75) / .5)); calm[y * W + x] = Math.min(calm[y * W + x], t * t * (3 - 2 * t)); }
-for (let i = 0; i < W * H; i++) L[i] *= calm[i];
-const F = { lit: L, shade: L.map(v => -v), high: B };
 // marching squares
 function contour(f, lev, min) {
   const seg = new Map(), out = []; const key = (a, b) => a * 2 + b; const P = {};
@@ -73,14 +67,3 @@ function contour(f, lev, min) {
   return out;
 }
 function rdp(p, e) { const keep = new Uint8Array(p.length); keep[0] = keep[p.length - 1] = 1; const st = [[0, p.length - 1]]; while (st.length) { const [a, b] = st.pop(); let m = 0, k = -1; const dx = p[b][0] - p[a][0], dy = p[b][1] - p[a][1], l = Math.hypot(dx, dy); for (let i = a + 1; i < b; i++) { const d = l < 1e-6 ? Math.hypot(p[i][0] - p[a][0], p[i][1] - p[a][1]) : Math.abs((p[i][0] - p[a][0]) * dy - (p[i][1] - p[a][1]) * dx) / l; if (d > m) { m = d; k = i; } } if (m > e) { keep[k] = 1; st.push([a, k], [k, b]); } } return p.filter((_, i) => keep[i]); }
-const cfg = [["lit1", F.lit, +(A[1] || .8), +(A[6] || 40)], ["lit2", F.lit, +(A[2] || 2.1), +(A[7] || 26)], ["sh1", F.shade, +(A[1] || .8), +(A[6] || 40)], ["sh2", F.shade, +(A[2] || 2.1), +(A[7] || 26)]], res = {}; let total = 0;
-for (const [n, f, l, m] of cfg) { const c = contour(f, l, m); res[n] = c.map(o => { const h = o.p.length >> 1, q = rdp(o.p.slice(0, h + 1), .5).slice(0, -1).concat(rdp(o.p.slice(h).concat([o.p[0]]), .5).slice(0, -1)); return q; }).filter(q => q.length > 3); const k = res[n].reduce((a, b) => a + b.length, 0); total += k; console.log(n, res[n].length, k); }
-{ const Z2 = 2, x0 = -100 - X0, y0 = 400 - Y0, w = 800, h = 580, o = Buffer.alloc(w * h * 3); const T = { 0: [18, 58, 109], 1: [79, 112, 164], 2: [227, 236, 248] }, l1 = +(A[1] || .8), l2 = +(A[2] || 2.1); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = (y + y0) * W + x + x0, m = mask[i], v = L[i], k = m ? (v > l2 ? 40 : v > l1 ? 16 : v < -l2 ? -30 : v < -l1 ? -14 : 0) : 0; for (let c = 0; c < 3; c++) o[(y * w + x) * 3 + c] = Math.max(0, Math.min(255, T[m][c] + k * (m === 2 ? .6 : 1))); } if (A[8]) fs.writeFileSync(__dirname + "/p.ppm", Buffer.concat([Buffer.from(`P6 ${w} ${h} 255\n`), o])); }
-fs.writeFileSync(__dirname + "/relief.json", JSON.stringify(res)); console.log("points", total);
-// the other land: few, large ridges, nothing small. A ridge = ground that stands above the broad land round it; its crest cuts it into a side to the light and a side in shade, two flat shapes with one common edge
-const FAR = eval(process.env.FAR || "[4.2,28,.3,220,.7]"), Zf = blur(Z, FAR[0]), Zw = blur(Z, FAR[1]), fl = new Float32Array(W * H), fs2 = new Float32Array(W * H);
-for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = y * W + x, g = ((Zf[i + 1] - Zf[i - 1]) * .8 + (Zf[i + W] - Zf[i - W]) * .6) / 2, up = (Zf[i] - Zw[i] - FAR[2]) * .12; fl[i] = Math.min(g, up); fs2[i] = Math.min(-g, up); }
-const far = {}; for (const [n, f] of [["lit", fl], ["sh", fs2]]) { far[n] = contour(f, .0001, FAR[3]).filter(o => o.p.some(q => mask[(q[1] - Y0 | 0) * W + (q[0] - X0 | 0)] === 1)).map(o => { const h = o.p.length >> 1; return rdp(o.p.slice(0, h + 1), FAR[4]).slice(0, -1).concat(rdp(o.p.slice(h).concat([o.p[0]]), FAR[4]).slice(0, -1)); }); console.log("far", n, far[n].length, far[n].reduce((a, b) => a + b.length, 0)); }
-// and which pieces of the fine relief lie on the service area
-far.near = {}; for (const n in res) far.near[n] = res[n].map((p, i) => p.some(q => mask[(q[1] - Y0 | 0) * W + (q[0] - X0 | 0)] === 2) ? i : -1).filter(i => i >= 0);
-fs.writeFileSync(__dirname + "/relief-far.json", JSON.stringify(far));

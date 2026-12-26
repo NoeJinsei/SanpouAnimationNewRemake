@@ -17,7 +17,7 @@
 
   /* where things stand. Our shore stands on 664, the airport on 636 (its runway 659, its quay 668: above the page's two buttons), the city across the harbour on 652.
      An upright picture has its own places: from the left the end of the terminal with the control tower, the depot, the Tower */
-  var WIDEL = { air: 0, quay: [1090, 2035], wheel: 1830, depot: 1175, tower: 1660, harbour: 2035, city: 0, fuji: 0, bridge: 0, lift: 602 }, TALLL = { air: 355, quay: [1338, 2240], wheel: 2020, depot: 1348, tower: 1814, harbour: 2240, city: 150, fuji: 350, bridge: 175, lift: 870 };
+  var WIDEL = { air: 0, quay: [1090, 2035], wheel: 1830, depot: 1175, tower: 1660, harbour: 2035, city: 0, fuji: 0, bridge: 0, lift: 602 }, TALLL = { air: 355, quay: [1338, 2240], wheel: 2006, depot: 1348, tower: 1814, harbour: 2240, city: 150, fuji: 350, bridge: 175, lift: 870 };
   function at() { return V.tall ? TALLL : WIDEL; }
   /* the wheel stands to the right of the Tower, whole or not at all: a phone's picture ends before it */
   function wheel() { return V.tall && V.W < 900 ? 0 : at().wheel; }
@@ -33,15 +33,9 @@
   var BR = { A: 80, B: 600, D: 468, top: 318, R0: 690, S: .25, END: 1084 };
   /* from R0 on the deck runs down to the shore in one easy slope: how far it has come down at x. END = where it goes in behind the first house */
   function fall(x) { var z = Math.max(0, x - BR.R0); return z < 120 ? BR.S * z * z / 240 : BR.S * (z - 60); }
-  /* the landing: a small quiet quarter in the haze, hardly a window; its first house hides the end of the deck */
-  function landing() {
-    [[1140, 42, 82, 2], [1078, 40, 116, 0], [1112, 34, 96, 1]].forEach(function (q) {
-      var c = ["#cdc5da", "#d8cbd6", "#c2bcd6"][q[3]], d = mix(c, "#8f8bb6", .5), l = mix(c, "#fdf1de", .55), x = q[0], w = q[1], y = 652 - q[2], i;
-      E.rect(x, y, w, q[2], c); E.rect(x + w * .8, y, w * .2, q[2], d); E.rect(x - 2, y - 3, w + 4, 4, l); E.rect(x + w * .8, y - 3, w * .2 + 2, 4, c);
-      if (q[3] < 2) { E.rect(x + 7, y - 13, 15, 10, c); E.rect(x + 18, y - 13, 4, 10, d); E.rect(x + 7, y - 14, 15, 2.6, l); }
-      for (i = 0; i < 4 - q[3]; i++) E.rect(x + 6, y + 12 + i * 18, w * .62, 5, mix(c, d, .62));
-    });
-  }
+  /* the landing: a small quarter by the water that climbs to the depot in three steps; its first house hides the end of the deck */
+  var QUARTER = [["office", 1158, 58, 152, .2, 5, "rose"], ["pencil", 1123, 34, 136, .16, 6, "cream"], ["flats", 1074, 50, 108, .12, 3, "pale"]];
+  function landing() { K.bay.town(QUARTER, 652, { air: HAZE }); }
   function bridge(x0, x1) {
     var z1 = x1; x1 = Math.min(x1, BR.END + 8);
     var A = BR.A, B = BR.B, D = BR.D, top = BR.top, lit = "#fdf1de", body = "#bdb0c8", shade = "#7d7bae", hang = "#cdbfcd", x, i, y, q, side = 176;
@@ -87,63 +81,87 @@
   /* the far shore: low wooded hills, and the town on them */
   function shore() { K.ridge(-980, 1010, 650, 44, "#a3a9c9", 4, "gold", true); E.rect(-960, 622, 1900, 28, mix("#a3a9c9", C.steel, .17)); K.cityRow05("left"); }
 
-  function townAir() { return { air: mix(SKYLOW, "#ffffff", .2), t: .03, foot: false }; }
   /* one shadow for a whole group on the quay's coping: a flat shape thrown to the right, so it begins and ends on a slant, never with an upright edge */
   function cast(x0, x1, over) { E.poly([[x0, 664], [x1, 664], [x1 + over, 669], [x0 + 16, 669]], E.rgba(C.navy, .2)); }
 
-  /* THE CITY across the harbour, on its own quay: [x, w, h, family, mat, crown, seed]. High blocks in the haze behind, the street in front of them, two landmark towers, a building going up */
-  var BLOCKS = [[2178, 82, 226, "ribbon", "slate", "cube", 7], [2404, 112, 306, "glass", "sage", "plant", 3], [2506, 122, 232, "offices", "pale", "mast", 10], [2618, 104, 276, "flats", "cream", "tank", 6], [2710, 116, 322, "glass", "slate", "chill", 2], [2820, 108, 238, "ribbon", "cream", "drum", 5]];
-  var ROWS = [[2360, 96, 148, "flats", "slate", "stair", 8], [2468, 112, 164, "ribbon", "cream", "cube", 4], [2592, 78, 116, "shop", "clay", "drum", 5], [2682, 116, 176, "flats", "pale", "tank", 8], [2806, 104, 134, "offices", "sage", "garden", 9]];
+  /* THE SKYLINE, drawn in kit-bay.js: x from the Tower's middle, feet on 664. It falls away from Tokyo Tower on both sides: the left group climbs behind the depot under the airliner's line, the right one stands behind the
+     harbour, one step higher, its tallest still under the Tower's upper deck. The towers keep 5 to 8 of air between them. Between them clear air round the Tower and a low quiet quarter behind the wheel. The crane's mast stands in the gap at 330 to 384.
+     Behind the harbour crane (386 to 500) no house stands and the towers' feet are quiet: its thin outline needs a calm tone.
+     Two rows in the haze behind, a street of houses (HOUSES) before them. [kind, x, w, h, how far in the haze, seed, theme]; back to front */
+  var TOWERS = [["stack", -454, 62, 186, .2, 12, "steel"], ["deco", -262, 60, 324, .1, 3, "ashlar"], ["mansion", -384, 54, 240, .16, 5, "pale"], ["fins", -116, 44, 258, .12, 6, "clay"], ["diagrid", -324, 56, 286, .08, 7, "dusk"], ["sail", -196, 68, 356, .05, 2, "azure"],
+    ["media", 508, 56, 330, .12, 5, "navy"], ["mansion", 272, 54, 304, .14, 9, "clay", 0, 104], ["fins", 456, 44, 256, .14, 4, "rose", 0, 150], ["crest", 386, 66, 384, .08, 6, "steel", 0, 128]];
+  var HOUSES = [["flats", -84, 60, 100, .4, 2, "pale"], ["office", -20, 52, 122, .42, 5, "rose"], ["pencil", 36, 30, 92, .42, 4, "cream"], ["flats", 266, 56, 92, .3, 6, "pale"], ["podium", 326, 70, 62, .3, 5, "pale"], ["store", 466, 74, 88, .16, 9, "sage"]];
+  /* behind the wheel: low blocks without a pattern, one violet tone, three lit windows, and the crowns of a park at their feet */
+  var WHEELB = [[74, 40, 84], [110, 46, 116], [152, 34, 92], [182, 50, 126], [228, 42, 100]], WHEELF = WHEELB.map(function (b) { return [b[0], b[1], b[2] + 8]; }).concat([[580, 38, 240]]);      /* the last one: the first far tower of THE CITY, seen from the Tower */
+  function wheelBack(T) {
+    var g = E.ctx; WHEELB.forEach(function (b, i) { var x = T + b[0], w = b[1], h = b[2], a = ["#a09dca", "#a8a3cd", "#9b99c8"][i % 3]; g.fillStyle = a; g.fillRect(x, LAND - h, w, h); g.fillRect(x + w * .3, LAND - h - 8, w * .4, 8); g.fillStyle = mix(a, "#6f73b4", .34); g.fillRect(x + w * .78, LAND - h, w * .22, h); g.fillStyle = mix(a, "#ffe8d2", .5); g.fillRect(x, LAND - h, 3, h); });
+    [[84, 58], [130, 96], [139, 96], [200, 104], [240, 78], [249, 78]].forEach(function (b) { E.rect(T + b[0], LAND - b[1], 6, 5.4, "#f6d6a4"); }); K.bay.grove(T + 70, T + 268, LAND, 44, ["#6d9a9c", "#86ada4"], 5);
+  }
+  var HAZEA = [[-456, 40, 132, 4], [-408, 38, 178, 9], [-342, 34, 226, 2], [-290, 42, 236, 0], [-228, 40, 172, -1], [-158, 44, 288, 4], [-100, 38, 218, 3], [-58, 44, 176, 10], [-8, 34, 150, 4], [32, 40, 186, 11], [78, 44, 158, 8], [128, 40, 140, 5], [172, 46, 168, 1], [222, 40, 216, 2], [252, 40, 270, 9], [326, 34, 232, 3], [352, 40, 306, 8], [446, 42, 286, 6], [500, 42, 224, 0], [556, 38, 262, 11]],
+    HAZEB = [[-430, 46, 136, 0], [-146, 40, 198, -1], [-92, 40, 138, 1], [-52, 46, 122, 7], [-2, 42, 132, 5], [42, 40, 142, 0], [246, 42, 178, 4], [318, 46, 168, 1], [446, 46, 206, 7], [530, 50, 166, 4]],
+    TONEA = { w: ["#8aa7da", "#aeb6e0", "#c3b7dc", "#d6bfd2"], lamp: mix("#ffe3b0", "#bdb9de", .44) }, TONEB = { w: ["#8a9bd2", "#979fd2", "#a8a0cf", "#bda6c8"], lamp: mix("#ffd996", "#a5a1d1", .34) };
+  var LOW = [[400, 0], [230, .05], [90, .24], [0, .42]];      /* the low sun's warm air, thickest over the water */
+  /* upright pictures end soon after the Tower: what stands beyond is not drawn for them */
+  function skyEnd() { return V.tall ? V.W < 700 ? 170 : 340 : 610; }
+  /* [x, w, h] of what stands before a row */
+  function fronts() { return [].concat.apply([], arguments).map(function (q) { return typeof q[0] === "string" ? [q[1], q[2], q[3]] : q; }); }
+  function skyline() { var end = skyEnd(); function near(q) { return (typeof q[0] === "string" ? q[1] : q[0]) < end; } K.bay.haze(HAZEA.filter(near), 664, TONEA, { seed: 1, from: 60, calm: [70, 246], front: fronts(TOWERS, HOUSES, HAZEB, WHEELF) }); K.bay.haze(HAZEB.filter(near), 664, TONEB, { seed: 2, from: 40, front: fronts(TOWERS, HOUSES, WHEELF) }); K.bay.veil(-470, 600, 664, "#f3c4ae", LOW); K.bay.town(TOWERS.filter(near), 664, { air: HAZE }); K.bay.veil(-470, 600, 664, "#f3c4ae", [[400, 0], [190, .02], [0, .24]]); }
+  /* the red lamps, only on the highest roofs: [x, y, phase] */
+  var ROOFS = [[-232, 664 - 324, .1], [-175, 664 - 357, .55], [409, 664 - 397, .3]];
+
+  /* THE CITY across the harbour, on its own quay, for wide pictures: a building going up in a wide gap, a broad low hotel, one group of three peaks, another gap, a round tower and a garden house */
+  var EAST = [["vault", 2398, 112, 180, .16, 2, "cream"], ["steps", 2604, 76, 352, .13, 4, "clay"], ["cove", 2528, 62, 318, .08, 9, "teal"], ["mansion", 2688, 52, 250, .12, 6, "pale"], ["round", 2806, 50, 296, .14, 5, "azure"], ["garden", 2862, 76, 206, .1, 3, "sage"]],
+    EASTA = [[2240, 38, 226, 10], [2288, 44, 262, 12], [2350, 36, 190, 4], [2404, 40, 250, 8], [2464, 38, 214, 0], [2500, 42, 286, 9], [2590, 38, 262, 2], [2664, 42, 306, 11], [2748, 40, 178, 5], [2786, 40, 232, 6], [2848, 42, 258, 3], [2896, 38, 184, 1]], EASTB = [[2236, 40, 128, 0], [2376, 44, 146, 7], [2486, 46, 176, 4], [2580, 42, 190, 0], [2736, 46, 118, 1], [2778, 40, 146, 4], [2850, 48, 150, 0]],
+    EASTH = [["store", 2182, 76, 80, .1, 3, "sage"], ["podium", 2386, 92, 60, .08, 4, "pale"], ["flats", 2482, 66, 120, .08, 4, "cream"], ["pencil", 2552, 32, 104, .08, 5, "clay"], ["market", 2588, 104, 62, .05, 7, "rose"], ["office", 2696, 66, 92, .07, 6, "pale"], ["podium", 2766, 62, 44, .06, 8, "pale"], ["flats", 2832, 66, 106, .08, 8, "rose"], ["inn", 2898, 34, 78, .08, 7, "cream"]];
+  var RAISED = [[2280, 100, 136], [2255, 14, 236]];      /* the building going up and its crane's mast */
   function farQuay(x0, x1) { E.rect(x0, FAR, x1 - x0, 13, "#9791b2"); E.rect(x0, FAR, x1 - x0, 3, "#efe2cf"); E.rect(x0, FAR + 9, x1 - x0, 4, C.concD); }
   var HAZE = "#c6bccb";
   function city() {
-    var far = [mix("#a5a9ca", HAZE, .3), mix("#8f94bd", HAZE, .2)];
-    farQuay(2170, 2940); K.farRow(2176, 2936, FAR, 120, 236, far, 14);
-    K.cityParts.lay(BLOCKS, FAR, { air: HAZE, t: .2, foot: false }, ROWS);
-    P.towerCraneStill(2262, FAR, 236); P.site(2280, FAR, 104, 170);
-    K.cityParts.lay(ROWS, FAR, townAir()); P.beam(2170, 2940, BEAM, 52);
-  }
-  /* THE SKYLINE behind the depot, round the Tower and on to the city: x from the Tower's middle, feet on 664. Two layers in the haze, the far one paler and higher, and between them two landmark towers:
-     the stone one left of the Tower, the glass one behind the container quay. It climbs toward the Tower from the left, keeps under its main deck, dips behind the wheel (its upper half turns before the sky)
-     and rises again to the right. [x, w, h, crown] crown: 0 plant room, 1 two steps, 2 mast, 3 a slanted top, 4 plain with a parapet, 5 round */
-  var SKYA = [[-316, 48, 176, 4], [-262, 36, 206, 2], [-220, 54, 188, 3], [-124, 42, 236, 1], [-74, 50, 176, 0], [4, 46, 196, 3], [58, 40, 162, 1], [118, 52, 128, 0], [186, 38, 146, 4], [246, 40, 184, 2], [292, 52, 232, 3], [350, 40, 268, 1], [470, 44, 246, 0], [520, 50, 206, 5]],
-    SKYB = [[-298, 40, 168, 0], [-240, 48, 182, 1], [-108, 56, 142, 4], [-46, 42, 112, 0], [2, 54, 134, 5], [62, 46, 98, 0], [112, 60, 82, 4], [178, 44, 104, 1], [228, 50, 90, 0], [272, 46, 148, 4], [312, 58, 186, 0], [372, 40, 128, 1], [462, 58, 166, 4]],
-    TONEA = ["#dbc8d3", "#c8b8ce", "#eedcd3"], TONEB = ["#bdb3d0", "#a19dc6", "#dccbd8"], STONE = -190, GLASS = 392;
-  function hazy(l, c, win) {
-    l.forEach(function (q, n) {
-      var x = q[0], w = q[1], h = q[2], y = 664 - h, s = Math.round(w * .24), i, j, k = q[3], g = E.ctx;
-      function b(x, y, w, h) { var s = Math.max(4, Math.round(w * .24)); E.rect(x, y, w, h, c[0]); E.rect(x + w - s, y, s, h, c[1]); E.rect(x, y, w - s, 3, c[2]); }
-      if (k === 3) { E.poly([[x, y + 1], [x + w, y - w * .34], [x + w, y + 2], [x, y + 2]], c[0]); E.poly([[x + w - s, y - (w - s) / w * w * .34], [x + w, y - w * .34], [x + w, y + 2], [x + w - s, y + 2]], c[1]); }
-      if (k === 5) { g.save(); g.beginPath(); g.ellipse(x + w / 2, y + 1, w / 2, w * .3, 0, Math.PI, TAU); g.clip(); E.rect(x, y - w, w, w + 2, c[0]); E.rect(x + w - s, y - w, s, w + 2, c[1]); g.restore(); }
-      if (k === 1) { b(x + w * .16, y - 15, w * .62, 16); b(x + w * .32, y - 26, w * .32, 12); } if (k === 0) b(x + w * .18, y - 9, w * .44, 10); if (k === 2) { E.rect(x + w * .4, y - 38, 3, 38, c[1]); b(x + w * .22, y - 10, w * .5, 11); }
-      b(x, y, w, h); if (k === 3 || k === 5) E.rect(x, y, w - s, 4, c[0]);
-      if (k === 4) E.rect(x - 2, y - 2, w + 4, 4, c[2]);
-      if (win) for (j = 0; j < 7; j++) for (i = 0; i < 3; i++) if ((i * 5 + j * 3 + n * 7) % 11 < 6) E.rect(x + 6 + i * (w - s - 9) / 3, y + 11 + j * 13, (w - s - 9) / 3 - 4, 5, (i * 3 + j * 5 + n) % 13 === 0 ? "#f3dcae" : c[1]);
-    });
-  }
-  function skyline() {
-    hazy(SKYA, TONEA); P.landmark(STONE, 664, 1, { air: HAZE, t: .34 }); hazy(SKYB, TONEB, true); P.landmark(GLASS, 664, 0, { air: HAZE, t: .22 });
-    K.cityParts.lay([[438, 118, 92, "flats", "pale", "garden+rail", 5]], 664, { air: HAZE, t: .22, foot: false }, []);
+    farQuay(2170, 2940); K.bay.haze(EASTA, FAR, TONEA, { seed: 3, from: 60, front: fronts(EAST, EASTH, EASTB, RAISED) }); K.bay.haze(EASTB, FAR, TONEB, { seed: 4, from: 40, front: fronts(EAST, EASTH, RAISED) }); K.bay.veil(2160, 2950, FAR, "#f3c4ae", LOW); K.bay.town(EAST, FAR, { air: HAZE }); K.bay.veil(2160, 2950, FAR, "#f3c4ae", [[400, 0], [190, .02], [0, .24]]);
+    P.towerCraneStill(2262, FAR, 236); P.site(2280, FAR, 100, 136); K.bay.town(EASTH, FAR, { air: HAZE }); P.beam(2170, 2940, BEAM, 52);
   }
   /* beyond it, only for pictures wider than ENDS: the city goes down to low houses and trees */
-  var BLOCKS2 = [[2930, 104, 216, "flats", "slate", "tank", 4], [3044, 112, 266, "offices", "clay", "mast", 3], [3176, 98, 196, "ribbon", "cream", "cube", 6]], ROWS2 = [[2926, 82, 118, "shop", "cream", "chill", 4], [3018, 112, 150, "offices", "pale", "stair", 5], [3140, 92, 112, "flats", "clay", "cube", 7], [3242, 104, 138, "flats", "sage", "tank", 2], [3358, 76, 84, "shop", "cream", "drum", 3]];
+  var LAST = [["gate", 2956, 74, 284, .14, 4, "pale"], ["deco", 3108, 58, 244, .16, 7, "rose", 1], ["portal", 3044, 62, 208, .14, 6, "cream"], ["vault", 3226, 88, 146, .12, 5, "clay"]], LASTA = [[2944, 40, 236, 9], [3024, 44, 262, 0], [3090, 38, 192, 3], [3164, 40, 212, 8], [3208, 42, 150, 4], [3292, 40, 166, 11]], LASTB = [[2934, 40, 160, 4], [3012, 40, 186, 5], [3096, 44, 150, 0], [3176, 46, 132, 7], [3264, 44, 118, 0], [3320, 42, 88, 4]],
+    LASTH = [["pencil", 2950, 32, 108, .1, 4, "rose"], ["office", 2986, 84, 78, .08, 7, "cream"], ["flats", 3074, 58, 122, .1, 5, "pale"], ["podium", 3138, 96, 52, .07, 9, "pale"], ["inn", 3240, 62, 88, .08, 4, "rose"], ["market", 3308, 92, 50, .06, 5, "cream"], ["store", 3406, 58, 44, .08, 5, "sage"]];
   function cityEnd() {
-    farQuay(2930, 3700); K.farRow(2930, 3420, FAR, 70, 190, [mix("#a5a9ca", HAZE, .3), mix("#8f94bd", HAZE, .2)], 9); K.cityParts.lay(BLOCKS2, FAR, { air: HAZE, t: .2, foot: false }, ROWS2); K.cityParts.lay(ROWS2, FAR, townAir());
+    farQuay(2930, 3700); K.bay.haze(LASTA, FAR, TONEA, { seed: 7, from: 60, front: fronts(LAST, LASTH, LASTB) }); K.bay.haze(LASTB, FAR, TONEB, { seed: 5, from: 40, front: fronts(LAST, LASTH) }); K.bay.veil(2920, 3710, FAR, "#f3c4ae", LOW); K.bay.town(LAST, FAR, { air: HAZE }); K.bay.town(LASTH, FAR, { air: HAZE });
     K.hedge(3440, 3698, FAR, 26, 9, 1, "gold"); K.tree(3476, FAR, 22, 1, "gold"); K.tree(3560, FAR, 26, 0, "gold"); K.tree(3630, FAR, 20, 2, "gold"); P.beam(2930, 3700, BEAM, 52);
   }
-
-  /* the low pale town between the skyline and our shore, with the monorail before it; and the far embankment that closes the channel between the two quays: a wall with a line of green, its foot just under the level of their tops */
-  function townBack() {
-    var o = at(), a = o.quay[0] - (V.tall ? 6 : 90), z = V.tall ? 2330 : 2200, g0 = V.tall ? 1286 : 920, g1 = o.quay[0] + 12; K.farRow(a, z, LAND, 34, 92, ["#a9a8ca", "#8f92bd"], 8); P.beam(V.tall ? 1040 : 690, z, BEAM, 62);
-    if (!V.tall) { K.tree(952, 655, 15, 1, "gold"); K.tree(1046, 655, 19, 0, "gold"); K.tree(1070, 655, 14, 2, "gold"); } K.hedge(g0 + 4, g1 - 4, 655, V.tall ? 12 : 13, 6, 1, "gold");
-    E.rect(g0, 654, g1 - g0, 20, "#aba5bf"); E.rect(g0, 654, g1 - g0, 3.4, "#f1e4d6"); E.rect(g0, 669, g1 - g0, 5, C.concD); for (var x = g0 + 26; x < g1; x += 44) E.rect(x, 658, 3, 11, "#938fb2");
+  /* the windows that go on and off, and the roofs' lamps */
+  var SWITCH = {};
+  function lamps(n) { var key = n + skyEnd(); return SWITCH[key] || (SWITCH[key] = n === "sky" ? K.bay.lamps(skyline, 30, function (q) { return q[1] < 494 && Math.abs(q[0]) > 60 && q[0] < 500; }) : K.bay.lamps(city, 16, function (q) { return q[1] < 590 && !(q[1] > 380 && q[0] > 2200 && q[0] < 2392); })); }
+  function cityLive(o, s) {
+    var g = E.ctx; g.save(); g.translate(o.tower, 0); E.lay.l -= o.tower; E.lay.r -= o.tower; K.bay.live(lamps("sky"), s); ROOFS.forEach(function (q) { P.beacon(q[0], q[1] - 1, 2.6, s, q[2]); }); g.restore(); E.lay.l += o.tower; E.lay.r += o.tower;
+    if (E.lay.r > 2170 + o.city) { g.save(); g.translate(o.city, 0); E.lay.l -= o.city; E.lay.r -= o.city; K.bay.live(lamps("city"), s); P.beacon(2604 + 76 * .92, FAR - 352 * .97 - 29, 2.6, s, .2); P.beacon(2559, FAR - 336, 2.6, s, .65); g.restore(); E.lay.l += o.city; E.lay.r += o.city; }
   }
+
+  /* the street of houses between the skyline and our shore, with the monorail before it; and the promenade that closes the channel between the two quays: red brick harbour stores put in order again, trees and lamps
+     along the water, a landing stage where two boats lie (moored()) */
+  function townBack() {
+    var o = at(), z = V.tall ? 2330 : 2200, g0 = V.tall ? 1286 : 920, g1 = o.quay[0] + 12, T = o.tower, x; function lampPost(x) { E.rect(x - 1.2, 628, 2.4, 27, C.steel); E.rect(x - 4.4, 625, 8.8, 3, C.steel); E.circ(x, 629.4, 2.5, "#ffe9b8"); }
+    if (wheel()) wheelBack(T); K.bay.town(HOUSES.map(function (q) { return [q[0], q[1] + T].concat(q.slice(2)); }), LAND, { air: HAZE });
+    if (!V.tall) { K.bay.town([["hall", 957, 102, 39, .06, 2, "clay"]], 655, { air: HAZE }); }
+    P.beam(V.tall ? 1040 : 690, z, BEAM, 62, wheel());
+    if (!V.tall) { K.tree(947, 655, 15, 1, "gold"); K.tree(1077, 655, 17, 2, "gold"); K.hedge(1054, g1, 655, 10, 6, 1, "gold"); [990, 1032].forEach(lampPost); } else K.hedge(g0 + 4, g1 - 4, 655, 12, 6, 1, "gold");
+    E.rect(g0, 654, g1 - g0, 20, "#aba5bf"); E.rect(g0, 654, g1 - g0, 3.4, "#f6e9d8"); E.rect(g0, 669, g1 - g0, 5, C.concD); for (x = g0 + 26; x < g1; x += 44) E.rect(x, 658, 3, 11, "#938fb2");
+  }
+  /* the landing stage in the channel, its gangway, two small motor launches: all of it low, so that the water bus passes before it and hides it whole */
+  function stage5() {
+    var R = E.rect; E.poly([[1000, 656], [1006, 656], [1024, 679], [1016, 679]], C.white); E.poly([[1000, 656], [1002.6, 656], [1019, 679], [1016, 679]], C.concS); R(966, 678, 112, 5, "#e9d3b2"); R(966, 678, 112, 2, "#fff1d8"); R(966, 683, 112, 4, C.steel); [972, 1034, 1070].forEach(function (x) { R(x, 667, 4, 22, C.steel); R(x, 665, 4, 3, C.white); });
+  }
+  function launch(c, d) { var R = E.rect; R(12, -20, 17, 10, C.white, 1.5); R(14, -17.6, 5, 4.4, C.glassS, .8); R(20.6, -17.6, 5, 4.4, C.warm, .8); R(10, -22, 21, 3, C.navy, 1); R(17, -29, 2, 8, C.steel); E.fill("M0 -11H34Q42 -12 46 -14Q44 -4 38 1H5Q1 -4 0 -11Z", c); E.fill("M0 -11H34Q42 -12 46 -14L45 -9.6Q40 -8 34 -7.6H.6Z", "#fdf1dc"); E.fill("M34 -7.6Q40 -8 45 -9.6Q43 -3 38 1H30Z", d); }
+  function moored() {
+    if (V.tall || !E.seen(955, 130)) return; E.put(E.art("s5-stage", [962, 652, 120, 40], 1, stage5), 0, 0); lens(958, 692, 128, 3.4, mix("#48a0b9", C.steel, .5));
+    E.put(E.art("s5-launch0", [-2, -31, 50, 34], 1, function () { launch(C.steel, C.navy); }), 968, 693 + .8 * wave(9, .2)); E.put(E.art("s5-launch1", [-2, -31, 50, 34], 1, function () { launch("#b9724e", "#8f5444"); }), 1027, 694 + .8 * wave(11, .7)); lens(968 + 3 * wave(4, .1), 696, 50, 2.4, MARKS5); lens(1024 + 3 * wave(3, .6), 697.4, 54, 2.4, MARKS5);
+  }
+  var MARKS5 = "#a9d6d6";
 
   /* the depot, and a small truck backed up to its door. The dock hall throws its shade on the office wall beside it: before that shade the white truck stands out. The shade ends 5 short of the sign and the window row.
      The truck fills the plain piece of wall between the door and the first window and covers neither */
   function depot(x) {
-    /* its own ground shadow stays out: the whole group has one (cast) */
-    E.clip("M" + (x - 42) + " 440H" + (x + 386) + "V663H" + (x + 378) + "V664H" + x + "V663H" + (x - 42) + "Z", function () { K.sanpou.depot(x, 664, { open: 1 }); });
+    /* its own ground shadow stays out: the whole group has one (cast). Its roof carries one louvred plant room and three fans, low and darker than the facades behind: the roof line stays the depot's own */
+    [312, 330, 348].forEach(function (d) { E.rect(x + d, 498, 13, 10, "#566ba3", 1); E.rect(x + d, 498, 4, 10, "#8ea3cc", 1); E.rect(x + d - 1.4, 495.4, 15.8, 3.4, "#41558c", 1); }); var r = x + 126; E.rect(r, 489, 78, 19, "#6278ae"); E.rect(r + 64, 489, 14, 19, "#4b5f97"); E.rect(r, 489, 3.4, 19, "#a9b9d8"); E.rect(r - 3, 486, 84, 4, "#8ea3cc"); [494, 499, 504].forEach(function (y) { E.rect(r + 10, y, 46, 2.4, "#4b5f97"); });
+    E.clip("M" + (x - 42) + " 553.6H" + (x + 72) + "V507.6H" + (x + 386) + "V663H" + (x + 378) + "V664H" + x + "V663H" + (x - 42) + "Z", function () { K.sanpou.depot(x, 664, { open: 1 }); });
     E.poly([[x + 78, 566], [x + 96, 580.7], [x + 96, 660], [x + 78, 660]], mix(C.white, C.whiteS, .82)); K.smallTruck(x + 66, 664, .29);
   }
   function quayCorner(x, y) { E.rect(x - 6, y + 7, 6, 23, C.concD); E.rect(x, y, 5, 7, C.concS); E.rect(x, y, 5, 3, C.white); E.rect(x - 40, y - 7, 6, 7, C.navy, 1); E.rect(x - 42, y - 9, 10, 4, C.navy, 2); }
@@ -184,10 +202,10 @@
     fuji: [[160, 228, 1484, 428], fuji, "fuji"],
     town: [[-730, 520, 1748, 146], shore],
     far: [[1000, 590, 940, 60], function () { K.ridge(1000, 1930, 650, 34, "#b9b1c6", 9, "gold", true); }],
-    bridge: [[-740, 298, 1936, 356], function () { bridge(-740, 1260); }, "bridge"],
-    city: [[2168, 270, 768, 396], city, "city"],
-    skyline: [[-330, 280, 906, 392], skyline, "tower"],
-    back: [function () { return V.tall ? [1034, 560, 1300, 120] : [686, 560, 1518, 120]; }, townBack],
+    bridge: [[-740, 298, 1964, 356], function () { bridge(-740, 1260); }, "bridge"],
+    city: [[2168, 250, 768, 416], city, "city"],
+    skyline: [function () { return [-460, 236, 460 + skyEnd(), 436]; }, skyline, "tower"],
+    back: [function () { return V.tall ? [1034, 500, 1300, 180] : [686, 500, 1518, 180]; }, townBack],
     ours: [function () { return V.tall ? [1326, 470, 926, 232] : [1080, 98, 966, 604]; }, ours],
     field: [function () { return V.tall ? [36, 386, ISLE - 28, 316] : [-250, 386, ISLE + 258, 316]; }, field, "air"],
     front: [function () { return V.tall ? [20, 520, 910, 130] : [-246, 520, 1176, 130]; }, function () { if (!V.tall) hangarFront(); fieldFront(); }, "air"],
@@ -202,7 +220,7 @@
   /* clouds: [key, x, base y, width, outline, how far it drifts to each side, phase, tint, how much of it]. One slow sine a loop, the near white ones faster than the pale far ones. Wide pictures, phones and
      upright tablets each have their own sky */
   var SKY = {
-    wide: [["b1", -650, 404, 360, 2, 30, 0, LOWAIR, .25], ["b2", 2215, 262, 380, 3, 30, .62, "#c3dbe4", .2], ["b3", 520, 296, 230, 2, 30, .38, "#d9e0dc", .2], ["b6", 3130, 330, 340, 1, 30, .2, LOWAIR, .4], ["c1", -40, 128, 330, 1, 50, .57], ["c2", 1872, 206, 270, 2, 50, .81], ["c3", 1110, 132, 200, 3, 50, .11], ["c5", 2700, 152, 290, 0, 50, .43]],
+    wide: [["b1", -650, 404, 360, 2, 30, 0, LOWAIR, .25], ["b2", 2215, 236, 380, 3, 30, .62, "#c3dbe4", .2], ["b3", 520, 296, 230, 2, 30, .38, "#d9e0dc", .2], ["b6", 3130, 330, 340, 1, 30, .2, LOWAIR, .4], ["c1", -40, 128, 330, 1, 50, .57], ["c2", 1872, 206, 270, 2, 50, .81], ["c3", 1110, 132, 200, 3, 50, .11], ["c5", 2700, 152, 290, 0, 50, .43]],
     tall: [["b4", 1080, -244, 440, 3, 30, 0], ["c4", 1625, -205, 270, 1, 50, .38], ["b7", 1462, 262, 236, 2, 26, .15, "#cfdde8", .22]],
     tablet: [["c4", 1640, -18, 270, 1, 50, .38]]
   };
@@ -248,7 +266,7 @@
   function offOf(k) { return ART[k][2] ? at()[ART[k][2]] : 0; }
   /* fn drawn as if the whole world were in view: the kit leaves out what E.lay says is not seen */
   function unseen(fn) { return function () { var l = E.lay, a = l.l, b = l.r, c = l.t, d = l.b; l.l = l.t = -1e5; l.r = l.b = 1e5; try { fn(); } finally { l.l = a; l.r = b; l.t = c; l.b = d; } }; }
-  function still(k) { return E.art("s5-" + k + (V.tall ? "-t" : ""), boxOf(k), scale(), unseen(ART[k][1])); }
+  function still(k) { return E.art("s5-" + k + (V.tall ? "-t" : "") + (k === "skyline" ? skyEnd() : ""), boxOf(k), scale(), unseen(ART[k][1])); }
   function towerArt() { return E.art("s5-tower-t", K.towerBox(0, 0, high()), scale(), tower); }
   function cloudArt(c) { return E.art("s5-" + c[0], cloudBox(c[3]), scale(), function () { if (c[7]) farCloud(c[3], c[4], c[7], c[8]); else K.cloud(0, 0, c[3], c[4], "gold"); }); }
   /* stamps a still drawing if any of it is in the picture; what is never in this picture is never baked */
@@ -258,15 +276,18 @@
   function ahead(fn) { job(function () { E.place(scale(), 0, 0, unseen(fn)); }); }
 
   Object.keys(ART).forEach(function (k) { job(function () { var b = boxOf(k), o = offOf(k); if (EXTREME.indexOf(k) >= 0 && V.W <= ENDS) return; if (k === "pier" || shows(b[0] + o, b[0] + b[2] + o)) still(k); }); });
-  [100, 190, 280, 360, 450].forEach(function (y) { job(function () { if (!made.glow) glowRows(y); }); });
+  for (var row = 28; row <= 532; row += 28) (function (y) { job(function () { if (!made.glow) glowRows(y); }); })(row);
   Object.keys(AIR).forEach(function (n) { job(function () { if (n !== (V.tall ? "sky" : "skyt")) layAll(n, 0, 0, 1, 1); }); });
+  /* the Tower's curves are searched point by point, which is slow only the first time, before the browser has learned the code (14 ms on a slow phone, then 3): so it is drawn once for nothing with the drawings of the opening */
+  var tried = false; JOBS.push({ scene: "s1", fn: function () { if (!tried) { tried = true; tower(); } } });
   job(function () { if (V.tall) towerArt(); });
   [0, 1, 2, 3, 4, 5, 6, 7].forEach(function (i) { job(function () { var c = clouds()[i]; if (c) cloudArt(c); }); });
+  job(function () { lamps("sky"); }); job(function () { if (!V.tall) lamps("city"); });
   ahead(function () { K.truck(0, 860, size(1), { speed: 250 }); });
   [0, 1, 2, 3, 4, 5, 6].forEach(function (i) { ahead(function () { motor(CARS[i][1], 0, NEAR, size(0)); if (LEFT[i]) motor(LEFT[i][1], 0, BACK, size(0) * .9); }); });
   ahead(function () { P.planeSide(0, 0, big(), { i: 0 }); });
   ahead(function () { P.monorail(0, 0, 1); P.jetFar(0, 0, 1, 0); }); ahead(function () { P.freighterTop(0, 0, V.tall ? .9 : 1.1, 0, 0); }); ahead(function () { if (wheel()) P.ferrisWheel(0, 0, WHEEL, 0, false); K.waterBus(0, 0, BUS, 0); P.tugBoat(0, 0, .8, 0); });
-  ahead(function () { K.forklift(0, 0, { k: .4, load: 0, bake: 1 }); K.forklift(0, 0, { k: .4, load: null, bake: 1 }); }); ahead(function () { P.car("train", 0, 0, .9); P.car("stairs", 0, 0, .9); }); ahead(function () { if (!V.tall || V.W >= 900) P.harbour(0, 0, 0, 1); }); ahead(function () { if (!V.tall) P.towerCraneLive(0, 0, 236, 0); });
+  ahead(moored); ahead(function () { K.forklift(0, 0, { k: .4, load: 0, bake: 1 }); K.forklift(0, 0, { k: .4, load: null, bake: 1 }); }); ahead(function () { P.car("train", 0, 0, .9); P.car("stairs", 0, 0, .9); }); ahead(function () { if (!V.tall || V.W >= 900) P.harbour(0, 0, 0, 1); }); ahead(function () { if (!V.tall) P.towerCraneLive(0, 0, 236, 0); });
 
   /* ================================================== the water ================================================== */
   /* marks on the open water below the deck: loose groups of one to four, no two alike, with whole stretches left calm: [x, y, w, turns, phase, dark] */
@@ -356,6 +377,12 @@
   /* what stands on our shore lies on the water before it, broken into strokes: the Tower's red, the depot's white wall and warm windows. [from its own x, y, w, colour] */
   var MIRROR = [["tower", -62, 703, 52, 0], ["tower", 6, 705, 58, 0], ["tower", -46, 712, 92, 0], ["tower", -24, 751, 66, 0], ["tower", -34, 760, 44, 0], ["depot", 88, 704, 96, 1], ["depot", 216, 706, 120, 1], ["depot", 130, 714, 150, 1], ["depot", 24, 709, 44, 2], ["depot", 172, 751, 104, 1], ["depot", 40, 717, 30, 2], ["depot", 226, 761, 62, 1]].map(function (m, i) { return m.concat(2 + i % 4, i * .37 % 1); }), MIRRORC = [mix("#f08a68", WATER0, .3), mix(C.white, WATER0, .38), "#f3dfaa"];
   function mirror(o) { MIRROR.forEach(function (m) { var x = o[m[0]] + m[1] + 6 * wave(m[5], m[6]); if (E.seen(x, m[3])) lens(x, m[2], m[3], m[2] > 740 ? 3.6 : 3.2, MIRRORC[m[4]]); }); }
+  /* the brightest towers lie on the open water too: under each a short ladder of warm strokes, narrower and wider spaced toward us, half as strong as the sun's own path. [x from the Tower or, in the city, from its own offset, how many, width] */
+  var LADDER = [["tower", -196, 4, 58], ["tower", -92, 3, 40], ["tower", 164, 3, 38], ["tower", 296, 4, 46], ["tower", 416, 5, 60], ["city", 2540, 4, 48], ["city", 2622, 5, 62], ["city", 2712, 3, 40], ["city", 2830, 4, 46], ["city", 2986, 4, 56], ["city", 3130, 4, 48], ["city", 3262, 3, 60]], GLOW5 = [];
+  LADDER.forEach(function (q, i) { for (var j = 0; j < q[2]; j++) { var u = j / 4, y = 704 + 13 * j + 1.6 * j * j + i % 3 * 3; if (y > 716 && y < 742 && j !== 1) y += 4; GLOW5.push([q[0], q[1] - q[3] * (.5 - .12 * u) + (((i * 7 + j * 5) % 9) - 4) * 2.2, y, q[3] * (1.4 - .3 * u) * (j % 2 ? .7 : 1), 2 + (i + j) % 4, (i * .31 + j * .17) % 1, mix(["#ffd48c", "#ffdca4", "#f9c07e"][(i + j) % 3], j < 2 ? WATER0 : "#4c9fb6", .16 + .08 * j)]); } });
+  /* a stroke never lies on one of the bay's pale marks: it moves a little down until it is clear of them */
+  function clearGlow(o) { var k = V.tall ? "t" : "w"; return GLOW5[k] || (GLOW5[k] = GLOW5.map(function (m) { var q = m.slice(), x, i; for (i = 0; i < 4; i++) { x = o[q[0]] + q[1]; if (!BAY.some(function (b) { return Math.abs(b[1] - q[2]) < 6 && b[0] < x + q[3] + 14 && b[0] + b[2] > x - 14; })) break; q[2] += 5; } return q; })); }
+  function cityGlow(o) { clearGlow(o).forEach(function (m) { var x = o[m[0]] + m[1] + 7 * wave(m[4], m[5]); if (E.seen(x, m[3])) lens(x, m[2], m[3], 2.9 + (m[2] - 704) * .012, m[6]); }); }
   /* the deck's shade on the water in front of it */
   function deckShade(x0) { var l = E.lay, x, a = mix(C.sea, C.steel, .3); E.rect(x0, 916, l.r - x0, 22, a); for (x = Math.floor(l.l / 370) * 370 - 370; x < l.r; x += 370) lens(x + 12 * wave(2, x / 971), 938, 520, 15, a); }
 
@@ -512,14 +539,14 @@
     M.layer5(T, .9, function () { put("fuji"); });
     M.layer5(T, 1, function () { put("far"); put("town"); if (V.W > ENDS) put("farL"); });   /* it stands in the same water as the bridge: the same rise */
     M.layer5(T, 1, function () {
-      bayWater(); if (V.W > ENDS) put("bridgeL"); if (E.lay.l < 1196 + o.bridge) { put("bridge"); bridgeCars(o.bridge); } birds();
-      put("skyline"); if (V.W > ENDS) put("end"); put("city"); if (E.seen(2262 + o.city - 140, 300)) P.towerCraneLive(2262 + o.city, FAR, 236, s); P.landmarkLive(o.tower + STONE, 664, 1, s); P.landmarkLive(o.tower + GLASS, 664, 0, s);
-      put("back"); rail(); footOf(ISLE + o.air - 20, o.quay[0] + 10, 674); footOf(o.quay[0], o.quay[1], 694); put("ours"); dock(o.depot, s); if (wheel()) P.ferrisWheel(wheel(), LAND, WHEEL, s, false);
+      bayWater(); if (V.W > ENDS) put("bridgeL"); if (E.lay.l < 1224 + o.bridge) { put("bridge"); bridgeCars(o.bridge); } birds();
+      put("skyline"); if (V.W > ENDS) put("end"); put("city"); if (E.seen(2262 + o.city - 140, 300)) P.towerCraneLive(2262 + o.city, FAR, 236, s); cityLive(o, s);
+      put("back"); rail(); footOf(ISLE + o.air - 20, o.quay[0] + 10, 674); footOf(o.quay[0], o.quay[1], 694); moored(); put("ours"); dock(o.depot, s); if (wheel()) P.ferrisWheel(wheel(), LAND, WHEEL, s, false);
       if (V.tall) E.put(towerArt(), o.tower, LAND); K.towerLights(o.tower, LAND, high(), s); E.tag("s5-tower", o.tower - 12, LAND - high(), 24, high(), "keep"); var sg = K.sanpou.signs.depot; E.tag("s5-depot-sign", o.depot + sg[0], LAND + sg[1], sg[2], sg[3], "keep");
       if (E.seen(o.harbour - 290, 700)) P.harbour(o.harbour, LAND, s, 1);
       footOf(V.W > ENDS ? -1700 : -250, ISLE + o.air, 698); if (V.W > ENDS) put("left"); put("field"); P.controlTowerLive(CTRL + o.air, FIELD, s, 1.2); apron(); put("front");
       P.windsock(934 + o.air, FIELD + 8, s, 60); GLINT.forEach(function (m) { var x = m[0] + o.air + 7 * wave(m[3], m[4]); if (E.seen(x, m[2])) lens(x, m[1], m[2], 3.6, "#f3dfaa"); });
-      mirror(o); boats(); fleet(); openWater(T); deck(); oncoming(); traffic();
+      cityGlow(o); mirror(o); boats(); fleet(); openWater(T); deck(); oncoming(); traffic();
     });
   };
   S.s5.water = true;                                              /* its open water can be drawn at any earlier time, moving */

@@ -779,7 +779,20 @@ and asked for it to be checked against real Japanese corporate sites, with sever
   spec rows moved to fleet, removed drawings, the recruit contact band, the font block), then one proposal to the
   company with every "company OK needed" row and the merged questions. The hero headline question is still open.
 
-**FILM 2, VERSION 3: finished (2026-12-26) in `film2v3/`, WAITING FOR THE OWNER'S VERDICT.** Shown on `evidence/2026-12-26-film2v3/index.html`
+**FILM 2, VERSION 3, SECOND ROUND (2026-12-26): map, city and Tower redrawn, WAITING FOR THE OWNER'S VERDICT.** His verdict on version 3:
+"This version is really good personally", with three notes: the blue and white map "looks like its the arctic" (new colours, better orange
+lines); the finale's city needs better design, more lights and a few taller buildings; the rail on Tokyo Tower's middle deck looked cut off
+on the right. Everything he did not name stays as it was. Shown on `evidence/2026-12-26-film2v3-map-city/index.html`; `films/film2-4.mp4`,
+`films/film2-4-phone.mp4`. Rules: `film2v3/DIRECTION.md` sections 8 and 9 (9 wins).
+- **Map:** warm wheat service area with quiet rice green, olive hills cut from the forest's own relief, deep green forest outside, clear blue
+  sea (still `C.sea` at the seam), Fuji as a small side view. Four lines leave the head office square to its four sides. No white or ice blue land.
+- **City:** new file `js/kit-bay.js` (towers, houses, haze rows; how to use it in `KIT.md`), composed in `s5.js`. Nothing tall behind
+  the Tower's body, no tower over its upper deck, nothing in the aircraft's line, quiet blocks behind the ferris wheel.
+- **Tower:** the fault was `C.whiteS`, the colour of the haze: never end an edge against the sky in it. The rail has no glass behind it.
+- **Checks:** all pass except the two harmless spots under the forklifts (site 9.50, 12.58). 120 pictures a second on desktop and on a phone view
+  at 4x slower, 0 long frames. Not measured on a real phone. Losing designs (`film2v3m1`, `m2`, `m3`, `c1`, `c2`) are on disk only.
+
+**FILM 2, VERSION 3, first round: finished (2026-12-26) in `film2v3/`; its verdict is above.** Shown on `evidence/2026-12-26-film2v3/index.html`
 beside version 2 and the November remake; recordings `films/film2-3.mp4` and `films/film2-3-phone.mp4`; live `film2v3/hero.html`.
 His verdict on version 2 ("For the design structure, its alright but changes are required") asked for: livelier trucks, FOUR trucks at the
 warehouse and on the expressway, a slightly darker theme, a more presentable map with better trucks and lines, a livelier finale with city

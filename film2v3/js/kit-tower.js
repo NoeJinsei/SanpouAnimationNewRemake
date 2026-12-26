@@ -10,10 +10,13 @@
 
   /* ---------- the tones: near face (lit, body, shade) and the far face seen through it ---------- */
   var RED = { l: C.verL, m: C.ver, s: C.verS, b: mix(C.verS, C.ink, .17), c: mix(C.verS, C.ink, .05) };
-  var WHITE = { l: C.white, m: mix(C.white, C.whiteS, .3), d: mix(C.white, C.whiteS, .3), s: C.whiteS, b: C.concS, c: mix(C.whiteS, C.concS, .4) };
+  /* white steel in the shade. C.whiteS is the very colour of the evening haze behind the Tower, so nothing here may end in it: an EDGE (rails, roof edges, collars,
+     the right side of a post) stays only a little darker than the lit white and is always lighter than the haze; a WALL between two edges is clearly darker than it */
+  var EDGE = mix(C.white, "#c9d4ef", .5), WALL = mix(C.whiteS, C.concS, .62);
+  var WHITE = { l: C.white, m: mix(C.white, C.whiteS, .16), d: mix(C.white, C.whiteS, .3), s: EDGE, b: C.concS, c: mix(C.whiteS, C.concS, .4) };
   /* the same steel in the shadow of a deck */
   var REDD = { l: RED.s, m: mix(RED.s, RED.b, .35), s: RED.b, b: mix(RED.b, C.ink, .2), c: RED.b };
-  var GLASS = mix(C.glassS, C.steel, .18), GLASSD = mix(C.glassS, C.navy, .38), SKY = mix(C.glass, C.white, .42), SKYD = mix(C.glassS, C.glass, .55);
+  var GLASS = mix(C.glassS, C.steel, .18), GLASSD = mix(C.glassS, C.navy, .38), SKY = mix(C.glass, C.white, .42), SKYD = mix(C.glassS, C.glass, .55), RAILS = mix(C.white, EDGE, .5);
 
   /* ---------- the shape: heights of the joints, half width of the body, width of a leg ---------- */
   var FOOT = 11.8, GIRDER = 166, DECK = 356, ROOF = 398, TOP = 612, BRACKET = 343;
@@ -66,21 +69,28 @@
   /* a deck: w = half width, h0 = its floor, floors = [height of glass, ...] upward, n = panes across, warm = [floor, pane] pairs */
   function deck(w, h0, floors, n, band, warm) {
     var h = h0, i, f, x, post = Math.max(2.4, w * .045), pw = (2 * w - post) / n, sh = -w + pw * Math.round(n * .8);   /* the shade starts at the left edge of a mullion, never inside one */
-    duo(-w - 2, h, 2 * w + 4, h + band, sh, C.white, C.whiteS); h += band;
+    duo(-w - 2, h, 2 * w + 4, h + band, sh, C.white, EDGE); h += band;
     for (f = 0; f < floors.length; f++) {
-      duo(-w, h - .5, 2 * w, h + floors[f] + .5, sh, C.white, C.whiteS);
+      duo(-w, h - .5, 2 * w, h + floors[f] + .5, sh, C.white, WALL);
       for (i = 0; i < n; i++) {
         x = -w + post + i * pw; win(x, h, pw - post, h + floors[f], x + pw * .5 > sh, isWarm(warm, f, i));
       }
       h += floors[f];
-      duo(-w - 2, h, 2 * w + 4, h + band, sh, C.white, C.whiteS); h += band;
+      duo(-w - 2, h, 2 * w + 4, h + band, sh, C.white, EDGE); h += band;
     }
     return h;
+  }
+  /* the rail on a deck's roof at height h: a fine post over every third mullion of the glass below (nine panes: four posts, even and the same from both ends), a top bar as thick as `bar`,
+     and nothing behind it: the steel of the upper body is seen to stand on the roof, and no part of the rail differs from the rest */
+  function rail(d, h, high, bar) {
+    var post = Math.max(2.4, d.w * .045), pw = (2 * d.w - post) / d.n, sh = -d.w + pw * Math.round(d.n * .8), thin = post * .8, i, x;
+    for (i = 0; i <= d.n; i += 3) { x = -d.w + i * pw; box(x + (post - thin) * i / d.n, h - .3, thin, h + high, x > sh - 1 ? RAILS : C.white); }
+    duo(-d.w, h + high - bar, 2 * d.w, h + high, sh, C.white, RAILS);
   }
   function isWarm(list, f, i) { for (var k = 0; k < list.length; k++) if (list[k][0] === f && list[k][1] === i) return true; return false; }
 
   /* where the main deck's panes are, so that the lights can find the two warm ones: [x, h0, w, h1] */
-  var MAIN = { w: 69, h: DECK, floors: [13.4, 13.4], n: 9, band: 5.4, warm: [[0, 2], [1, 5]] };
+  var MAIN = { w: 69, h: DECK, floors: [13.4, 13.4], n: 9, band: 5.4, warm: [[0, 2], [1, 5], [0, 6], [1, 1], [1, 8]] };
   function pane(d, f, i) { var post = Math.max(2.4, d.w * .045), pw = (2 * d.w - post) / d.n, h = d.h + d.band; for (var k = 0; k < f; k++) h += d.floors[k] + d.band; return [-d.w + post + i * pw, h, pw - post, h + d.floors[f]]; }
 
   /* the arch: a curve that leaves the inner edge of the leg at height h and lies level at the crown; off = how far inside the steel it runs; x0 = where it starts, if not there */
@@ -101,13 +111,16 @@
   /* the low building between the feet: two floors, a canopy, a glass entrance */
   function building() {
     var w = 64, h = 44, sh = 43.8, i;
-    duo(-w, 0, 2 * w, h, sh, C.white, C.whiteS);
-    for (i = 0; i < 8; i++) win(-w + 5 + i * 15.2, 25, 11.6, 37, i > 6, i === 5);
-    box(-w, 16.4, 2 * w, 19, C.whiteS); box(-w - 3, 19, 2 * w + 6, 22.4, C.steelL); box(-w - 3, 19, 2 * w + 6, 20.4, C.steel);
+    duo(-w, 0, 2 * w, h, sh, C.white, WALL);
+    for (i = 0; i < 8; i++) win(-w + 5 + i * 15.2, 25, 11.6, 37, i > 6, i === 5 || i === 1 || i === 2);
+    box(-w, 16.4, 2 * w, 19, WALL); box(-w - 3, 19, 2 * w + 6, 22.4, C.steelL); box(-w - 3, 19, 2 * w + 6, 20.4, C.steel);
     box(-31, 0, 62, 16.4, C.navy); for (i = 0; i < 4; i++) { box(-27.8 + i * 14.6, 0, 11.8, 14.2, C.glass); box(-27.8 + i * 14.6, 0, 11.8, 5, C.warm); }
+    box(-27.8, 14.2, 55.6, 16.8, C.warm);   /* the lit ceiling of the porch */
     win(-59, 5, 11.6, 14.2, false); win(47.4, 5, 11.6, 14.2, true);
-    duo(-w - 2, h - .6, 2 * w + 4, h + 4.6, sh, C.white, C.whiteS);
-    duo(-22, h + 4, 44, h + 14, 8, C.whiteS, C.concS); box(-24, h + 13.6, 48, h + 17.4, C.white);
+    duo(-w - 2, h - .6, 2 * w + 4, h + 4.6, sh, C.white, EDGE);
+    duo(-22, h + 4, 44, h + 14, 8, EDGE, WALL); duo(-24, h + 13.6, 48, h + 17.4, 8, C.white, EDGE);
+    /* two lamps on the path between the building and the feet */
+    [-76, 76].forEach(function (x) { box(x - 1.3, 0, 2.6, 14, C.navy); box(x - 3.2, 13, 6.4, 20, mix(C.warm, C.white, .35)); box(x - 4, 19.6, 8, 21.8, C.navy); });
   }
   /* a foot: two chords from the plinth to the girder with crossed bracing between them; the narrow top panel has one diagonal only (small = every panel) */
   function leg(side, m, small) {
@@ -177,20 +190,18 @@
     /* the main deck on its brackets, with a rail round the roof */
     poly([20, DECK - 8, 44, DECK - 8, 63, DECK + .5, 20, DECK + .5], C.concD); poly([-44, DECK - 8, 25, DECK - 8, 35.9, DECK + .5, -63, DECK + .5], C.concS); box(-40, BRACKET, 80, DECK - 7.6, C.concD);
     var up = deck(MAIN.w, MAIN.h, MAIN.floors, MAIN.n, MAIN.band, MAIN.warm);
-    /* the rail's posts stand clear of the lift shaft and of the legs behind them */
-    [-65, -43, -15, 11, 39, 61].forEach(function (x) { box(x, up, 4, up + 9, x > 36 ? C.whiteS : C.white); });
-    duo(-66, up + 8, 132, up + 8 + fine(3.6), 35.9, C.white, C.whiteS);
+    rail(MAIN, up, 12.6, 3.4);
     /* the top deck */
     poly([5, TOP - 6, 17, TOP - 6, 21, TOP + .5, 5, TOP + .5], C.concD); poly([-17, TOP - 6, 9, TOP - 6, 11.9, TOP + .5, -21, TOP + .5], C.concS);
-    var tp = deck(23, TOP, [13], 5, 4.4, []);
-    duo(-15, tp, 30, tp + 6, 7, C.whiteS, C.concS); duo(-17, tp + 6, 34, tp + 9, 8, C.white, C.whiteS);
+    var tp = deck(23, TOP, [13], 5, 4.4, [[0, 1], [0, 3]]);
+    duo(-15, tp, 30, tp + 6, 7, WALL, mix(C.concS, C.concD, .4)); duo(-17, tp + 6, 34, tp + 9, 8, C.white, EDGE);
     /* the mast: a white foot, then red and white in sections that step in under a collar; the needle, the lamp.
        Drawn from the top down, so that every band stands behind the wider one below it */
     var h = tp + 9, bands = [], collars = [];
     [[9, 26, WHITE], [7.2, 23, RED], [7.2, 21, WHITE], [6, 21, RED], [6, 19, WHITE], [4.8, 19, RED]].forEach(function (b, k) { bands.unshift([b[0], h, h + b[1], b[2]]); h += b[1]; if (k % 2 === 0) collars.push([b[0] + 4.2, h]); });
     bands.forEach(function (b) { var w = b[0], a = b[1] - .4, c = b[3]; box(-w, a, w * .8 + .3, b[2], c.l); duo(-w * .2, a, w * 1.2, b[2], w * .28, c.m, c.s); });
-    collars.forEach(function (b) { duo(-b[0], b[1] - 2.4, 2 * b[0], b[1] + 2.4, b[0] * .3, C.white, C.whiteS); });
-    var nw = thick(4.6); duo(-nw / 2, h, nw, 832, -nw * .05, C.white, C.whiteS);
+    collars.forEach(function (b) { duo(-b[0], b[1] - 2.4, 2 * b[0], b[1] + 2.4, b[0] * .3, C.white, EDGE); });
+    var nw = thick(4.6); duo(-nw / 2, h, nw, 832, -nw * .05, C.white, EDGE);
     g.fillStyle = C.verS; g.beginPath(); g.arc(0, -834.5, 4.8, 0, 6.2832); g.fill();
   }
 

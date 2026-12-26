@@ -297,9 +297,9 @@
   P.jetFar = function (x, y, k, a) { k = k || 1; E.put(kept("far", [-27, -14, 52, 27], k, far), x, y, k, a || 0); };
 
   /* ============================================================== the monorail ============================================================== */
-  /* the beam: y = its top; 11 deep, posts 132 apart on the world's grid down to y + h (default 58) */
-  P.beam = function (x0, x1, y, h) {
-    var x, b = y + (h || 58), n; for (x = Math.ceil((x0 - 14) / 132) * 132; x < x1 + 14; x += 132) { n = x; if (n < x0 + 14 || n > x1 - 14) continue;
+  /* the beam: y = its top; 11 deep, posts 132 apart on the world's grid down to y + h (default 58); clear = the middle of a ferris wheel (r 100): no post between its legs */
+  P.beam = function (x0, x1, y, h, clear) {
+    var x, b = y + (h || 58), n; for (x = Math.ceil((x0 - 14) / 132) * 132; x < x1 + 14; x += 132) { n = x; if (n < x0 + 14 || n > x1 - 14 || clear && Math.abs(n - clear) < 70) continue;
       R(n - 5, y + 12, 10, b - y - 12, CONC); R(n + 1.4, y + 12, 3.6, b - y - 12, C.concS); F("M" + (n - 13) + " " + (y + 10) + "h26l-6 9h-14Z", CONC); F("M" + (n + 2) + " " + (y + 10) + "h11l-6 9h-5Z", C.concS); R(n - 9, b - 4, 18, 4, C.concD); }
     R(x0, y, x1 - x0, 11, CONCS); R(x0, y, x1 - x0, 3.4, CONC); R(x0, y + 8, x1 - x0, 3, C.concD);
   };
@@ -332,13 +332,13 @@
   function wheelFoot(r) {
     var h = hubUp(r), w = r * .5, m = th(r * .055 + 1);
     foot(-w - 12, 2 * w + 24, 8); R(-w - 10, -5, 2 * w + 20, 5, C.concS); R(-w - 10, -5, 2 * w + 20, 2.4, CONC);
-    L([[0, -h], [w, -4]], C.whiteS, m, "butt"); L([[0, -h], [-w, -4]], C.white, m, "butt"); R(-w * .42, -h * .43, w * .84, 3.4, C.white); R(0, -h * .43, w * .42, 3.4, C.whiteS);
+    L([[0, -h], [w, -4]], C.whiteS, m, "butt"); L([[0, -h], [-w, -4]], C.white, m, "butt");
     R(-26, -19, 52, 14, C.white, 1.5); R(-29, -21, 58, 4, C.steel, 1); R(14, -17, 12, 12, C.whiteS); R(-21, -14, 9, 9, C.warm); R(-9, -14, 9, 6, C.glassS); R(3, -14, 9, 9, C.warm);
   }
   P.ferrisWheelStill = function (cx, y, r) { E.at(cx, y, 1, 0, function () { wheelFoot(r || 100); }); };
   /* the wheel's steel: two rings, ten pairs of ties, ten spokes; all in one tone, so that the light does not turn with it */
   function wheelRim(r) {
-    var RIM = mix(C.steelL, "#c6bccb", .3), TIE = mix(C.steelL, "#d9cbd6", .5);
+    var RIM = mix(C.white, C.whiteS, .12), TIE = mix(C.white, C.whiteS, .42);      /* white steel: it stands before the lilac haze of the city */
     var i, a, q = r * .9, p = [], g = E.ctx, m = th(3); function ring(R0, w, col) { g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.arc(0, 0, R0, 0, TAU); g.stroke(); }
     for (i = 0; i < 20; i++) { a = TAU * i / 20; if (i % 2 === 0) L([[Math.cos(a) * 6, Math.sin(a) * 6], [Math.cos(a) * q, Math.sin(a) * q]], TIE, m * .8, "butt"); L([[Math.cos(a) * q, Math.sin(a) * q], [Math.cos(a + TAU / 40) * r, Math.sin(a + TAU / 40) * r], [Math.cos(a + TAU / 20) * q, Math.sin(a + TAU / 20) * q]], TIE, m * .8, "butt"); }
     ring(q, m * .9, TIE); ring(r, m * 1.2, RIM); O(0, 0, r * .1, RIM); O(0, 0, r * .06, C.white);
@@ -386,10 +386,10 @@
      containers never appear: something solid must stand before both places: a stack 2 high at x + dir * PICK.land, the ship's side at x + dir * PICK.sea. K.port.harbour draws them all in order */
   P.PICK = { land: -4, sea: 118 };
   P.gantryCraneLive = function (x, y, h, t, d, sink) {
-    h = h || 180; d = d < 0 ? -1 : 1; var n = E.mod(t * 2 / LOOP, 2), u = n % 1, sm = E.smooth, b = -h * .62, A = P.PICK, back = sm(u, .13, .43), go = sm(u, .64, .93), X = d * E.lerp(E.lerp(A.sea, A.land, back), A.sea, go), high = b + 34;
-    var lo = u < .5 || u > .8 ? (sink === undefined ? 8 : sink) : 0, Y = u < .5 ? E.lerp(lo, high + 17, sm(u, .01, .2)) : 0; if (u >= .36) Y = E.lerp(high + 17, 0, sm(u, .37, .53)); if (u >= .57) Y = E.lerp(0, high + 17, sm(u, .58, .72)); if (u >= .8) Y = E.lerp(high + 17, lo, sm(u, .82, .99));
+    h = h || 180; d = d < 0 ? -1 : 1; var n = E.mod(t * 2 / LOOP, 2), u = n % 1, sm = E.smooth, b = -h * .62, A = P.PICK, back = sm(u, .155, .44), go = sm(u, .64, .93), X = d * E.lerp(E.lerp(A.sea, A.land, back), A.sea, go), high = b + 24;      /* the load is right up before the trolley sets off: it passes well over the ship's bridge */
+    var lo = u < .5 || u > .8 ? (sink === undefined ? 8 : sink) : 0, Y = u < .5 ? E.lerp(lo, high + 17, sm(u, .01, .185)) : 0; if (u >= .36) Y = E.lerp(high + 17, 0, sm(u, .37, .53)); if (u >= .57) Y = E.lerp(0, high + 17, sm(u, .58, .72)); if (u >= .8) Y = E.lerp(high + 17, lo, sm(u, .82, .99));
     /* the load hangs a little behind while the trolley gathers speed, and runs a little ahead when it slows */
-    var e = .012, vx = function (q) { return E.lerp(E.lerp(A.sea, A.land, sm(q, .13, .43)), A.sea, sm(q, .64, .93)); }, acc = (vx(u + e) - 2 * vx(u) + vx(u - e)) / (e * e), sw = -d * E.clamp(acc * .0032, -9, 9) * E.clamp((Y - b) / h, 0, 1), top = Y - 17;
+    var e = .012, vx = function (q) { return E.lerp(E.lerp(A.sea, A.land, sm(q, .155, .44)), A.sea, sm(q, .64, .93)); }, acc = (vx(u + e) - 2 * vx(u) + vx(u - e)) / (e * e), sw = -d * E.clamp(acc * .0032, -9, 9) * E.clamp((Y - b) / h, 0, 1), top = Y - 17;
     E.at(x, y, 1, 0, function () {
       L([[X - 9, b + 6], [X - 11 + sw, top - 5]], C.concD, 2.4, "butt"); L([[X + 9, b + 6], [X + 11 + sw, top - 5]], C.concD, 2.4, "butt");
       if (u < .55) P.box1(X - 21 + sw, Y, 42, 17, n < 1 ? 1 : 3);
@@ -408,7 +408,7 @@
     /* the house aft: decks, the bridge with its wings, the funnel */
     R(6, -62, 15, 27, C.steel, 1); R(6, -56, 15, 5, C.white); R(4, -64, 19, 3.4, C.navy, 1); R(17, -62, 4, 27, C.navy);
     F(Q, C.white); for (n = 0; n < 3; n++) { for (i = 0; i < 4; i++) R(27 + i * 10.4, -72 + n * 12, 6.4, 5.4, hash(n * 4 + i, 3) > .66 ? C.warm : C.glassS, 1); R(20, -63 + n * 12, 56, 2.4, PALES); }
-    R(16, -92, 66, 12, C.white, 1.5); R(20, -89.4, 58, 6, C.navy, 1); F("M30 -89.4h8l-3 6h-8Z", C.glass); F("M56 -89.4h5l-3 6h-5Z", C.glass); R(16, -94, 66, 3, C.steel, 1); R(63, -92, 11, 56, E.rgba(C.navy, .18)); R(46, -106, 3, 13, C.steel); R(38, -104, 19, 3, C.white);
+    R(16, -92, 66, 12, C.white, 1.5); R(20, -89.4, 58, 6, C.navy, 1); F("M30 -89.4h8l-3 6h-8Z", C.glass); F("M56 -89.4h5l-3 6h-5Z", C.glass); R(16, -94, 66, 3, C.steel, 1); R(63, -92, 11, 56, E.rgba(C.navy, .18)); R(46, -102, 3, 9, C.steel); R(38, -101, 19, 3, C.white);
     /* the foremast, the hull with its waterline band, the bow in shade */
     R(366, -66, 3.2, 24, C.steel); R(361, -62, 13, 3, C.steel); R(350, -47, 12, 5, C.concD, 1);
     F(SHIP, C.navy); E.clip(SHIP, function () { F("M0 -50L62 -50L66 -30L338 -30L346 -42L400 -48L400 -43L348 -38.6L340 -26L64 -26L60 -32L0 -32Z", C.steel); R(0, -7, 400, 8, MAT.clay[1]); R(0, -9.4, 400, 2.6, C.white); F("M400 -50L330 -50C346 -30 340 -14 326 0L400 0Z", E.rgba(C.ink, .3)); });
@@ -449,9 +449,9 @@
 
   /* the working quay: crane, ship and stacks in the one right order. x = the edge of the quay, y = its top (the water is 30 lower); dir -1: the ship and the open water lie to the left. still(...) is what may be baked, live(...) goes over it */
   P.harbour = function (x, y, t, d) {
-    d = d < 0 ? -1 : 1; var cx = x - 40 * d, b = cbox(186, d), l = b[0], w = b[2];
-    E.put(kept("quayBack" + d, [l, b[1], w, b[3]], 1, function () { P.gantryCraneStill(0, 0, 186, d); }), cx, y, 1);
-    P.gantryCraneLive(cx, y, 186, t, d, 24);
+    d = d < 0 ? -1 : 1; var cx = x - 40 * d, H = 194, b = cbox(H, d), l = b[0], w = b[2];
+    E.put(kept("quayBack" + d, [l, b[1], w, b[3]], 1, function () { P.gantryCraneStill(0, 0, H, d); }), cx, y, 1);
+    P.gantryCraneLive(cx, y, H, t, d, 24);
     E.put(kept("quayFront", [-2, -60, 98, 64], 1, function () { P.containers(0, 3, 2, 3, 12, 44, 17, 2); }), d > 0 ? cx - 70 : cx - 24, y, 1);
     P.containerShip(d > 0 ? x + 6 : x - 398, y + 30, t);
   };
